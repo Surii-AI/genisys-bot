@@ -20,11 +20,11 @@ own repository:
 | `anthropic.svg` | Anthropic's symbol in Slate, `Anthropic symbol - Slate.svg` from the press kit at [anthropic.com/press-kit](https://www.anthropic.com/press-kit) (downloaded 2026-12-10). Paths and colour verbatim, as the [trademark guidelines](https://www.anthropic.com/legal/trademark-guidelines) ask ("No alterations ... changes to color, font, proportion"); the view box is squared around it, with a `<title>` and `1em` sizing. Until then a lobehub copy |
 | `privatemode.svg` | Privatemode AI's own mark, `logo-pmai-bare.svg`, supplied by Privatemode AI (Edgeless Systems) for this use on 2026-12-07. Its path is verbatim; the fill is `currentColor` and the view box is squared around it, with a `<title>` and `1em` sizing |
 
-The clouds on Desktop's OpenBot for Business choice come from that set too, as its colour marks:
+The clouds on Desktop's FIN Bot for Business choice come from that set too, as its colour marks:
 `aws.svg` (`aws-color.svg`), `azure.svg` (`azure-color.svg`) and `google-cloud.svg`
 (`googlecloud-color.svg`), all from `@lobehub/icons-static-svg@1.103.0`, verbatim. Each names a
-cloud OpenBot for Business can run on, beside the words "Your own cloud or on-prem", and nothing
-more: no badge, no claim of partnership. The web app's OpenBot Cloud sign-in shows the same four
+cloud FIN Bot for Business can run on, beside the words "Your own cloud or on-prem", and nothing
+more: no badge, no claim of partnership. The web app's FIN Bot Cloud sign-in shows the same four
 clouds under Self-hosted in one muted colour, so it draws their single-colour marks inline in
 `currentColor` (`app/src/components/edition/self-hosted-marks.tsx`, from Simple Icons, CC0): an
 `<img>` of these colour files can't take the text colour.

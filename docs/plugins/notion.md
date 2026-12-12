@@ -25,7 +25,7 @@ There is deliberately no endpoint for an administrator to connect an account on 
 
 ## What an administrator does
 
-### 1. Add the connector in OpenBot
+### 1. Add the connector in FIN Bot
 
 At `/admin/plugins/notion`, press **Connect**. That adds the connector for everyone in the
 organization and goes straight on to Notion's consent screen for your own account (step 2). Once
@@ -40,7 +40,7 @@ be registered at Notion ahead of time.
 ### 2. Connect your own account
 
 Connect in step 1 connects your own Notion account; later, use **Your account** on the same page.
-Unlike Google Drive's tool list, which is OpenBot's own code and needs no credential to read, this connector's tool list
+Unlike Google Drive's tool list, which is FIN Bot's own code and needs no credential to read, this connector's tool list
 is an answer from Notion's hosted server, so it can only be read with somebody's connection. While
 no tools are recorded, the first connection made here or at `/connections` lists them as the person
 who just connected, so the page they land on already shows them. That is a personal grant like
@@ -73,11 +73,11 @@ audit row.
 ## What each person does
 
 At `/connections`, Notion appears once it has been added. Open it and
-press **Connect**. That leaves OpenBot for Notion's own consent screen — the arrow on the button says
+press **Connect**. That leaves FIN Bot for Notion's own consent screen — the arrow on the button says
 so — where the pages and databases to share are chosen, and returns to the same page, which then
 reads **Connected**.
 
-Nothing is cached. OpenBot stores the refresh token and mints a short-lived access token for each
+Nothing is cached. FIN Bot stores the refresh token and mints a short-lived access token for each
 call, so withdrawing access at Notion takes effect on the next call rather than whenever a cache
 expires.
 

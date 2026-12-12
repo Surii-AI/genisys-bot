@@ -1,6 +1,6 @@
 # Architecture
 
-OpenBot combines a React app, a Hono API server, PostgreSQL, CopilotKit Intelligence, AG-UI Bot endpoints, and governed browser computers.
+FIN Bot combines a React app, a Hono API server, PostgreSQL, CopilotKit Intelligence, AG-UI Bot endpoints, and governed browser computers.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../assets/architecture-dark.svg">
@@ -22,17 +22,17 @@ Regenerate it with `bun run diagram` after changing anything it shows.
 | `supervisor`             | 4500 host / 4300 container | Creates, stops, resets, and lists per-Bot computer containers.                                                                              |
 | PostgreSQL               | 5432                       | Product data, audit rows, credentials, policy, grants, channels, components, and the work queue.                                           |
 | `object-storage`         | none on the host           | The S3-compatible store artifacts are kept in, with versioning on, so every save is a version. Only `server` reads and writes it.           |
-| CopilotKit Intelligence  | external                   | Durable threads, memory, Learning, and realtime gateway. OpenBot Desktop runs a local one through its bundled CopilotKit CLI, on k3d.      |
+| CopilotKit Intelligence  | external                   | Durable threads, memory, Learning, and realtime gateway. FIN Bot Desktop runs a local one through its bundled CopilotKit CLI, on k3d.      |
 
-`scripts/start.sh` starts PostgreSQL, `object-storage`, `agent-computer`, `agent-langgraph-ts`, the managed Bot `agent-langgraph-agui` (not for the personal edition, whose Bot runs inside the server) and the supervisor (unless `OPENBOT_ONE_COMPUTER_EACH=false`) through Docker Compose. It then starts `server` as a Compose service, and `app` on the host. The server applies its own migrations when it starts and does the scheduled work itself: firing routines, cleaning up unsent attachments and suspending idle computers. The server, the computer and the supervisor run from the published OpenBot images, at the tag in `backend-images.env`; the Bots and `app` run from the checkout.
+`scripts/start.sh` starts PostgreSQL, `object-storage`, `agent-computer`, `agent-langgraph-ts`, the managed Bot `agent-langgraph-agui` (not for the personal edition, whose Bot runs inside the server) and the supervisor (unless `OPENBOT_ONE_COMPUTER_EACH=false`) through Docker Compose. It then starts `server` as a Compose service, and `app` on the host. The server applies its own migrations when it starts and does the scheduled work itself: firing routines, cleaning up unsent attachments and suspending idle computers. The server, the computer and the supervisor run from the published FIN Bot images, at the tag in `backend-images.env`; the Bots and `app` run from the checkout.
 
-`server` and `agent-computer` run from one image, the OpenBot image, each as a container of its own started with the command for its part: `/app/bin/openbot server` and `/app/bin/openbot-computer`. The computer's container is given none of the server's settings, so a Bot's shell there reads no key, no licence and no database address, and the server's executable in that image does not start from it. Every computer the supervisor makes runs from that image the same way. `server` is behind the `openbot` profile, so a plain `docker compose up` starts what it always did and `start.sh` names it. OpenBot Desktop runs it with PostgreSQL and one `agent-computer` (and `agent-harness` when a harness was picked), and starts no supervisor and none of the bundled Bots. A Compose file whose server does that work says so on one top-level line, `x-openbot-scheduled-work: server`. This release's file still defines a one-shot `migrate` and a `worker` behind the same profile, which nothing starts: they are there for one release, so an OpenBot Desktop app from the release before reads the file as current. The Compose file of a release up to 1.0.3 has no such line and uses both; Desktop reads the installed file and runs such an installation as that file requires, which is the state during an update and after one that rolled back.
+`server` and `agent-computer` run from one image, the FIN Bot image, each as a container of its own started with the command for its part: `/app/bin/openbot server` and `/app/bin/openbot-computer`. The computer's container is given none of the server's settings, so a Bot's shell there reads no key, no licence and no database address, and the server's executable in that image does not start from it. Every computer the supervisor makes runs from that image the same way. `server` is behind the `openbot` profile, so a plain `docker compose up` starts what it always did and `start.sh` names it. FIN Bot Desktop runs it with PostgreSQL and one `agent-computer` (and `agent-harness` when a harness was picked), and starts no supervisor and none of the bundled Bots. A Compose file whose server does that work says so on one top-level line, `x-openbot-scheduled-work: server`. This release's file still defines a one-shot `migrate` and a `worker` behind the same profile, which nothing starts: they are there for one release, so a FIN Bot Desktop app from the release before reads the file as current. The Compose file of a release up to 1.0.3 has no such line and uses both; Desktop reads the installed file and runs such an installation as that file requires, which is the state during an update and after one that rolled back.
 
 Several API replicas can share one database. What one changes reaches the others through PostgreSQL `LISTEN`/`NOTIFY`: `channel_activity` (a conversation's new message or name, for the people watching it), `action_policy_changed` (a saved action policy), `enterprise_settings_changed` (the enterprise controls), `openbot_work_offered` (work was queued, so a sweep starts now instead of at its next poll), `openbot_data_changed` (something a person sees outside their conversations changed, so their app reads it again), and `openbot_artifact_activity` and `openbot_artifact_access` (an artifact's threads, viewers and who may open it). A notification is never the record: the listener re-reads the row or the queue, and a missed one is covered by a re-read on reconnect or the next poll.
 
-The API is REST, described in OpenAPI 3.1 under `api/`: one file per area in `api/openapi/`, bundled into `api/openapi.yaml`, which the app's client (`app/src/lib/api/generated`) is generated from. Its resources are under `/api/v2/organizations/{organizationId}/...`, where `organizationId` is an organization's id or its slug. `default` is the first organization, the one that holds everything from before organizations. An OpenBot holds more than one when `OPENBOT_ORGANIZATION_AUTHORITY` is `intelligence-platform` or `ops` (see [configuration.md](configuration.md#general-variables)), and a caller who isn't a member of the organization an address names gets `ORGANIZATION_NOT_FOUND`, the same answer as for one that doesn't exist. Errors are `application/problem+json`, lists page with `cursor` and `limit`, and every write takes an `Idempotency-Key`. The web app signs in with its session, other clients with OAuth and PKCE, and automation with an API key. `api/asyncapi.yaml` describes the WebSocket channels beside it: what changed in a person's conversations, a Bot's screen and terminal, and a run as it streams. Every client is on the API now, and the earlier addresses under `/api/` are retired except those `api/client-boundary.allow.ts` keeps in `STAYS`, such as sign-in, the CopilotKit runtime, machine callbacks, webhooks and health checks, each with the reason it stays. See [api/README.md](../api/README.md).
+The API is REST, described in OpenAPI 3.1 under `api/`: one file per area in `api/openapi/`, bundled into `api/openapi.yaml`, which the app's client (`app/src/lib/api/generated`) is generated from. Its resources are under `/api/v2/organizations/{organizationId}/...`, where `organizationId` is an organization's id or its slug. `default` is the first organization, the one that holds everything from before organizations. A FIN Bot holds more than one when `OPENBOT_ORGANIZATION_AUTHORITY` is `intelligence-platform` or `ops` (see [configuration.md](configuration.md#general-variables)), and a caller who isn't a member of the organization an address names gets `ORGANIZATION_NOT_FOUND`, the same answer as for one that doesn't exist. Errors are `application/problem+json`, lists page with `cursor` and `limit`, and every write takes an `Idempotency-Key`. The web app signs in with its session, other clients with OAuth and PKCE, and automation with an API key. `api/asyncapi.yaml` describes the WebSocket channels beside it: what changed in a person's conversations, a Bot's screen and terminal, and a run as it streams. Every client is on the API now, and the earlier addresses under `/api/` are retired except those `api/client-boundary.allow.ts` keeps in `STAYS`, such as sign-in, the CopilotKit runtime, machine callbacks, webhooks and health checks, each with the reason it stays. See [api/README.md](../api/README.md).
 
-A client is given one address, OpenBot's. The one thing of Intelligence's a client dials is its gateway's client socket, where a run streams, and for an Intelligence that runs beside OpenBot that socket is on OpenBot's address too. On one machine the server carries it, at `/api/intelligence/client` (`INTELLIGENCE_GATEWAY_PROXY`): OpenBot Desktop does, and a source checkout does once `OPENBOT_PUBLIC_URL` is set, because the OpenBot Recorder needs the socket as a whole address; without it the checkout's app dials the gateway's own port. On a cluster the Ingress or HTTPRoute in front of OpenBot sends the gateway's path straight to Intelligence and everything else to OpenBot, and a release reached with no route, as over `kubectl port-forward`, falls back to the server carrying it. Managed Intelligence, and any other with a public address of its own, is dialled at that address. See [Configuration](configuration.md#required-api-server-variables).
+A client is given one address, FIN Bot's. The one thing of Intelligence's a client dials is its gateway's client socket, where a run streams, and for an Intelligence that runs beside FIN Bot that socket is on FIN Bot's address too. On one machine the server carries it, at `/api/intelligence/client` (`INTELLIGENCE_GATEWAY_PROXY`): FIN Bot Desktop does, and a source checkout does once `OPENBOT_PUBLIC_URL` is set, because the FIN Bot Recorder needs the socket as a whole address; without it the checkout's app dials the gateway's own port. On a cluster the Ingress or HTTPRoute in front of FIN Bot sends the gateway's path straight to Intelligence and everything else to FIN Bot, and a release reached with no route, as over `kubectl port-forward`, falls back to the server carrying it. Managed Intelligence, and any other with a public address of its own, is dialled at that address. See [Configuration](configuration.md#required-api-server-variables).
 
 ## Runtime flow
 
@@ -87,12 +87,12 @@ when { context.initiator.kind != "person" };
 ```
 
 A Cedar rule is checked when it is saved: exactly one policy, its effect the one it
-is saved as, and valid in strict mode against OpenBot's schema, so it can't name a
-fact OpenBot doesn't have. A rule that fails is refused with the reason, and nothing
+is saved as, and valid in strict mode against FIN Bot's schema, so it can't name a
+fact FIN Bot doesn't have. A rule that fails is refused with the reason, and nothing
 is saved.
 
 Rules written before Cedar are CEL expressions plus case-insensitive `contains()`
-and `matches()`. They keep applying exactly as written: OpenBot moves a CEL rule to
+and `matches()`. They keep applying exactly as written: FIN Bot moves a CEL rule to
 Cedar only once the Cedar rule has decided every past and generated action the same
 way, and until then the CEL rule decides. Boundaries shows a rule still in CEL as
 one to rewrite. CEL is still accepted, in a save and in `AGENT_COMPUTER_POLICY`, for
@@ -101,7 +101,7 @@ one to rewrite. CEL is still accepted, in a save and in `AGENT_COMPUTER_POLICY`,
 Forbid (deny) rules are evaluated before permit (allow) rules. The policy engine
 fails closed: a missing or empty policy permits nothing, a forbid rule that can't
 be evaluated denies, and a permit rule that can't be evaluated does not permit.
-OpenBot's shipped startup default is explicit: `deny: []` and `allow: ["true"]`,
+FIN Bot's shipped startup default is explicit: `deny: []` and `allow: ["true"]`,
 unless `AGENT_COMPUTER_POLICY` or a saved administrator policy replaces it. A
 malformed configured policy, or a Cedar rule in it that doesn't validate, stops
 server startup. A policy in `dry-run` mode decides and records every action but
@@ -175,13 +175,13 @@ is the one answer the column exists to keep honest.
 
 ### How the call was made
 
-A person's authority can reach OpenBot three ways: their own sign-in in a browser, an API key a
-script holds, or the token one of OpenBot's apps (Desktop, the CLI, the phone app) holds for them.
+A person's authority can reach FIN Bot three ways: their own sign-in in a browser, an API key a
+script holds, or the token one of FIN Bot's apps (Desktop, the CLI, the phone app) holds for them.
 Every row records which (`credential_kind`: `session`, `api-key` or `app-token`) and which one
 (`credential_id`: the key's id or the app's client id, never a secret). Whatever signs a request in
 says so once, for the whole request, and every row written in it reads the same answer. A row written
 outside any request (a routine, a sweep, a Bot's signed callback) has none. Activity shows "with an
-API key" or "in OpenBot Desktop" after who started the row, and the export carries both columns.
+API key" or "in FIN Bot Desktop" after who started the row, and the export carries both columns.
 
 The value travels inside the signed run assertion, beside `depth`, for the reason `depth` does: a hop
 is one run on one pod handing to another run on another, and the process that knows a routine began
@@ -228,7 +228,7 @@ Handovers are audited as control events:
 
 While a person controls the browser, Bot actions are refused rather than queued. A run with no browser attached pauses instead, waiting on the handover.
 
-The handover is also the designed fallback for a bot check a Bot cannot pass (a "Verify you are human" page, a CAPTCHA). OpenBot reduces how often that happens (headed Chromium, optional Web Bot Auth signatures, an optional residential proxy; see [Getting past bot checks](configuration.md#getting-past-bot-checks)) and never solves one on anyone's behalf: the Bot asks, the person solves it in the live screen, and hands back. A help request records the page it was made on, so a computer that restarted in between reopens that page rather than handing over a blank browser.
+The handover is also the designed fallback for a bot check a Bot cannot pass (a "Verify you are human" page, a CAPTCHA). FIN Bot reduces how often that happens (headed Chromium, optional Web Bot Auth signatures, an optional residential proxy; see [Getting past bot checks](configuration.md#getting-past-bot-checks)) and never solves one on anyone's behalf: the Bot asks, the person solves it in the live screen, and hands back. A help request records the page it was made on, so a computer that restarted in between reopens that page rather than handing over a blank browser.
 
 Secret entry is separate from chat content. The audit trail records that a secret was requested or supplied and the character count, not the secret value.
 
@@ -397,7 +397,7 @@ MCP servers and skills share the plugin grant table, but they have different own
 - MCP tools are admin-governed because they can reach external systems with stored credentials. An administrator adds and switches on every app. A Bot's owner may give an app to a Bot they own only where an administrator opened that app to owners (`mcp_servers.owner_grants`) and the `ownerApps` capability allows it, and such a grant always uses the asking person's own account.
 - Skills are reusable instructions. A person can create personal skills and attach them only to Bots they own. Administrators create deployment skills.
 
-The curated MCP catalogue contains the public-web research providers Parallel, Exa and Firecrawl (see [web-research.md](web-research.md)), Google Drive, Notion, and the built-in Routines and OpenBot settings servers. Custom MCP servers must pass URL checks; unknown tools and custom-server tools are treated as writes unless positively classified as reads.
+The curated MCP catalogue contains the public-web research providers Parallel, Exa and Firecrawl (see [web-research.md](web-research.md)), Google Drive, Notion, and the built-in Routines and FIN Bot settings servers. Custom MCP servers must pass URL checks; unknown tools and custom-server tools are treated as writes unless positively classified as reads.
 
 A catalogue entry says whose credential a Bot reaches it with, which is a different question from whether it is reachable at all. A deployment-wide token answers the same for everybody; Google Drive and Notion are both `user-oauth`, so a Bot reaches them as the person asking and sees only what that person can see. An administrator enabling the connector and a person connecting their own account are two decisions, and neither can be made for the other. See [Google Drive](plugins/google-drive.md) and [Notion](plugins/notion.md).
 
@@ -407,7 +407,7 @@ Whether a person can use an app through a Bot is answered once, on the server, f
 
 ### Writing a skill in a conversation
 
-Any Bot can make a Bot or write a skill for the person asking, whatever skills it holds and wherever it is talked to: OpenBot settings' `create_bot` and `write_skill`, which every Bot holds and loads when the screen guide (`how_do_i`) or its tool search names them, the same for a Bot a person connects over AG-UI. They act as the person through the operations the New Bot sheet and the Skills page use, ask on a card first, and never run in a routine or anything else nobody started by asking. The browser tools below are an interview on top of them, for a Bot holding the creator skills.
+Any Bot can make a Bot or write a skill for the person asking, whatever skills it holds and wherever it is talked to: FIN Bot settings' `create_bot` and `write_skill`, which every Bot holds and loads when the screen guide (`how_do_i`) or its tool search names them, the same for a Bot a person connects over AG-UI. They act as the person through the operations the New Bot sheet and the Skills page use, ask on a card first, and never run in a routine or anything else nobody started by asking. The browser tools below are an interview on top of them, for a Bot holding the creator skills.
 
 A skill can be written from the composer as well as from `/skills`. The deployment ships a skill called `skill-creator` whose instruction is how to interview somebody about the skill they want; a Bot holding it is also offered four tools the app registers — `list_skills`, `read_skill`, `list_skill_tools`, and `save_skill`, which suspends the run on a card showing the command, the title and the whole instruction. Nothing is written until the person presses the button.
 
@@ -439,16 +439,16 @@ Before the model call, a run is counted, without what waits. A run that would st
 ## Personal memory
 
 A person's memory is kept in CopilotKit Intelligence when the deployment is entitled to Intelligence
-memory (`features.memory` in its runtime entitlement), and in OpenBot's own tables when it is not.
-The personal edition has no memory at all: OpenBot Desktop's local Intelligence is licensed without
+memory (`features.memory` in its runtime entitlement), and in FIN Bot's own tables when it is not.
+The personal edition has no memory at all: FIN Bot Desktop's local Intelligence is licensed without
 it, so there memory has no screens, routes, tools or sources. Everything below is the team edition.
 
 - **Intelligence holds the content and does the recall.** Every memory the person has accepted is
   mirrored there: one they wrote, a Bot-formed or imported one once they confirm it. Editing a memory
   supersedes its Intelligence copy; pausing or forgetting it retires it, because Intelligence has no
   field for "paused". Recall for a search is ranked by Intelligence.
-- **OpenBot keeps what Intelligence has no field for.** Intelligence stores only content, kind and
-  scope, so the OpenBot row stays the record of where a memory came from, its review state, which Bot
+- **FIN Bot keeps what Intelligence has no field for.** Intelligence stores only content, kind and
+  scope, so the FIN Bot row stays the record of where a memory came from, its review state, which Bot
   formed it and which source imported it. Those decide which Bot may see a memory, and they are applied
   to everything Intelligence returns before a Bot sees it: a Bot-formed memory still reaches only the
   Bot that formed it, while it holds the source app.
@@ -457,7 +457,7 @@ it, so there memory has no screens, routes, tools or sources. Everything below i
   confirm it, however recent it is. A Bot's "remember this" is the person's own only when their
   message in that run, asked for from a conversation, asked for it in words that carry the fact;
   anything else is saved for review, and the conversation draws a card to confirm it or turn it
-  down with one press. The same holds for a Bot connected over AG-UI that calls OpenBot's memory
+  down with one press. The same holds for a Bot connected over AG-UI that calls FIN Bot's memory
   tools. Every change to a person's memory, and every confirm and decline, is on the audit trail
   (`memory.*`), never with the memory's words.
 - **What a memory source can read.** A source reads one of a Bot's apps every 15 minutes. It is
@@ -471,10 +471,10 @@ it, so there memory has no screens, routes, tools or sources. Everything below i
 - **Only the person's own memories.** Every call names the person and asks for `user` scope with no
   project access, and project-scoped results are dropped, so one person's Bot never sees another
   person's memory.
-- **Memories formed elsewhere.** A memory Intelligence holds for the person that no OpenBot row
+- **Memories formed elsewhere.** A memory Intelligence holds for the person that no FIN Bot row
   describes (another app on the same project, or Intelligence itself) appears in their Memory page as
   "Kept in Intelligence" and is recalled as their own. It can be edited or forgotten there, not paused.
-- **Without Intelligence memory** (not entitled, a lapsed license, an outage), OpenBot reads and writes
+- **Without Intelligence memory** (not entitled, a lapsed license, an outage), FIN Bot reads and writes
   its tables exactly as before and nothing fails. Writes made meanwhile are mirrored by the memory sweep
   once Intelligence memory is available again; the first passes after a deployment becomes entitled are
   the backfill of everything it already holds.
@@ -504,7 +504,7 @@ Connector credentials are stored through the credential vault and referenced by 
 - Sign-in is Google, Microsoft, Okta or Apple from the environment, or a host app's embedded sign-in (`OPENBOT_EMBED_ISSUER`, see [configuration.md](configuration.md#embedded-sign-in)), plus SAML and OpenID Connect providers registered at runtime and routed by email domain. One resolver answers both questions a run asks about a person, whose threads these are and which Bots they may run, so the two can never disagree.
 - `INITIAL_ADMIN_EMAILS` is a floor: an address it names is made an administrator at every sign-in and cannot be demoted from the People screen. Everybody else's role is decided there, and every change writes an audit row.
 - Registering, changing or removing an identity provider is administrator-only. Better Auth's SSO plugin guards those routes with a session alone, which would let any signed-in person register a provider for a domain.
-- A registered identity provider belongs to the deployment, not to whoever registered it. Better Auth scopes its own listing and removal to the registering user and cascades the row from that user, so two administrators see two different deployments and deleting the one who set sign-in up deletes the company's sign-in. Reads and removals go through OpenBot's own administrator-only routes against the whole table.
+- A registered identity provider belongs to the deployment, not to whoever registered it. Better Auth scopes its own listing and removal to the registering user and cascades the row from that user, so two administrators see two different deployments and deleting the one who set sign-in up deletes the company's sign-in. Reads and removals go through FIN Bot's own administrator-only routes against the whole table.
 - A provider's client secret and SAML signing material are encrypted at rest with `KEY_ENCRYPTION_KEY`, through a wrapper on the Better Auth storage adapter, since the plugin stores them as plaintext JSON. OAuth access and refresh tokens use Better Auth's own encryption, keyed on `BETTER_AUTH_SECRET`.
 - Signing in, being refused, and being granted the administrator role by configuration each write an audit row. They are the only record that somebody who can edit `INITIAL_ADMIN_EMAILS` promoted themselves, and the only evidence a revoked person was ever here, since revoking them deletes their sessions.
 - Removing somebody deletes their sessions and denies their address, because deleting the user row alone is not removal: the next sign-in through the provider recreates it.

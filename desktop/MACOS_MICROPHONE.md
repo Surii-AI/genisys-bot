@@ -32,9 +32,9 @@ providers:
 1. Launch the packaged `OpenBot.app`, complete setup, and open its workspace in
    the desktop window. Testing a browser tab or `tauri dev` does not verify the
    packaged application's permission.
-2. Start dictation and approve OpenBot's macOS microphone prompt. Speak a short
+2. Start dictation and approve FIN Bot's macOS microphone prompt. Speak a short
    phrase, stop, and verify the transcription. If permission was already denied,
-   enable OpenBot under System Settings → Privacy & Security → Microphone and
+   enable FIN Bot under System Settings → Privacy & Security → Microphone and
    reopen the app. Without a transcription provider, dictation uses the same
    on-device recognizer as narration (step 5), so macOS asks for speech
    recognition before the microphone (`app/src/lib/dictation/live.ts`).
@@ -49,7 +49,7 @@ providers:
    says "Narration is on. We're capturing your voice." and keeps saying it. Say
    a sentence, pause, say another, then Stop: the saved recording counts the
    narrated phrases. If either permission was denied, the page says "Narration
-   is off."; allow OpenBot under System Settings → Privacy & Security → Speech
+   is off."; allow FIN Bot under System Settings → Privacy & Security → Speech
    Recognition and Microphone, then turn Narration on again.
 6. Repeat step 5 with the Mac offline (Wi-Fi off). Narration must still work:
    every request requires on-device recognition, so none of it uses the network.

@@ -1,4 +1,4 @@
-# Contributing to OpenBot
+# Contributing to FIN Bot (OpenBot)
 
 Thanks for helping. Open a pull request against `main` from your fork, and say in its description
 what it changes and why.
@@ -7,12 +7,12 @@ what it changes and why.
 
 **Before you change anything under `api/`, an app's requests, a database change or
 `release-policy.json`, read [docs/api-and-migrations.md](docs/api-and-migrations.md). Not
-optional.** OpenBot is live. Anything a released app uses keeps working for 12 months, and a
+optional.** FIN Bot is live. Anything a released app uses keeps working for 12 months, and a
 migration never breaks a running server. CI enforces most of it; the page says what and how.
 
 ## Changes the server must serve
 
-`main`'s apps never call what the OpenBot server doesn't serve. A change that needs the server lands
+`main`'s apps never call what the FIN Bot server doesn't serve. A change that needs the server lands
 **server first**, in three pull requests, in this order:
 
 1. **(a) The API description.** The spec change under `api/` and the clients `bun run api:generate`
@@ -49,7 +49,7 @@ and the new, and this repository's change follows.
 `CHANGELOG.md` is written by the release, and by nothing else. Your pull request's description
 carries its note, under `## Changelog` (the template has the heading): what a deployment does
 differently afterwards, for the person deciding whether to upgrade, each line under a bold heading
-on a line of its own, the way `CHANGELOG.md` groups them. Write `none` when nobody running OpenBot
+on a line of its own, the way `CHANGELOG.md` groups them. Write `none` when nobody running FIN Bot
 would notice. Preparing a release collects the notes of every pull request it ships into its section
 of `CHANGELOG.md`.
 

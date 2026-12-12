@@ -1,6 +1,6 @@
 # Installer runbook: build, release, install and check a desktop installer
 
-This is the procedure for making an OpenBot Desktop installer and proving that it works. Follow it
+This is the procedure for making a FIN Bot Desktop installer and proving that it works. Follow it
 in order. Every step says what you should see. If you see something else, stop and use
 [When something goes wrong](#when-something-goes-wrong).
 
@@ -15,7 +15,7 @@ You need:
 - the GitHub CLI (`gh`), signed in, for the command-line steps;
 - an Apple silicon Mac;
 - an x64 Windows 11 PC, or an x64 cloud VM with nested virtualization. A Windows on ARM VM on an
-  Apple silicon Mac cannot run WSL 2, so it cannot run OpenBot;
+  Apple silicon Mac cannot run WSL 2, so it cannot run FIN Bot;
 - a CopilotKit account, to sign in during setup;
 - an AI provider key, such as an OpenAI or Anthropic key.
 
@@ -37,7 +37,7 @@ An installer is made from one commit. It contains:
 | The app | The commit | `build-version.json`: `version`, `sourceSha` |
 | The bundled Intelligence CLI | `desktop/intelligence-cli.json` (`cli`) | `build-version.json`: `cli` (name, exact version, integrity, `lockfileSha256`) |
 | The bundled Node runtime | `desktop/intelligence-cli.json` (`node`), checked by SHA-256 | `build-version.json`: `node` |
-| The deployment and its images (internal builds and candidates only) | The Bot images built from the same commit, tagged `sha-<commit>`, and the published OpenBot images at the build's tag, all pinned by digest | Compiled into the app; written to `~/OpenBot/.openbot-deployment` and `~/OpenBot/container-images.json` on install |
+| The deployment and its images (internal builds and candidates only) | The Bot images built from the same commit, tagged `sha-<commit>`, and the published FIN Bot images at the build's tag, all pinned by digest | Compiled into the app; written to `~/OpenBot/.openbot-deployment` and `~/OpenBot/container-images.json` on install |
 
 There are three kinds of build:
 
@@ -80,7 +80,7 @@ is older than those workflows, merge `main` into it first.
      gh workflow run internal-build.yml -R CopilotKit/OpenBot --ref <branch>
      ```
 
-   The OpenBot images are the published ones at `main`. To use another tag, such as a version, set
+   The FIN Bot images are the published ones at `main`. To use another tag, such as a version, set
    `backend_tag` (`-f backend_tag=v1.0.3`).
 
 2. Find the run and watch it:
@@ -125,12 +125,12 @@ The script:
 3. builds `agent-claude-sdk` and `agent-langgraph-ts` (the default Bot) from the commit for
    linux/arm64 and pushes them there;
 4. writes `container-images.json` with version `local-<first 12 characters of the commit>`: the
-   images it built by their local digest, the OpenBot images at the digest of the tag in
+   images it built by their local digest, the FIN Bot images at the digest of the tag in
    `backend-images.env`, every other image at the latest release's digest;
 5. builds `OpenBot.app` pinned to that manifest, with the bundled CLI, ad-hoc signed.
 
 **Expected:** it ends by printing each stage's time, the manifest, and the app's path under
-`~/.openbot-local-build/apps/`. To install it, quit OpenBot and copy the app into `/Applications`.
+`~/.openbot-local-build/apps/`. To install it, quit FIN Bot and copy the app into `/Applications`.
 
 Set `OPENBOT_LOCAL_IMAGES` to build other Bot images (`OPENBOT_LOCAL_IMAGES="agent-mastra"`), or to
 an empty string to build none. The other settings are at the top of the script.
@@ -162,7 +162,7 @@ Use a candidate to test what will become a release. The details are in
    because the line has shipped (a patch such as `1.0.1`), run from that branch with `bump=patch`
    instead. See [Release candidates and betas](releasing.md#release-candidates-and-betas).
 
-4. Review and merge the release PR. The OpenBot images must be published at `vX.Y.Z-rc.1`, the
+4. Review and merge the release PR. The FIN Bot images must be published at `vX.Y.Z-rc.1`, the
    tag the PR writes into `backend-images.env`, before it merges. Merging publishes the candidate.
    **Expected:** a GitHub prerelease `vX.Y.Z-rc.1` with `container-images.json`, the source
    archive, the release manifest, and the Mac and Windows installers.
@@ -197,7 +197,7 @@ Start from a clean machine, or the result proves nothing about a first install.
 
 1. Reset the machine. See [Reset a test machine](#5-reset-a-test-machine).
 2. Install:
-   - **Mac:** open the `.dmg` and drag OpenBot to Applications. An unsigned (ad-hoc) build is
+   - **Mac:** open the `.dmg` and drag FIN Bot to Applications. An unsigned (ad-hoc) build is
      blocked on the first open: open **System Settings → Privacy & Security** and select
      **Open Anyway**. A signed build opens normally.
    - **Windows:** run the `-setup.exe`. An unsigned build shows SmartScreen: select
@@ -205,15 +205,15 @@ Start from a clean machine, or the result proves nothing about a first install.
 3. Go through setup: **Install** on the first screen, then **Account → AI → Start**. Install runs while you sign in.
    - Sign in to CopilotKit in the browser and accept the evaluation agreement.
    - Install downloads the images and shows each one with its speed. On Windows, the app may set up
-     WSL and ask for one restart; open OpenBot again after the restart.
+     WSL and ask for one restart; open FIN Bot again after the restart.
    - Choose the AI provider and enter the key.
-   - Finishing setup says OpenBot is ready and waits. Check the usage-data choice, then select
-     **Open OpenBot**.
+   - Finishing setup says FIN Bot is ready and waits. Check the usage-data choice, then select
+     **Open FIN Bot**.
 
-   **Expected:** Finishing setup stays until you select Open OpenBot, then the window becomes
-   OpenBot.
+   **Expected:** Finishing setup stays until you select Open FIN Bot, then the window becomes
+   FIN Bot.
 4. Ask a Bot a question. **Expected:** an answer.
-5. Record the time from the first click to the open OpenBot, and anything that went wrong.
+5. Record the time from the first click to the open FIN Bot, and anything that went wrong.
 
 Web search needs no setup: Parallel Search is on from the first start. App connections need no key
 either: once you are signed in, the app gets this installation's own Composio project from
@@ -264,7 +264,7 @@ These checks prove that an installer is the build you meant.
    docker ps --filter label=com.docker.compose.project=openbot-desktop --format '{{.Names}}\t{{.Image}}'
    ```
 
-   **Expected:** the OpenBot containers are up, and their images are the ones in
+   **Expected:** the FIN Bot containers are up, and their images are the ones in
    `container-images.json`.
 
 5. **The Mac signature** (signed builds only):
@@ -288,14 +288,14 @@ agreement and Install again.
   desktop/scripts/reset-test-machine.sh --remove-app
   ```
 
-- **Windows** (PowerShell, as the person who uses OpenBot, not as administrator):
+- **Windows** (PowerShell, as the person who uses FIN Bot, not as administrator):
 
   ```powershell
   .\desktop\scripts\reset-test-machine.ps1 -DryRun
   .\desktop\scripts\reset-test-machine.ps1 -RemoveApp
   ```
 
-  If OpenBot is installed in another folder, set `OPENBOT_ROOT` to that folder first. Then the
+  If FIN Bot is installed in another folder, set `OPENBOT_ROOT` to that folder first. Then the
   script finds that installation and its `engine` folder:
 
   ```powershell
@@ -303,8 +303,8 @@ agreement and Install again.
   ```
 
 They remove:
-- OpenBot's containers, volumes and networks, and the Podman machine OpenBot made;
-- the Intelligence stack OpenBot created, and the CopilotKit CLI sign-in;
+- FIN Bot's containers, volumes and networks, and the Podman machine FIN Bot made;
+- the Intelligence stack FIN Bot created, and the CopilotKit CLI sign-in;
 - the evaluation agreement record, `~/OpenBot`, and the app's own data;
 - on Windows, the `engine` folder in `~/OpenBot`, which holds the Podman machine's disk;
 - with `--remove-app` / `-RemoveApp`, the app itself.
@@ -352,7 +352,7 @@ results in the PR or the issue for the build.
 |---|---|
 | **Internal build** is not in the Actions list, or `gh workflow run` says the workflow is not found | The workflow is not on `main` yet. Merge the build workflows first. |
 | An image job fails | Open the failed job's log and read the first error. A Dockerfile error is a code problem on the branch. Do not run it again until you know the cause. |
-| The **OpenBot images** job fails | The OpenBot images are not published at the tag the build asked for: `backend_tag` for an internal build, the release's version for a release. Publish them at that tag, then run it again. |
+| The **FIN Bot images** job fails | The FIN Bot images are not published at the tag the build asked for: `backend_tag` for an internal build, the release's version for a release. Publish them at that tag, then run it again. |
 | The build fails with `the pinned deployment manifest ... has commit ..., but this build compiles ...` | The installer is being built from a different commit than its images. Build both from the same commit. |
 | A signing run waits | It needs an approver from the table in [Before you start](#before-you-start). |
 | A stable release is published but is not Latest | It becomes Latest once both Mac and Windows signing have attached their signed installers. The attach step of the run that finished says which installers it still needs. Approve the other run. If a run failed, run it again from the release tag with `release-tag` set and `make-latest` on. |
@@ -360,8 +360,8 @@ results in the PR or the issue for the build.
 | A fixed download address gives the unsigned build | That platform's signing run was not approved, or failed. Approve it, or run it again from the release tag with `release-tag` set; its attach step replaces both names. |
 | A fixed download address gives an older release | `latest/download` follows the release marked Latest. A candidate or beta is never Latest, a stable release becomes Latest only once both signing runs have attached their installers, and a patch released while a newer release is out does not become Latest. |
 | Windows setup stops with a virtualization message | The machine cannot run WSL 2. Use an x64 PC or an x64 VM with nested virtualization. |
-| On Windows, OpenBot says the computer needs 40 GB free, but the install folder's drive has room | The Podman machine `openbot` is on another drive, usually C:, and the space check measures that drive. If the message shows **Move OpenBot's storage to F:**, select it. Every WSL distro stops for a moment, Docker Desktop included. If it does not, free space on C:. The log lines that start with `[engine move]` show each step of a move. |
+| On Windows, FIN Bot says the computer needs 40 GB free, but the install folder's drive has room | The Podman machine `openbot` is on another drive, usually C:, and the space check measures that drive. If the message shows **Move FIN Bot's storage to F:**, select it. Every WSL distro stops for a moment, Docker Desktop included. If it does not, free space on C:. The log lines that start with `[engine move]` show each step of a move. |
 | Setup returns to Install after sign-in | The saved sign-in no longer works. Sign in again. |
 | A step shows **Retry** | Select it once. If it fails again, open **Technical details** and copy them into the issue. |
-| Apps cannot be connected, and `.env` has no `COMPOSIO_API_KEY` | The installation's Composio project may not be provisioned yet. Start OpenBot again: every Start retries until it has a key. See [Install and test](#3-install-and-test). |
-| `copilotkit local delete` says the CLI is busy | The reset script tries again for up to 90 seconds. If it still fails, quit OpenBot and run the reset again. |
+| Apps cannot be connected, and `.env` has no `COMPOSIO_API_KEY` | The installation's Composio project may not be provisioned yet. Start FIN Bot again: every Start retries until it has a key. See [Install and test](#3-install-and-test). |
+| `copilotkit local delete` says the CLI is busy | The reset script tries again for up to 90 seconds. If it still fails, quit FIN Bot and run the reset again. |

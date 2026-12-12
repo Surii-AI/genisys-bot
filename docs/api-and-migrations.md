@@ -1,6 +1,6 @@
 # Don't break the API. Don't break the database.
 
-OpenBot is live. People run released apps (the web app, OpenBot Desktop, OpenBot Mobile, the
+FIN Bot is live. People run released apps (the web app, FIN Bot Desktop, FIN Bot Mobile, the
 Recorder) against released servers, and they don't all upgrade on the same day. Every change has to
 keep working for them.
 
@@ -15,9 +15,9 @@ This page is the rules. The detail behind them is in [api-versioning.md](api-ver
 
 - **A server serves every app released in the last 12 months.** An app works against any server
   released in the last 12 months. The window is time, not a count of releases.
-- **OpenBot Desktop upgrades its own server at the next Start,** so the app is often newer than the
+- **FIN Bot Desktop upgrades its own server at the next Start,** so the app is often newer than the
   server it runs.
-- **OpenBot Cloud runs one server for every app version people have.** During a rolling upgrade,
+- **FIN Bot Cloud runs one server for every app version people have.** During a rolling upgrade,
   the old release's servers and the new one's share one database.
 - **A failed upgrade puts the previous server back** on a database the new one may have partly
   migrated.
@@ -171,7 +171,7 @@ backup. If it can't confirm that, it changes nothing. It never rolls a database 
 
 ### The test that proves it
 
-The `Desktop upgrade` workflow runs OpenBot Desktop's own upgrade from real published releases,
+The `Desktop upgrade` workflow runs FIN Bot Desktop's own upgrade from real published releases,
 with the data they wrote, to your tree: on a pull request from the previous release, and nightly
 from every release of the last 12 months. It fails when what the old release wrote doesn't read back
 or a migration runs twice. Fix the change, never the list of releases.

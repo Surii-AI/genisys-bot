@@ -4,7 +4,7 @@
 
 ## Where it runs
 
-OpenBot is deployed as several server processes behind a load balancer, serving a whole company.
+FIN Bot is deployed as several server processes behind a load balancer, serving a whole company.
 Consecutive requests from the same person reach different processes, and the process that answered a
 WebSocket upgrade is rarely the one that answers the next call on that conversation.
 
@@ -44,11 +44,11 @@ conditional update, `LISTEN`/`NOTIFY` for fan-out.
 
 <!--
 The release note. The release copies it into CHANGELOG.md; never edit CHANGELOG.md yourself, CI
-refuses a pull request that does. Write it for the person running OpenBot, deciding whether to
+refuses a pull request that does. Write it for the person running FIN Bot, deciding whether to
 upgrade: what a deployment does differently afterwards. Put each line under a bold heading on a line
-of its own, the way CHANGELOG.md does (**Before upgrading.**, **API.**, **OpenBot Desktop.**, or a
+of its own, the way CHANGELOG.md does (**Before upgrading.**, **API.**, **FIN Bot Desktop.**, or a
 heading of your own), and name anything you deprecate in backticks with its sunset under
-**Before upgrading.** Write none instead when nobody running OpenBot would notice.
+**Before upgrading.** Write none instead when nobody running FIN Bot would notice.
 
 **API.**
 

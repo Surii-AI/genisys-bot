@@ -22,7 +22,7 @@ and goals together (`app/src/lib/routines/merged.ts`, given no check-ins).
 **Routines in the main menu is a box and the routines grouped by Bot.** Under its heading sits one
 box (`RoutineBox`): say what a Bot should do and when in a sentence, and press Send or Enter. It is
 a taller rectangle, a few lines high, and it is Home's message box with only its `@` menu. Name the
-Bot with **@**; with no @, OpenBot picks the Bot as Home does (see [The box](#the-box)). Below the
+Bot with **@**; with no @, FIN Bot picks the Bot as Home does (see [The box](#the-box)). Below the
 box are the person's routines and goals in one group per Bot (`BotGroupSection`), then the Proactivity rows. A page
 with no routine on it also offers three example sentences; pressing one only types it into the box.
 The page has the usual heading ("Give your Bots some work" while it is empty) and no New routine
@@ -115,7 +115,7 @@ until the server has read the sentence and the answers pass the form's own rules
 
 **The Bot.** There is no Bot picker. The box is Home's message box (`Composer`) with only its `@`
 menu and no `/` skills; `@` lists your Bots, one per sentence, as a chip, and the sentence sent to
-the read is the words without the chip. A sentence with no @ goes to the Bot OpenBot picks, as it
+the read is the words without the chip. A sentence with no @ goes to the Bot FIN Bot picks, as it
 does on Home (`pickBotFor` with `routeMessage`, falling back to the default Bot the same way), and
 the line then names the Bot that took it, so a wrong pick shows. When two Bots share the name the
 sentence used, routing refuses, and the line says so in its own words and keeps the sentence.
@@ -230,7 +230,7 @@ else the goal its firing first runs with `run_goal`. Never a goal its instructio
 before 0.3.3 (`goal_by_title`) is read from its instruction, by the goal's id or its whole title in
 quotes. See `routineRunsGoal`.
 
-Its tools are OpenBot's own code, so the server brings the saved list up to date with the running
+Its tools are FIN Bot's own code, so the server brings the saved list up to date with the running
 release at every start, before it gives them out: a tool a release renames, rewords or adds reaches an
 existing installation without anybody pressing Refresh. A start where nothing changed writes nothing.
 
@@ -257,10 +257,10 @@ model plan. The leading agents bound an unattended run the same way: Claude Code
 OpenAI Agents SDK's `max_turns`, and GitHub Copilot's session limit, whose last step is an answer with
 no more tool calls.
 
-When a run reaches the ceiling, OpenBot pauses it and asks you whether to keep going, with what the
+When a run reaches the ceiling, FIN Bot pauses it and asks you whether to keep going, with what the
 run has done so far, what it found, or what it kept doing. **Keep going** carries it on from where it
 stopped; **Stop here** has the Bot write its answer from what it has, with no more steps. See
-[Using OpenBot, "When a run nobody is watching pauses"](using-openbot.md#when-a-run-nobody-is-watching-pauses).
+[Using FIN Bot, "When a run nobody is watching pauses"](using-openbot.md#when-a-run-nobody-is-watching-pauses).
 A run you stop is shown in the routine's **Runs** list as stopped, not as succeeded, with the reason
 under it, and so do a goal's runs, a task, and a Bot asked how its routine went. Nothing is lost: to
 finish the rest later, reply in that conversation and the Bot carries on from where it stopped, or
@@ -277,9 +277,9 @@ A stopped run is reported the way the leading agents report one: as its own outc
 success. Claude Code's result is `error_max_turns`, and the OpenAI Agents SDK raises
 `MaxTurnsExceeded`.
 
-Any run, watched or not, also stops when the Bot goes round in circles: OpenBot tells it once that it
+Any run, watched or not, also stops when the Bot goes round in circles: FIN Bot tells it once that it
 is repeating itself, and stops the turn if it goes on. See
-[Using OpenBot, "When a Bot goes round in circles"](using-openbot.md#when-a-bot-goes-round-in-circles).
+[Using FIN Bot, "When a Bot goes round in circles"](using-openbot.md#when-a-bot-goes-round-in-circles).
 
 ## The fatigue rule
 
@@ -315,8 +315,8 @@ carry it out is skipped, not just the one that was in flight.
 The server does. It sweeps for due routines itself, inside its own process, alongside the rest of
 its scheduled work (cleaning up unsent attachments, suspending idle computers), so a deployment
 needs nothing beside the server for a routine to fire. `scripts/start.sh` starts no worker and
-OpenBot Desktop runs none. (`docker-compose.yml` still defines a `worker` service for one release,
-which nothing starts and which does nothing if started: an OpenBot Desktop app from the release
+FIN Bot Desktop runs none. (`docker-compose.yml` still defines a `worker` service for one release,
+which nothing starts and which does nothing if started: a FIN Bot Desktop app from the release
 before reads a Compose file as current only when it defines one.)
 
 Where several servers run against one database, one of them at a time decides which routines are
@@ -341,7 +341,7 @@ took: `WORKER_SHARED_SECRET`, the credential it presented there, and `SERVER_INT
 reached the server. Neither is in `.env.example`, and a line for either left in an existing `.env`
 does nothing.
 
-The one place a worker still runs is an OpenBot Desktop installation whose Compose file is a
+The one place a worker still runs is a FIN Bot Desktop installation whose Compose file is a
 release's up to 1.0.3, which runs the sweep in its `worker` service: Desktop reads the installed
 file, so it still starts, restarts and stops that worker with the server, and removes its container
 once an update puts in place a Compose file that says its server does the work (see

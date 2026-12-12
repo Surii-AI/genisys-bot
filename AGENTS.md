@@ -2,8 +2,8 @@
 
 **Before you change the API or the database, read
 [docs/api-and-migrations.md](docs/api-and-migrations.md). Not optional.** That means anything under
-`api/`, an app's requests (web app, OpenBot Desktop, OpenBot Mobile, the Recorder), a database change,
-or `release-policy.json`. OpenBot is live: anything a released app uses keeps working for 12 months,
+`api/`, an app's requests (web app, FIN Bot Desktop, FIN Bot Mobile, the Recorder), a database change,
+or `release-policy.json`. FIN Bot is live: anything a released app uses keeps working for 12 months,
 and a migration never breaks a running server.
 
 **Server first.** A change that needs the server lands in three steps, in this order: (a) a pull
@@ -12,9 +12,9 @@ it); (b) the server change that serves it; (c) the app code that calls it. Never
 server serves it: the required `server compatibility` check holds it until the server does. Steps:
 [CONTRIBUTING.md, "Changes the server must serve"](CONTRIBUTING.md#changes-the-server-must-serve).
 
-Before you plan a screen or a feature for OpenBot Mobile, the web app or OpenBot Desktop, read
+Before you plan a screen or a feature for FIN Bot Mobile, the web app or FIN Bot Desktop, read
 [docs/app-guidelines.md](docs/app-guidelines.md): the one color scheme every app keeps to, what
-OpenBot Mobile is for, and the stack it is built with.
+FIN Bot Mobile is for, and the stack it is built with.
 
 **Before you change a token or a primitive, or build a screen from a design, read
 [docs/design-system.md](docs/design-system.md). Not optional.** That means anything under `tokens/`
@@ -75,22 +75,22 @@ whoever gave you the task.
 **Every Bot gets what a built-in Bot gets**
 
 - Anything a built-in Bot can do must also work for any Bot a person connects over plain AG-UI:
-  instructions, OpenBot's tools, approvals, asking the person, generative UI, and anything added
+  instructions, FIN Bot's tools, approvals, asking the person, generative UI, and anything added
   later. Never give a built-in engine a private channel that a connected Bot can't use.
-- Prove it with a stock AG-UI agent, one that knows nothing about OpenBot, in the end-to-end test.
+- Prove it with a stock AG-UI agent, one that knows nothing about FIN Bot, in the end-to-end test.
 
 **A feature isn't done until a Bot can explain it and use it**
 
-- Every Bot answers "how do I..." about OpenBot from two places: the screen guide served by the
+- Every Bot answers "how do I..." about FIN Bot from two places: the screen guide served by the
   server (`how_do_i`: each screen, and its jobs click by click), and the docs under `docs/`
   (`search_openbot_docs`). A Bot never guesses past them.
 - So a change that adds or changes something a person sees or does (a screen, a section, a button, a
   flow) also adds or updates its passage in `docs/` in the same pull request, and its entry in the
   screen guide served by the server. Name both in the pull request.
-- A person can also ask their Bot to do it. Each new job in the screen guide gets an OpenBot tool,
+- A person can also ask their Bot to do it. Each new job in the screen guide gets a FIN Bot tool,
   built in the server's pull request, or is marked by hand for one of the guide's fixed reasons (a
   secret, a sign-in only the person can do, deleting for everyone, and the like). Never "not yet".
-- The tool is built the way [OpenBot settings MCP
+- The tool is built the way [FIN Bot settings MCP
   v2](https://app.notion.com/p/42d3aa38185281c69babf73ec312c0fa) builds them, so every Bot gets it,
   built-in or connected over AG-UI: it acts as the person, with their own role; a change asks on the
   approval card, showing before and after, where the approval rules say so; admin changes, changes

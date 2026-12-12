@@ -1,6 +1,6 @@
 # Deployment
 
-OpenBot ships as one container. It carries the app, the API that serves it, the engine new Bots run
+FIN Bot ships as one container. It carries the app, the API that serves it, the engine new Bots run
 on, and the browser the Bots drive, and it can carry its own PostgreSQL as well. It does what it does on a laptop.
 
 ```sh
@@ -22,7 +22,7 @@ moving tag is what [releasing.md](releasing.md) recommends.
 
 ## Checking an image's signature
 
-OpenBot's images are signed with OpenBot's own key. The public half is [cosign.pub](cosign.pub), and
+FIN Bot's images are signed with FIN Bot's own key. The public half is [cosign.pub](cosign.pub), and
 [cosign](https://docs.sigstore.dev/cosign/) checks an image against it before you deploy:
 
 ```sh
@@ -31,7 +31,7 @@ cosign verify --key docs/cosign.pub --insecure-ignore-tlog=true ghcr.io/copilotk
 
 The same command checks `ghcr.io/copilotkit/openbot-supervisor`, at any tag published from now on; images from v1.0.2 and earlier carry no
 signature. The signatures are not recorded in a public transparency log, which is what
-`--insecure-ignore-tlog=true` tells cosign to expect. The key is what proves the image is OpenBot's.
+`--insecure-ignore-tlog=true` tells cosign to expect. The key is what proves the image is FIN Bot's.
 
 ## What is in the image, and what is not
 
@@ -225,8 +225,8 @@ No shared-memory configuration is needed or possible.
 **Kubernetes.** Everything above describes one container run by hand. A cluster is the other shape,
 and it is the only one that gives each person (or an Isolated Bot) a computer of its own and scales
 the API apart from the browsers. That is the two Helm charts published with each release:
-`openbot-bundle`, OpenBot and Intelligence together on one PostgreSQL server, and `openbot`,
-OpenBot alone pointed at an Intelligence that already runs. The `openbot` chart's guide
+`openbot-bundle`, FIN Bot and Intelligence together on one PostgreSQL server, and `openbot`,
+FIN Bot alone pointed at an Intelligence that already runs. The `openbot` chart's guide
 (`helm show readme`) covers EKS, GKE, AKS and a plain self-hosted cluster from the same templates.
 
 **CopilotKit management, on by default on Kubernetes.** From the release after v1.1.2, both charts
@@ -248,7 +248,7 @@ which makes them the shortest path from nothing to a running deployment.
 
 ## Known costs
 
-**The OpenBot image carries only the Chromium browser family, and the server's container carries
+**The FIN Bot image carries only the Chromium browser family, and the server's container carries
 it unused.** One image runs the server and every Bot's computer, so the server's container holds a
 Chromium it never starts. The image builds from Ubuntu and installs Playwright's pinned Chromium
 without its separate headless shell, so Firefox and WebKit are never in its layers: every launch

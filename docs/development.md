@@ -40,7 +40,7 @@ to the deployment's HTTPS API origin and run only `bun scripts/setup-learning.ts
 Chrome or Edge first: the helper opens an isolated browser window for the deployment's usual
 sign-in, lets you choose an accessible project, and creates or reuses `openbot` before minting
 its runtime key. Local development may use a loopback HTTP origin. Existing key-only setups
-use authenticated Intelligence administration to create a container and assign it in OpenBot Admin.
+use authenticated Intelligence administration to create a container and assign it in FIN Bot Admin.
 There is no managed license step. Then add `OPENAI_API_KEY`, or for Anthropic both
 `ANTHROPIC_API_KEY` and `BOT_PROVIDER=anthropic`.
 
@@ -51,7 +51,7 @@ device. `project select` asks in the terminal; with no terminal to ask in, name 
 
 The same CLI sign-in also prepares Composio on the first `bash scripts/start.sh`;
 `bun run setup:composio` runs that step alone, independently of Learning. A failure
-does not stop the start: OpenBot runs with apps unavailable until a retry succeeds. A supplied
+does not stop the start: FIN Bot runs with apps unavailable until a retry succeeds. A supplied
 `COMPOSIO_API_KEY`, an explicit Arcade selection, or an Arcade-only key is preserved.
 The helper saves a stable installation UUID privately before any provisioning request,
 then the CLI saves this installation's Composio project key in `.env`. Keep
@@ -94,7 +94,7 @@ Ubuntu 26.04.
 4. Clone into your Ubuntu home directory, for example `~/OpenBot`, and follow [Setup](#setup) from
    there. `npx --yes copilotkit@latest login` opens the sign-in page in your Windows browser.
 
-5. Keep an Ubuntu terminal open while you use OpenBot. WSL stops Ubuntu shortly after its last
+5. Keep an Ubuntu terminal open while you use FIN Bot. WSL stops Ubuntu shortly after its last
    terminal closes, and the app, the API server and Docker stop with it.
 
 6. Open the app from your Windows browser at <http://127.0.0.1:3010>. WSL forwards the port, and
@@ -104,7 +104,7 @@ Ubuntu 26.04.
 
 Use `bash scripts/start.sh` for the full local stack. It starts Docker services, starts the API server, which applies its own migrations as it starts and fires routines itself, starts the app, and verifies health routes.
 
-The API server, the computer and the supervisor run from the published OpenBot images, pulled at the one tag in `backend-images.env`: `main` on the `main` branch, the images built from main, and the release's own version (`v1.0.3`) in a release's checkout, which the release PR pins. `start.sh` pulls them on every start, so `main` is current; offline, or with `IMAGE_PULL_POLICY=never`, it uses the copies already on the machine. An `OPENBOT_BACKEND_TAG` in the environment or `.env` runs another build. The app runs from this checkout, with Vite, so a change to it shows as you save; its `/api` calls go to the server's container on port 3001. The server's log is `docker compose logs server`. Run Compose by hand with `--env-file backend-images.env --env-file .env`, so it pulls the same images.
+The API server, the computer and the supervisor run from the published FIN Bot images, pulled at the one tag in `backend-images.env`: `main` on the `main` branch, the images built from main, and the release's own version (`v1.0.3`) in a release's checkout, which the release PR pins. `start.sh` pulls them on every start, so `main` is current; offline, or with `IMAGE_PULL_POLICY=never`, it uses the copies already on the machine. An `OPENBOT_BACKEND_TAG` in the environment or `.env` runs another build. The app runs from this checkout, with Vite, so a change to it shows as you save; its `/api` calls go to the server's container on port 3001. The server's log is `docker compose logs server`. Run Compose by hand with `--env-file backend-images.env --env-file .env`, so it pulls the same images.
 
 Use `bash scripts/stop.sh` to take it down: the app, the API server, the Docker services, and each Bot's computer, which the supervisor makes rather than compose and which therefore outlives `docker compose down`. Pass `--keep-computers` to leave those browsers signed in. Nothing is deleted either way.
 
@@ -120,7 +120,7 @@ Use `bun run dev` only when you want the app on its own, against a server that i
 | `supervisor`      | 4500 host / 4300 container |
 | PostgreSQL        | 5432                       |
 
-`start.sh` hands every selected Docker service, the API server included, to `docker compose up -d` on every run, so one whose configuration or image changed is recreated and an unchanged one is left as it is. It recreates the server when it generated a secret, leaves an app that already answers as OpenBot alone, and reports when a port is held by another process.
+`start.sh` hands every selected Docker service, the API server included, to `docker compose up -d` on every run, so one whose configuration or image changed is recreated and an unchanged one is left as it is. It recreates the server when it generated a secret, leaves an app that already answers as FIN Bot alone, and reports when a port is held by another process.
 
 **The server sweeps staged attachments itself.** A file dropped into the composer is stored before
 the message is sent, and the server deletes the ones never sent once they are older than 24 hours,
@@ -135,7 +135,7 @@ The database schema and its migrations come with the server image. The server ap
 when it starts, every run, and a database that is already current is left as it is. There is no
 migration step in `start.sh`, which only checks, once the server is up, that the tables are there.
 `docker-compose.yml` still defines a `migrate` and a `worker` service for one release, for an
-OpenBot Desktop app from the release before to read, and nothing starts them; a container of
+FIN Bot Desktop app from the release before to read, and nothing starts them; a container of
 either that an earlier start left is removed.
 
 ## The API spec

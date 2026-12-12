@@ -1,14 +1,14 @@
-# Using OpenBot
+# Using FIN Bot
 
 The everyday things: starting a conversation, finding a Bot or a conversation, writing to a Bot while it works, opening the canvas
 again and making it wider, signing a Bot in to a site, waking your Windows computer, moving around, reporting a bug, bringing your history over, and deleting your account. What a
-Bot has, and where each part is set, is in [How OpenBot works](how-openbot-works.md).
+Bot has, and where each part is set, is in [How FIN Bot works](how-openbot-works.md).
 
 ## Home
 
-Press OpenBot's orb at the top of the sidebar, or press **New conversation** (Shift+N; in OpenBot
+Press FIN Bot's orb at the top of the sidebar, or press **New conversation** (Shift+N; in FIN Bot
 Desktop, ⌘⇧O on a Mac or Ctrl+Shift+O on Windows too). Home greets you and holds the message box.
-Write what you want and send it: OpenBot sends it to the Bot it is for. Type @ to choose the Bot
+Write what you want and send it: FIN Bot sends it to the Bot it is for. Type @ to choose the Bot
 yourself.
 
 In the team edition, **Explore Bots** under the box shows up to four Bots shared with you. Press one
@@ -25,7 +25,7 @@ Press one to open it. **Show more** lists more of them.
 A conversation is found by its own words, not because its Bot's name matches, the way a message
 search in Slack doesn't return every message in a channel whose name matches. Searching for a Bot's
 name lists the Bot, not every conversation you had with it. Only your own conversations are
-searched. Where your OpenBot doesn't offer it yet, the Bots search finds Bots alone, and the
+searched. Where your FIN Bot doesn't offer it yet, the Bots search finds Bots alone, and the
 Conversations panel's own search still finds your conversations.
 
 A Bot can do the same search for you. Ask it, for example, "find the conversation where we talked
@@ -37,7 +37,7 @@ opening when you press it.
 You don't have to wait for a Bot to finish. Type your message and send it while it works. It shows
 under the conversation as **Queued**.
 
-- A message of words alone reaches the Bot at its next step, where your OpenBot offers it, so it can
+- A message of words alone reaches the Bot at its next step, where your FIN Bot offers it, so it can
   change course mid-task, as Claude Code and Codex do. Once the Bot reads it, it moves into the
   conversation at that point.
 - A message with files, or one the Bot didn't read before its turn ended, is sent when the turn ends,
@@ -54,13 +54,13 @@ When a Bot stops to ask you before it uses a tool, see
 ## When a Bot goes round in circles
 
 A Bot sometimes gets stuck: it calls the same thing again and again and gets the same answer, or its
-steps stop turning up anything new. OpenBot watches every Bot's turn for this, whatever Bot it is,
+steps stop turning up anything new. FIN Bot watches every Bot's turn for this, whatever Bot it is,
 built in or connected.
 
-- The first time, OpenBot tells the Bot it is repeating itself, so it can finish with what it has or
+- The first time, FIN Bot tells the Bot it is repeating itself, so it can finish with what it has or
   try another way.
-- If it goes on, OpenBot stops the turn. The Bot writes its answer from what it found, with no more
-  steps, and OpenBot adds a note under it saying why it stopped.
+- If it goes on, FIN Bot stops the turn. The Bot writes its answer from what it found, with no more
+  steps, and FIN Bot adds a note under it saying why it stopped.
 
 To carry on, reply in the conversation: say what to try differently, or ask the Bot to carry on. Your
 reply starts a new turn. A routine or a task that nobody is watching pauses at its limit and asks you
@@ -69,10 +69,10 @@ instead; see [When a run nobody is watching pauses](#when-a-run-nobody-is-watchi
 ## When a run nobody is watching pauses
 
 A routine, a task, a check-in or a Bot asked by another Bot runs with nobody watching. When such a
-run reaches its step limit, or its spending limit, OpenBot pauses it rather than ending it. Nothing is
+run reaches its step limit, or its spending limit, FIN Bot pauses it rather than ending it. Nothing is
 lost: the conversation keeps every step, and the run can carry on from where it stopped.
 
-Before it asks you, OpenBot checks whether the run was getting somewhere, and the card it puts in the
+Before it asks you, FIN Bot checks whether the run was getting somewhere, and the card it puts in the
 conversation says what it found:
 
 - **Keep going?** The run was making progress. The card says in one line what it has done so far.
@@ -90,10 +90,10 @@ named for it. Once you answer, the card folds into one line that says what you c
 way when you open the conversation again.
 
 The same question reaches you wherever you would see it: the card in the conversation in the web app,
-OpenBot Desktop and OpenBot Mobile, your Chief of Staff's **Tasks**, and Slack or Teams when the run
+FIN Bot Desktop and FIN Bot Mobile, your Chief of Staff's **Tasks**, and Slack or Teams when the run
 came from there. Answer it in any of them and it shows as answered in the others. Outside the
-conversation, **Look at it** opens the conversation so you can see the steps first. OpenBot Mobile
-shows the card and what was answered; answer it in OpenBot on your computer, or in Slack or Teams.
+conversation, **Look at it** opens the conversation so you can see the steps first. FIN Bot Mobile
+shows the card and what was answered; answer it in FIN Bot on your computer, or in Slack or Teams.
 
 Until you answer, the run waits. It never carries on by itself. A run that goes far past its spending
 limit within one turn ends without asking, with a note saying why. Every Bot gets this, built in or
@@ -102,17 +102,17 @@ connected over AG-UI.
 ## When the model declines to answer
 
 A model's safety checks sometimes decline a message, even an ordinary one: Claude's flag some
-cybersecurity and biology work, and OpenAI's and Gemini's have filters of their own. OpenBot handles
+cybersecurity and biology work, and OpenAI's and Gemini's have filters of their own. FIN Bot handles
 this the same way for every Bot, built in or connected.
 
-- OpenBot drops the part of the answer the model wrote before it declined, so it never stays in the
+- FIN Bot drops the part of the answer the model wrote before it declined, so it never stays in the
   conversation and makes the next turn decline too.
 - It tries your message once more by itself. Where the model's provider recommends another model
   for that kind of request (Anthropic does for Claude), it tries that model, and a note above the
   answer says so: "Claude Opus 5.5 couldn't answer this, so Claude Opus 4.8 answered instead."
-- On a Bot whose model OpenBot runs, the conversation then stays on that model, as Claude Code
+- On a Bot whose model FIN Bot runs, the conversation then stays on that model, as Claude Code
   stays on it for the session, and the model picker shows it. To go back, pick a model in the
-  picker, the one that declined included. A Bot you connected runs its own model, so OpenBot tries
+  picker, the one that declined included. A Bot you connected runs its own model, so FIN Bot tries
   your message again on that model instead.
 - If the second try declines too, the turn ends with a notice saying why, in the provider's own
   words where it gave any. Edit or remove your last message and try again, or start a new
@@ -124,7 +124,7 @@ again, the turn ends with a notice that says so.
 ## When a provider retires a model
 
 Providers shut old models down: OpenAI retired GPT-5, GPT-5 Mini, GPT-5 Nano, GPT-5 Pro, o3 and
-o3-pro on 11 December 2026. On a Bot whose model OpenBot runs, a conversation on a retired model
+o3-pro on 11 December 2026. On a Bot whose model FIN Bot runs, a conversation on a retired model
 moves to the model its provider names as the successor on your next message, and a note above the answer says so, naming both models as
 the model picker does: "OpenAI retired GPT-5 Mini, so GPT-6.1 Terra answered instead. This
 conversation stays on GPT-6.1 Terra until you pick another model." Pick any model in the picker to
@@ -133,7 +133,7 @@ change it.
 ## When your AI can't answer
 
 Your Bots run on an AI connection: your own, or your organization's (Settings, under **AI
-providers**). When the provider says something only you can fix, OpenBot stops starting work on
+providers**). When the provider says something only you can fix, FIN Bot stops starting work on
 that connection until it works again, so you aren't left with one failed answer after another:
 
 - the account is out of credit, or over a spending limit or a daily quota;
@@ -146,19 +146,19 @@ these it is and what to do: **Add credit** (it opens your provider's billing pag
 **Choose a model that exists** or **Connect your AI**. On your organization's AI only an admin can
 fix it, and the card says so.
 
-Once you've fixed it with your provider, press **Check again** on the card. OpenBot makes one small
+Once you've fixed it with your provider, press **Check again** on the card. FIN Bot makes one small
 call with the connection's own key and model. When it answers, the card says the connection works
-again, and you send your message again. OpenBot also checks by itself about every ten minutes, so a
+again, and you send your message again. FIN Bot also checks by itself about every ten minutes, so a
 connection fixed while you're away starts working again without you. Adding a new model key in the
 Vault clears it at once.
 
 Routines on that connection wait: each run that comes due is refused before it starts, said once in
 its conversation, and never counted toward switching the routine off. They start again by themselves
-once the connection works. A passing rate limit is different: OpenBot waits it out and carries on,
+once the connection works. A passing rate limit is different: FIN Bot waits it out and carries on,
 and nothing is refused.
 
 A Bot you connected at its own address that brings its own model isn't stopped by your connection.
-If it calls its model through OpenBot, those calls are refused in the same words.
+If it calls its model through FIN Bot, those calls are refused in the same words.
 
 ## Open the canvas again
 
@@ -183,7 +183,7 @@ drag.
 
 ## Change how a deck, dashboard or document looks
 
-A deck, dashboard, document or page a Bot makes starts in OpenBot's default look, **Ink and blue**:
+A deck, dashboard, document or page a Bot makes starts in FIN Bot's default look, **Ink and blue**:
 title slides in ink, section slides, buttons and highlights in blue, and charts in blue first, then
 amber. It reads in light and in dark, and downloads as PowerPoint, Word or PDF look the same. Every
 Bot's artifacts get it, the ones you connect included.
@@ -218,7 +218,7 @@ A Bot's browser keeps its sign-ins for later conversations: one browser per Bot,
 see which sites you signed a Bot in to, open the Bot's page, and on its **Settings** tab open
 **Computer**. **Signed in** lists each site and the day. **Sign out** signs the Bot out of one site,
 whenever you like. It doesn't sign the Bot out of Google or another account the site signed you in
-with. The list is there where your OpenBot gives Bots computers.
+with. The list is there where your FIN Bot gives Bots computers.
 
 You can also ask a Bot: "Which sites are you signed in to?" or "Sign Scout out of GitHub." It lists
 the sites in the conversation, and a sign-out shows you which sites go and waits for you to allow it,
@@ -228,13 +228,13 @@ go together), and the card names each of them.
 
 ## When your Windows computer is asleep
 
-Where OpenBot made a Windows computer for you, it puts it to sleep while nobody uses it: it is
+Where FIN Bot made a Windows computer for you, it puts it to sleep while nobody uses it: it is
 stopped, not removed, and its computing isn't paid for while it sleeps (its disk still is). It falls
-asleep once it has been idle for the time your OpenBot sets, 30 minutes unless that was changed, and
+asleep once it has been idle for the time your FIN Bot sets, 30 minutes unless that was changed, and
 nobody has taken it over or is recording on it. Idle counts from the last thing done with it: a
-Bot's step, someone taking control, a recording, or its screen open in OpenBot.
+Bot's step, someone taking control, a recording, or its screen open in FIN Bot.
 
-You don't have to wake it for a Bot. When a Bot's step needs it, OpenBot wakes it and the step
+You don't have to wake it for a Bot. When a Bot's step needs it, FIN Bot wakes it and the step
 waits for it, up to about 3 minutes.
 
 To wake it yourself, open it (the Computer beside a conversation with a Bot that works on it, or
@@ -243,7 +243,7 @@ shows **Starting your Windows computer** while it wakes, and its screen once it 
 usually takes a minute or two. One that hasn't connected after 10 minutes goes back to sleep, and
 the page says the wake failed beside **Wake it**: press it to try again.
 
-A Windows computer OpenBot is still creating shows as starting too, with "OpenBot is creating your
+A Windows computer FIN Bot is still creating shows as starting too, with "FIN Bot is creating your
 Windows computer. This takes a few minutes." Creating one takes longer than a wake, up to about 30
 minutes.
 
@@ -251,7 +251,7 @@ minutes.
 
 - **Back.** The back link at the top of a page goes back to where you came from. A page you opened
   from inside a conversation (a card's link, an answer's menu, a notice) has a back link named for
-  that conversation, and it takes you back there. In OpenBot Desktop,
+  that conversation, and it takes you back there. In FIN Bot Desktop,
   ⌘[ and ⌘] on a Mac, or Alt+← and Alt+→ on Windows, go back and forward, and so do your mouse's back
   and forward buttons.
 - **Keyboard shortcuts.** Settings → General lists every shortcut under **Keyboard shortcuts**, with
@@ -259,10 +259,10 @@ minutes.
 
   | Shortcut | Keys |
   | --- | --- |
-  | New conversation | Shift+N. In OpenBot Desktop, also ⌘⇧O or Ctrl+Shift+O. |
+  | New conversation | Shift+N. In FIN Bot Desktop, also ⌘⇧O or Ctrl+Shift+O. |
   | Command palette | ⌘K or Ctrl+K. Open a page, a Bot or a conversation by typing its name. |
-  | Open Settings | ⌘, or Ctrl+, in OpenBot Desktop. |
-  | Go back, go forward | ⌘[ and ⌘], or Alt+← and Alt+→, in OpenBot Desktop. |
+  | Open Settings | ⌘, or Ctrl+, in FIN Bot Desktop. |
+  | Go back, go forward | ⌘[ and ⌘], or Alt+← and Alt+→, in FIN Bot Desktop. |
   | Show or hide the sidebar | ⌘B or Ctrl+B. |
   | Keyboard shortcuts | ⌘/ or Ctrl+/. |
 
@@ -279,40 +279,40 @@ named. Say what went wrong and what you expected, add a screenshot if you have o
 report**. You go back to where you were, at that answer if you reported one, and a note says the
 report went. Press **Cancel**, or the back link above the title, to go back without sending.
 
-The report goes to OpenBot by CopilotKit and nowhere else. OpenBot adds its version and recent errors
-itself. None of your messages are sent. Whoever runs your OpenBot can turn bug reporting off
+The report goes to FIN Bot by CopilotKit and nowhere else. FIN Bot adds its version and recent errors
+itself. None of your messages are sent. Whoever runs your FIN Bot can turn bug reporting off
 ([Configuration, "Bug reports"](configuration.md#bug-reports)); Report a bug is then not offered.
 
 You can also ask a Bot to report it for you, in the conversation where it went wrong ("report this as
 a bug"). The Bot writes what went wrong and what you expected, and a card shows you exactly what will
-be sent, and what OpenBot adds, before anything goes. It asks you every time, because the report
-leaves your organization. It goes the same way as the screen's report: to OpenBot by CopilotKit
+be sent, and what FIN Bot adds, before anything goes. It asks you every time, because the report
+leaves your organization. It goes the same way as the screen's report: to FIN Bot by CopilotKit
 only, within the same ten reports an hour. A Bot can't send one from a routine or a goal, and where
 bug reporting is turned off it says so and sends nothing.
 
 ### See which version you're on
 
-- **In a browser and in OpenBot Desktop,** press your picture at the bottom of the sidebar. The
-  version is beside your name, such as v1.2.17. In OpenBot Desktop it is the desktop app's own
+- **In a browser and in FIN Bot Desktop,** press your picture at the bottom of the sidebar. The
+  version is beside your name, such as v1.2.17. In FIN Bot Desktop it is the desktop app's own
   version.
-- **In OpenBot Mobile,** open **Account** and scroll to the bottom. Under the OpenBot you're signed
-  in to, it says the version and the build, such as "OpenBot Mobile v1.2.17 · build 1.0.1 (42)".
+- **In FIN Bot Mobile,** open **Account** and scroll to the bottom. Under the FIN Bot you're signed
+  in to, it says the version and the build, such as "FIN Bot Mobile v1.2.17 · build 1.0.1 (42)".
   Touch and hold it to copy it.
 
 You don't need to add it to a bug report yourself. Report a bug sends the version, whether it's the
-web app or OpenBot Desktop, and your browser and system with every report, and OpenBot adds its own
-version. In OpenBot Mobile, **Report a problem** on Account shares the version, the build and your
+web app or FIN Bot Desktop, and your browser and system with every report, and FIN Bot adds its own
+version. In FIN Bot Mobile, **Report a problem** on Account shares the version, the build and your
 phone's model and system, ready to paste into a report.
 
 ### When a new version is out
 
-When your OpenBot is updated while you have it open, in a browser or in OpenBot Desktop, a bar at
-the top says "A new version of OpenBot is available." Press **Reload** to load it. OpenBot never
+When your FIN Bot is updated while you have it open, in a browser or in FIN Bot Desktop, a bar at
+the top says "A new version of FIN Bot is available." Press **Reload** to load it. FIN Bot never
 reloads by itself, so you can finish what you're doing first, and a message you haven't sent is
-kept. Close the bar with its **×** and it stays closed until the next new version. OpenBot checks
+kept. Close the bar with its **×** and it stays closed until the next new version. FIN Bot checks
 when you come back to the window, and every few minutes while it's in view.
 
-In OpenBot Desktop, when the app itself has an update, its own bar shows instead. Its **Update and
+In FIN Bot Desktop, when the app itself has an update, its own bar shows instead. Its **Update and
 restart** brings the new version of both.
 
 ## Save code changes to GitHub
@@ -338,7 +338,7 @@ request change and every file with its lines added and removed. If the branch mo
 you said yes, nothing is saved, and the card says so. Getting code onto the
 Bot's computer is a read and doesn't ask.
 
-The Bot's computer never holds a GitHub sign-in. OpenBot reads the commits from the computer and
+The Bot's computer never holds a GitHub sign-in. FIN Bot reads the commits from the computer and
 writes them to GitHub as you, the same way GitHub's own tools do. So a Bot never asks you to sign
 it in to GitHub, or to push from a terminal yourself.
 
@@ -359,7 +359,7 @@ Disconnecting stops the sync and deletes the key; the conversations already brou
 their people. Connecting a source, or giving it a new key, is done on the screen, because the key
 never goes through a conversation.
 
-After an import, OpenBot reminds you every 30 days to import a fresh export. To stop it, turn off
+After an import, FIN Bot reminds you every 30 days to import a fresh export. To stop it, turn off
 **Remind me to import again** under **Reminder** on Settings → Import, or ask your Bot to stop
 reminding you.
 
@@ -394,7 +394,7 @@ and everything that's only yours, right away, and you can't undo it.
    messages you sent in conversations others are in, Bots others use (they pass to the
    organization's owner), and security log entries, for 180 days.
 3. Type your email address, and type `delete my account`.
-4. Press **Delete account**. OpenBot says your account is deleted, and **Done** signs you out.
+4. Press **Delete account**. FIN Bot says your account is deleted, and **Done** signs you out.
 
 If you signed in a while ago, it asks you to **Sign in again** first, and brings you back to the
 dialog.

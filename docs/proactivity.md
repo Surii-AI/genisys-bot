@@ -6,7 +6,7 @@ its page, on the **Proactivity** tab. Proactivity is what tells you; Routines is
 Routines lists your routines and goals, with a row for each proactive Bot that opens its tab.
 
 A Chief of Staff is one Bot of yours that hears from all your other Bots, reads your apps and keeps
-an eye on what is in flight in OpenBot, and brings you what needs you in one place: a morning brief
+an eye on what is in flight in FIN Bot, and brings you what needs you in one place: a morning brief
 at 8:00 your time on weekdays, then every 4 hours, or on the schedule you choose. It is first in the
 main menu, above Bots, with a count of what needs you.
 
@@ -42,12 +42,12 @@ has:
   directly**. Press it to change.
 - **What it watches**: its focuses, each opening its own page (on or off, **Run now**, how often,
   remove), **Add focus**, and the apps it reads. A Bot connected at an AG-UI address looks with its
-  own agent, even with no app OpenBot can see.
+  own agent, even with no app FIN Bot can see.
 - **When it looks**: its **Schedule** (its own, or **On your Chief of Staff's schedule** for a Bot
   that reports to it), and the app events that wake it between looks, such as "A new email arrives in
   Gmail · only if it's a customer complaint". **Add event** picks the app and the event, takes a
   condition in your words, and **Test** tries it on the last few real events of that kind, saying
-  which would have woken it and why, before you save it. When none has reached OpenBot yet, Test
+  which would have woken it and why, before you save it. When none has reached FIN Bot yet, Test
   reads a few recent items from your own account (your latest mail, Slack messages, calendar events,
   issues and pull requests) and changes nothing there. A plain webhook has no past events to read, so
   Test says how to send one. An event that doesn't match costs nothing.
@@ -69,7 +69,7 @@ What any Bot raised is also on the Bots page, under **Needs you**.
 A proactive check also looks when an event arrives, not only on its schedule: a new email in Gmail,
 a Slack message, a new event in Google Calendar, a change in Notion or Outlook, a new file in Google
 Drive or a row in Google Sheets, a pull request on GitHub, an issue in Linear or Sentry, an incident
-in PagerDuty, an email to an address OpenBot gives you, or any program that can post a webhook.
+in PagerDuty, an email to an address FIN Bot gives you, or any program that can post a webhook.
 
 Ask the Bot in a conversation: "wake up when a customer emails me", or "check when someone mentions
 me in Slack, but only about the launch". It lists what you can pick from, and shows you the change
@@ -85,8 +85,8 @@ to approve before it makes it. You can stop one the same way.
   them in that look.
 - **Limits.** Your check-ins take up to 30 events an hour and 720 a day, across all your Bots. Past
   that, an event is recorded and skipped.
-- **Any Bot.** It works the same for a Bot you connected from outside OpenBot: the condition is
-  checked on OpenBot's side, and the Bot is woken with an ordinary run.
+- **Any Bot.** It works the same for a Bot you connected from outside FIN Bot: the condition is
+  checked on FIN Bot's side, and the Bot is woken with an ordinary run.
 
 A GitHub or webhook event is added on the check-in's own Events screen, where its signing secret is
 shown once. For Linear, Sentry and PagerDuty, paste the secret the sender gives you there; a Bot
@@ -139,7 +139,7 @@ Any of your Bots can read and change your Chief of Staff for you, built in or co
 - "Tell my Chief of Staff to keep back newsletters" saves new instructions as a new version, and
   "put back version 2" or "reset its instructions" brings an older one back.
 - "Stop my Chief of Staff reading Slack" switches an app off for it, or back on.
-- "Make Sales my Chief of Staff" gives the job to one of your own Bots, and "go back to OpenBot's
+- "Make Sales my Chief of Staff" gives the job to one of your own Bots, and "go back to FIN Bot's
   own" gives it back.
 - "Pause my Chief of Staff" stops it looking, and "start my Chief of Staff again" starts it.
 
@@ -165,15 +165,15 @@ cover, and every Bot while you have no Chief of Staff keep their own schedule.
 
 It also reads your own apps, the ones you connected with your own account, so it can catch what no
 single Bot owns. It only reads them, never changes anything in them, and you can switch each app off
-for it. That gives it no access you hadn't already given OpenBot.
+for it. That gives it no access you hadn't already given FIN Bot.
 
-It watches what is in flight in OpenBot itself: open tasks, approvals waiting on you, hand-offs
+It watches what is in flight in FIN Bot itself: open tasks, approvals waiting on you, hand-offs
 between Bots that stalled, routines and checks that failed, and apps whose connection broke. A task
 that finishes or stalls, and the rest of these, wake it between looks (no more than one extra look
 in an hour), and it decides what reaches you.
 
 It never acts for you. Anything it suggests asks you first. It is an ordinary Bot, private to you,
-and you can talk to it in its conversation like any other. By default it is the Bot OpenBot makes for
+and you can talk to it in its conversation like any other. By default it is the Bot FIN Bot makes for
 the job, but any of your own Bots can be your Chief of Staff, including a Bot you connected yourself.
 Its schedule, the Bots it covers, its apps and its instructions carry over to the Bot you choose.
 
@@ -203,11 +203,11 @@ your Bots is on this one screen:
   connected, with a switch. Each change saves at once. An app whose connection was cut off says so;
   reconnect it in Apps for it to be read again. The Bots it hears from are under **Bots**.
 - **Reaching you**: **Where pings go** opens Settings → Notifications.
-- **How it works**: **Which Bot is your Chief of Staff**, **OpenBot's own** or one of your own Bots,
+- **How it works**: **Which Bot is your Chief of Staff**, **FIN Bot's own** or one of your own Bots,
   a Bot you connected included; its schedule, Bots, apps and instructions carry over. **Instructions**,
   how it decides what needs you and how it tells you. Change them and press **Save**. Every save is
   kept under **History**, where **Use this** puts an older version back in the box. **Reset to
-  default** puts back OpenBot's own instructions, as a new version. **What it has learned** opens
+  default** puts back FIN Bot's own instructions, as a new version. **What it has learned** opens
   its own Proactivity page.
 - **Usage**: this week's looks by Bot and by what woke them, and how many app events were checked
   without waking it, against its allowance of looks a day.
@@ -280,8 +280,8 @@ read of the day, what needs you with Now first, and what your Bots are working o
 first step for you to review, such as a reply. Nothing is sent until you say so. Open the
 conversation later and the brief shows what has been done since.
 
-"Your time" is your time zone, which OpenBot takes from the first device you use it on (the web
-app, OpenBot Desktop or the phone app) or from your Slack or Teams profile. Until it knows your
+"Your time" is your time zone, which FIN Bot takes from the first device you use it on (the web
+app, FIN Bot Desktop or the phone app) or from your Slack or Teams profile. Until it knows your
 time zone, your brief still comes, at its best guess of your morning: the zone of your newest
 routine, else the zone your own activity over the last 2 weeks puts the start of your working day
 in, else the zone most people in your organization use, else UTC. The **Morning brief** row shows
@@ -290,7 +290,7 @@ the moment one of your apps names your time zone, your brief moves to it, and a 
 already briefed isn't briefed again. A device on another time zone later never moves a zone that is
 yours; the **Morning brief** row offers the move instead.
 
-**When you're away for 2 weeks.** If you haven't done anything in OpenBot for 2 weeks, your Chief of
+**When you're away for 2 weeks.** If you haven't done anything in FIN Bot for 2 weeks, your Chief of
 Staff stops working on its own: no morning brief, no looks on its schedule, no Bots asked to look
 for you, and no notifications from it. Signing in, starting a run, sending a Bot a message and
 answering an approval count; what your Bots do for you on their own doesn't. It starts again by

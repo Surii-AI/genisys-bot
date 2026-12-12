@@ -1,9 +1,9 @@
-# How OpenBot works
+# How FIN Bot works
 
-OpenBot gives you Bots. A Bot is an AI teammate with a job, a memory and a computer. You talk to it,
+FIN Bot gives you Bots. A Bot is an AI teammate with a job, a memory and a computer. You talk to it,
 it does the work, and it asks you before anything you would want to be asked about.
 
-Everything else in OpenBot is one of eight things a Bot has. They come in four pairs, and each one
+Everything else in FIN Bot is one of eight things a Bot has. They come in four pairs, and each one
 answers a single question.
 
 | | Primitive | The question it answers |
@@ -17,7 +17,7 @@ answers a single question.
 | **Answers to you** | Approvals | When does it stop and ask me? |
 | | Activity | What did it do? |
 
-If something in OpenBot is not on this list, it is a kind of one of these, or a setting of one.
+If something in FIN Bot is not on this list, it is a kind of one of these, or a setting of one.
 
 ## One request, start to finish
 
@@ -66,7 +66,7 @@ picks up while working stay with that Bot.
 
 A **skill** is a named way of doing a task, called with `/`. Here it is the report you approved last
 month: the columns, the order, the tone of the email. A skill is made in one of three ways: you write
-it, you show the Bot the task once and it records the steps, or OpenBot proposes one from your
+it, you show the Bot the task once and it records the steps, or FIN Bot proposes one from your
 conversations.
 
 ### 5. It reads the sheet through an app
@@ -127,7 +127,7 @@ work: the chat keeps its history and takes on the project's instructions and fil
   Bot it moved to from then on, as a scheduled task in ChatGPT belongs to its chat. The card says how many
   go.
 - **Proactive checks and goals stay.** They are the first Bot's own work, done with its apps. They
-  stay with that Bot and report into your conversation with it from then on (OpenBot makes one if
+  stay with that Bot and report into your conversation with it from then on (FIN Bot makes one if
   you have none).
 - **Memory stays with each Bot.** The first Bot keeps what it knows, and the Bot it moved to answers with its
   own memory. It has everything said in the conversation as its history.
@@ -146,7 +146,7 @@ work: the chat keeps its history and takes on the project's instructions and fil
 ## Your vault
 
 The eight are things a Bot has. The **vault** is yours. It holds your saved logins and your keys, and
-a Bot never sees what is in it: OpenBot fills the page or signs the app in, and the secret stays out
+a Bot never sees what is in it: FIN Bot fills the page or signs the app in, and the secret stays out
 of the conversation and out of memory.
 
 Apps and the computer both draw on the vault, and neither keeps secrets of its own. There is one
@@ -155,20 +155,20 @@ place to look for a secret, to change it and to remove it.
 ### Fill a sign-in from 1Password
 
 When a Bot asks you to sign in to a site, the sign-in form can fill your login from 1Password
-instead. Only OpenBot Desktop offers this. It uses the 1Password app on your computer, and it starts
+instead. Only FIN Bot Desktop offers this. It uses the 1Password app on your computer, and it starts
 on Macs with Apple silicon running macOS 12 or later.
 
-This is off by default. OpenBot Desktop shows **Fill from 1Password** only when the environment
+This is off by default. FIN Bot Desktop shows **Fill from 1Password** only when the environment
 variable `OPENBOT_DESKTOP_ONEPASSWORD` is `1` or `true` for the app. An app you open from Finder or
 the Dock does not read your shell's variables. To turn it on for that app, run this command in
-Terminal, then quit OpenBot Desktop and open it again:
+Terminal, then quit FIN Bot Desktop and open it again:
 
 ```sh
 launchctl setenv OPENBOT_DESKTOP_ONEPASSWORD 1
 ```
 
 The setting lasts until you log out or restart your Mac. To turn it off, run
-`launchctl unsetenv OPENBOT_DESKTOP_ONEPASSWORD` and open the app again. OpenBot Desktop reads the
+`launchctl unsetenv OPENBOT_DESKTOP_ONEPASSWORD` and open the app again. FIN Bot Desktop reads the
 variable once, when it starts. While it is off, the sign-in form does not offer 1Password, the
 1Password helper never starts, and the menu has no 1Password item. When you run the app from a
 terminal, `OPENBOT_DESKTOP_ONEPASSWORD=1` before the command is enough.
@@ -176,30 +176,30 @@ terminal, `OPENBOT_DESKTOP_ONEPASSWORD=1` before the command is enough.
 Before the first fill, open 1Password and turn on Settings → Developer → Integrate with 1Password
 SDKs. Choose **Fill from 1Password** on the sign-in form. Then:
 
-1. OpenBot Desktop opens its own window. It names the site and the OpenBot that asks, and asks
+1. FIN Bot Desktop opens its own window. It names the site and the FIN Bot that asks, and asks
    which 1Password account to use. It asks 1Password nothing until you choose to continue there.
-2. OpenBot Desktop asks 1Password for the logins it holds for that site. 1Password asks you to
+2. FIN Bot Desktop asks 1Password for the logins it holds for that site. 1Password asks you to
    approve. If 1Password refuses, the window says so and what to do.
 3. You pick one login. Only logins saved for the same site are offered. A website you set to Never
    autofill in 1Password is not offered.
-4. OpenBot Desktop asks you to confirm each fill.
-5. OpenBot Desktop fills the sign-in itself. The page never sees your password, only whether the
-   sign-in worked. If OpenBot Desktop sent the login but couldn't read the answer, the page says so.
+4. FIN Bot Desktop asks you to confirm each fill.
+5. FIN Bot Desktop fills the sign-in itself. The page never sees your password, only whether the
+   sign-in worked. If FIN Bot Desktop sent the login but couldn't read the answer, the page says so.
    Check the sign-in before you try again.
 
-OpenBot never saves a username or a password from 1Password, even when your Password manager is on.
+FIN Bot never saves a username or a password from 1Password, even when your Password manager is on.
 If you do not finish, nothing is filled.
 
-If several fills end without a fill in a short time, OpenBot Desktop pauses fills from 1Password.
+If several fills end without a fill in a short time, FIN Bot Desktop pauses fills from 1Password.
 Only fills that you end count: you cancel, do not confirm, or do not answer in time. A fill that
-fails because OpenBot Desktop or 1Password could not do its part does not count. To start fills
-again, choose **Allow 1Password Fills Again** in the OpenBot Desktop menu. The pause also ends by
+fails because FIN Bot Desktop or 1Password could not do its part does not count. To start fills
+again, choose **Allow 1Password Fills Again** in the FIN Bot Desktop menu. The pause also ends by
 itself after an hour.
 
-OpenBot Desktop keeps, on your computer, the name of the 1Password account you last continued
+FIN Bot Desktop keeps, on your computer, the name of the 1Password account you last continued
 with, so the window can suggest it next time.
 
-When you pick a login, you can choose to remember it for that site. If the sign-in works, OpenBot
+When you pick a login, you can choose to remember it for that site. If the sign-in works, FIN Bot
 Desktop puts that login first next time you use the same 1Password account. It keeps only the
 account name and which vault and item you chose, never the password. You still confirm each fill.
 It remembers only while your Password manager is on, and **Forget** removes it.
@@ -214,7 +214,7 @@ Each primitive can be set in two places, and nowhere else:
 - **This Bot**: what one Bot has that the others don't, or what it is kept from. These are on the
   Bot's page.
 
-OpenBot for a team adds one scope above these:
+FIN Bot for a team adds one scope above these:
 
 - **Everyone**: what an admin sets for the whole team. The same eight primitives, with the admin
   deciding what people and their Bots may use. Admin groups its pages by them, in the same order,
@@ -233,16 +233,16 @@ there:
   is not a settings row.
 - **Activity** for one Bot opens from the Bot's page itself, beside what it is working on, and is not
   a settings row either.
-- **Memory** is listed only where OpenBot offers it. The personal edition does not yet.
+- **Memory** is listed only where FIN Bot offers it. The personal edition does not yet.
 
 | Primitive | Holds | Every Bot | This Bot | No longer a separate name |
 | --- | --- | --- | --- | --- |
 | Conversations | One Bot or several, messages, voice, files and results | The sidebar | The Bot's page | channel, group, chat |
 | Routines | One list. Each has what, starts, does and until | Routines, in the main menu | Routines | Goals, Check-ins, responsibilities, triggers |
 | Memory | Facts about you, facts a Bot learned, which apps it learns from | Memory, in the main menu | Memory | Capabilities |
-| Skills | Skills you wrote, skills you taught, skills OpenBot proposed and their review | Skills, in the main menu | Skills | Learning, What it can do, Skills and access |
+| Skills | Skills you wrote, skills you taught, skills FIN Bot proposed and their review | Skills, in the main menu | Skills | Learning, What it can do, Skills and access |
 | Apps | Connected accounts and their tools | Apps, in the main menu | Apps | Plugins, Connections, connected accounts |
-| Computer | Browser, files, commands, and folders on your machine where OpenBot Desktop runs OpenBot on it (not on a server, or OpenBot Desktop connected to one) | Settings → Computer | Computer | Browsers, This computer |
+| Computer | Browser, files, commands, and folders on your machine where FIN Bot Desktop runs FIN Bot on it (not on a server, or FIN Bot Desktop connected to one) | Settings → Computer | Computer | Browsers, This computer |
 | Approvals | What always asks, your rules, auto-review | Settings → Approvals | Approvals | Approval rules, "Ask before making changes" |
 | Activity | Everything allowed, refused and failed | Settings → Activity, or Admin → Activity for a team | The Bot's page | Audit |
 
@@ -253,7 +253,7 @@ where you record a task; the skills it makes are listed under Skills.
 The vault sits beside the eight, in your settings. It replaces Saved logins, Passwords, Keys and
 Credentials as separate places.
 
-## Rules for adding to OpenBot
+## Rules for adding to FIN Bot
 
 1. A new feature is described as a kind of one of the eight. If it can't be, it needs a strong case
    to become a ninth.
@@ -268,7 +268,7 @@ Credentials as separate places.
   Here that is one routine with several starts. Check it against goals people have made.
 - **Storage for routines.** Routines, goals and proactive checks are three systems today. This page unifies
   what a person sees. Whether the storage merges is a separate decision.
-- **One editor for skills.** A skill you wrote, a skill you taught and a skill OpenBot proposed each
+- **One editor for skills.** A skill you wrote, a skill you taught and a skill FIN Bot proposed each
   open in their own editor today. They are one list; whether they become one editor is not decided.
 - **The vault in the team edition.** An admin's shared credentials are Admin → Vault, apart from
   your own. Whether they become the "everyone" scope of one vault is not decided.

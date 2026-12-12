@@ -1,6 +1,6 @@
 # CopilotKit management on Kubernetes
 
-A self-hosted team install of OpenBot on Kubernetes connects to CopilotKit's management service by
+A self-hosted team install of FIN Bot on Kubernetes connects to CopilotKit's management service by
 default. This page says when that happens, exactly what leaves your cluster, how to turn it off, and
 how to let CopilotKit run your upgrades, which is a separate step you take on purpose. It applies to
 the charts published from the release after v1.1.2; earlier charts install no agent.
@@ -8,26 +8,26 @@ the charts published from the release after v1.1.2; earlier charts install no ag
 ## When it connects
 
 The `openbot` chart (and `openbot-bundle`, which installs it) installs the management agent into the
-namespace `openbot-system` (`management.enabled`, on by default). The OpenBot server then asks to
+namespace `openbot-system` (`management.enabled`, on by default). The FIN Bot server then asks to
 connect the install by itself, with its CopilotKit licence, when it starts, and again every hour
 until it is connected. Either way there is nothing to install: the agent finishes by itself.
 
-Whether an admin approves the install first depends on the OpenBot server's version:
+Whether an admin approves the install first depends on the FIN Bot server's version:
 
 - **A server that asks for approval.** A licence alone connects nothing: an admin of the
   organization the licence belongs to approves the install once, at CopilotKit's approval page.
   Admin → Managed updates shows the code and a link to the page, and the page also lists every
   install of the organization that is waiting, with its name and address. The request waits a day
-  for that approval; OpenBot then asks again with a new code.
+  for that approval; FIN Bot then asks again with a new code.
 - **A server that doesn't (1.2.16 and earlier).** CopilotKit's service accepts a valid team licence
   at once. There is no code to approve, and Admin → Managed updates goes straight to Connecting.
 
 It never connects:
 
-- on OpenBot Desktop, whose own install runs OpenBot with Docker Compose, not the chart, and has
+- on FIN Bot Desktop, whose own install runs FIN Bot with Docker Compose, not the chart, and has
   no agent;
 - on the personal edition (`OPENBOT_EDITION=personal`), where the server never enrolls;
-- on OpenBot Cloud by itself: CopilotKit's operators enroll it and run its agent as an `openbot-agent`
+- on FIN Bot Cloud by itself: CopilotKit's operators enroll it and run its agent as an `openbot-agent`
   release of its own (the chart refuses the agent inside the product release there, so set
   `management.agent.enabled=false`), and its admins are not offered Managed updates;
 - without a licence (`COPILOTKIT_LICENSE_TOKEN`, the chart's `secrets.licenseToken`), or with one
@@ -48,17 +48,17 @@ over mutual TLS. Its fields are fixed in [`shared/management-contract.ts`](../sh
 (`Heartbeat`), and the service refuses a heartbeat that carries any other field:
 
 - the install id, the agent's version, and the cloud you set (`aws`, `azure`, `gcp` or `other`);
-- OpenBot's version and chart version, the Intelligence chart's version, and the image digest of
-  each container in OpenBot's namespace, keyed by workload and container name;
+- FIN Bot's version and chart version, the Intelligence chart's version, and the image digest of
+  each container in FIN Bot's namespace, keyed by workload and container name;
 - the last database migration the server applied;
-- each Deployment and StatefulSet in OpenBot's namespace, by name, with its ready and desired
+- each Deployment and StatefulSet in FIN Bot's namespace, by name, with its ready and desired
   replica counts;
 - the upgrade state (`idle`, `waiting-window`, `backing-up`, `upgrading`, `verifying`,
   `recovery-required` or `paused`), the target version, and one line on the current or last
   operation;
 - whether upgrades are set up (`on` or `not-set-up`);
 - with upgrades set up, the readiness, reason and message of the Flux HelmRelease that installs
-  OpenBot.
+  FIN Bot.
 
 **Command results.** The service can send two commands to the default agent: restart a workload,
 and write a support bundle. A command runs only if CopilotKit's Ed25519 signature on it verifies, it
@@ -68,7 +68,7 @@ agent answers with the command's id, whether it worked, and one line saying why.
 written to a volume in your cluster and is never uploaded.
 
 **The server's enrollment calls**, to `https://enroll.bot.copilotkit.ai`: your licence token, a name
-for the install (the host of OpenBot's address), OpenBot's address, and a random id the server makes
+for the install (the host of FIN Bot's address), FIN Bot's address, and a random id the server makes
 once for the install. The server then reads the install's status from there for Admin, and tells the
 service when an admin disconnects. The agent sends it only a certificate request.
 
@@ -80,7 +80,7 @@ dropped, and any label that could name a person, an organization or a tenant is 
 leaves. No logs or traces are read or sent. `otel.enabled=false` on that release turns it off.
 
 **What never leaves:** conversations, messages, files, prompts, Bot settings, people's names or
-email addresses, secrets, logs and database contents. The agent never reads Secrets in OpenBot's
+email addresses, secrets, logs and database contents. The agent never reads Secrets in FIN Bot's
 namespace, and logs no token, key or certificate.
 
 ## What it does in your cluster
@@ -111,7 +111,7 @@ Admin → Managed updates still shows, so an admin can connect by hand later. To
 set `server.managementEnrollment.enabled=false` (`openbot.server.managementEnrollment.enabled=false`
 on the bundle).
 
-**From Admin.** An admin presses Disconnect on Admin → Managed updates. OpenBot retires the install
+**From Admin.** An admin presses Disconnect on Admin → Managed updates. FIN Bot retires the install
 at CopilotKit's service, which revokes the agent's certificate, so the service refuses the agent
 from then on. The choice is kept: the server doesn't connect by itself again, after a restart or an
 upgrade, until an admin presses Connect. The agent's pod stays until you also opt out with Helm.
@@ -124,11 +124,11 @@ these states:
 
 | State | What it means | What you can do |
 | --- | --- | --- |
-| **Not connected** | Nothing is connected yet. With the chart's agent, OpenBot tries again every hour. | Connect, to try now. |
-| **Approve the code** | Only on a server that asks for approval. OpenBot asked to connect. An admin of the organization your licence belongs to approves the code at CopilotKit's page. | Open the approval page. Stop, and OpenBot doesn't ask again by itself. |
-| **Connecting** | OpenBot is connecting. After a code was approved, it says so. The page updates itself. | Stop. OpenBot then doesn't try again by itself. |
+| **Not connected** | Nothing is connected yet. With the chart's agent, FIN Bot tries again every hour. | Connect, to try now. |
+| **Approve the code** | Only on a server that asks for approval. FIN Bot asked to connect. An admin of the organization your licence belongs to approves the code at CopilotKit's page. | Open the approval page. Stop, and FIN Bot doesn't ask again by itself. |
+| **Connecting** | FIN Bot is connecting. After a code was approved, it says so. The page updates itself. | Stop. FIN Bot then doesn't try again by itself. |
 | **Connected** | Status (Connected, or Not reporting when the agent has gone quiet), last heartbeat, agent version, whether upgrades are on or not set up (with a link to this page), the maintenance window, and the install id. | Disconnect, under Turn off managed updates. |
-| **Turned off** | An admin disconnected or stopped, or, on a server that asks for approval, declined the code at CopilotKit's page. OpenBot doesn't connect by itself. | Connect, to turn managed updates back on. |
+| **Turned off** | An admin disconnected or stopped, or, on a server that asks for approval, declined the code at CopilotKit's page. FIN Bot doesn't connect by itself. | Connect, to turn managed updates back on. |
 | **Not in your licence** | The licence doesn't include managed updates. | Get in touch with CopilotKit. |
 
 With `management.enabled=false`, Connect takes two steps instead: **Step 1 of 2: approve the code**,
@@ -145,15 +145,15 @@ install keeps its identity: there is never a second agent or a second install.
 Once set up, the agent upgrades only to a release the service names, and only inside the maintenance
 window: the one agreed with CopilotKit (by default Tuesdays, 14:00 to 18:00 UTC), and yours too if
 you set one in the agent's `window` value. Before an upgrade that changes the database, it checks
-that the backup settings name the database OpenBot actually uses, then takes a verified backup. If
+that the backup settings name the database FIN Bot actually uses, then takes a verified backup. If
 the check fails, it changes nothing and stops for a person. It never rolls back by itself.
 
-**OpenBot keeps serving during an upgrade.** The backup runs while OpenBot serves, and the new
+**FIN Bot keeps serving during an upgrade.** The backup runs while FIN Bot serves, and the new
 release replaces the servers one by one, its database changes first: every release keeps working on
 the database the next one leaves. Only a release that says it needs downtime (rare, and named in its
-changelog) stops OpenBot for the backup and the upgrade.
+changelog) stops FIN Bot for the backup and the upgrade.
 
-**Every chart is signature-checked first.** OpenBot signs each release's charts with its own cosign
+**Every chart is signature-checked first.** FIN Bot signs each release's charts with its own cosign
 key (the public key is [`docs/cosign.pub`](cosign.pub)), and the `openbot-agent` chart carries that
 key, so the check is on with nothing to set up. Before an upgrade touches anything, the agent has Flux
 verify the new chart's signature; a chart that is unsigned or signed with another key is refused, and
@@ -190,7 +190,7 @@ signature with the same key as the product's. Then a short Job runs the command 
 hand, `helm upgrade openbot-agent <that chart> --reset-then-reuse-values --rollback-on-failure`, so
 your values are kept exactly as you set them. A new agent that doesn't come up is put back as it was,
 and the agent stops with its status at recovery-required and Helm's reason, until you clear it as
-for a failed product upgrade. Nothing of OpenBot is touched by it. The Job runs as
+for a failed product upgrade. Nothing of FIN Bot is touched by it. The Job runs as
 `openbot-agent-upgrader`, namespace admin in `openbot-system` and the product namespace, with
 nothing cluster-wide. Set `selfUpgrade.enabled=false` to keep the agent on the chart you installed.
 An agent installed before this release names no chart, so it is never sent one: upgrade it once by
@@ -198,7 +198,7 @@ hand (`helm upgrade openbot-agent oci://ghcr.io/copilotkit/charts/openbot-agent 
 --version <release> --reset-then-reuse-values`), and it looks after itself from then on.
 
 1. **Your product values in a Secret.** Flux installs your release from these values, not from the
-   ones Helm keeps, so put the values you install OpenBot with in a Secret in `openbot-system`
+   ones Helm keeps, so put the values you install FIN Bot with in a Secret in `openbot-system`
    (default name `openbot-values`, key `values.yaml`).
 2. **How your database is backed up** before an upgrade that migrates it: `backup.kind`
    (`rds-snapshot`, `aurora-snapshot`, `azure-pg-backup`, `cloudsql-backup`, `alloydb-backup` or
@@ -227,6 +227,6 @@ If a cluster already runs Flux, see the `openbot-agent` chart's README (`helm sh
 step 4: install with `--skip-crds` (Helm 4 would otherwise rewrite your Flux's CRDs to the chart's
 versions), and keep your Flux off `openbot-system`, where the controllers it installs work.
 
-To stop managed upgrades again, `helm uninstall openbot-agent -n openbot-system` (OpenBot stays
+To stop managed upgrades again, `helm uninstall openbot-agent -n openbot-system` (FIN Bot stays
 installed and upgradable with plain Helm), then set `management.agent.enabled=true` on the product
 release to have the default agent back, or `management.enabled=false` to opt out.

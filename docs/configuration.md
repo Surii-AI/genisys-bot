@@ -1,6 +1,6 @@
 # Configuration
 
-OpenBot is configured with environment variables and a tenant package. The API server validates both at startup.
+FIN Bot is configured with environment variables and a tenant package. The API server validates both at startup.
 
 ## Environment setup
 
@@ -30,21 +30,21 @@ checked as a set, so a partial set is refused as a misconfiguration rather than 
 unconfigured.
 
 **One address.** The browser opens the Intelligence gateway's socket itself, at the address the
-server gives it, and an Intelligence that runs beside OpenBot is reached at OpenBot's own address,
+server gives it, and an Intelligence that runs beside FIN Bot is reached at FIN Bot's own address,
 never at a second host or port. Two variables say how; set one of them, not both.
 
 - `INTELLIGENCE_GATEWAY_PROXY=on` has the server carry the socket itself, at
   `/api/intelligence/client` on its own address. This is the install on one machine: Compose turns
-  it on for an Intelligence on this machine, which is OpenBot Desktop, and the Helm chart does for a
+  it on for an Intelligence on this machine, which is FIN Bot Desktop, and the Helm chart does for a
   release reached with no Ingress or HTTPRoute, as over `kubectl port-forward`. From a checkout,
-  `scripts/start.sh` turns it on only when `OPENBOT_PUBLIC_URL` is set: the OpenBot Recorder needs
+  `scripts/start.sh` turns it on only when `OPENBOT_PUBLIC_URL` is set: the FIN Bot Recorder needs
   the socket as a whole address, and with the server in a container there is none to write without
   a public URL. Without one a checkout keeps the gateway's own port for the browser, as before. The
   socket needs a signed-in session, and the gateway still checks the join token on it. `off` or
   unset is off, and any other value refuses to start.
 - `INTELLIGENCE_BROWSER_GATEWAY_WS_URL` names where the browser reaches the gateway when the server
-  does not carry it: a path on OpenBot's own address, such as `/client`, where whatever is in front
-  of OpenBot sends that path straight to the gateway (the Helm chart's Ingress or HTTPRoute does,
+  does not carry it: a path on FIN Bot's own address, such as `/client`, where whatever is in front
+  of FIN Bot sends that path straight to the gateway (the Helm chart's Ingress or HTTPRoute does,
   for an Intelligence in the same cluster), or a whole `ws://` or `wss://` address.
 
 With neither, the browser is given `INTELLIGENCE_GATEWAY_WS_URL`, which is right for managed
@@ -52,9 +52,9 @@ Intelligence and any other that has a public address of its own.
 
 Where the address is a path and `OPENBOT_PUBLIC_URL` is set, clients are given it whole, on that
 URL. With no `OPENBOT_PUBLIC_URL`, the page is told the path and resolves it against itself. The
-OpenBot Recorder is not on the page, so its capture pass names the socket on the address the
-Recorder reached OpenBot at, and only where that is this machine's loopback, as over
-`kubectl port-forward`. A Recorder that reaches OpenBot any other way needs `OPENBOT_PUBLIC_URL`.
+FIN Bot Recorder is not on the page, so its capture pass names the socket on the address the
+Recorder reached FIN Bot at, and only where that is this machine's loopback, as over
+`kubectl port-forward`. A Recorder that reaches FIN Bot any other way needs `OPENBOT_PUBLIC_URL`.
 
 The server starts only with a CopilotKit license or an Intelligence project key, and it checks that
 before anything else loads. With `COPILOTKIT_LICENSE_TOKEN` set, the license is verified offline
@@ -65,7 +65,7 @@ the Intelligence at `INTELLIGENCE_API_URL` whether it accepts the key, and refus
 does not, when that address never answers, or when there is neither a license nor a key. Each
 refusal is one sentence naming the variable to fix.
 
-The server then checks that the Intelligence has every operation OpenBot calls (threads, their
+The server then checks that the Intelligence has every operation FIN Bot calls (threads, their
 messages, locks and connections, memory and the entitlement read). One that is missing any refuses
 the start, naming what is missing and the oldest Intelligence known to have them all
 (`0.16.0-rc.12`). Both checks ask again for up to ten minutes while Intelligence is still starting,
@@ -74,9 +74,9 @@ with one `licence-gate-waiting` or `intelligence-compatibility-waiting` line.
 `COPILOTKIT_LICENSE_TOKEN` is optional on managed Intelligence, which issues no license token. A
 self-hosted Intelligence that has one sets this and has it forwarded to the runtime. That
 Intelligence needs the same license on its own deployment as well, or it refuses memory and the
-other licensed features while conversations carry on. OpenBot asks Intelligence at boot and logs
+other licensed features while conversations carry on. FIN Bot asks Intelligence at boot and logs
 `intelligence-entitlement-not-ready`, naming the fix, when the answer is not ready. An
-Intelligence still starting, as one installed beside OpenBot is while its migrations run, is asked
+Intelligence still starting, as one installed beside FIN Bot is while its migrations run, is asked
 again for up to ten minutes, with one `intelligence-entitlement-waiting` line; only one still not
 answering then is logged as `intelligence-entitlement-unreadable`. A refused key is logged at once.
 
@@ -94,13 +94,13 @@ Bot, and the server refuses to start with the URL set and no token. It reaches t
 is set. The engine is required for new Bots: a server that cannot find it refuses them, with a
 sentence telling the person to ask an admin, and logs why. It does not run them on its built-in
 agent instead. The server looks in this order: `LANGGRAPH_TS_AG_UI_URL`; then the picked harness,
-when it is that engine (OpenBot Desktop's); then, only where no harness was picked in setup,
+when it is that engine (FIN Bot Desktop's); then, only where no harness was picked in setup,
 `LANGGRAPH_TS_COMPOSE_AG_UI_URL`, which `docker-compose.yml` always sets to its own
-`agent-langgraph-ts` service. On a Claude or ChatGPT plan, OpenBot Desktop runs the plan's own
+`agent-langgraph-ts` service. On a Claude or ChatGPT plan, FIN Bot Desktop runs the plan's own
 engine (the Claude Agent SDK or the OpenAI Agents SDK) as the picked harness and no LangGraph
 engine, and new Bots run on that plan engine. So Compose and
 `scripts/start.sh` run the engine and wire it in every edition, the personal edition included, and
-OpenBot Desktop needs neither setting. The one-container image runs the engine itself, beside the
+FIN Bot Desktop needs neither setting. The one-container image runs the engine itself, beside the
 server on the container's loopback, and wires it in with nothing set (see
 [deployment.md](deployment.md)); `EMBEDDED_ENGINE=off` turns that off, for an image pointed at an
 engine that runs elsewhere through this address.
@@ -116,9 +116,9 @@ both, and a termination grace period that covers them.
 deployment that does not run the engine.
 
 That engine speaks plain AG-UI, as a Bot somebody connects does. Its instructions are the run's
-system messages, and every OpenBot tool it calls ends its run with the call unanswered, for the
+system messages, and every FIN Bot tool it calls ends its run with the call unanswered, for the
 server to answer and carry on, so it reads neither `AGENT_TOOL_TOKEN` nor `OPENBOT_TOOL_URL`. The one
-OpenBot extension it reads is the model for the run, in `forwardedProps` (`openbotModel`,
+FIN Bot extension it reads is the model for the run, in `forwardedProps` (`openbotModel`,
 `openbotModelRoute`, `openbotOrganization`, `openbotSendOnce`), which an agent that brings its own
 model ignores.
 
@@ -127,7 +127,7 @@ model ignores.
 | Variable             | Default                            | Meaning                                                             |
 | -------------------- | ---------------------------------- | ------------------------------------------------------------------- |
 | `PORT`               | `3001`                             | API server port. `SERVER_PORT` names the same port; set either, or both to the same value, or the server refuses to start. |
-| `OPENBOT_EDITION`    | `team`                             | `personal` runs OpenBot for one person with no sign-in and one computer, who is its admin. See [personal-edition.md](personal-edition.md). Any value other than `team` or `personal` refuses to start. `personal` also refuses to start with a sign-in provider or `OPENBOT_ORGANIZATION_AUTH_URL` configured, without `OPENBOT_SINGLE_USER=true`, or without one shared computer (`AGENT_COMPUTER_URL`, with no `COMPUTER_SUPERVISOR_URL` or `COMPUTER_SANDBOX_NAMESPACE`). |
+| `OPENBOT_EDITION`    | `team`                             | `personal` runs FIN Bot for one person with no sign-in and one computer, who is its admin. See [personal-edition.md](personal-edition.md). Any value other than `team` or `personal` refuses to start. `personal` also refuses to start with a sign-in provider or `OPENBOT_ORGANIZATION_AUTH_URL` configured, without `OPENBOT_SINGLE_USER=true`, or without one shared computer (`AGENT_COMPUTER_URL`, with no `COMPUTER_SUPERVISOR_URL` or `COMPUTER_SANDBOX_NAMESPACE`). |
 | `NODE_ENV`           | unset                              | `production` refuses the example `KEY_ENCRYPTION_KEY` and `AGENT_COMPUTER_ALLOW_PRIVATE_HOSTS=true`. It does not decide whether sign-in is required; see `OPENBOT_SINGLE_USER`. |
 | `TENANT_PACKAGE_DIR` | `../examples/fintech`              | Tenant package directory, resolved from the server's working directory (`/app/server` in its image). |
 | `DEPLOYMENT_ID`      | the tenant package's id            | Names this deployment inside a shared Intelligence project, and prefixes the identity a Shared app's account is held under at the vendor. That identity is fixed when the app is made Shared, so changing this later does not move it. |
@@ -140,37 +140,37 @@ model ignores.
 | `ANTHROPIC_BASE_URL` | unset                              | Anthropic-compatible endpoint that key is spent against.            |
 | `GOOGLE_API_KEY`     | unset                              | Google key when `BOT_PROVIDER=google`.                              |
 | `GOOGLE_GENERATIVE_AI_BASE_URL` | unset                   | Google-compatible endpoint that key is spent against.               |
-| `CLAUDE_CODE_OAUTH_TOKEN`, `CHATGPT_AUTH_FILE` | unset    | A model plan sign-in in place of a key: the Anthropic token from `claude setup-token`, or the file a signed-in ChatGPT plan writes. Set one, not both. The built-in Bots then run on the plan through the installed harness that holds it (`agent-claude-sdk` for Claude, `agent-langgraph-agui` for ChatGPT), named by `PICKED_HARNESS_IMAGE` and `PICKED_HARNESS_URL`, with `MANAGED_AGENT_TOKEN`. A ChatGPT plan can instead name that harness by `CHATGPT_PLAN_HARNESS_URL` (and `CHATGPT_PLAN_HARNESS_TOKEN`, which defaults to `MANAGED_AGENT_TOKEN`), which is how the TypeScript LangGraph engine reaches it too. OpenBot Desktop signs in to a ChatGPT plan with OpenAI's Sign in with ChatGPT plan usage and runs `agent-openai-agents` (the OpenAI Agents SDK) as the plan's Bot and as its harness, at `CHATGPT_PLAN_HARNESS_URL`; `CHATGPT_AUTH_FILE` then holds that sign-in's credential record, which the engine renews. A server that runs the ChatGPT sign-in itself keeps `agent-langgraph-agui` for it. The server refuses to start with both set, or with either set and that harness missing. OpenBot Desktop writes these itself; see below. |
+| `CLAUDE_CODE_OAUTH_TOKEN`, `CHATGPT_AUTH_FILE` | unset    | A model plan sign-in in place of a key: the Anthropic token from `claude setup-token`, or the file a signed-in ChatGPT plan writes. Set one, not both. The built-in Bots then run on the plan through the installed harness that holds it (`agent-claude-sdk` for Claude, `agent-langgraph-agui` for ChatGPT), named by `PICKED_HARNESS_IMAGE` and `PICKED_HARNESS_URL`, with `MANAGED_AGENT_TOKEN`. A ChatGPT plan can instead name that harness by `CHATGPT_PLAN_HARNESS_URL` (and `CHATGPT_PLAN_HARNESS_TOKEN`, which defaults to `MANAGED_AGENT_TOKEN`), which is how the TypeScript LangGraph engine reaches it too. FIN Bot Desktop signs in to a ChatGPT plan with OpenAI's Sign in with ChatGPT plan usage and runs `agent-openai-agents` (the OpenAI Agents SDK) as the plan's Bot and as its harness, at `CHATGPT_PLAN_HARNESS_URL`; `CHATGPT_AUTH_FILE` then holds that sign-in's credential record, which the engine renews. A server that runs the ChatGPT sign-in itself keeps `agent-langgraph-agui` for it. The server refuses to start with both set, or with either set and that harness missing. FIN Bot Desktop writes these itself; see below. |
 | `BOT_MODEL`          | the Bot's row in the spec file   | Model for whichever Bot is starting. Unset, it comes from that Bot's row in [the provider spec file](#the-provider-spec-file); the provider fallbacks are `gpt-5.5`, `claude-sonnet-5-5`, and `gemini-3.8-flash`. Set, it is the default for built-in Bots and the picked harness while the credential lists it; a person can still pick another in the composer. Unset, the [model list](#the-model-list) chooses the default. |
 | `CHATGPT_CODEX_CLIENT_VERSION` | `0.167.0` | The Codex client version the LangGraph harness names when it reads a ChatGPT plan's model list. Change it only if the plan's list comes back empty after a Codex release. |
 | `OPENBOT_MODEL_CAPABILITIES_URL` | `https://models.dev/api.json` | Where the model list reads each model's thinking levels, line and price when the provider's own listing does not say. `off` reads none: providers that publish their own (Anthropic, xAI, a ChatGPT plan) still show thinking levels, and the default falls back to the configured model. See [The model list](#the-model-list). |
 | `AGENT_STALL_TIMEOUT_MS` | unset (off)                    | How long a Bot's stream may produce nothing before the turn is ended for it, in milliseconds. A value that is not a whole number of zero or more refuses to start. |
-| `BOT_APP_CALL_SILENCE_SECONDS` | `300`                    | How long a Bot's call to an app may go without a sign of life before OpenBot stops waiting for it and tells the Bot the call failed, in seconds. Progress the app reports and data arriving on the call both count, so a call that keeps showing life runs as long as it needs. A value that is not a whole number from 1 to 86400 refuses to start. |
+| `BOT_APP_CALL_SILENCE_SECONDS` | `300`                    | How long a Bot's call to an app may go without a sign of life before FIN Bot stops waiting for it and tells the Bot the call failed, in seconds. Progress the app reports and data arriving on the call both count, so a call that keeps showing life runs as long as it needs. A value that is not a whole number from 1 to 86400 refuses to start. |
 | `BOT_APP_CALLS_AT_ONCE` | `6`                              | How many of one run's calls to one app may be out at once, its subagents' calls included. Calls to different apps never wait on each other. A value that is not a whole number of 1 or more refuses to start. |
 | `BOT_MODEL_SILENCE_SECONDS` | `300`                       | How long a model provider may send nothing in the middle of an answer before the model gateway gives up on the call, in seconds. Silence, not duration. A value that is not a whole number from 60 to 86400 refuses to start. |
 | `AGENT_TOOL_TOKEN`   | unset; `start.sh` generates one    | The secret a framework Bot presents when it calls a granted tool back through this server. |
-| `MODEL_GATEWAY_TOKEN` | unset; OpenBot Desktop mints one  | The token the engines present to the server's model gateway, which adds the AI connection's live key to each call, so no engine holds a provider key. Give the server and the engines the same value. Unset, each engine uses its own provider keys. The gateway refuses it where the deployment may hold more than one organization, since it names none. |
+| `MODEL_GATEWAY_TOKEN` | unset; FIN Bot Desktop mints one  | The token the engines present to the server's model gateway, which adds the AI connection's live key to each call, so no engine holds a provider key. Give the server and the engines the same value. Unset, each engine uses its own provider keys. The gateway refuses it where the deployment may hold more than one organization, since it names none. |
 | `OPENBOT_TOOL_URL`   | `http://127.0.0.1:3001/api/agent-tools/call`; Compose passes `http://host.docker.internal:3001/api/agent-tools/call`, and `scripts/start.sh` passes `http://server:3001/api/agent-tools/call` | Read by the framework Bots (the LangGraph harness and the other Python Bots): where they call a granted tool back through this server. Set it when the server is not on that address, as when it runs in a container or on another port. |
 | `APP_DIST_DIR`       | unset                              | Where the built app is, when this process serves it. Set inside the container image; unset in development, where Vite serves the app. |
 | `AUDIT_RETENTION_DAYS` | unset                            | Whole number of days to keep audit rows, at least `1`; older ones are removed. Unset keeps the trail forever. Any other value refuses to start. |
 | `STAGED_ATTACHMENT_HOURS` | `24`                          | How many hours an attachment may sit unsent before the server deletes it, as part of the scheduled work it does itself. A fraction is a fraction of an hour. A value that is not a number greater than zero refuses to start. On Helm, `attachments.culler.olderThanHours`. |
-| `OPENBOT_TOOL_GUIDES` | unset                             | Path to a JSON file of `{ "<ACTION>": guide }` that replaces or adds to the guides OpenBot ships for Composio actions; `null` for an action puts the app's own words back. Read once. A file that cannot be read is logged and left out, and the shipped guides are used. |
+| `OPENBOT_TOOL_GUIDES` | unset                             | Path to a JSON file of `{ "<ACTION>": guide }` that replaces or adds to the guides FIN Bot ships for Composio actions; `null` for an action puts the app's own words back. Read once. A file that cannot be read is logged and left out, and the shipped guides are used. |
 | `OPENBOT_GENERATIVE_UI` | unset (capability on)               | Set `false` or `0` to stop Bots from answering with generated interfaces. |
-| `OPENBOT_SELF_HOST_BANNER` | unset (banner on)               | Set `false` or `0` to hide the bar offering help self-hosting OpenBot, for everybody. It never shows on a paid Intelligence plan, and each person can also close it for themselves. |
-| `OPENBOT_BUG_REPORTS` | unset (on)                          | From OpenBot 1.2.14, Report a bug sends the report to CopilotKit. `off` turns bug reporting off for the whole install: no app offers Report a bug, and the server refuses one. On Helm, `config.bugReports.enabled: false`. See [Bug reports](#bug-reports). |
-| `OPENBOT_PERSONAL_AI` | unset (off)                       | Lets each person connect an AI of their own, ahead of the one this OpenBot sets for everyone: `keys` for their own API key or address, `on` to add signing in with their own ChatGPT or Claude plan or xAI account. Anyone who connects none keeps using this OpenBot's. Unset or `off` keeps this OpenBot's AI as the only one. Any other value refuses to start, and so does any value but `off` with `OPENBOT_EDITION=personal`. On Helm, `config.personalAi`. See [Each person's own AI](#each-persons-own-ai). |
-| `OPENBOT_ORGANIZATION_AUTHORITY` | `local` (one organization) | Which organization authority this OpenBot runs on, which decides how many organizations it holds. `local` keeps one: everybody who signs in is a member of `default`, and creating another is refused. `intelligence-platform`, for a self-hosted OpenBot, holds as many as people make, each with an organization, a project and a key of its own on this deployment's CopilotKit Intelligence, made through Intelligence's platform routes; it needs `INTELLIGENCE_PLATFORM_TOKEN`. A self-hosted OpenBot is one company's, so everybody who signs in there is a member of `default`, the company's shared organization, and more are made only when somebody creates one (see `OPENBOT_OWN_ORGANIZATIONS`). An organization made before it was set, such as one an OpenBot held on 1.1.2, is given its own Intelligence organization at the next start and starts fresh there: its earlier conversation history, Learning and memory stay with `default` and aren't moved, while its members, Bots and settings are kept. `ops` is a hosted OpenBot by CopilotKit's. Anything but `local` needs people to sign in. Any other value refuses to start. |
+| `OPENBOT_SELF_HOST_BANNER` | unset (banner on)               | Set `false` or `0` to hide the bar offering help self-hosting FIN Bot, for everybody. It never shows on a paid Intelligence plan, and each person can also close it for themselves. |
+| `OPENBOT_BUG_REPORTS` | unset (on)                          | From FIN Bot 1.2.14, Report a bug sends the report to CopilotKit. `off` turns bug reporting off for the whole install: no app offers Report a bug, and the server refuses one. On Helm, `config.bugReports.enabled: false`. See [Bug reports](#bug-reports). |
+| `OPENBOT_PERSONAL_AI` | unset (off)                       | Lets each person connect an AI of their own, ahead of the one this FIN Bot sets for everyone: `keys` for their own API key or address, `on` to add signing in with their own ChatGPT or Claude plan or xAI account. Anyone who connects none keeps using this FIN Bot's. Unset or `off` keeps this FIN Bot's AI as the only one. Any other value refuses to start, and so does any value but `off` with `OPENBOT_EDITION=personal`. On Helm, `config.personalAi`. See [Each person's own AI](#each-persons-own-ai). |
+| `OPENBOT_ORGANIZATION_AUTHORITY` | `local` (one organization) | Which organization authority this FIN Bot runs on, which decides how many organizations it holds. `local` keeps one: everybody who signs in is a member of `default`, and creating another is refused. `intelligence-platform`, for a self-hosted FIN Bot, holds as many as people make, each with an organization, a project and a key of its own on this deployment's CopilotKit Intelligence, made through Intelligence's platform routes; it needs `INTELLIGENCE_PLATFORM_TOKEN`. A self-hosted FIN Bot is one company's, so everybody who signs in there is a member of `default`, the company's shared organization, and more are made only when somebody creates one (see `OPENBOT_OWN_ORGANIZATIONS`). An organization made before it was set, such as one a FIN Bot held on 1.1.2, is given its own Intelligence organization at the next start and starts fresh there: its earlier conversation history, Learning and memory stay with `default` and aren't moved, while its members, Bots and settings are kept. `ops` is a hosted FIN Bot by CopilotKit's. Anything but `local` needs people to sign in. Any other value refuses to start. |
 | `INTELLIGENCE_PLATFORM_TOKEN`, `INTELLIGENCE_PLATFORM_TOKEN_FILE` | unset | With `OPENBOT_ORGANIZATION_AUTHORITY=intelligence-platform`: the platform service token this deployment's Intelligence was given (its `CPKI_EI_PLATFORM_SERVICE_TOKEN_FILE`), given directly or in a file. Required there, and never logged. |
 | `INTELLIGENCE_PLATFORM_URL` | `INTELLIGENCE_API_URL` | With `OPENBOT_ORGANIZATION_AUTHORITY=intelligence-platform`: where Intelligence's platform routes are, when not at its API's address. |
-| `OPENBOT_OWN_ORGANIZATIONS` | `false` (one shared organization) | With `OPENBOT_ORGANIZATION_AUTHORITY=intelligence-platform`: `true` gives everybody an organization of their own at their first sign-in and puts nobody in `default` for signing in, as OpenBot Cloud does. Left `false`, everybody shares `default`. An OpenBot that gave everybody their own before and has it `false` now makes each of those people a member of `default` at its next start, once, and leaves them their own as an ordinary organization they own, with everything in it; somebody `default` had removed is not put back. Any value but `true` or `false` refuses to start. On Helm, `config.organizations.ownOrganizations`. |
-| `SMTP_HOST`          | unset (no email)                   | The mail server OpenBot sends email through. Today that is an invitation to an organization. Unset, OpenBot sends no email: the invited person sees the invitation in the app when they sign in with that address, and the inviter passes its link on. The email's link is on `OPENBOT_PUBLIC_URL` (or `BETTER_AUTH_URL`); with neither, no email is sent. When the mail server does not take a message, the invitation is still made and the inviter is told to pass the link on. With `SMTP_HOST` unset, none of the mail settings below is read. |
+| `OPENBOT_OWN_ORGANIZATIONS` | `false` (one shared organization) | With `OPENBOT_ORGANIZATION_AUTHORITY=intelligence-platform`: `true` gives everybody an organization of their own at their first sign-in and puts nobody in `default` for signing in, as FIN Bot Cloud does. Left `false`, everybody shares `default`. A FIN Bot that gave everybody their own before and has it `false` now makes each of those people a member of `default` at its next start, once, and leaves them their own as an ordinary organization they own, with everything in it; somebody `default` had removed is not put back. Any value but `true` or `false` refuses to start. On Helm, `config.organizations.ownOrganizations`. |
+| `SMTP_HOST`          | unset (no email)                   | The mail server FIN Bot sends email through. Today that is an invitation to an organization. Unset, FIN Bot sends no email: the invited person sees the invitation in the app when they sign in with that address, and the inviter passes its link on. The email's link is on `OPENBOT_PUBLIC_URL` (or `BETTER_AUTH_URL`); with neither, no email is sent. When the mail server does not take a message, the invitation is still made and the inviter is told to pass the link on. With `SMTP_HOST` unset, none of the mail settings below is read. |
 | `MAIL_FROM`          | unset                              | The sender, such as `OpenBot <openbot@example.com>`. Required with `SMTP_HOST`: without it the server refuses to start. |
 | `SMTP_PORT`          | `587`, or `465` with `SMTP_SECURE=true` | The mail server's port. A value that is not a port number from 1 to 65535 refuses to start. |
 | `SMTP_SECURE`        | `false`                            | `true` or `1` is TLS from the first byte. `false` or `0` upgrades the connection with STARTTLS when the mail server offers it. Any other value refuses to start. |
 | `SMTP_USER`, `SMTP_PASSWORD` | unset (no sign-in)         | The sign-in for a mail server that asks for one. Set both or neither: one alone refuses to start. The password is never logged. |
-| `OPENBOT_ACCESSIBILITY_DISABLED` | unset | `true` or `1` stops naming OpenBot on the analytics the runtime already sends. |
-| `OPENBOT_PRODUCT_TELEMETRY` | unset (off; on for OpenBot Desktop) | `1` or `true` sends OpenBot's product usage events; `0` turns them off. `DO_NOT_TRACK` or `COPILOTKIT_TELEMETRY_DISABLED` set to `1` or `true` turns them off whatever this says. See [TELEMETRY.md](TELEMETRY.md). |
-| `OPENBOT_ALLOW_LOOPBACK_MCP` | unset                      | `1` lets an MCP server on this machine's loopback address (`http://127.0.0.1:<port>` or `[::1]`) be added by its address, for developing an MCP server against OpenBot and for the end-to-end tests. Leave it unset everywhere people use OpenBot: every other private, local or plain-http address stays refused either way. |
+| `OPENBOT_ACCESSIBILITY_DISABLED` | unset | `true` or `1` stops naming FIN Bot on the analytics the runtime already sends. |
+| `OPENBOT_PRODUCT_TELEMETRY` | unset (off; on for FIN Bot Desktop) | `1` or `true` sends FIN Bot's product usage events; `0` turns them off. `DO_NOT_TRACK` or `COPILOTKIT_TELEMETRY_DISABLED` set to `1` or `true` turns them off whatever this says. See [TELEMETRY.md](TELEMETRY.md). |
+| `OPENBOT_ALLOW_LOOPBACK_MCP` | unset                      | `1` lets an MCP server on this machine's loopback address (`http://127.0.0.1:<port>` or `[::1]`) be added by its address, for developing an MCP server against FIN Bot and for the end-to-end tests. Leave it unset everywhere people use FIN Bot: every other private, local or plain-http address stays refused either way. |
 | `COMPOSIO_API_KEY`   | provisioned during desktop sign-in or local setup when no broker is configured | One project key for the whole deployment. Desktop sign-in saves a provisioned key in native protected storage and supplies it on Start/restart. A key in `.env` or the environment always wins and is never moved. `start.sh` / `bun run setup:composio` uses the existing CLI login; supplied keys and Arcade are preserved. Direct server/container launches still need the prepared key. See [Composio](plugins/composio.md). |
 | `COMPOSIO_<SLUG>_CLIENT_ID`, `COMPOSIO_<SLUG>_CLIENT_SECRET` | unset | This deployment's own OAuth client for one Composio app that connects with a server-to-server grant (`S2S_OAUTH2`), such as `COMPOSIO_SHOPIFY_CLIENT_ID`. Both or neither. Set, the app can be enabled and connected as one shared account; unset, it stays hidden. Read only when the app is enabled; see [rotating the client](#rotating-a-composio-apps-own-client). See [Composio](plugins/composio.md#the-56-that-are-not-offered). |
 | `OPENBOT_INSTALLATION_ID` | a fresh private UUID in `.env.openbot-installation-id` | Stable Composio provisioning identity, persisted before a request. Optional explicit UUID for first setup; later values must match the saved file. Retain it for retries and restarts, and generate a fresh identity for a new installation. It never falls back to `DEPLOYMENT_ID`. |
@@ -187,7 +187,7 @@ model ignores.
 
 **`OPENBOT_GENERATIVE_UI`** enables generated interfaces by default: streamed HTML/CSS/JavaScript
 in a sandboxed iframe, and A2UI 1.0 interfaces built from CopilotKit's standard catalog (every
-standard component except Map, Favicon, LinkCard and Citation), plus OpenBot's own Breakdown:
+standard component except Map, Favicon, LinkCard and Citation), plus FIN Bot's own Breakdown:
 editable amounts that add up to a total, each in its own color, with a bar of how the total splits.
 Their buttons send their named action and the values entered back to the current conversation's Bot.
 Set `OPENBOT_GENERATIVE_UI=false` or `0` to disable both. `true`, `1`, an empty value, or an unset
@@ -195,10 +195,10 @@ value leave the capability on. The server configures both runtime renderers and 
 setting to the browser as `generativeUi` in `GET /api/v2/organizations/{organizationId}/deployment`.
 
 **`OPENBOT_SELF_HOST_BANNER`** shows a slim bar at the top of the signed-in app offering
-CopilotKit's help self-hosting OpenBot, linking to the OpenBot for Business page,
+CopilotKit's help self-hosting FIN Bot, linking to the FIN Bot for Business page,
 `https://open.bot/business`, where a call can be booked. Closing it is saved to that person's
 preferences, so it stays closed on every device they sign in from. Set `false` or `0` to hide it for everybody, which suits a fork running
-OpenBot for its own organization. Any other value, or none, leaves it on.
+FIN Bot for its own organization. Any other value, or none, leaves it on.
 
 Left on, it still never shows on a deployment that pays for Intelligence. The server reads the
 deployment's Intelligence entitlement and hides the bar when it is active on a paid plan (`pro`,
@@ -214,9 +214,9 @@ names none of them. In Helm, the mail settings are `config.mail` (`host`, `from`
 `user`), with the password in `secrets.smtpPassword`, and the organization authority's settings go
 through `config.extraEnv`.
 
-**`OPENBOT_MULTIPLE_ORGANIZATIONS`**, which 1.1.2 and earlier read, is no longer read. An OpenBot
+**`OPENBOT_MULTIPLE_ORGANIZATIONS`**, which 1.1.2 and earlier read, is no longer read. A FIN Bot
 that still sets it to `true` or `1` with no `OPENBOT_ORGANIZATION_AUTHORITY` refuses to start and
-says what to set, rather than keep one of the organizations it held. On `local`, an OpenBot that
+says what to set, rather than keep one of the organizations it held. On `local`, a FIN Bot that
 holds organizations besides `default` with no Intelligence organization of their own, such as the
 ones it held on 1.1.2, refuses to start too and names them, since their Bots could not answer there:
 `intelligence-platform` keeps them.
@@ -278,12 +278,12 @@ an administrator connects it there.
 
 ## Bug reports
 
-From OpenBot 1.2.14, **Report a bug** (in the web app, OpenBot Desktop and the phone app) sends the
-report to CopilotKit, never to the person's own organization, and OpenBot keeps no copy. A report
+From FIN Bot 1.2.14, **Report a bug** (in the web app, FIN Bot Desktop and the phone app) sends the
+report to CopilotKit, never to the person's own organization, and FIN Bot keeps no copy. A report
 holds what the person wrote, any files they attach, the app and server versions, and the request
 and run ids from around the problem. It carries no names or email addresses, and the form shows the
 person what will be sent before they send it. Admin → Bug reports and Your bug reports are gone, so
-reports can't be read inside OpenBot.
+reports can't be read inside FIN Bot.
 
 Bug reporting is on by default. `OPENBOT_BUG_REPORTS=off` turns it off for the whole install
 (on Helm, `config.bugReports.enabled: false`): no app offers Report a bug, and the server refuses
@@ -292,21 +292,21 @@ send reports, so it is off there.
 
 ## Each person's own AI
 
-A team OpenBot runs every Bot on the AI its configuration sets (`BOT_PROVIDER`, `BOT_MODEL` and the
+A team FIN Bot runs every Bot on the AI its configuration sets (`BOT_PROVIDER`, `BOT_MODEL` and the
 provider's key). With `OPENBOT_PERSONAL_AI` set, each person can also connect an AI of their own in
-Settings → AI providers → Your AI. Their Bots use it ahead of this OpenBot's whenever they work for
-them, and anyone who connects none keeps using this OpenBot's, so nobody is left without an AI. A
+Settings → AI providers → Your AI. Their Bots use it ahead of this FIN Bot's whenever they work for
+them, and anyone who connects none keeps using this FIN Bot's, so nobody is left without an AI. A
 person's key is encrypted and kept for them alone: no admin can read it, and nobody else's runs use
 it.
 
 - `keys`: their own API key, or an OpenAI-compatible address.
-- `on`: that, plus signing in with their own ChatGPT or Claude plan or xAI account through OpenBot.
+- `on`: that, plus signing in with their own ChatGPT or Claude plan or xAI account through FIN Bot.
   Each provider's own terms decide whether a consumer plan may be used inside a product an
   organization runs. `keys` keeps to API keys. Moving from `on` to `keys` stops sign-ins that were
   already connected, and those people are asked to connect a key.
 
-The AI this OpenBot sets for everyone is still set in its configuration, not in Admin → AI providers.
-OpenBot Cloud always lets each person connect their own, and there a person has to have one before
+The AI this FIN Bot sets for everyone is still set in its configuration, not in Admin → AI providers.
+FIN Bot Cloud always lets each person connect their own, and there a person has to have one before
 Bots run for them.
 
 ## The provider spec file
@@ -366,7 +366,7 @@ call, in either language.
 
 ## The model-call policy
 
-`shared/model-call-policy.json` says, for each way OpenBot reaches a model, how that provider is
+`shared/model-call-policy.json` says, for each way FIN Bot reaches a model, how that provider is
 best called: how it caches a prompt (a per-conversation key and routing headers, explicit cache
 marks, or nothing to send), how long a cached prompt lives and the fewest tokens it caches, how a
 model's reasoning is carried from one step to the next, how tools load on demand without changing
@@ -395,7 +395,7 @@ with the path of the key.
 
 It moves the whole deployment rather than one Bot. The API server reads it for package built-in agents, and the managed Bot and the other harnesses read it for `BOT_PROVIDER=openai`.
 
-`OPENAI_CONTAINER_BASE_URL` overrides that value inside Compose's containers only (the Bots, and the `server` service when OpenBot itself runs in Compose), for an endpoint the containers reach by a different route than the host does. Unset, the containers use `OPENAI_BASE_URL` like everything else. Compose's `server` service takes `INTELLIGENCE_CONTAINER_API_URL` and `INTELLIGENCE_CONTAINER_GATEWAY_WS_URL` the same way, in place of `INTELLIGENCE_API_URL` and `INTELLIGENCE_GATEWAY_WS_URL`. A gateway given a container address is on this machine, so the server carries the browser's socket to it (`INTELLIGENCE_GATEWAY_PROXY`, above) and the browser is given OpenBot's own address, unless whoever starts the service sets `OPENBOT_GATEWAY_PROXY` empty and names the browser's own address in `OPENBOT_BROWSER_GATEWAY_WS_URL`, as `scripts/start.sh` does when no `OPENBOT_PUBLIC_URL` is set.
+`OPENAI_CONTAINER_BASE_URL` overrides that value inside Compose's containers only (the Bots, and the `server` service when FIN Bot itself runs in Compose), for an endpoint the containers reach by a different route than the host does. Unset, the containers use `OPENAI_BASE_URL` like everything else. Compose's `server` service takes `INTELLIGENCE_CONTAINER_API_URL` and `INTELLIGENCE_CONTAINER_GATEWAY_WS_URL` the same way, in place of `INTELLIGENCE_API_URL` and `INTELLIGENCE_GATEWAY_WS_URL`. A gateway given a container address is on this machine, so the server carries the browser's socket to it (`INTELLIGENCE_GATEWAY_PROXY`, above) and the browser is given FIN Bot's own address, unless whoever starts the service sets `OPENBOT_GATEWAY_PROXY` empty and names the browser's own address in `OPENBOT_BROWSER_GATEWAY_WS_URL`, as `scripts/start.sh` does when no `OPENBOT_PUBLIC_URL` is set.
 
 The other two providers work the same way under their own names, because they are different APIs rather than different URLs for this one: `ANTHROPIC_BASE_URL` and `GOOGLE_GENERATIVE_AI_BASE_URL`. All three are the names the API server already reads, so one line moves the built-in agents and the Bots together and a deployment cannot end up with half of itself pointed somewhere else.
 
@@ -422,7 +422,7 @@ Most gateways publish a model list, which is the way to check a name before conf
 
 ### Gateways the AI provider picker names
 
-The AI provider picker (Settings, AI providers, and OpenBot Desktop's setup window) shows OpenAI,
+The AI provider picker (Settings, AI providers, and FIN Bot Desktop's setup window) shows OpenAI,
 Anthropic, Google Gemini, Grok, OpenRouter and Any OpenAI-compatible endpoint first, and LiteLLM,
 TrustedRouter, Privatemode AI, Cloudflare and Amazon Bedrock under **Show more**. The named
 gateways are OpenAI-compatible endpoints with the address filled in, so a person pastes a key and
@@ -458,15 +458,15 @@ it on the global Claude Sonnet 5.5 profile, which every offered region can call.
 call tools aren't offered, since no Bot can work on them.
 
 Every Bot runs on a Bedrock connection: the built-in Bots through Bedrock's own Converse API, and
-the engines and Bots connected over AG-UI through OpenBot's model gateway, on OpenAI's or
-Anthropic's API as each speaks it. OpenBot Desktop keeps a Bedrock connection as an OpenAI-compatible
+the engines and Bots connected over AG-UI through FIN Bot's model gateway, on OpenAI's or
+Anthropic's API as each speaks it. FIN Bot Desktop keeps a Bedrock connection as an OpenAI-compatible
 endpoint at Bedrock's address, and the server knows it as Amazon Bedrock by that address.
 
 OpenRouter names its models `vendor/model`, as its [model list](https://openrouter.ai/api/v1/models)
 gives them ([OpenRouter quickstart](https://openrouter.ai/docs/quickstart)). A LiteLLM proxy
 answers OpenAI's API under `/v1` on port 4000 ([LiteLLM proxy](https://docs.litellm.ai/docs/proxy/quick_start)),
-and its model names are the ones its config sets. On OpenBot Desktop a proxy on this machine
-(`localhost`) is reached from OpenBot's containers as the machine itself. On OpenBot Cloud a
+and its model names are the ones its config sets. On FIN Bot Desktop a proxy on this machine
+(`localhost`) is reached from FIN Bot's containers as the machine itself. On FIN Bot Cloud a
 private address is refused, so the proxy needs an address the internet reaches.
 
 Without the picker, the same gateways are addressed the usual way:
@@ -479,13 +479,13 @@ BOT_MODEL=anthropic/claude-sonnet-5.5
 
 Two things are worth knowing before pointing a deployment at any gateway. Not every catalogue entry accepts tools, and a Bot without tool calling cannot drive its computer; the model list says which do. And a model that takes tools only through the Responses API (see the next paragraph) needs an endpoint that implements it, not only chat completions. `BOT_RESPONSES_API=true` is read only by the example Bots in `examples/langgraph-bot` and `examples/mastra-bot`, where it turns that API on for a model they do not recognize; the managed Bot and the built-in Bots do not read it.
 
-The built-in Bots call a gateway's Chat Completions API (`/chat/completions`), which every OpenAI-compatible endpoint serves, unless their model takes tools only through the Responses API: `gpt-5.6` and later, the `-pro` models and `gpt-5.3-codex`, under a gateway's `openai/` name too. For those they call `/responses`, which a gateway or a proxy in front of OpenAI also serves. `COPILOTKIT_OPENAI_API=responses` or `chat` picks one API for every model instead. When OpenBot picks `/responses` itself, the server logs `openai-api` once at start-up, naming the model; a value you set is never changed, `chat` included, and any other value is an error when a built-in Bot runs.
+The built-in Bots call a gateway's Chat Completions API (`/chat/completions`), which every OpenAI-compatible endpoint serves, unless their model takes tools only through the Responses API: `gpt-5.6` and later, the `-pro` models and `gpt-5.3-codex`, under a gateway's `openai/` name too. For those they call `/responses`, which a gateway or a proxy in front of OpenAI also serves. `COPILOTKIT_OPENAI_API=responses` or `chat` picks one API for every model instead. When FIN Bot picks `/responses` itself, the server logs `openai-api` once at start-up, naming the model; a value you set is never changed, `chat` included, and any other value is an error when a built-in Bot runs.
 
 ## The model list
 
-The model picker in a Bot's composer offers the models the deployment's credential can use, and how hard each one can think, per conversation and turn by turn: a change applies to the next message. It applies to built-in Bots and to the harness picked in setup when it is OpenBot's own LangGraph or Claude Agent SDK harness; a Bot on any other framework picks its own model.
+The model picker in a Bot's composer offers the models the deployment's credential can use, and how hard each one can think, per conversation and turn by turn: a change applies to the next message. It applies to built-in Bots and to the harness picked in setup when it is FIN Bot's own LangGraph or Claude Agent SDK harness; a Bot on any other framework picks its own model.
 
-Who decides what is offered depends on who uses the deployment. With `OPENBOT_SINGLE_USER=true` (OpenBot Desktop among them), the one person is offered every model the credential lists, and no allowlist narrows it. In a team, people pick among the models an admin allows in Admin, AI providers; until an admin allows one, people get the default and see no picker. An allowed model the provider stops listing drops out on its own, and a pick saved on it runs on the default. "Only allowed models" in the same place also refuses runs on any other model, a remote Bot's own included.
+Who decides what is offered depends on who uses the deployment. With `OPENBOT_SINGLE_USER=true` (FIN Bot Desktop among them), the one person is offered every model the credential lists, and no allowlist narrows it. In a team, people pick among the models an admin allows in Admin, AI providers; until an admin allows one, people get the default and see no picker. An allowed model the provider stops listing drops out on its own, and a pick saved on it runs on the default. "Only allowed models" in the same place also refuses runs on any other model, a remote Bot's own included.
 
 | Signed in with | Models listed from | Thinking levels from |
 | -------------- | ------------------ | -------------------- |
@@ -497,9 +497,9 @@ Who decides what is offered depends on who uses the deployment. With `OPENBOT_SI
 | Claude plan | `GET https://api.anthropic.com/v1/models` with the plan's token | Anthropic's own `capabilities.effort` |
 | Any other `OPENAI_BASE_URL` | the endpoint's `/models`, as it is | models.dev, for names it knows |
 
-The default, when nobody has picked, is the operator's model: `BOT_MODEL`, or the model chosen on the Desktop setup screen, while the credential lists it. When nobody named one, or the named one is not in the credential's list (a ChatGPT plan given `gpt-5.5`, say), the default is the middle of the provider's current line: the newest model of each line still current, ordered by price, and the one in the middle (GPT-6.1 Terra, Claude Sonnet, Gemini Flash). A gateway keeps the model its operator named while it lists it. Nothing in OpenBot names a model on the operator's behalf: `docker-compose.yml` leaves `BOT_MODEL` empty when unset, and the Desktop writes it only for a model the person chose. A model nothing describes yet is still listed, and runs on its own default effort.
+The default, when nobody has picked, is the operator's model: `BOT_MODEL`, or the model chosen on the Desktop setup screen, while the credential lists it. When nobody named one, or the named one is not in the credential's list (a ChatGPT plan given `gpt-5.5`, say), the default is the middle of the provider's current line: the newest model of each line still current, ordered by price, and the one in the middle (GPT-6.1 Terra, Claude Sonnet, Gemini Flash). A gateway keeps the model its operator named while it lists it. Nothing in FIN Bot names a model on the operator's behalf: `docker-compose.yml` leaves `BOT_MODEL` empty when unset, and the Desktop writes it only for a model the person chose. A model nothing describes yet is still listed, and runs on its own default effort.
 
-Nothing in this is a table OpenBot ships. The listing and the capability data are read at start-up and then every six hours in the background, never on a message. A refresh that fails keeps the last good list. When a provider refuses a model as unknown or unsupported, the list is read again at once, at most once a minute, so a retired model drops out without waiting. Set `OPENBOT_MODEL_CAPABILITIES_URL` to a mirror of models.dev, or `off`.
+Nothing in this is a table FIN Bot ships. The listing and the capability data are read at start-up and then every six hours in the background, never on a message. A refresh that fails keeps the last good list. When a provider refuses a model as unknown or unsupported, the list is read again at once, at most once a minute, so a retired model drops out without waiting. Set `OPENBOT_MODEL_CAPABILITIES_URL` to a mirror of models.dev, or `off`.
 
 ## Voice dictation
 
@@ -531,7 +531,7 @@ The browser stops recording at two minutes. Uploads are limited to 10 MiB, and p
 time out after 60 seconds. There is at most one active transcription per user and eight per server
 process. These are concurrency limits, not a distributed usage quota; deployments requiring spend
 quotas should also enforce them at their audio gateway. Provider failures never switch to another
-service. OpenBot keeps audio in memory only, retaining a failed recording in the browser for retry
+service. FIN Bot keeps audio in memory only, retaining a failed recording in the browser for retry
 until cancellation or navigation. Your configured provider's retention policy still applies.
 
 Dictation is separate from live voice calls and does not enable them automatically.
@@ -558,7 +558,7 @@ separately from AG-UI messages; ordinary voice conversation does not trigger an 
 
 The browser temporarily keeps unconfirmed transcripts in a local outbox scoped to the signed-in
 user, so a failed save or closing the tab can be recovered on returning to the channel. Confirmed
-saves are removed from that outbox. No call audio is recorded by OpenBot.
+saves are removed from that outbox. No call audio is recorded by FIN Bot.
 
 | Variable | Meaning |
 | --- | --- |
@@ -567,8 +567,8 @@ saves are removed from that outbox. No call audio is recorded by OpenBot.
 | `VOICE_API_KEY` | Required server credential. Set explicitly; no chat or dictation credential is inherited. Bun `.env` files can explicitly reference `$OPENAI_API_KEY` or `$XAI_API_KEY`. |
 | `VOICE_NAME` | Provider voice name; defaults to `marin` for OpenAI or `ara` for Grok. |
 
-OpenAI uses WebRTC, with an authenticated OpenBot endpoint exchanging the browser's SDP offer
-using server-owned session configuration. Grok uses WebSocket PCM audio at 24 kHz; OpenBot mints
+OpenAI uses WebRTC, with an authenticated FIN Bot endpoint exchanging the browser's SDP offer
+using server-owned session configuration. Grok uses WebSocket PCM audio at 24 kHz; FIN Bot mints
 a short-lived client credential and returns the configured session. Permanent keys stay on the
 server. Microphone audio travels directly between the browser and the chosen voice provider.
 These are separate transports behind one call interface; an OpenAI-compatible transcription API
@@ -592,7 +592,7 @@ transcript is saved in parts while it goes on.
 
 Configuration enables the voice call button but does not prove provider/model availability. Connection
 failures appear in the widget while text chat remains available. The call endpoint verifies channel
-membership and limits connection attempts. OpenBot does not record call audio; provider retention
+membership and limits connection attempts. FIN Bot does not record call audio; provider retention
 policies apply. See [OpenAI WebRTC](https://developers.openai.com/api/docs/guides/voice-webrtc) and
 [Grok Voice](https://docs.x.ai/developers/model-capabilities/audio/speech-to-speech).
 
@@ -601,14 +601,14 @@ policies apply. See [OpenAI WebRTC](https://developers.openai.com/api/docs/guide
 | Variable                     | Meaning                                                                                |
 | ---------------------------- | -------------------------------------------------------------------------------------- |
 | `OPENBOT_SINGLE_USER`        | One fixed administrator and no sign-in. **Required** when no identity provider is configured, or the deployment refuses to start. Refused on a public address. Ignored when a provider is configured. |
-| `OPENBOT_INSTALL_TOKEN`      | The install's own token. The personal edition only admits requests carrying its install's token: a browser once through `/api/install/enter?token=<token>&to=/`, which leaves it a cookie, and a script in the `X-OpenBot-Install-Token` header. OpenBot Desktop and the Recorder keep the token out of every address they open: they `POST /api/install/codes` with the header, and open `/api/install/enter?code=<code>&to=/` with the code it answers, which is good once for a minute. **Required** for a single-user server in a container. OpenBot Desktop and `scripts/start.sh` generate it. API keys on `/api/v2` do not need it. |
+| `OPENBOT_INSTALL_TOKEN`      | The install's own token. The personal edition only admits requests carrying its install's token: a browser once through `/api/install/enter?token=<token>&to=/`, which leaves it a cookie, and a script in the `X-OpenBot-Install-Token` header. FIN Bot Desktop and the Recorder keep the token out of every address they open: they `POST /api/install/codes` with the header, and open `/api/install/enter?code=<code>&to=/` with the code it answers, which is good once for a minute. **Required** for a single-user server in a container. FIN Bot Desktop and `scripts/start.sh` generate it. API keys on `/api/v2` do not need it. |
 | `GOOGLE_OAUTH_CLIENT_ID`     | Google OAuth client id.                                                                |
 | `GOOGLE_OAUTH_CLIENT_SECRET` | Google OAuth client secret.                                                            |
 | `MICROSOFT_OAUTH_CLIENT_ID`  | Microsoft Entra ID application id.                                                     |
 | `MICROSOFT_OAUTH_CLIENT_SECRET` | Microsoft Entra ID client secret.                                                   |
 | `MICROSOFT_OAUTH_TENANT_ID`  | Directory to admit. `common` by default, which admits personal accounts too; a GUID admits one directory. |
-| `MICROSOFT_OAUTH_API_SCOPE`  | OpenBot's own API in Entra, as a scope. `api://<client id>/.default` by default. See [Company systems behind Microsoft Entra](#company-systems-behind-microsoft-entra). |
-| `MICROSOFT_OAUTH_ALLOWED_CLIENTS` | The apps that may call OpenBot with a person's Entra token, as client ids separated by commas. Unset, no app may. An entry that is not a client id (a GUID) refuses to start. See [Company systems behind Microsoft Entra](#company-systems-behind-microsoft-entra). |
+| `MICROSOFT_OAUTH_API_SCOPE`  | FIN Bot's own API in Entra, as a scope. `api://<client id>/.default` by default. See [Company systems behind Microsoft Entra](#company-systems-behind-microsoft-entra). |
+| `MICROSOFT_OAUTH_ALLOWED_CLIENTS` | The apps that may call FIN Bot with a person's Entra token, as client ids separated by commas. Unset, no app may. An entry that is not a client id (a GUID) refuses to start. See [Company systems behind Microsoft Entra](#company-systems-behind-microsoft-entra). |
 | `OKTA_OAUTH_CLIENT_ID`       | Okta client id.                                                                        |
 | `OKTA_OAUTH_CLIENT_SECRET`   | Okta client secret.                                                                    |
 | `OKTA_OAUTH_ISSUER`          | Which Okta, for example `https://example.okta.com/oauth2/default`.                     |
@@ -623,12 +623,12 @@ policies apply. See [OpenAI WebRTC](https://developers.openai.com/api/docs/guide
 | `TRUSTED_ORIGINS`            | Comma-separated app origins accepted by the API, plus every host in a registered OIDC provider's discovery document. Unset, sign-in accepts the app on port 3010 at `127.0.0.1`, `[::1]` and `localhost`. |
 | `INITIAL_ADMIN_EMAILS`       | Comma-separated administrators. **Required** with any provider.                        |
 | `OPENBOT_PUBLIC_URL`         | Public address of this API. Defaults to `BETTER_AUTH_URL`.                              |
-| `OPENBOT_API_URL`            | Where programs reach this same server, when that is another address: one whose edge never asks a caller to prove it is a person (no bot check, no challenge page). Every address OpenBot gives a program is on it: a goal trigger's webhook address, a GitHub repository's webhook address, token requests, SCIM. People's browsers stay on `OPENBOT_PUBLIC_URL`. Defaults to `OPENBOT_PUBLIC_URL`. |
+| `OPENBOT_API_URL`            | Where programs reach this same server, when that is another address: one whose edge never asks a caller to prove it is a person (no bot check, no challenge page). Every address FIN Bot gives a program is on it: a goal trigger's webhook address, a GitHub repository's webhook address, token requests, SCIM. People's browsers stay on `OPENBOT_PUBLIC_URL`. Defaults to `OPENBOT_PUBLIC_URL`. |
 | `OPENBOT_APP_URL`            | Where the browser app is served. Defaults to the first `TRUSTED_ORIGINS` entry, then the public address. |
 | `SIGNIN_ALLOWED_EMAIL_DOMAINS` | Comma-separated email domains admitted at sign-in. Empty means no opinion. Exact, no wildcards. |
-| `OPENBOT_ORGANIZATION_AUTH_URL` | An OpenBot deployment that verifies employee identity and roles. Decides sign-in ahead of `OPENBOT_SINGLE_USER`. |
+| `OPENBOT_ORGANIZATION_AUTH_URL` | A FIN Bot deployment that verifies employee identity and roles. Decides sign-in ahead of `OPENBOT_SINGLE_USER`. |
 | `CLIENT_IP_HEADER`           | Optional. The one request header your front door writes the caller's own address in, such as `cf-connecting-ip`, so sign-in attempts are limited per person rather than per proxy. Unset, the address is read from `X-Forwarded-For` only when it holds exactly one. Set it only where every request comes through the proxy that writes it. A value that is not a header name refuses to start. |
-| `OPENBOT_RECORDER_EXTRA_EXTENSION_IDS` | Extra extension ids OpenBot trusts besides the Recorder's own, for a fork or a build signed with another key. Comma separated, each 32 letters from a to p, or the server refuses to start. Unset trusts only the Recorder's own id. |
+| `OPENBOT_RECORDER_EXTRA_EXTENSION_IDS` | Extra extension ids FIN Bot trusts besides the Recorder's own, for a fork or a build signed with another key. Comma separated, each 32 letters from a to p, or the server refuses to start. Unset trusts only the Recorder's own id. |
 
 **Some variables belong to the desktop app, not to you.** A desktop installation runs the
 [personal edition](personal-edition.md#openbot-desktop), so it writes `OPENBOT_EDITION=personal`,
@@ -641,9 +641,9 @@ its own deployment's `.env` and owns their values: `OPENBOT_MODEL_OAUTH_FILE`, `
 `PICKED_HARNESS_IMAGE` and `PICKED_HARNESS_URL` to hand that Bot `MANAGED_AGENT_TOKEN`, and refuses to
 start when they are set without it. It hands the server `OPENBOT_DESKTOP_HOST_TOKEN` too, minted on every
 Start and never written to `.env`: its folder worker answers the server with it, and without it the
-server has no desktop host, so Settings → Computer says folders need OpenBot Desktop (see
+server has no desktop host, so Settings → Computer says folders need FIN Bot Desktop (see
 [Folders on this computer](personal-edition.md#folders-on-this-computer)). When a model provider is connected by OAuth rather than by key, the
-desktop also points `OPENAI_BASE_URL` at OpenBot's own loopback route and sets `OPENAI_API_KEY` to a
+desktop also points `OPENAI_BASE_URL` at FIN Bot's own loopback route and sets `OPENAI_API_KEY` to a
 local proxy credential rather than a provider key, so those two do not mean what the table above says
 in that mode. A server you configure yourself is unaffected by all of this.
 
@@ -667,9 +667,9 @@ configured URL, so a web page whose name was pointed at your machine is not it. 
 outside a container and no address beyond this machine is
 configured, it is admitted only for a caller on this machine, and the app's own servers
 (`app/serve.ts`, the Vite dev server) answer only this machine too. To open it from another machine
-on your network, set `OPENBOT_APP_URL` (or `TRUSTED_ORIGINS`) to the address they use. OpenBot's
+on your network, set `OPENBOT_APP_URL` (or `TRUSTED_ORIGINS`) to the address they use. FIN Bot's
 image sets `OPENBOT_IN_CONTAINER=true`, because there every caller arrives through the
-container engine, so the caller is not checked. That covers OpenBot Desktop and `scripts/start.sh`,
+container engine, so the caller is not checked. That covers FIN Bot Desktop and `scripts/start.sh`,
 which run the server from that image: there `docker-compose.yml` publishes the server's ports on
 this machine's loopback addresses only. Set it yourself only for a container of your own that runs
 this server. Routes
@@ -677,7 +677,7 @@ that containers and services call back on (Bots' tool calls, the model proxy)
 prove themselves with their own secrets and are not affected.
 
 **A single-user deployment has its own identity at Composio or Arcade.** Both keep accounts apart
-by a user id OpenBot sends, and the one person of every single-user deployment is `dev-local-user`,
+by a user id FIN Bot sends, and the one person of every single-user deployment is `dev-local-user`,
 so two of them on the same `COMPOSIO_API_KEY` or `ARCADE_API_KEY` used to share one set of
 connections: one deployment's Gmail, or its consent to Google, was used by the other, and a
 disconnect in one ended it for both. Now each is given its own user id at its broker,
@@ -696,8 +696,8 @@ account as its own. So at that start the deployment removes its own records of c
 `vendor_user_id` are both `dev-local-user`), logs the apps it removed as
 `single-user-connections-retired`, and asks the broker nothing. Each app then reads as not connected
 and one Connect files it under the new id. The accounts themselves stay at the broker under
-`dev-local-user`, because another OpenBot on the same key may still be using them. If this was the
-only OpenBot on its key, remove them there: they are Composio's connected accounts for user id
+`dev-local-user`, because another FIN Bot on the same key may still be using them. If this was the
+only FIN Bot on its key, remove them there: they are Composio's connected accounts for user id
 `dev-local-user`, and Arcade's user connections for `user_id=dev-local-user`
 (`GET /v1/admin/user_connections`).
 
@@ -719,12 +719,12 @@ or `consumers`), because there the address the list is checked against is one th
 writes for itself. A production deployment that names no domains and leaves the tenant multi-tenant
 is warned rather than refused.
 
-**`OPENBOT_ORGANIZATION_AUTH_URL` names an authority, not a provider.** It must be an HTTPS OpenBot
+**`OPENBOT_ORGANIZATION_AUTH_URL` names an authority, not a provider.** It must be an HTTPS FIN Bot
 origin, or HTTP on loopback, and a bare origin: a username, password, query, fragment or any path
 other than `/` is refused at start-up. Naming one settles sign-in by itself, ahead of
 `OPENBOT_SINGLE_USER`.
 
-**A browser connected with the OpenBot Recorder is signed in as its person, and only while they
+**A browser connected with the FIN Bot Recorder is signed in as its person, and only while they
 are.** Its connection ends after a week unused, as a session does, or, with
 `OPENBOT_ORGANIZATION_AUTH_URL`, when the organization session cookie it was connected with expires.
 It ends at once when the person signs out, when their sessions are ended any other way (signing out
@@ -733,11 +733,11 @@ ending the session), and when they are removed. A sign-out that cannot end their
 does not happen: the person is told to try again, still signed in, and a `recorder.sign_out_failed`
 row goes on the audit trail.
 
-**Recordings cannot be deleted from OpenBot yet.** A recording goes from the person's browser to
+**Recordings cannot be deleted from FIN Bot yet.** A recording goes from the person's browser to
 Intelligence, into their own Learning space (see [Automatic Learning](automatic-learning.md));
-OpenBot keeps only which recordings are whose. Intelligence has no API a server credential can call
+FIN Bot keeps only which recordings are whose. Intelligence has no API a server credential can call
 to delete a recording, or a Learning space that still holds one, so nobody can delete a recording
-from OpenBot, and a person's recordings stay in Intelligence after they are removed from OpenBot.
+from FIN Bot, and a person's recordings stay in Intelligence after they are removed from FIN Bot.
 
 **Any one provider turns sign-in on**, and several may be configured at once. So does embedded
 sign-in (`OPENBOT_EMBED_ISSUER`, below), which may be the only way in. Each provider's id and
@@ -786,7 +786,7 @@ Apple Developer account, under Certificates, Identifiers & Profiles.
 
 1. **An App ID with Sign in with Apple.** Turn on the Sign in with Apple capability for it.
 2. **A Services ID, for the web.** Turn on Sign in with Apple for it, with that App ID as its primary,
-   and configure it with the domain OpenBot is reached at and the return URL
+   and configure it with the domain FIN Bot is reached at and the return URL
    `<BETTER_AUTH_URL>/api/auth/callback/apple`. Its identifier is `APPLE_OAUTH_CLIENT_ID`.
 3. **A key.** Create a key with Sign in with Apple, for the same App ID, and download its `.p8`
    file; Apple lets you download it once. Its key id is `APPLE_OAUTH_KEY_ID`, the file's contents are
@@ -799,13 +799,13 @@ Apple Developer account, under Certificates, Identifiers & Profiles.
 Use the deployment's own address, or a tunnel with a valid certificate.
 
 **Apple comes back by posting a form.** Apple returns somebody to the return URL by submitting a form
-from `https://appleid.apple.com`, another site than OpenBot's. The server trusts that origin for
+from `https://appleid.apple.com`, another site than FIN Bot's. The server trusts that origin for
 Apple's callback by itself, so it does not go in `TRUSTED_ORIGINS`.
 
-**Register where OpenBot's mail comes from.** Somebody signing in can choose Hide My Email, and
-OpenBot then gets an address at `privaterelay.appleid.com` that forwards to theirs. Apple forwards
+**Register where FIN Bot's mail comes from.** Somebody signing in can choose Hide My Email, and
+FIN Bot then gets an address at `privaterelay.appleid.com` that forwards to theirs. Apple forwards
 mail to those addresses only from sources you register: under Services, configure Sign in with Apple
-for Email Communication and add the domain or address OpenBot's mail is sent from. The domain needs
+for Email Communication and add the domain or address FIN Bot's mail is sent from. The domain needs
 an SPF record, and DKIM where your mail provider sends from its own domain. Mail from a source that
 isn't registered bounces, so invitations and notices never reach people who hid their address.
 See Apple's [Configure private email relay service](https://developer.apple.com/help/account/capabilities/configure-private-email-relay-service/).
@@ -827,26 +827,26 @@ Idempotency-Key: <a key of your own>
 
 Each call then goes out with a token Entra issues for the person asking, through Microsoft's
 on-behalf-of exchange (`requested_token_use=on_behalf_of`) with that scope. The token it exchanges
-is the person's token to OpenBot's own API: the one their app sent, or, for work nobody is watching
-(routines, proactivity), one OpenBot gets from their stored Microsoft sign-in. Tokens are reused until
+is the person's token to FIN Bot's own API: the one their app sent, or, for work nobody is watching
+(routines, proactivity), one FIN Bot gets from their stored Microsoft sign-in. Tokens are reused until
 a few minutes before they expire. A person who has not signed in with Microsoft, whose sign-in has
-expired, or whose admin has not granted OpenBot access to the system or to OpenBot's own API is told
+expired, or whose admin has not granted FIN Bot access to the system or to FIN Bot's own API is told
 so in those words.
 Marking a server this way needs Microsoft sign-in configured. Adding the same server again without
 `entraScope` keeps the mark; send `"entraScope": null` to reach it on a token again. The server's
 page under Apps shows the mark and its scope.
 
-**Apps can call OpenBot with an Entra token.** An app that signed somebody in with Entra asks for a
+**Apps can call FIN Bot with an Entra token.** An app that signed somebody in with Entra asks for a
 token to `MICROSOFT_OAUTH_API_SCOPE` and sends it as `Authorization: Bearer <token>` on any API or
 agent request. It is checked against the directory's published keys, its issuer (the directory
 `MICROSOFT_OAUTH_TENANT_ID` names, so this needs the GUID rather than `common`), its audience
-(OpenBot's client id or the scope's `api://` identifier) and its expiry, and the request runs as
-that person exactly as a signed-in browser does. Somebody OpenBot has not seen before is signed in
+(FIN Bot's client id or the scope's `api://` identifier) and its expiry, and the request runs as
+that person exactly as a signed-in browser does. Somebody FIN Bot has not seen before is signed in
 the way Microsoft sign-in signs them in, under the same SSO, domain and removal rules.
 
-**Only the apps you list can do this.** Entra issues a token for OpenBot's API to any app that a
+**Only the apps you list can do this.** Entra issues a token for FIN Bot's API to any app that a
 person or an admin consents to, including other companies' multi-tenant apps if your tenant lets
-people consent to apps themselves. So OpenBot also checks the token's `azp` claim, the client id of
+people consent to apps themselves. So FIN Bot also checks the token's `azp` claim, the client id of
 the app the token was issued to, against `MICROSOFT_OAUTH_ALLOWED_CLIENTS`. A token from any other
 app is refused, and the server logs `entra-token-client-not-allowed` with that app's client id.
 With the setting unset, no app can call in. Routines and proactivity still reach marked servers from
@@ -854,23 +854,23 @@ each person's stored Microsoft sign-in.
 
 **Routines need a browser sign-in once.** A token from a person's app lasts 60 to 90 minutes and
 is kept in memory only, so it can't stand in for them later. Work nobody is watching (routines,
-proactivity) uses their stored Microsoft sign-in, which only signing in to OpenBot in the browser
-with Microsoft creates. Someone who has only ever used OpenBot through an app is asked to do that
+proactivity) uses their stored Microsoft sign-in, which only signing in to FIN Bot in the browser
+with Microsoft creates. Someone who has only ever used FIN Bot through an app is asked to do that
 once, in the message their routine leaves.
 
-In Entra, on OpenBot's app registration:
+In Entra, on FIN Bot's app registration:
 
 1. **Expose an API** (an Application ID URI such as `api://<client id>` and a delegated scope such
    as `access_as_user`), and set `requestedAccessTokenVersion` to `2` in the manifest so its tokens
    name the directory's v2.0 issuer. Then add that scope to the registration's own API permissions
-   (under My APIs) and grant admin consent: OpenBot asks Entra for a token to its own API from each
+   (under My APIs) and grant admin consent: FIN Bot asks Entra for a token to its own API from each
    person's stored sign-in, and without the consent Entra refuses with `AADSTS65001`.
-2. **Add a delegated API permission for each company system** to OpenBot's app registration, and
+2. **Add a delegated API permission for each company system** to FIN Bot's app registration, and
    grant admin consent.
-3. **Let the company's apps request tokens for OpenBot's API**: add them as authorized client
+3. **Let the company's apps request tokens for FIN Bot's API**: add them as authorized client
    applications of the scope from step 1, or have them request it with consent.
 4. **List those apps' client ids in `MICROSOFT_OAUTH_ALLOWED_CLIENTS`.** Step 3 decides which apps
-   Entra issues tokens to. This setting decides which of those tokens OpenBot takes.
+   Entra issues tokens to. This setting decides which of those tokens FIN Bot takes.
 
 ### SCIM provisioning
 
@@ -889,7 +889,7 @@ of its own, with its own token.
 
 A person the directory creates gets the `user` role, or `admin` when their address is in
 `INITIAL_ADMIN_EMAILS`, and still signs in through the company's identity provider: SCIM creates no
-password. Their directory groups become their OpenBot groups, which per-group capability switches
+password. Their directory groups become their FIN Bot groups, which per-group capability switches
 and network policies read. Deactivating or deleting someone in the directory ends their sessions,
 deny-lists the address, retires the connector credentials they granted and their linked accounts
 (see Linked accounts), and stops their Bots' computers. Reactivating them lifts a deny-list entry
@@ -897,12 +897,12 @@ SCIM wrote, never one an administrator wrote.
 
 ### Embedded sign-in
 
-An app that already signs its own people in can open OpenBot for them without a second login. These
-docs call it the host app. What OpenBot shows a person calls it "the app OpenBot is part of". The
-host app vouches for each person with a short-lived signed token, and OpenBot trusts that one
+An app that already signs its own people in can open FIN Bot for them without a second login. These
+docs call it the host app. What FIN Bot shows a person calls it "the app FIN Bot is part of". The
+host app vouches for each person with a short-lived signed token, and FIN Bot trusts that one
 issuer. It is off while `OPENBOT_EMBED_ISSUER` is unset.
 
-**The token.** The host signs a JWT and OpenBot checks it against the issuer's published keys.
+**The token.** The host signs a JWT and FIN Bot checks it against the issuer's published keys.
 
 - Header: `alg` is `ES256`, `RS256` or `EdDSA`, and `kid` is required. Every key in the JWKS has a
   `kid`. To rotate, publish the new key before signing with it.
@@ -913,27 +913,27 @@ issuer. It is off while `OPENBOT_EMBED_ISSUER` is unset.
   a long session.
 - Claims: `iss`, `aud`, `sub` (stable and never reused for another person), `email`, `iat`, `exp`
   (at most `iat` + 300 seconds) and `jti` (required, and accepted once, at sign-in) are required.
-  `name`, `org` (`{ id, name }`) and `role` are optional. Without `name`, OpenBot uses the email.
+  `name`, `org` (`{ id, name }`) and `role` are optional. Without `name`, FIN Bot uses the email.
   Without `org`, everyone works in the one organization (`local`). Where there are several, a token
   without `org` is refused. A `role` other than `"admin"` means `member`.
 - Clock skew of at most 60 seconds is tolerated.
 
 | Variable                             | Meaning                                                                                                                                |
 | ------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------- |
-| `OPENBOT_EMBED_ISSUER`               | The `iss` OpenBot accepts. Unset switches embedded sign-in off.                                                                        |
+| `OPENBOT_EMBED_ISSUER`               | The `iss` FIN Bot accepts. Unset switches embedded sign-in off.                                                                        |
 | `OPENBOT_EMBED_JWKS_URL`             | Where the issuer publishes its keys, such as `https://app.example.com/.well-known/jwks.json`.                                          |
 | `OPENBOT_EMBED_AUDIENCE`             | The `aud` the token must carry, such as `https://openbot.example.com`.                                                                 |
-| `OPENBOT_EMBED_ORIGINS`              | Comma-separated origins of the host pages allowed to embed OpenBot, such as `https://app.example.com`.                                 |
+| `OPENBOT_EMBED_ORIGINS`              | Comma-separated origins of the host pages allowed to embed FIN Bot, such as `https://app.example.com`.                                 |
 | `OPENBOT_EMBED_CLAIM_EMAIL`          | Claim that holds the email. Default `email`.                                                                                           |
 | `OPENBOT_EMBED_CLAIM_NAME`           | Claim that holds the name. Default `name`.                                                                                             |
 | `OPENBOT_EMBED_CLAIM_ORG`            | Claim that holds the organization. Default `org`.                                                                                      |
 | `OPENBOT_EMBED_CLAIM_ROLE`           | Claim that holds the role. Default `role`.                                                                                             |
 | `OPENBOT_EMBED_SESSION_SECONDS`      | How long a session lasts. Default `3600`, at most `34560000` (400 days).                                                               |
-| `OPENBOT_EMBED_COOKIE`               | `lax` (the default) or `none-partitioned`. Use `lax` when the host is on the same site as OpenBot and `none-partitioned` when it is on another site. |
+| `OPENBOT_EMBED_COOKIE`               | `lax` (the default) or `none-partitioned`. Use `lax` when the host is on the same site as FIN Bot and `none-partitioned` when it is on another site. |
 | `OPENBOT_EMBED_HOST_TOKEN_KEY`       | Optional. A P-256 private key (JWK) to sign assertions to the host. Turns on calling an MCP server as the person (below).              |
 | `OPENBOT_EMBED_HOST_TOKEN_ENDPOINTS` | Optional. Comma-separated token endpoints, besides the issuer's origin, an admin may name (below).                                     |
 
-OpenBot refuses to start when the settings break these rules. The JWKS URL and each
+FIN Bot refuses to start when the settings break these rules. The JWKS URL and each
 `OPENBOT_EMBED_ORIGINS` entry must be `https` (`http` only on a loopback address), and each origin
 is an origin only, with no path. Setting `OPENBOT_EMBED_ISSUER` requires both
 `OPENBOT_EMBED_JWKS_URL` and `OPENBOT_EMBED_AUDIENCE`, and, as any sign-in does,
@@ -944,12 +944,12 @@ together with `OPENBOT_SINGLE_USER`, `OPENBOT_ORGANIZATION_AUTH_URL` or
 `https`.
 
 **Web.** The host page sets `window.__OPENBOT_EMBED__` or calls
-`configureEmbed({ apiBaseUrl, getAssertion, onSignedOut })`. `apiBaseUrl` is OpenBot's `https`
+`configureEmbed({ apiBaseUrl, getAssertion, onSignedOut })`. `apiBaseUrl` is FIN Bot's `https`
 origin (`http` only on a loopback address). `getAssertion` returns a token whose
 header has `"typ": "openbot-embed-session+jwt"`. The app POSTs the token to
-`/api/auth/embed/session` and gets OpenBot's normal session cookie back. When a request returns
+`/api/auth/embed/session` and gets FIN Bot's normal session cookie back. When a request returns
 `401`, it asks `getAssertion` for a fresh token and renews, once per page visit, never on a link
-hover. When the person signs out inside OpenBot, the app calls `onSignedOut`, stays on the host page
+hover. When the person signs out inside FIN Bot, the app calls `onSignedOut`, stays on the host page
 and says they are signed out. It asks for no more tokens until the host page loads again or calls
 `configureEmbed` with a different `apiBaseUrl` or a different `getAssertion` function. Pass the same
 `getAssertion` function every time, defined once rather than as a new arrow function on each render:
@@ -964,29 +964,29 @@ that does not carry the session `typ`.
 `OPENBOT_EMBED_SESSION_SECONDS` (default an hour) and is not renewed once the host stops issuing
 tokens. To remove someone at once, use `revokePersonAccess` with an admin API key, or SCIM.
 
-**Trust.** OpenBot knows an embedded person by the issuer and `sub` alone, never by email. A token
+**Trust.** FIN Bot knows an embedded person by the issuer and `sub` alone, never by email. A token
 with a new `sub` and an email another account already holds is refused (`EMBED_EMAIL_TAKEN`). The
 issuer still decides who is signed in and their role, so the host must only put addresses it has
-verified in `email`. Trust only an issuer you would trust with your people's OpenBot accounts.
+verified in `email`. Trust only an issuer you would trust with your people's FIN Bot accounts.
 
 **Organizations.** With `OPENBOT_ORGANIZATION_AUTHORITY=local`, everyone works in one organization.
-With `intelligence-platform`, there is one OpenBot organization per host `org.id`, created by the
+With `intelligence-platform`, there is one FIN Bot organization per host `org.id`, created by the
 first `admin` to arrive. A `member` who arrives first is refused with `EMBED_NO_ORGANIZATION`. A
 person in several host organizations lands in the one the token names.
 
-**Host pages.** The pages in `OPENBOT_EMBED_ORIGINS` are trusted by OpenBot's sign-in for all its
+**Host pages.** The pages in `OPENBOT_EMBED_ORIGINS` are trusted by FIN Bot's sign-in for all its
 sign-in routes, not only the embedded one, so list only host pages you control.
 
 **Switching people.** When the host signs a different person into the same browser, the previous
 person's session and their Recorders end.
 
 **Connecting apps.** Embedded, an app's sign-in opens in a tab of its own, and the host page stays
-where it is. When the person is done, the app sends them back to a page on OpenBot's public address
+where it is. When the person is done, the app sends them back to a page on FIN Bot's public address
 that needs no sign-in and closes the tab (`returnTo: window`), and the embedded app reads the
 connection again once the person is back. The host page must let the browser open that tab: a
 `sandbox` on a frame around it needs `allow-popups` and `allow-popups-to-escape-sandbox`, or the
-vendor's sign-in page opens sandboxed too and breaks. Through Composio, the step OpenBot shows before
-the sign-in is left out when embedded, because no page of OpenBot's runs on the host's origin to show
+vendor's sign-in page opens sandboxed too and breaks. Through Composio, the step FIN Bot shows before
+the sign-in is left out when embedded, because no page of FIN Bot's runs on the host's origin to show
 it.
 
 **Check a token.** Before wiring up a host, check one against the same rules:
@@ -1005,13 +1005,13 @@ fetched. It does not check `jti` reuse.
 
 #### Calling an MCP server as the person
 
-An MCP server added by URL can be called as the person the host app signed in. OpenBot signs a
+An MCP server added by URL can be called as the person the host app signed in. FIN Bot signs a
 short assertion about the person and swaps it at the host's own token endpoint for an access token
 (the JWT bearer grant of RFC 7523). Each call to the server then carries that token as
 `Authorization: Bearer <token>`. The server sees the host's own person, with only their access.
 There is no consent screen and no shared key.
 
-It is on where `OPENBOT_EMBED_HOST_TOKEN_KEY` is set: OpenBot signs with that key, and publishes its
+It is on where `OPENBOT_EMBED_HOST_TOKEN_KEY` is set: FIN Bot signs with that key, and publishes its
 public half. Without the key, `hostToken` is refused with a `400` that names both
 `OPENBOT_EMBED_ISSUER` and `OPENBOT_EMBED_HOST_TOKEN_KEY`. A server that already has it can still be
 replaced: send `"hostToken": null`. An administrator sets it per server, in their own organization.
@@ -1054,9 +1054,9 @@ host of letters, digits, dots and hyphens or an IPv4 address, an optional port, 
 it as typed ASCII; never the Unicode spelling) or a loopback `http` endpoint for development goes in
 through the server's environment instead.
 
-OpenBot keeps the endpoint in one spelling, the way the URL parser writes it: lower-case scheme and
+FIN Bot keeps the endpoint in one spelling, the way the URL parser writes it: lower-case scheme and
 host, no default port, dot segments resolved. That spelling is what `hostTokenEndpoint` answers, what
-the assertion's `aud` carries, and what OpenBot calls. An endpoint with a user, password, fragment,
+the assertion's `aud` carries, and what FIN Bot calls. An endpoint with a user, password, fragment,
 backslash, space (spaces or a newline around it included: it is refused, not trimmed) or an empty
 `?` is refused, as is one longer than 2048 characters. So is one with a character outside ASCII in
 it, which the URL parser would map, drop or percent-encode into another address (a zero-width space,
@@ -1065,7 +1065,7 @@ ASCII, and percent-encode anything else. A host the parser would read as another
 `h%6Fst.example.com` or `127.1`, is refused naming the host it would be read as. A host in upper
 case is only lower-cased.
 
-**The request.** OpenBot POSTs a form to the token endpoint, with no client secret:
+**The request.** FIN Bot POSTs a form to the token endpoint, with no client secret:
 
 ```http
 POST /oauth/token
@@ -1078,18 +1078,18 @@ grant_type=urn:ietf:params:oauth:grant-type:jwt-bearer&assertion=<jwt>&scope=ord
 of printable ASCII with no quotes, backslashes or spaces in them, separated by single spaces.
 Anything else is refused with `400`. An empty or blank scope is the same as none.
 
-**The assertion.** OpenBot signs it with its own key. The header's `alg` is `ES256`, its `typ` is
-`JWT`, and its `kid` is the key's own `kid`, or its RFC 7638 thumbprint where it has none. OpenBot
+**The assertion.** FIN Bot signs it with its own key. The header's `alg` is `ES256`, its `typ` is
+`JWT`, and its `kid` is the key's own `kid`, or its RFC 7638 thumbprint where it has none. FIN Bot
 publishes the public key at `<OpenBot API address>/.well-known/jwks.json`. Check the assertion
 against that key set, and look a key up by `kid`. The chart refuses a key whose `alg` isn't `ES256`,
 whose `use` isn't `sig`, whose `key_ops`, where it has one, doesn't include `sign`, or whose `kid` is
 malformed, as the server does at start. The server also refuses a key whose `x` or `y` isn't 32
 bytes (43 base64url characters): RFC 7518 keeps a coordinate's leading zero bytes, and a generator
-that strips them writes a key OpenBot won't take.
+that strips them writes a key FIN Bot won't take.
 
 | Claim | Value                                                                                                                                       |
 | ----- | ------------------------------------------------------------------------------------------------------------------------------------------- |
-| `iss` | OpenBot's API address: `OPENBOT_API_URL`, else `OPENBOT_PUBLIC_URL`, else `BETTER_AUTH_URL`. Changing it changes what every host accepts. |
+| `iss` | FIN Bot's API address: `OPENBOT_API_URL`, else `OPENBOT_PUBLIC_URL`, else `BETTER_AUTH_URL`. Changing it changes what every host accepts. |
 | `sub` | The host's own `sub` for the person, the one their embedded sign-in token carried.                                                          |
 | `org` | `{ "id": "<host org id>" }`, under the claim name `OPENBOT_EMBED_CLAIM_ORG` sets. Left out where everyone works in one organization.        |
 | `aud` | The token endpoint, in the spelling above.                                                                                                  |
@@ -1098,9 +1098,9 @@ that strips them writes a key OpenBot won't take.
 | `jti` | A new random id for every assertion. Accept each one once.                                                                                  |
 
 There is no `nbf`. RFC 7523 doesn't ask for one, and one equal to `iat` makes a host whose clock
-runs a second behind OpenBot's refuse the assertion. jose, for one, checks `nbf` with no tolerance
+runs a second behind FIN Bot's refuse the assertion. jose, for one, checks `nbf` with no tolerance
 by default. `iat` and the 60-second `exp` bound it. A host that sets jose's `maxTokenAge` must also
-set a `clockTolerance` of a few seconds: `iat` is the instant OpenBot signs, so to a host whose clock
+set a `clockTolerance` of a few seconds: `iat` is the instant FIN Bot signs, so to a host whose clock
 runs even a second behind it is in the future, and jose then refuses the assertion (`"iat" claim
 timestamp check failed`).
 
@@ -1109,56 +1109,56 @@ assertion uses or a host reads as one (`iss`, `sub`, `aud`, `iat`, `nbf`, `exp`,
 path such as `app_metadata.org`. It is written as one top-level name; a namespaced name like
 `https://example.com/org` is fine.
 
-**What OpenBot needs back.** A `200` with JSON (a leading byte order mark is skipped) naming
+**What FIN Bot needs back.** A `200` with JSON (a leading byte order mark is skipped) naming
 `token_type` `Bearer`, in any case (`bearer` too, as RFC 6749 §5.1 allows), and an `access_token` of
 printable characters with no spaces, and `expires_in` (a number, or a numeric string) for how long
-the token lasts. OpenBot follows no redirects and gives up after 15 seconds. It reads at most 64 KiB
+the token lasts. FIN Bot follows no redirects and gives up after 15 seconds. It reads at most 64 KiB
 of the answer: one that says it is longer, or turns out to be, is not read further and is refused,
 and the operator's log says so (`host-token-too-large`). What the person reads depends on the
 answer:
 
 | The host answers                                                                                                             | The person reads that                                                                                                              |
 | ---------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
-| `invalid_grant` (with any `4xx`)                                                                                             | The app OpenBot is part of doesn't recognize them, or couldn't accept OpenBot's request for them, and to ask an admin of that app. |
+| `invalid_grant` (with any `4xx`)                                                                                             | The app FIN Bot is part of doesn't recognize them, or couldn't accept FIN Bot's request for them, and to ask an admin of that app. |
 | `invalid_client`, `unauthorized_client`, `invalid_scope`, `invalid_request` or `unsupported_grant_type`                      | The setup needs an admin, not them.                                                                                                |
-| Nothing (network error, DNS failure, TLS failure or timeout), a `5xx`, a `429`, or an answer cut off before its body arrived | OpenBot couldn't reach the host, and to try again in a moment.                                                                     |
-| The endpoint resolves to a private address the deployment refuses (`REFUSE_PRIVATE_ADDRESSES`)                               | An address OpenBot no longer trusts; ask an admin.                                                                                 |
-| Anything else (a redirect, any other status but `200`, a `200` with no usable token, an answer longer than 64 KiB)           | The app OpenBot is part of wouldn't let OpenBot use the server as them; ask an admin.                                              |
+| Nothing (network error, DNS failure, TLS failure or timeout), a `5xx`, a `429`, or an answer cut off before its body arrived | FIN Bot couldn't reach the host, and to try again in a moment.                                                                     |
+| The endpoint resolves to a private address the deployment refuses (`REFUSE_PRIVATE_ADDRESSES`)                               | An address FIN Bot no longer trusts; ask an admin.                                                                                 |
+| Anything else (a redirect, any other status but `200`, a `200` with no usable token, an answer longer than 64 KiB)           | The app FIN Bot is part of wouldn't let FIN Bot use the server as them; ask an admin.                                              |
 
-For `invalid_grant` and anything else, the person reads that the app OpenBot is part of refused, not
+For `invalid_grant` and anything else, the person reads that the app FIN Bot is part of refused, not
 the MCP server, which was never reached.
 
 RFC 7523 has a host answer `invalid_grant` both for a person it doesn't know or no longer allows and
 for an assertion it can't accept: signed with a key it hasn't fetched since a rotation, naming an
-`iss` that changed with OpenBot's API address, or outside its clock. Nothing in the answer tells
-these apart, so the person is told both and sent to an admin of the app OpenBot is part of, and what
+`iss` that changed with FIN Bot's API address, or outside its clock. Nothing in the answer tells
+these apart, so the person is told both and sent to an admin of the app FIN Bot is part of, and what
 they held from it in that organization is dropped either way. During a key rotation, a host that
-caches OpenBot's key set answers `invalid_grant` until it fetches it again (OpenBot sends
+caches FIN Bot's key set answers `invalid_grant` until it fetches it again (FIN Bot sends
 `max-age=300`).
 
-OpenBot logs the status and the `error` code, never `error_description`, the assertion or the token.
+FIN Bot logs the status and the `error` code, never `error_description`, the assertion or the token.
 Text the runtime or the host wrote (an error message, a content type, a token type) is logged cut to
 200 characters, with any address in it cut to its origin.
 
 **Caching and re-checks.** A token is kept for each person, organization, host account and host
 organization, until five minutes before its `expires_in`, and never longer than a day, whatever
-`expires_in` says. OpenBot takes `expires_in` as a positive number of seconds, or as a string of
+`expires_in` says. FIN Bot takes `expires_in` as a positive number of seconds, or as a string of
 digits (spaces around it are ignored). Anything else (`0`, a negative number, `"1e3"`, `"3600.5"`,
 words) means the token is used for that one call and not kept, and the operator's log says so. One
 that lives five minutes or less, or comes with no `expires_in` (or `expires_in: null`, which says
 the same), is used for that one call, and only the other cases are logged. Before it hands out any
-token, cached or new, OpenBot checks again that the person is still admitted, still a member of the
+token, cached or new, FIN Bot checks again that the person is still admitted, still a member of the
 organization, still has their host account, and that their organization still maps to the same host
 organization. The person must have exactly one account from the host, and its subject must not be
 empty or have spaces around it; the host organization it maps to must not be empty or have spaces
 around it either. Otherwise nothing is signed: a person with several host accounts, or one whose
-subject is empty or padded, is told their account is in a state OpenBot can't name to the app
-OpenBot is part of and to ask an admin (not to sign in again); an empty or padded host organization
-is refused as an organization the app OpenBot is part of doesn't have here. A refusal about the
+subject is empty or padded, is told their account is in a state FIN Bot can't name to the app
+FIN Bot is part of and to ask an admin (not to sign in again); an empty or padded host organization
+is refused as an organization the app FIN Bot is part of doesn't have here. A refusal about the
 person, the host's `invalid_grant`, the endpoint no longer allowed, or the endpoint now resolving to
-a private address the deployment refuses drops what OpenBot held for them (or from that endpoint).
+a private address the deployment refuses drops what FIN Bot held for them (or from that endpoint).
 This includes a token that was on its way when the refusal came. A host that is down, or that turns
-down how OpenBot asked, drops nothing.
+down how FIN Bot asked, drops nothing.
 
 **Requirements.**
 
@@ -1210,26 +1210,26 @@ refuses every one. Both are refused at start-up if they are not whole numbers, a
 A subagent runs on its conversation's model and thinking level. A Bot can give one another model,
 from the models of the AI connections the person's runs can use now, as the model picker offers them
 (an admin's allowed models apply). A model that isn't connected starts nothing, and the Bot is told
-which ones are. A Bot at its own address given a model runs that subagent on OpenBot's own runner,
-as that Bot, since the model at its address isn't OpenBot's to choose. Nothing here needs setting.
+which ones are. A Bot at its own address given a model runs that subagent on FIN Bot's own runner,
+as that Bot, since the model at its address isn't FIN Bot's to choose. Nothing here needs setting.
 
 ## Slack and Microsoft Teams (OpenTag pairing)
 
-OpenBot reaches people in Slack and Teams through [OpenTag](https://github.com/CopilotKit/OpenTag),
-the open-source Channels SDK front. OpenTag calls OpenBot as its AG-UI agent; OpenBot does not hold a
+FIN Bot reaches people in Slack and Teams through [OpenTag](https://github.com/CopilotKit/OpenTag),
+the open-source Channels SDK front. OpenTag calls FIN Bot as its AG-UI agent; FIN Bot does not hold a
 Slack app of its own.
 
 | Variable                        | Meaning                                                                                                                                                                           |
 | ------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `OPENTAG_SHARED_SECRET`         | Enables the pairing. At least 32 characters. OpenTag must send `Authorization: Bearer <secret>` (its `AGENT_AUTH_HEADER`), and OpenBot sends the same header on proactive posts. |
+| `OPENTAG_SHARED_SECRET`         | Enables the pairing. At least 32 characters. OpenTag must send `Authorization: Bearer <secret>` (its `AGENT_AUTH_HEADER`), and FIN Bot sends the same header on proactive posts. |
 | `OPENTAG_URL`                   | OpenTag's `http(s)` base URL, for messages sent when no Slack turn is open (replies after an approval, responsibility progress, questions). Without it those sends fail visibly in the outbox, and Slack triggers are refused because channel membership cannot be checked. Setting it, or the icon template, without `OPENTAG_SHARED_SECRET` refuses to start. |
 | `OPENTAG_BOT_ICON_URL_TEMPLATE` | Optional `https` PNG URL with `{seed}` (the Bot's avatar seed) or `{agentId}`, used as the Bot's Slack icon on proactive posts.                                                    |
 
 Point OpenTag's `AGENT_URL` at `<public URL>/api/delivery/webhooks/opentag/agent`. A person links
-their Slack or Teams identity from a Bot's page, under **Reaching you**: OpenBot shows a one-time `link <code>` message,
+their Slack or Teams identity from a Bot's page, under **Reaching you**: FIN Bot shows a one-time `link <code>` message,
 valid for ten minutes, which they send to the OpenTag app in a direct message. On Slack, a code posted
 in a shared channel is canceled, because whoever sends it first is linked to that Bot. After that, only that person's messages
-reach their chosen Bot, in their own OpenBot conversation, with learning, governance, approvals and
+reach their chosen Bot, in their own FIN Bot conversation, with learning, governance, approvals and
 audit on every turn. Anyone unlinked is told how to link and nothing runs. Approval requests appear
 as OpenTag approval cards (allow once, always allow, cancel) and are decided through the approvals
 service as the linked owner; a reply to a Bot's question answers that question.
@@ -1246,26 +1246,26 @@ The former direct Slack settings (`SLACK_CLIENT_ID`, `SLACK_CLIENT_SECRET`, `SLA
 
 SMS through Twilio honors Advanced Opt-Out: `STOP` (and Twilio's other opt-out keywords) marks the
 number opted out, later messages show `opted_out` in the delivery history instead of being sent, and
-`START` resumes. Twilio sends the confirmation reply itself, so OpenBot does not.
+`START` resumes. Twilio sends the confirmation reply itself, so FIN Bot does not.
 
 ## Linked accounts
 
-OpenBot keeps a record of a person's accounts at outside providers, such as their GitHub account
+FIN Bot keeps a record of a person's accounts at outside providers, such as their GitHub account
 or their Slack user. Each provider is a row on `/connections`, beside the apps, listed when the
 person has linked it or this deployment can link it. The row opens the provider's own page
 (`/connections/github`, `/connections/slack`), whose **Your account** section shows the link with a
 **Disconnect** button, or **Connect** where it can be linked. GitHub's page also lists the
 repositories whose events can start a responsibility, and links to a Composio GitHub app where one is
 enabled, which is then left out of the list so GitHub appears once. Disconnecting removes the link and revokes
-OpenBot's stored copy of any token kept with it, and is audited. For GitHub, the grant itself stays
+FIN Bot's stored copy of any token kept with it, and is audited. For GitHub, the grant itself stays
 at GitHub until the person revokes it under GitHub, Settings, Applications.
 
 See "Linking Slack and GitHub accounts" below for setting up each provider. An integration proves an
-account in one of two ways: by the provider's own sign-in, or by a one-time code that OpenBot issues
+account in one of two ways: by the provider's own sign-in, or by a one-time code that FIN Bot issues
 to the signed-in person and that they send from their chat account. Whoever sends the code gets that
 chat account linked to the person it was issued to, so treat it like a password and do not share it.
 It is valid for ten minutes and works once, and issuing a new code for the same provider invalidates
-the earlier one. An outside account links to one OpenBot user at most. Linking a new account at a
+the earlier one. An outside account links to one FIN Bot user at most. Linking a new account at a
 provider and workspace replaces the person's earlier link there and revokes its token.
 
 Removing a person, whether an administrator does it or a SCIM deactivation does, retires their
@@ -1279,7 +1279,7 @@ link is recorded in the audit trail.
 Slack is offered only where the OpenTag Slack webhook is set up (the pairing above, so
 `OPENTAG_SHARED_SECRET` must be set) and the server can redeem identity codes. The person clicks
 **Connect** on Slack's page, which shows a message of the form `link <code>`, and sends it to the
-OpenBot app in a direct message within ten minutes. A code sent in a channel is refused and stays
+FIN Bot app in a direct message within ten minutes. A code sent in a channel is refused and stays
 valid until it expires. Teams cannot be linked this way.
 
 GitHub uses a GitHub App. Create one under GitHub Settings, Developer settings, GitHub Apps, and set:
@@ -1291,7 +1291,7 @@ GitHub uses a GitHub App. Create one under GitHub Settings, Developer settings, 
 - A client secret, generated on the App's page.
 
 Then set `GITHUB_APP_CLIENT_ID` and `GITHUB_APP_CLIENT_SECRET`; set both or neither. People
-then use **Connect** on GitHub's page while signed in to OpenBot in the same browser. The GitHub
+then use **Connect** on GitHub's page while signed in to FIN Bot in the same browser. The GitHub
 user token is stored encrypted with the link.
 
 After GitHub, the browser is sent back to GitHub's page under Connections, at `OPENBOT_APP_URL`, else the first `TRUSTED_ORIGINS` entry,
@@ -1310,38 +1310,38 @@ some of a provider's variables and not all of them stops the server at start-up 
 
 | Variable                    | Meaning                                                                                                                                                                                                                                            |
 | --------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `DELIVERY_PUBLIC_URL`       | The public origin providers call back on, such as a tunnel or an ingress. Twilio signs each request over the URL it was given, so this has to be the address Twilio was configured with. Unset, OpenBot uses `OPENBOT_PUBLIC_URL`, then `BETTER_AUTH_URL`. It must be an `http(s)` URL or the server does not start. |
+| `DELIVERY_PUBLIC_URL`       | The public origin providers call back on, such as a tunnel or an ingress. Twilio signs each request over the URL it was given, so this has to be the address Twilio was configured with. Unset, FIN Bot uses `OPENBOT_PUBLIC_URL`, then `BETTER_AUTH_URL`. It must be an `http(s)` URL or the server does not start. |
 | `TWILIO_ACCOUNT_SID`        | Twilio account SID. One of the four SMS settings, which are set together.                                                                                                                                                                          |
 | `TWILIO_AUTH_TOKEN`         | Twilio auth token. Used to send and to check the signature on every request Twilio makes.                                                                                                                                                         |
 | `TWILIO_VERIFY_SERVICE_SID` | The Twilio Verify service that texts the code a person enters under a Bot's **Reaching you** to confirm their number.                                                                                                                            |
-| `TWILIO_FROM_NUMBER`        | The Twilio number OpenBot sends from.                                                                                                                                                                                                              |
-| `EXPO_PROJECT_ID`           | OpenBot Mobile's EAS project id, a UUID. Switches on push notifications and sign-in from OpenBot Mobile (without it, the server does not trust the app's `openbotmobile://` sign-in redirect). A device registers only when the app reports this same project id; any other value is refused. A value that is not a UUID stops the server at start-up.                  |
+| `TWILIO_FROM_NUMBER`        | The Twilio number FIN Bot sends from.                                                                                                                                                                                                              |
+| `EXPO_PROJECT_ID`           | FIN Bot Mobile's EAS project id, a UUID. Switches on push notifications and sign-in from FIN Bot Mobile (without it, the server does not trust the app's `openbotmobile://` sign-in redirect). A device registers only when the app reports this same project id; any other value is refused. A value that is not a UUID stops the server at start-up.                  |
 | `EXPO_ACCESS_TOKEN`         | Optional. Sent as `Authorization: Bearer` on every request to Expo's push service; without it those requests carry no token.                                                                                                                       |
 | `WEB_PUSH_VAPID_PUBLIC_KEY`, `WEB_PUSH_VAPID_PRIVATE_KEY` | Optional, both or neither. The VAPID key pair (RFC 8292) browsers subscribe to push notifications with, in URL-safe base64. Unset, the server makes a pair the first time a browser asks for the key and keeps it in its database, sealed with `KEY_ENCRYPTION_KEY`. Set them only where several databases must sign with one key. One without the other, or a pair that does not match, stops the server at start-up. |
-| `WEB_PUSH_SUBJECT`          | Optional. Who the browsers' push services may contact about this deployment's notifications: an `https:` URL or a `mailto:` address. Unset, an `https` `OPENBOT_PUBLIC_URL`, or OpenBot's own site. Anything else stops the server at start-up. |
+| `WEB_PUSH_SUBJECT`          | Optional. Who the browsers' push services may contact about this deployment's notifications: an `https:` URL or a `mailto:` address. Unset, an `https` `OPENBOT_PUBLIC_URL`, or FIN Bot's own site. Anything else stops the server at start-up. |
 
 With SMS on, point the Twilio number's incoming-message webhook at
-`<DELIVERY_PUBLIC_URL>/api/delivery/webhooks/sms`. OpenBot passes
+`<DELIVERY_PUBLIC_URL>/api/delivery/webhooks/sms`. FIN Bot passes
 `<DELIVERY_PUBLIC_URL>/api/delivery/webhooks/sms/status` to Twilio as the status callback on each
 message it sends.
 
-OpenBot Mobile in `mobile/` reads two variables of its own when it is built, from `mobile/.env`:
+FIN Bot Mobile in `mobile/` reads two variables of its own when it is built, from `mobile/.env`:
 `EXPO_PUBLIC_SERVER_URL`, the deployment's public URL (required, `https` outside development, no
 credentials or query string), and `EXPO_PUBLIC_EAS_PROJECT_ID`, the same project id as
-`EXPO_PROJECT_ID` above. Without a project id the app is built for OpenBot Cloud's own Expo
+`EXPO_PROJECT_ID` above. Without a project id the app is built for FIN Bot Cloud's own Expo
 project. A build on Expo's build service does not read `mobile/.env`: it takes
 `EXPO_PUBLIC_SERVER_URL` from the build profile in `mobile/eas.json`.
 
 Push to browsers needs nothing set: a person turns notifications on in the web app, in their browser,
 and from then on their Bots' replies, questions and approvals reach that browser the way the person's
-notification settings route push. On iPhone and iPad a browser gets them only from OpenBot added to
+notification settings route push. On iPhone and iPad a browser gets them only from FIN Bot added to
 the Home Screen, on iOS or iPadOS 16.4 or later.
 
 ## Inbound email triggers
 
 An email trigger gets its own address, `trigger-<triggerId>@<OPENBOT_INBOUND_EMAIL_DOMAIN>`. Mail
-reaches OpenBot through Amazon SES receiving: a receipt rule for the whole domain publishes to an
-SNS topic, and that topic has an HTTPS subscription to `<public URL>/api/events/email/sns`. OpenBot
+reaches FIN Bot through Amazon SES receiving: a receipt rule for the whole domain publishes to an
+SNS topic, and that topic has an HTTPS subscription to `<public URL>/api/events/email/sns`. FIN Bot
 checks each SNS message's AWS signature and refuses any topic not listed, because a valid signature
 proves AWS sent the message, not that the topic is yours. It confirms the subscription itself when
 SNS asks.
@@ -1369,8 +1369,8 @@ them, including a saved off. See [automatic-learning.md](automatic-learning.md).
 | `OPENBOT_LEARNING_AUTO_ASSIGN`           | `false` or `0` stops the server assigning the project's `openbot` container automatically. On otherwise. Stands aside for a `CPK_INTELLIGENCE_LEARNING_CONTAINER_ID` the configured Intelligence has. |
 | `INTELLIGENCE_SERVICE_TOKEN`             | An Intelligence service token that creates the `openbot` Learning container (local evaluation installs only; see [Creating the container](automatic-learning.md#creating-the-container)). Requires `INTELLIGENCE_PROJECT_ID`. |
 | `INTELLIGENCE_PROJECT_ID`                | The numeric ID of the runtime key's Intelligence project, where the service token creates the container. Set both or neither, or the server refuses to start. |
-| `OPENBOT_MEMORY_SOURCE_DEFAULTS`         | `true` or `1` makes each app a person connected into a memory source for the Bots they talk to, as OpenBot did before, and imports that app's records (pages, files, issues) for review. Off otherwise: memory holds facts about the person, and a person adds a memory source by hand on a Bot's Memory page. |
-| `OPENBOT_PROACTIVE_DEFAULTS`             | `true` or `1` switches on hourly proactivity on everything a Bot can read the first time a person talks to it alone, as OpenBot did before. Off otherwise: a Bot offers proactivity on one thing in the conversation, and it runs only once the person accepts. Existing settings are left as they are. |
+| `OPENBOT_MEMORY_SOURCE_DEFAULTS`         | `true` or `1` makes each app a person connected into a memory source for the Bots they talk to, as FIN Bot did before, and imports that app's records (pages, files, issues) for review. Off otherwise: memory holds facts about the person, and a person adds a memory source by hand on a Bot's Memory page. |
+| `OPENBOT_PROACTIVE_DEFAULTS`             | `true` or `1` switches on hourly proactivity on everything a Bot can read the first time a person talks to it alone, as FIN Bot did before. Off otherwise: a Bot offers proactivity on one thing in the conversation, and it runs only once the person accepts. Existing settings are left as they are. |
 
 ## OpenTelemetry export
 
@@ -1383,7 +1383,7 @@ is still the record.
 | Variable                           | Meaning                                                                                                |
 | ---------------------------------- | ------------------------------------------------------------------------------------------------------ |
 | `OTEL_EXPORTER_OTLP_LOGS_ENDPOINT` | Where log records go, used exactly as written. Takes precedence over the next one.                    |
-| `OTEL_EXPORTER_OTLP_ENDPOINT`      | Collector base URL; OpenBot appends `/v1/logs`. Setting either endpoint switches export on.           |
+| `OTEL_EXPORTER_OTLP_ENDPOINT`      | Collector base URL; FIN Bot appends `/v1/logs`. Setting either endpoint switches export on.           |
 | `OTEL_EXPORTER_OTLP_LOGS_HEADERS`  | Headers for the logs endpoint, as `key=value` pairs separated by commas (for a collector's API key).  |
 | `OTEL_EXPORTER_OTLP_HEADERS`       | The same, used when `OTEL_EXPORTER_OTLP_LOGS_HEADERS` is unset.                                        |
 | `OTEL_SERVICE_NAME`                | The `service.name` on every record. Defaults to `openbot`.                                             |
@@ -1394,7 +1394,7 @@ is still the record.
 A team install from the `openbot` or `openbot-bundle` chart connects to CopilotKit's management
 service by default, with its licence, through a management agent the chart installs into
 `openbot-system`. [managed-upgrades.md](managed-upgrades.md) says what it sends and how to set up
-managed upgrades. It never applies to the personal edition, to OpenBot Cloud, or to a server the
+managed upgrades. It never applies to the personal edition, to FIN Bot Cloud, or to a server the
 chart didn't set up.
 
 The chart values:
@@ -1426,22 +1426,22 @@ The chart sets the server's environment from them. You don't set these by hand:
 | `COMPUTER_BROWSER_IDLE_MS`           | How long an untouched browser is kept. 30 minutes by default; `0` keeps them resident. A person's cloud browser takes the same rule: the Browser page touches it every second while it is open, so it closes once nobody is on that page. A person's native window (a host-side computer of people's browsers) is never closed for being idle. |
 | `COMPUTER_MEMORY_HIGH_PERCENT`       | At what share of its memory limit a computer starts closing browsers nobody is using, least recently used first and one at a time, until it is ten points under that share (75% at the default). `85` by default; `0` switches it off. Memory is the container's working set, as the kubelet reads it (usage less the inactive page cache), checked before every launch and every minute, one pass at a time however many launches arrive together. It is a check, not a guarantee: a page that grows between two checks can still run the container out of memory. A container with no limit is measured against the machine's memory; a computer outside a container (the local Chrome helper) closes nothing for memory. Never closed for memory: the browser being launched, the most recently used one, any used in the last minute, a person's own browser (cloud or native), and a Bot's whose wheel a person holds or has been asked to take. In the all-in-one image the share counts the database and the API server as well as the browsers, on purpose: the kernel's out-of-memory kill counts them too and can take the database down, and closing a browser first is how the database is protected. Each close logs `computer-browser-closed-for-memory` with the working set and the limit in bytes. |
 | `COMPUTER_TAB_IDLE_MS`               | How long a Bot's background tab may sit untouched before it is closed. 10 minutes by default; `0` keeps them. A Bot is always on its newest page, so an older tab (the page a sign-in popup opened from, a link opened in a new tab) is one it cannot go back to. Navigating, being acted on, or being in front counts as use. Never closed: the page the Bot is on, a person's own browser, and any tab of a Bot whose wheel a person holds. |
-| `OPENBOT_RECORDER_DIR`               | The built OpenBot Recorder (`extension/dist` after `bun run build`), absolute. Every person's browser the computer opens has it loaded and connected. Every Bot's browser has it loaded too (except in local Chrome), disconnected and silent until a person holding the Bot's control presses Record. Without it, or pointed at anything that is not a built Recorder, the computer still serves Bots, whose browsers then launch without it and cannot record, and refuses to open a person's browser, saying why. The computer image sets it to the Recorder it carries. |
-| `COMPUTER_PEOPLE_ONLY`               | `on` for a computer that runs people's own browsers and no Bot (a host-side computer); it refuses every Bot. Neither `scripts/start.sh` nor OpenBot Desktop starts one. A person's browser runs only on a computer of its own: this one, or one started for it alone (`COMPUTER_BOT_ID`, as the supervisor and a Sandbox start each computer). The shared computer refuses it, and so does the server, whose Browser page says why, because a Bot's shell there could read the person's logins off the disk. The personal edition's one computer is the exception (`COMPUTER_PERSON_ID` with `OPENBOT_EDITION=personal`): every Bot on it is the one person's, so their browser runs there too, shown in the page. |
+| `OPENBOT_RECORDER_DIR`               | The built FIN Bot Recorder (`extension/dist` after `bun run build`), absolute. Every person's browser the computer opens has it loaded and connected. Every Bot's browser has it loaded too (except in local Chrome), disconnected and silent until a person holding the Bot's control presses Record. Without it, or pointed at anything that is not a built Recorder, the computer still serves Bots, whose browsers then launch without it and cannot record, and refuses to open a person's browser, saying why. The computer image sets it to the Recorder it carries. |
+| `COMPUTER_PEOPLE_ONLY`               | `on` for a computer that runs people's own browsers and no Bot (a host-side computer); it refuses every Bot. Neither `scripts/start.sh` nor FIN Bot Desktop starts one. A person's browser runs only on a computer of its own: this one, or one started for it alone (`COMPUTER_BOT_ID`, as the supervisor and a Sandbox start each computer). The shared computer refuses it, and so does the server, whose Browser page says why, because a Bot's shell there could read the person's logins off the disk. The personal edition's one computer is the exception (`COMPUTER_PERSON_ID` with `OPENBOT_EDITION=personal`): every Bot on it is the one person's, so their browser runs there too, shown in the page. |
 | `COMPUTER_PERSON_ID`                 | The one person a computer carries every Bot of, as the supervisor and a Sandbox start one per person and the personal edition starts its one computer (`personal`). Record runs in those Bots' browsers there. With `OPENBOT_EDITION=personal` the person's own browser runs there too; otherwise it does not. Compose hands the shared computer both. |
-| `COMPUTER_LOOPBACK_RELAYS`           | Ports the computer listens on at its own loopback and passes to another address, as `<port>=<host>:<port>`, comma-separated. The Recorder reaches OpenBot only at https or at loopback, so on a laptop a browser is handed `http://127.0.0.1:<port>`, which inside a container is the container. OpenBot Desktop and `scripts/start.sh` relay the app's and the server's ports to `server:3001` and a local Intelligence gateway's to `host.docker.internal`; a value in the environment or `.env` replaces what `scripts/start.sh` works out. The supervisor passes it to every computer it makes. Unset relays nothing. A setting it cannot read stops the computer at start, naming the entry. |
-| `OPENBOT_BROWSER_URL`                | Read by the server: the computer that runs people's own browsers, when it is not the Bots' computer (a host-side computer with `COMPUTER_PEOPLE_ONLY=on`). Unset, people's browsers run on the computers the Bots run on, which is how `scripts/start.sh` and OpenBot Desktop leave it. |
+| `COMPUTER_LOOPBACK_RELAYS`           | Ports the computer listens on at its own loopback and passes to another address, as `<port>=<host>:<port>`, comma-separated. The Recorder reaches FIN Bot only at https or at loopback, so on a laptop a browser is handed `http://127.0.0.1:<port>`, which inside a container is the container. FIN Bot Desktop and `scripts/start.sh` relay the app's and the server's ports to `server:3001` and a local Intelligence gateway's to `host.docker.internal`; a value in the environment or `.env` replaces what `scripts/start.sh` works out. The supervisor passes it to every computer it makes. Unset relays nothing. A setting it cannot read stops the computer at start, naming the entry. |
+| `OPENBOT_BROWSER_URL`                | Read by the server: the computer that runs people's own browsers, when it is not the Bots' computer (a host-side computer with `COMPUTER_PEOPLE_ONLY=on`). Unset, people's browsers run on the computers the Bots run on, which is how `scripts/start.sh` and FIN Bot Desktop leave it. |
 | `COMPUTER_BROWSER_BACKEND`           | `managed` by default (full bundled Chromium); `local-chrome` opts into installed Chrome with dedicated profiles and a loopback API. Any other value stops the computer at start. |
 | `COMPUTER_BROWSER_MODE`              | Managed defaults to `headed` on Linux, which is every hosted computer (a container, a pod, the desktop app's engine): full Chromium on the computer's own Xvfb display. A computer run directly on macOS or Windows defaults to `headless`, where headed would open windows on the desktop. `headless` is full Chromium's new headless mode. Local Chrome requires `headed`. Any other value stops the computer at start. See [Getting past bot checks](#getting-past-bot-checks). |
 | `WEB_BOT_AUTH`                       | `on` or `off`. Unset means off; any other value refuses to start. `on` needs an https public URL. See [Web Bot Auth](#web-bot-auth). |
 | `WEB_BOT_AUTH_KEY`                   | The Web Bot Auth signing key, an Ed25519 private JWK. Unset derives one from `KEY_ENCRYPTION_KEY`. A key that is not an Ed25519 private JWK, or whose public half does not match, refuses to start. Never logged. |
-| `OPENBOT_LOCAL_COMPUTER_DIR`         | Local startup helper's absolute data root. Defaults to the platform's OpenBot user-data directory; contains `profiles/` and `workspace/`. |
+| `OPENBOT_LOCAL_COMPUTER_DIR`         | Local startup helper's absolute data root. Defaults to the platform's FIN Bot user-data directory; contains `profiles/` and `workspace/`. |
 | `COMPUTER_SUPERVISOR_URL`            | Supervisor URL for per-Bot computers. If absent, Bots share `AGENT_COMPUTER_URL`.         |
 | `SUPERVISOR_TOKEN`                   | Bearer token required by the supervisor. The supervisor refuses to start without it.     |
 | `AGENT_COMPUTER_ALLOW_PRIVATE_HOSTS` | Local-only private-host browsing when `true`. A deployment running with `NODE_ENV=production` refuses to start while it is set. Cloud metadata addresses are refused either way. |
 | `AGENT_ENDPOINT_ALLOWED_HOSTS`       | Private addresses an agent may be registered at, comma separated; unset (none) by default. Host, optionally with a port. Exact match; no wildcards. Never-allowed addresses cannot be named. An entry that is a URL or holds a `*` refuses to start. |
-| `OPENBOT_THIS_MACHINE_HOST`          | For a server in a container on the person's own machine: the host name that container reaches the machine by. An agent registered at a loopback address (`localhost`, `127.x`, `[::1]`) is dialled through it; the address as typed is what is checked and stored. OpenBot Desktop sets `host.docker.internal`. Unset (the default) dials addresses as written. A value with a scheme, port or path refuses to start. |
-| `AGENT_COMPUTER_POLICY`              | JSON action policy: `{"mode":"enforce","deny":[...],"allow":[...]}`. `mode` is `enforce` or `dry-run`. Each rule is a Cedar policy (starting `forbid` in `deny`, `permit` in `allow`) or a CEL expression, accepted for 12 months; see [Browser action governance](architecture.md#browser-action-governance). Invalid JSON, an invalid policy, a Cedar rule that doesn't validate against OpenBot's schema, or a Cedar rule in the wrong list refuses to start. |
+| `OPENBOT_THIS_MACHINE_HOST`          | For a server in a container on the person's own machine: the host name that container reaches the machine by. An agent registered at a loopback address (`localhost`, `127.x`, `[::1]`) is dialled through it; the address as typed is what is checked and stored. FIN Bot Desktop sets `host.docker.internal`. Unset (the default) dials addresses as written. A value with a scheme, port or path refuses to start. |
+| `AGENT_COMPUTER_POLICY`              | JSON action policy: `{"mode":"enforce","deny":[...],"allow":[...]}`. `mode` is `enforce` or `dry-run`. Each rule is a Cedar policy (starting `forbid` in `deny`, `permit` in `allow`) or a CEL expression, accepted for 12 months; see [Browser action governance](architecture.md#browser-action-governance). Invalid JSON, an invalid policy, a Cedar rule that doesn't validate against FIN Bot's schema, or a Cedar rule in the wrong list refuses to start. |
 | `COMPUTER_RUNTIME`                   | Set to `runsc` to run supervised computers under gVisor.                                  |
 | `COMPUTER_SANDBOX`                   | Set to `on` to enable Chromium's own sandbox where the host permits user namespaces. Which way it went is printed at start-up. Compose's `agent-computer` service does not pass it from `.env`, and the supervisor does not forward it to the computers it creates: in Compose put it in `egress.env` (see below), which reaches the shared computer, and on Helm in `computers.extraEnv`. |
 
@@ -1499,11 +1499,11 @@ the same browser reports headed.
 ### The person's browser
 
 The personal edition's person's browser runs on its one computer and shows inside the page, as on
-hosted OpenBot (see [Personal edition](personal-edition.md#openbot-desktop)). OpenBot Desktop writes
+hosted FIN Bot (see [Personal edition](personal-edition.md#openbot-desktop)). FIN Bot Desktop writes
 no `OPENBOT_BROWSER_URL`, and a Start takes out the `OPENBOT_BROWSER_URL`,
 `OPENBOT_BROWSER_CONTAINER_URL`, `BROWSER_PORT` and `OPENBOT_BROWSER_ABSENT` an earlier version
 wrote. Earlier versions ran a host-side browser, a separate Chrome or Edge window, with its profile
-under `OpenBot/local-computer` in the platform's data directory; uninstalling OpenBot Desktop still
+under `OpenBot/local-computer` in the platform's data directory; uninstalling FIN Bot Desktop still
 removes that folder and the Recorder's native messaging host manifests on Windows and from the .deb
 and .rpm packages. On macOS, and for an AppImage, it stays until removed by hand.
 
@@ -1527,7 +1527,7 @@ and .rpm packages. On macOS, and for an AppImage, it stays until removed by hand
 - `COMPUTER_SCRATCH_DIR`: a folder on the computer's own disk where each Bot's caches and
   user-installed tools go (`XDG_CACHE_HOME`, npm's cache and global prefix, Bun's cache,
   `PYTHONUSERBASE`), instead of the workspace volume. Gone on a restart. The Helm chart sets
-  `/tmp/openbot-scratch`; unset (Compose, OpenBot Desktop), they stay under the workspace.
+  `/tmp/openbot-scratch`; unset (Compose, FIN Bot Desktop), they stay under the workspace.
 - `COMPUTER_ATTACHMENT_COPIES_KEEP_DAYS`: clears the copies of a conversation's files under a
   workspace's `attachments/` once nobody has touched them for this many days. The server copies them
   back before the next run that needs them. The Helm chart sets `7`; unset, nothing is cleared.
@@ -1549,7 +1549,7 @@ uncaught errors, and the network requests it made. A person and the Bot read the
 - **The person** presses **Developer tools** at the end of the Bot's browser bar. A panel opens under
   the screen with **Console** and **Network**. A failed request and an error are marked; selecting a
   request shows its headers and its body. Anybody who may watch the Bot's screen may open it, without
-  taking control. It is on the web app and OpenBot Desktop, not on OpenBot Mobile.
+  taking control. It is on the web app and FIN Bot Desktop, not on FIN Bot Mobile.
 - **The Bot** has three tools for it, the names and shapes of Chrome DevTools MCP's and Playwright
   MCP's: `openbot_browser_console_messages` (the console, by level), `openbot_browser_network_requests`
   (the requests, all or only the failed ones) and `openbot_browser_network_request` (one request's
@@ -1616,7 +1616,7 @@ Kubernetes put it in `computers.extraEnv`. Of `egress.env`, the supervisor forwa
 The supervisor also reads:
 
 - `PORT` (`4300`)
-- `COMPUTER_IMAGE` (`openbot:latest`): the OpenBot image, which it starts as a computer
+- `COMPUTER_IMAGE` (`openbot:latest`): the FIN Bot image, which it starts as a computer
   (`/app/bin/openbot-computer`)
 - `COMPUTER_NAMESPACE`
 - `COMPUTER_NETWORK`
@@ -1670,7 +1670,7 @@ for when none of them is enough.
    residential or ISP proxy changes it. See [Residential or ISP proxy](#residential-or-isp-proxy).
 4. **The handoff, which is the designed fallback.** When a site still challenges (a "Verify you are
    human" check, a CAPTCHA, a sign-in), the Bot asks for help, the person takes control in the live
-   screen, solves it, and hands back. OpenBot never solves a challenge on anyone's behalf. The page
+   screen, solves it, and hands back. FIN Bot never solves a challenge on anyone's behalf. The page
    survives a computer restart: the handoff reopens it rather than showing a blank browser.
 
 #### Web Bot Auth
@@ -1688,7 +1688,7 @@ Cloudflare's signed-agent scheme, built on HTTP Message Signatures (RFC 9421). W
   still Chromium's own, cookies are unchanged, and no CORS preflight is added.
 
 **When it is on.** Only when `WEB_BOT_AUTH=on` (on Helm, `config.webBotAuth: "on"`). Unset or `off`
-means off, whatever the address. An OpenBot deployment is private by design, and signing announces
+means off, whatever the address. A FIN Bot deployment is private by design, and signing announces
 it: every site a Bot visits sees the deployment's URL, and Cloudflare will only register a key
 directory it can fetch from the internet. So it is a deliberate choice, made by an operator whose
 public URL is reachable and who wants sites to know their Bots. `on` needs `OPENBOT_PUBLIC_URL` (or
@@ -1762,7 +1762,7 @@ what the Bot appears to be, where Web Bot Auth says what it is. They can be used
 
 ## Images
 
-Every OpenBot image `docker-compose.yml` names is published by a release, so a machine can run the
+Every FIN Bot image `docker-compose.yml` names is published by a release, so a machine can run the
 stack without a toolchain and without waiting for Chromium to build.
 
 | Service           | Setting             | Published image                            |
@@ -1785,7 +1785,7 @@ it; set to a published reference together with `IMAGE_PULL_POLICY=missing`, Comp
 arm64 laptop and an amd64 server.
 
 `docker-compose.yml` still defines `worker` and `migrate` on the server's image, and `agent-bot`
-and `agent-langgraph`, for OpenBot Desktop apps from the release before. Nothing starts them: the
+and `agent-langgraph`, for FIN Bot Desktop apps from the release before. Nothing starts them: the
 server applies its own migrations as it starts and does the scheduled work itself (firing routines,
 cleaning up unsent attachments, suspending idle computers).
 
@@ -1809,7 +1809,7 @@ Teams. They are read from `GET /api/v2/organizations/{organizationId}/setup-chec
   the provider's answer for the key in use now. A computer is Ready when every running one took its
   network policy; with none running it reads "not checked". More apps and Slack and Teams read Ready
   when they are configured.
-- **Who reads it decides what it says.** An admin, and somebody running OpenBot alone
+- **Who reads it decides what it says.** An admin, and somebody running FIN Bot alone
   (`OPENBOT_SINGLE_USER`), is shown the page or the variable that closes each gap. Everybody else sees
   whether it works and "Your admin sets this up.", and their response carries no variable name.
   Only those who can act on it get the Settings page.
@@ -1831,12 +1831,12 @@ Teams. They are read from `GET /api/v2/organizations/{organizationId}/setup-chec
 | `agent-harness` (the harness picked in setup) | 4202 | `PICKED_HARNESS_PORT` |
 | `supervisor`      | 4500 host / 4300 container | `SUPERVISOR_PORT` |
 | PostgreSQL        | 5432                       | `POSTGRES_PORT`   |
-| artifacts host    | none (OpenBot Desktop: 3011) | `ARTIFACTS_PORT` |
+| artifacts host    | none (FIN Bot Desktop: 3011) | `ARTIFACTS_PORT` |
 
 `ARTIFACTS_PORT` is the artifacts host on this machine: a second port of the `server` service,
 published on 127.0.0.1 only, where an artifact's page is served sandboxed for the app to frame.
 `docker-compose.yml` names it to the server as `ARTIFACTS_PUBLIC_HOST=127.0.0.1:<port>`, so a page
-always runs on another origin than the app's. A single-user OpenBot refuses any artifacts host that
+always runs on another origin than the app's. A single-user FIN Bot refuses any artifacts host that
 isn't loopback. Unset, there is no artifacts host and pages aren't framed.
 
 Set these in `.env` or in the environment. `docker-compose.yml` publishes on them and

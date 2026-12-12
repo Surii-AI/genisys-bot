@@ -52,14 +52,14 @@ Type **Web application**. Under **Authorized redirect URIs**, add this deploymen
 Locally that is `http://localhost:3001/api/plugins/oauth/callback` — port 3001, the API, not 3010,
 the app. The callback lands on the API and redirects back to the app afterwards.
 
-It has to match character for character: scheme, host, port, path, no trailing slash. OpenBot shows
+It has to match character for character: scheme, host, port, path, no trailing slash. FIN Bot shows
 the exact string to paste under the **Connection** section of the plugin page, built from
 `OPENBOT_PUBLIC_URL` rather than from the incoming request — a redirect URI assembled from a request
 header is one an attacker has a say in. Copy it from there rather than typing it.
 
 Keep the client ID and client secret for the next step.
 
-### 4. Enable the connector in OpenBot
+### 4. Enable the connector in FIN Bot
 
 At `/admin/plugins/google-drive`:
 
@@ -70,7 +70,7 @@ At `/admin/plugins/google-drive`:
 3. Press **Refresh tools**, which records the four read tools this
    connector implements.
 
-The tool list for this connector is OpenBot's own code rather than an answer from a remote server,
+The tool list for this connector is FIN Bot's own code rather than an answer from a remote server,
 so there is nothing to authenticate in order to read it. For the same reason, after an upgrade the
 server brings the recorded tools up to date with the new release when it starts; nobody has to press
 Refresh again. Which Bots hold them is left as it was.
@@ -90,11 +90,11 @@ audit row.
 ## What each person does
 
 At `/connections`, Google Drive appears once an administrator has added it. Open it
-and press **Connect**. That leaves OpenBot for Google's own consent screen — the arrow on the button
+and press **Connect**. That leaves FIN Bot for Google's own consent screen — the arrow on the button
 says so — and returns to the same page, which then reads **Connected** with the scope Google actually
 granted.
 
-Nothing is cached. OpenBot stores the refresh token and mints a short-lived access token for each
+Nothing is cached. FIN Bot stores the refresh token and mints a short-lived access token for each
 call, so revoking access at Google takes effect on the next call rather than whenever a cache
 expires.
 
@@ -107,7 +107,7 @@ here and the page says so: finish it in Google's own third-party access settings
 
 ## Troubleshooting
 
-Every message below is what OpenBot actually shows. They are worth reading literally: the connector
+Every message below is what FIN Bot actually shows. They are worth reading literally: the connector
 distinguishes "the credential was refused" from "the credential was accepted and the request was
 refused", and those have completely different fixes.
 
@@ -127,7 +127,7 @@ still leaves each tool ungranted.
 
 ### `redirect_uri_mismatch` on the consent screen
 
-Google is comparing the `redirect_uri` OpenBot sent against the list on the OAuth client, as exact
+Google is comparing the `redirect_uri` FIN Bot sent against the list on the OAuth client, as exact
 strings. Compare the value shown under **Connection** on the plugin page with what is registered,
 character for character. Common mismatches: `127.0.0.1` against `localhost`, the app's port instead
 of the API's, `https` against `http`, a trailing slash.
@@ -170,7 +170,7 @@ else's access.
 
 ### The connection worked and stopped about an hour later
 
-That is an access token with no refresh token behind it, which OpenBot refuses to store precisely so
+That is an access token with no refresh token behind it, which FIN Bot refuses to store precisely so
 this cannot happen; if you see it, say so, because it means something got past that check. Google
 returns no refresh token when it believes the person already consented, which is why the
 authorization URL sends both `access_type=offline` and `prompt=consent`.

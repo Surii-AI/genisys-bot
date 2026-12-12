@@ -20,7 +20,7 @@ A task started from something proactivity found asks before every change, whatev
 
 The card says what the Bot is about to do and where it goes: for an app's action, the recipients,
 channel or page it goes to, its subject or title, and the words it writes, read from the names of
-the action's arguments, so an app OpenBot has never seen reads the same way. Nothing is shown as
+the action's arguments, so an app FIN Bot has never seen reads the same way. Nothing is shown as
 JSON. The first answer is picked to start with; only a click, a number key or the arrow keys pick
 another, never the pointer passing over one, and a click lands on the answer it was aimed at even
 when a screen reader or find in page has just moved the conversation to show the card.
@@ -63,7 +63,7 @@ tool changes (rotating an API key, say) asks like everything else.
 
 This reverses [#998](https://github.com/CopilotKit/OpenBot/pull/998), which made deleting, sending,
 sharing and posting ask every time with Allow once and Deny only, and handed payments and account
-changes to you. OpenBot opens these by default; closing them is the organization's call.
+changes to you. FIN Bot opens these by default; closing them is the organization's call.
 
 ## What an admin can close
 
@@ -79,12 +79,12 @@ A team rule that asks or hands off also beats anything a member allowed, saved o
 conversation. Turning **Let members set personal rules** off turns off members' conversation answers
 too. Each change is on the audit trail.
 
-You are asked once. A Bot OpenBot runs is told that OpenBot asks before these, so it doesn't put
-its own approval card in front of OpenBot's (`ASKING_GUIDANCE` in `shared/bot-prompt.ts`). A tool
+You are asked once. A Bot FIN Bot runs is told that FIN Bot asks before these, so it doesn't put
+its own approval card in front of FIN Bot's (`ASKING_GUIDANCE` in `shared/bot-prompt.ts`). A tool
 its app marks destructive can be called anything, so its description, as the Bot is offered it, also
-says that OpenBot asks before it runs on anything that was already there, and not on what the Bot
+says that FIN Bot asks before it runs on anything that was already there, and not on what the Bot
 made in this conversation (`DESTRUCTIVE_TOOL_NOTE`). A remote Bot is told the same for
-the apps and tools OpenBot gives it, and told to ask you itself before one of its own tools does
+the apps and tools FIN Bot gives it, and told to ask you itself before one of its own tools does
 something that cannot be undone, because its own tools don't go through this policy
 (`BROUGHT_BOT_ASKING_GUIDANCE`).
 
@@ -102,7 +102,7 @@ Archive asks as deleting because some apps call their delete that: HubSpot delet
 
 An app can also say a tool destroys something, whatever it is named: an MCP server with the tool's
 `destructiveHint` annotation, Composio with the same tag, and Arcade with its `destructive` flag.
-OpenBot records that when it lists the app's tools (`destructive` on `mcp_tools`), and such a tool
+FIN Bot records that when it lists the app's tools (`destructive` on `mcp_tools`), and such a tool
 asks as deleting does. Composio tags `HUBSPOT_ARCHIVE_CONTACT` this way. An action a broker says
 nothing about (no flag from Arcade, no label from Composio) is not destructive: it is an ordinary
 change, which asks only when Extra vigilant or a rule says so.
@@ -132,14 +132,14 @@ created earlier in the same session" and blocks destroying files "that existed b
 
 A Bot's own computer is its scratch space. Writing, reading and deleting files there, and the
 commands it runs there, are not account actions and don't ask unless Extra vigilant,
-Auto-review or a rule says so. A folder on your own computer is different: the OpenBot desktop app
+Auto-review or a rule says so. A folder on your own computer is different: the FIN Bot desktop app
 asks before every edit or command in it, and **Commands on your computer** in Settings → Approvals
 can refuse commands there altogether. Settings → Approvals says this above its switches.
 
 ## When a Bot asks by itself
 
 A Bot you connect can stop its own run to ask you before it uses one of its tools, as an agent
-harness's own approval gate does. It isn't one of OpenBot's cards. The conversation says the Bot
+harness's own approval gate does. It isn't one of FIN Bot's cards. The conversation says the Bot
 **asks before it goes on**, with the tool it wants to use and what it would give it:
 
 - **Allow** lets it go on.

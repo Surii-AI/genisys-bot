@@ -1,9 +1,9 @@
 ---
 name: openbot-data-access
-description: Governs how the OpenBot browser app reads and writes server data. An operation in api/openapi.yaml is called only through the client generated from it (app/src/lib/api/generated), anything else through `client` in app/src/lib/client.ts; every read is a queryOptions factory in app/src/lib/<entity>/queries.ts, every write a mutationOptions factory in app/src/lib/<entity>/mutations.ts, consumed through useQuery/useMutation. Use when adding or changing a screen that loads server data, calling a /api/... endpoint from the browser, changing api/openapi.yaml, adding a query key, writing a create/update/delete flow, deciding where a fetch belongs, or reviewing a diff that contains the word fetch under app/src. Don't use for the server's own route handlers (that is not browser code), for form validation schemas (those live in lib/<entity>/form.ts), for page layout and Item rows, or for the AG-UI stream itself, which the runtime carries rather than the client.
+description: Governs how the FIN Bot browser app reads and writes server data. An operation in api/openapi.yaml is called only through the client generated from it (app/src/lib/api/generated), anything else through `client` in app/src/lib/client.ts; every read is a queryOptions factory in app/src/lib/<entity>/queries.ts, every write a mutationOptions factory in app/src/lib/<entity>/mutations.ts, consumed through useQuery/useMutation. Use when adding or changing a screen that loads server data, calling a /api/... endpoint from the browser, changing api/openapi.yaml, adding a query key, writing a create/update/delete flow, deciding where a fetch belongs, or reviewing a diff that contains the word fetch under app/src. Don't use for the server's own route handlers (that is not browser code), for form validation schemas (those live in lib/<entity>/form.ts), for page layout and Item rows, or for the AG-UI stream itself, which the runtime carries rather than the client.
 ---
 
-# OpenBot Data Access
+# FIN Bot Data Access
 
 ## When To Use
 
@@ -22,7 +22,7 @@ else.
 [docs/api-and-migrations.md](../../../docs/api-and-migrations.md). Not optional.** Anything a
 released app uses keeps working for 12 months: add beside the old, deprecate, never change in place.
 
-OpenBot's API is described in `api/openapi.yaml` (OpenAPI 3.1), and that file is the single source of
+FIN Bot's API is described in `api/openapi.yaml` (OpenAPI 3.1), and that file is the single source of
 truth: the browser's client, its types, the server's types, the docs and the contract tests all come
 from it. It is a bundle of one source file per area under `api/openapi/`; edit those, never the
 bundle (`api/README.md`). The WebSocket channels are described beside it in `api/asyncapi.yaml`. It follows CopilotKit Intelligence's v2 conventions so the two read as one API: every
@@ -216,7 +216,7 @@ factories already hold.
    ```
 
    `idempotencyKey()`, never `crypto.randomUUID()`: the latter exists only in a secure context, and a
-   self-hosted OpenBot opened at a plain-HTTP address is not one.
+   self-hosted FIN Bot opened at a plain-HTTP address is not one.
 
    Otherwise call `client`. Do **not** write a per-entity request helper — `agentRequest`,
    `componentRequest` and two others each owned a private copy of the same credentials, headers and
@@ -302,7 +302,7 @@ factories already hold.
    )}
    ```
 
-5. **The pending branch renders nothing.** OpenBot has no loading placeholder — no "Loading…"
+5. **The pending branch renders nothing.** FIN Bot has no loading placeholder — no "Loading…"
    text, no spinner, no skeleton, no shimmer. The section's heading is already on screen; what
    arrives underneath it is the answer, and a placeholder that appears and vanishes inside a
    local round-trip is a flicker rather than information. A few screens still carry
@@ -379,7 +379,7 @@ factories already hold.
 | `body: JSON.stringify(x)` at a call site | Double-encoded; the client serialises | Pass the object |
 | A one-shot tool call written as a `mutationOptions` factory | Gets a `queryClient` and an invalidation it has no use for | A plain function beside the factories |
 | A `fallback` sentence repeated on every write in a file | The reader cares which entity failed, and that does not change within a file | One `const FALLBACK` per file |
-| `<PageEmpty>Loading …</PageEmpty>`, a spinner, or a `Skeleton` while a query is pending | OpenBot uses no loading placeholder; the flicker costs more than the reassurance buys | Return `null` from the pending branch |
+| `<PageEmpty>Loading …</PageEmpty>`, a spinner, or a `Skeleton` while a query is pending | FIN Bot uses no loading placeholder; the flicker costs more than the reassurance buys | Return `null` from the pending branch |
 | The pending branch deleted rather than returning `null` | The empty-state sentence shows for the length of the fetch, asserting something false | Keep the branch, first in the chain, returning `null` |
 | `const queryClient = useQueryClient()` | A hook call and a local binding for an object that is one import away, and unavailable outside a component | `import { queryClient } from "@/query-client"` |
 | `new QueryClient()` anywhere outside `app/src/query-client.ts` | A second cache; queries written by one client are invisible to the other | Import the singleton. A test needing isolation constructs its own and passes it explicitly |
@@ -387,7 +387,7 @@ factories already hold.
 | `queryClient.setQueryData(...)` after a mutation with something the server did not answer | Guesses at server-derived fields; wrong the moment the server adds a rule | Write only the server's own answer, then `inBackground(invalidateQueries(...))` |
 | `onSuccess: () => queryClient.invalidateQueries(...)` on a write a person moves on from | The press waits a second round trip for every list to be read again | The answer into the cache, the invalidation `inBackground` (Procedure 2, step 6) |
 | A component computing `user.role === "admin" && thing.ownerId === user.id` | Duplicates an authorization rule that the server already decided | Render the server's flag (`canManage`, `mine`) |
-| A read type carrying a token, key, or `plaintext` | Secrets are write-only in OpenBot | Expose `hasAuth: boolean` or a `revokedAt` timestamp |
+| A read type carrying a token, key, or `plaintext` | Secrets are write-only in FIN Bot | Expose `hasAuth: boolean` or a `revokedAt` timestamp |
 | A hand-written `body.error` extraction | `client` already does it, and did it more consistently than the four copies did | Pass `fallback` and let it raise |
 | `queryFn` returning `{ agents: [...] }` | Leaks the transport envelope into every component | Unwrap in the `queryFn`; components see the array |
 | A second `<entity>Keys` object, or keys defined in `mutations.ts` | Two sources of truth for one cache namespace | One factory per entity, in `queries.ts`; `mutations.ts` imports it |
@@ -402,7 +402,7 @@ factories already hold.
   entity in it ("Learning settings could not be loaded."). Do not print a status code to a person.
 - **A screen's own load-failure sentence**: pass it through `loadFailure(query.error, "Couldn't load
   your …")` (`lib/load-failure.ts`). A 503 that carries the server's sentence and a `Retry-After`
-  ("OpenBot is moving this organization. Try again in a moment.") is shown in its words, drawn as
+  ("FIN Bot is moving this organization. Try again in a moment.") is shown in its words, drawn as
   muted text and never in the destructive red (a move isn't a failure), and the query client asks the
   read again once by itself after that long. A place that wraps the sentence in a red box or border
   draws that calm too when `unavailableSaid(error)` says so. Any other failure, a 503 without

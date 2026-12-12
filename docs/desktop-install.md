@@ -1,16 +1,16 @@
 # Desktop install: the flow and why it is built this way
 
 This page is for the people and agents who change the desktop app's setup. It describes what
-happens from the first click to an open OpenBot, which part owns each step, and the decisions
+happens from the first click to an open FIN Bot, which part owns each step, and the decisions
 behind the design. The code comments named here hold the details; this page is the map.
 
 ## What the desktop app is
 
-The desktop app installs and runs OpenBot for one person on one computer, with CopilotKit
+The desktop app installs and runs FIN Bot for one person on one computer, with CopilotKit
 Intelligence running on the same computer. The person needs no terminal, no developer tools and no
 container engine of their own. The app is standalone: there is no hosted or self-hosted
 Intelligence option, no organization sign-in and no Bot picker. It installs the default Bot. The
-one other thing it can do is show an OpenBot that already runs somewhere else, described next.
+one other thing it can do is show a FIN Bot that already runs somewhere else, described next.
 
 Installers are published for Apple silicon and Intel Macs and for Windows x64. On an Intel Mac the
 app cannot install Podman, because Podman publishes its Mac installer for Apple silicon only, so
@@ -18,22 +18,22 @@ that person needs Docker Desktop or Podman Desktop first (`install::podman_downl
 ARM cannot run WSL 2 inside a virtual machine on Apple silicon, so test Windows builds on an x64
 machine.
 
-## On this computer, or connected to an OpenBot
+## On this computer, or connected to a FIN Bot
 
-At setup, and later from Settings, a person chooses where OpenBot runs. **On this computer** is
-everything the rest of this page describes. **Connect to an OpenBot** takes one address, such as
-`https://openbot.example.com`, and shows that OpenBot in the app's window. Nothing is installed or
+At setup, and later from Settings, a person chooses where FIN Bot runs. **On this computer** is
+everything the rest of this page describes. **Connect to a FIN Bot** takes one address, such as
+`https://openbot.example.com`, and shows that FIN Bot in the app's window. Nothing is installed or
 started on the computer, and no account, license or model key is asked for. The choice is kept in
 `connection.json` in the app's configuration folder (`connected/choice.rs`), and switching back
 leaves a local installation, its folder and its data exactly as they were.
 
-The person signs in to that OpenBot in their own browser: OAuth 2.1 authorization code with PKCE
+The person signs in to that FIN Bot in their own browser: OAuth 2.1 authorization code with PKCE
 and a redirect to `http://127.0.0.1:<port>/callback` (`connected/sign_in.rs`). The refresh token is
 kept in the operating system's credential store (Keychain, Credential Manager or the Secret
 Service) and the access token only in memory; neither is written to a file or a log, and the page
 never holds one. The window loads the app from a relay on `127.0.0.1` (`connected/relay.rs`), which
 passes each request on to the one address the person typed and refreshes the token before it ends.
-The access token and the organisation the person picked are added only to requests for OpenBot's
+The access token and the organisation the person picked are added only to requests for FIN Bot's
 API (`/api/...` and `/.well-known/...`); the app's pages and files, and anything else the same host
 name serves, such as another service's socket, are passed on without them. The relay answers only its own `127.0.0.1:<port>`, only to the
 window (a secret made for each run, carried in a cookie the relay sets), and never follows a
@@ -42,22 +42,22 @@ redirect to another host. It listens at the port it had last time, kept in `rela
 there, stay the same through a quit and an update; only when another program has that port does it
 take a new one, which it keeps from then on.
 
-What is about OpenBot on this computer is not there while the app is connected:
+What is about FIN Bot on this computer is not there while the app is connected:
 
-| On this computer | Connected to an OpenBot |
+| On this computer | Connected to a FIN Bot |
 |---|---|
 | Start, Stop and Restart, the Status window, and their tray and menu items | Not shown. The tray and menu have Show Window, Open Log Folder, Get Troubleshooting Logs…, Sign Out and Quit. |
-| Get Troubleshooting Logs…: the engine, the containers and the server's log on this computer | What the app saw of the OpenBot it is connected to: its address, whether it answers, its release and the account and organization ids; the app's own recent problems (requests that failed or got no answer, each with the request id the server's logs file it under, page errors and failed runs); the relay's recent lines and the end of the app's log. Keys, tokens, passwords, cookies and email addresses are taken out. |
-| Installing and updating OpenBot's services (downloads, the engine, the upgrade at Start) | Never run. The app still updates itself. |
-| The local Intelligence, the account sign-in and the 30-day license | Not asked for. The OpenBot it connects to has its own. |
-| Model keys and model sign-ins kept on this computer | Not shown. That OpenBot's admin sets its models. |
-| Settings, Computer: services, memory and the engine | One Connection section: the address, Sign out, and using OpenBot on this computer. The app's version, updates and log folder stay. |
-| Local folder access for Bots, and this computer as a Bot's computer | Not started. Bots use the computers that OpenBot gives them. |
+| Get Troubleshooting Logs…: the engine, the containers and the server's log on this computer | What the app saw of the FIN Bot it is connected to: its address, whether it answers, its release and the account and organization ids; the app's own recent problems (requests that failed or got no answer, each with the request id the server's logs file it under, page errors and failed runs); the relay's recent lines and the end of the app's log. Keys, tokens, passwords, cookies and email addresses are taken out. |
+| Installing and updating FIN Bot's services (downloads, the engine, the upgrade at Start) | Never run. The app still updates itself. |
+| The local Intelligence, the account sign-in and the 30-day license | Not asked for. The FIN Bot it connects to has its own. |
+| Model keys and model sign-ins kept on this computer | Not shown. That FIN Bot's admin sets its models. |
+| Settings, Computer: services, memory and the engine | One Connection section: the address, Sign out, and using FIN Bot on this computer. The app's version, updates and log folder stay. |
+| Local folder access for Bots, and this computer as a Bot's computer | Not started. Bots use the computers that FIN Bot gives them. |
 | The connection watcher and Learning's model on this computer | Not started. |
 | Quit stopping everything | Quit closes the app. Nothing on the computer runs because of it. |
 
 Dictation, notifications, zoom, the window's place, the theme, `openbot://` links and outside
-links opening in the browser work the same either way. An OpenBot running on this computer when
+links opening in the browser work the same either way. A FIN Bot running on this computer when
 the person connects to another is stopped first, as Stop stops it.
 
 ## The flow
@@ -95,7 +95,7 @@ sequenceDiagram
 ```
 
 1. **Welcome.** The big downloads start as soon as this screen shows, before any click: the
-   engine machine image, Podman's installer and Compose, the deployment and OpenBot's images, each
+   engine machine image, Podman's installer and Compose, the deployment and FIN Bot's images, each
    checked against its pin, into a cache Install then uses (`src-tauri/src/early_downloads.rs`).
    The first click starts Install in the default folder, `~/OpenBot`. Install needs no account, so
    it runs while the person signs in.
@@ -114,28 +114,28 @@ sequenceDiagram
    LiteLLM, TrustedRouter, Privatemode AI, Cloudflare and Amazon Bedrock are under **Show more**
    (`shared/ai-providers.ts`). Amazon Bedrock asks for the AWS Region and a Bedrock API key. If Start is later refused because of the model, the person comes
    back here and changes it.
-5. **Start.** Continue starts everything in order: connect OpenBot to the local Intelligence, start
-   Intelligence, then start OpenBot. This screen, Finishing setup, holds the usage-data choice.
-   Once the stack answers, it says OpenBot is ready and stays until the person selects **Open
-   OpenBot**, so there is time to read the choice and change it. The window then becomes OpenBot.
+5. **Start.** Continue starts everything in order: connect FIN Bot to the local Intelligence, start
+   Intelligence, then start FIN Bot. This screen, Finishing setup, holds the usage-data choice.
+   Once the stack answers, it says FIN Bot is ready and stays until the person selects **Open
+   FIN Bot**, so there is time to read the choice and change it. The window then becomes FIN Bot.
 
-A return visit with a recorded local stack goes straight to Start, and the window becomes OpenBot
+A return visit with a recorded local stack goes straight to Start, and the window becomes FIN Bot
 as soon as the stack answers. So does a Start that updates an existing installation. Only a first
-run waits for Open OpenBot. Any other saved state,
+run waits for Open FIN Bot. Any other saved state,
 including an installation that an earlier app connected to a hosted Intelligence, starts at the
 first screen and keeps its finished install.
 
 ## Usage data and account attribution
 
 The last setup screen, Finishing setup, ends with a usage-data checkbox, checked by default, above
-**Open OpenBot**. Whatever the box says when the person selects Open OpenBot is the setting. It
-says OpenBot shares diagnostics like errors, hangs, updates and available memory, never any
+**Open FIN Bot**. Whatever the box says when the person selects Open FIN Bot is the setting. It
+says FIN Bot shares diagnostics like errors, hangs, updates and available memory, never any
 content, and links [Desktop telemetry](../desktop/TELEMETRY.md). Once the person signs in, the
-data is linked to their OpenBot account (their CopilotKit sign-in), as that document says. The
+data is linked to their FIN Bot account (their CopilotKit sign-in), as that document says. The
 checkbox and **Settings > General > Privacy > Share usage data** are one setting, and either turns
 it off. Off is the same opt-out as launching with `COPILOTKIT_TELEMETRY_DISABLED=1`: it is
 kept for the next launch, the desktop's own events and identity are deleted at once, every CLI call
-gets the variable, no `telemetry link` runs, and the server gets it the next time OpenBot starts.
+gets the variable, no `telemetry link` runs, and the server gets it the next time FIN Bot starts.
 With `COPILOTKIT_TELEMETRY_DISABLED` or `DO_NOT_TRACK` set at launch, the switch shows off and
 cannot be turned on.
 
@@ -154,14 +154,14 @@ current UUID through `CPK_TELEMETRY_ID` when it starts. Only the native desktop 
 separate telemetry Compose override; shared Compose and Enterprise charts are unchanged. The handoff
 adds no readable PII or user content. Opaque account linking is pseudonymous, not anonymous.
 
-A sign-in to OpenBot Cloud, while the person shares usage data, also tells OpenBot Cloud the
-installation id (the UUID above) once: OpenBot Cloud's page sends it after the window's sign-in, and the desktop
-sends it after Move to Cloud's. It joins this installation's events with OpenBot Cloud's pseudonym
-for the person. Only OpenBot Cloud's own address is told, never a company's OpenBot or Cloud's
+A sign-in to FIN Bot Cloud, while the person shares usage data, also tells FIN Bot Cloud the
+installation id (the UUID above) once: FIN Bot Cloud's page sends it after the window's sign-in, and the desktop
+sends it after Move to Cloud's. It joins this installation's events with FIN Bot Cloud's pseudonym
+for the person. Only FIN Bot Cloud's own address is told, never a company's FIN Bot or Cloud's
 staging copy, since sharing usage data is consent to CopilotKit
-([OpenBot Cloud sign-in link](../desktop/TELEMETRY.md#openbot-cloud-sign-in-link)).
+([FIN Bot Cloud sign-in link](../desktop/TELEMETRY.md#openbot-cloud-sign-in-link)).
 
-Nothing here can keep OpenBot from opening. Sign-in and Start never wait for `telemetry link`: Start
+Nothing here can keep FIN Bot from opening. Sign-in and Start never wait for `telemetry link`: Start
 hands the runtime the identity as it stands and links afterwards, so an account change found then
 reaches the runtime at the next Start. Required CLI calls preempt optional linking, and duplicate
 hooks do not queue. Each of at most two CLI calls has an eight-second budget plus 250 ms kill grace;
@@ -194,7 +194,7 @@ fill a gap. Three rules hold that boundary:
   checked by SHA-256. There is no fallback to `PATH`, `npx` or a global install.
 - **Arguments are fixed.** Only known subcommands, a validated stack id and `--json`, with no
   shell. The CLI's `resumeCommand` text is never executed. The account sign-in adds
-  `--mode openbot`, so the sign-in page explains OpenBot's setup, only when the CLI's own
+  `--mode openbot`, so the sign-in page explains FIN Bot's setup, only when the CLI's own
   `login --help` lists it: an older CLI refuses an unknown flag.
 - **Only allowlisted facts cross into the window.** Raw stdout and stderr never reach the window or
   a log. Readiness and license come only from the exact values of `local status`; anything else
@@ -210,23 +210,23 @@ fill a gap. Three rules hold that boundary:
   package while the person signs in, then waits: a card on whichever step the person is on says
   "Your Mac will ask for your password" and why, with Continue, and the prompt comes up only on
   Continue (`install::install_with_password`, `install::GoAhead`). The prompt comes from the system
-  and comes up over every window. Raised on a timer after a line on OpenBot's window, it came up over
+  and comes up over every window. Raised on a timer after a line on FIN Bot's window, it came up over
   the browser's sign-in page on the 1.2.0 Mac run while that line sat behind the browser. The
-  prompt says why in OpenBot's words (`do shell script ... with prompt`). Closing it without a
+  prompt says why in FIN Bot's words (`do shell script ... with prompt`). Closing it without a
   password is said plainly, with Try again, and Install waits for it: a closed prompt is the
   person's answer, and nothing raises it again by itself (1.2.7 did every 15 s, forever). Docker
   Desktop's update does the same, and starts the old Docker Desktop again while it waits, so the
   person is never left without Docker. Windows installs Podman for the person's own account with no
   prompt. When WSL is missing, the Windows blocker says what Windows will ask and starts the change
   by itself; a declined administrator prompt waits for Try again the same way. The restart after
-  it is the one step that waits for the person's click: OpenBot never restarts the computer on its
+  it is the one step that waits for the person's click: FIN Bot never restarts the computer on its
   own, because the person may have unsaved work open.
-- **On Windows, the engine's disk follows the install folder.** OpenBot's Podman machine is a WSL
+- **On Windows, the engine's disk follows the install folder.** FIN Bot's Podman machine is a WSL
   disk of about 40 GB. By default, Podman puts that disk in the user profile, usually on C:, for
   every install folder.
   - **`XDG_DATA_HOME`, on `podman machine init` only:** on Windows, Podman reads it for its data
     folder, and init puts a new machine's disk there. No flag or `containers.conf` key sets this
-    location. OpenBot sets it to `<install>\engine` (the machine home) for init alone
+    location. FIN Bot sets it to `<install>\engine` (the machine home) for init alone
     (`engine::podman_command`, `use_machine_home` in `main.rs`). Every later command finds the disk
     through WSL and the absolute paths in the machine's config, which stays in
     `%USERPROFILE%\.config`.
@@ -245,46 +245,46 @@ fill a gap. Three rules hold that boundary:
     else the machine home, else the user profile (`early_downloads::disk_place`).
   - **An existing machine moves only on a click.** The move runs `wsl --shutdown`, which stops
     every WSL distro on the computer, Docker Desktop included. If the install folder's drive has
-    room and this WSL supports `wsl --manage --move`, the space message offers **Move OpenBot's
+    room and this WSL supports `wsl --manage --move`, the space message offers **Move FIN Bot's
     storage to F:** (`move_engine_here`, `[engine move]` in the log).
   - **The download cache stays in `~/OpenBot/openbot-engine`.** It holds Compose, which
     `podman compose` runs. If the cache moves, every existing install loses `podman compose` until
     Install runs again.
 - **License work after acceptance.** Intelligence setup waits for the evaluation agreement, and
   uses the version of the terms the person accepted.
-- **One engine for both.** OpenBot and Intelligence share one container engine. The app uses, in
+- **One engine for both.** FIN Bot and Intelligence share one container engine. The app uses, in
   order: a Docker that answers; on macOS and Windows a stopped Docker Desktop that has run before,
   which it opens; otherwise Podman, which it installs and runs as a rootful machine, because k3d
   needs a rootful engine. The choice is saved with the installation, and later runs use only that
   engine (`src-tauri/src/install.rs`, `acquire.rs`).
 - **The person's own Podman machine is left as it is.** A machine made with `podman machine init`
-  is rootless, which local Intelligence can't run on, and on Windows any machine but OpenBot's lacks
-  the networking OpenBot's containers need to reach Intelligence (user-mode networking and the
-  host-gateway setting). So OpenBot passes such a machine over and makes and uses its own rootful
+  is rootless, which local Intelligence can't run on, and on Windows any machine but FIN Bot's lacks
+  the networking FIN Bot's containers need to reach Intelligence (user-mode networking and the
+  host-gateway setting). So FIN Bot passes such a machine over and makes and uses its own rootful
   machine, `openbot`, as on a computer with none (`engine::passed_over_machine`). On Windows it runs
   beside the person's, which keeps running untouched. While `openbot` starts, the app holds the name
   of Docker's default pipe, `\\.\pipe\docker_engine`, which Podman otherwise gives to the first
   machine that starts, so `openbot` gets only its own pipe (`acquire::DOCKER_PIPE`). On a Mac, where Podman runs one machine at a
-  time, a rootless machine of the person's is the only kind passed over: the window says OpenBot
-  needs its own and offers to pause theirs while OpenBot runs, and nothing is paused until they
+  time, a rootless machine of the person's is the only kind passed over: the window says FIN Bot
+  needs its own and offers to pause theirs while FIN Bot runs, and nothing is paused until they
   choose **Pause my Podman**. Quit then stops `openbot` and starts theirs again with the containers
   that were running in it (`src-tauri/src/own_machine.rs`). A rootful machine on a Mac, and Docker,
   are used as before. The person's default Podman connection is never changed.
-- **An engine too old to run OpenBot is updated for the person.** At setup and at every Start,
+- **An engine too old to run FIN Bot is updated for the person.** At setup and at every Start,
   before Compose reads the project, the app reads the engine's version and its Compose version and
   compares them with the minimums in `src-tauri/src/engine_versions.rs`: Compose 2.27.2 (the first
   with `config --environment`, which Start uses), Docker Engine 20.10 and, on macOS and Windows,
-  Podman 6.1. A Podman that is too old gets OpenBot's own pinned installer run over it, and an old
-  Compose gets OpenBot's own placed in front of it; machines and their data are kept. Every Podman
+  Podman 6.1. A Podman that is too old gets FIN Bot's own pinned installer run over it, and an old
+  Compose gets FIN Bot's own placed in front of it; machines and their data are kept. Every Podman
   machine running before the update, the person's own included, is running afterwards with its
   Docker API answering: on Windows each is stopped before the MSI and started after it, and any
   whose API does not answer is stopped and started, with the containers that were running in it
   (`install::update_podman`). The row says why: "The Podman on this computer is too old for
-  OpenBot, so OpenBot is updating it." Nothing is called updated until the engine answers. At every
+  FIN Bot, so FIN Bot is updating it." Nothing is called updated until the engine answers. At every
   check on macOS and Windows, a Podman machine that answers `podman` (over SSH) while its Docker API,
   the pipe or socket Compose uses, does not is stopped and started once ("Restarting the software
-  OpenBot runs on."), and one that still does not answer is a failure with Try again
-  (`engine_versions::ensure`, `acquire::engine_answers`). The machine is the one OpenBot reaches,
+  FIN Bot runs on."), and one that still does not answer is a failure with Try again
+  (`engine_versions::ensure`, `acquire::engine_answers`). The machine is the one FIN Bot reaches,
   through Podman's default connection when detection found it there (`acquire::machine_reached`). A
   relaunch does the same before the back end is asked (`wake_engine`), whose own check says only
   that Docker is unavailable, and Stop and Quit do it once before both their stops (`compose
@@ -309,7 +309,7 @@ fill a gap. Three rules hold that boundary:
   under the installation folder; everything else, server, app, computer and tenant package,
   runs from the images that release's `container-images.json` names by digest
   (`src-tauri/src/deployment.rs`). Nothing runs on the host: the person's own browser runs on the
-  one computer and is shown in the OpenBot window, as hosted OpenBot shows it.
+  one computer and is shown in the FIN Bot window, as hosted FIN Bot shows it.
   A new deployment takes the latest release, or the app's own release when the app is newer
   (`src-tauri/src/deployment_release.rs`). An existing one keeps its version through Install
   and Repair; the first Start after the app updates itself upgrades it to the app's own release
@@ -334,7 +334,7 @@ fill a gap. Three rules hold that boundary:
   tokens go to an owner-only file on macOS and Linux and to DPAPI on Windows, and reach processes
   only as environment (`src-tauri/src/vault.rs`). A value never goes on a command line.
 - **Open as soon as it answers.** An earlier design asked the Bot a test question before the
-  handover. It was removed: the stack answering is the signal, and a failure inside OpenBot is
+  handover. It was removed: the stack answering is the signal, and a failure inside FIN Bot is
   shown there.
 - **A stale sign-in goes back to Install.** If the saved CopilotKit sign-in no longer works, the
   app returns the person to the step that can fix it instead of stopping on the AI step.
@@ -346,8 +346,8 @@ fill a gap. Three rules hold that boundary:
 
 ## Stop, Quit and uninstall
 
-- **Stop** stops OpenBot first, then the local Intelligence stack that OpenBot created. A stack
-  OpenBot did not create is left alone.
+- **Stop** stops FIN Bot first, then the local Intelligence stack that FIN Bot created. A stack
+  FIN Bot did not create is left alone.
 - **Quit** runs the same order with time limits: host processes, Compose down, then Intelligence,
   with up to 120 seconds for the CLI. The screen reports each part, and a part that did not stop
   always gets its row (`exit_cleanup_reporting` in `src-tauri/src/main.rs`).
@@ -385,7 +385,7 @@ removes as soon as it has read the key. The key goes to the protected store as
 It runs on the Account step once the person is signed in, where a failure shows Connect apps and
 Continue, and on every Start of an installation with local Intelligence that still has no key. An
 installation signed in under 0.3.0 gets its key on its next Start. Ops replays the same key for an
-installation, so a retry never makes a second project. A failure never stops Start: OpenBot starts
+installation, so a retry never makes a second project. A failure never stops Start: FIN Bot starts
 with apps unavailable.
 
 ## Builds

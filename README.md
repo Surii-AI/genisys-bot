@@ -2,7 +2,7 @@
 
 <img src="app/src/assets/openbot-logo.png" alt="" width="72">
 
-# OpenBot
+# FIN Bot (OpenBot)
 
 ### AI coworkers. Ready for the enterprise.
 
@@ -13,7 +13,7 @@ Choose your models. Bring your agents. Own your infrastructure.
 
 [![GitHub Trending: #3 Repository Of The Day](https://trendshift.io/api/badge/repositories/175080)](https://trendshift.io/repositories/175080)
 [![Trendshift: #3 Repository Of The Day](https://trendshift.io/api/badge/trendshift/repositories/175080/daily)](https://trendshift.io/repositories/175080)
-<a href="https://www.producthunt.com/products/copilotkit?embed=true&amp;utm_source=badge-featured&amp;utm_medium=badge&amp;utm_campaign=badge-openbot-3" target="_blank" rel="noopener noreferrer"><img alt="OpenBot - Grok Bot alternative: free, open-source, self-hostable | Product Hunt" width="250" height="54" src="https://api.producthunt.com/widgets/embed-image/v1/featured.svg?post_id=1232008&amp;theme=light&amp;t=1794785577522"></a>
+<a href="https://www.producthunt.com/products/copilotkit?embed=true&amp;utm_source=badge-featured&amp;utm_medium=badge&amp;utm_campaign=badge-openbot-3" target="_blank" rel="noopener noreferrer"><img alt="FIN Bot - Grok Bot alternative: free, open-source, self-hostable | Product Hunt" width="250" height="54" src="https://api.producthunt.com/widgets/embed-image/v1/featured.svg?post_id=1232008&amp;theme=light&amp;t=1794785577522"></a>
 
 <br>
 
@@ -24,11 +24,11 @@ Choose your models. Bring your agents. Own your infrastructure.
 [![Download for iPhone on the App Store](https://img.shields.io/badge/Download_for_iPhone-App_Store-2F7FD8?style=for-the-badge&labelColor=3A3466&logo=apple&logoColor=white)](https://go.copilotkit.ai/openbot-iphone)
 [![Get it for Android on Google Play](https://img.shields.io/badge/Download_for_Android-Google_Play-2E9E6A?style=for-the-badge&labelColor=3A3466&logo=googleplay&logoColor=white)](https://go.copilotkit.ai/openbot-android)
 
-<sub>Notarized .dmg for Apple silicon and Intel Macs · signed installer for Windows x64 · OpenBot Mobile for iPhone and Android · no terminal or developer tools needed · [Release notes](https://github.com/CopilotKit/OpenBot/releases/latest)</sub>
+<sub>Notarized .dmg for Apple silicon and Intel Macs · signed installer for Windows x64 · FIN Bot Mobile for iPhone and Android · no terminal or developer tools needed · [Release notes](https://github.com/CopilotKit/OpenBot/releases/latest)</sub>
 
 <br>
 
-[![OpenBot for Business: get early access](https://img.shields.io/badge/OpenBot_for_Business-Get_early_access_%E2%86%92-D14B9C?style=for-the-badge&labelColor=3A3466)](https://dashboard.operations.copilotkit.ai/early-access/openbot?platform=business&ref=github&utm_source=github&utm_medium=readme&utm_campaign=openbot-early-access)
+[![FIN Bot for Business: get early access](https://img.shields.io/badge/OpenBot_for_Business-Get_early_access_%E2%86%92-D14B9C?style=for-the-badge&labelColor=3A3466)](https://dashboard.operations.copilotkit.ai/early-access/openbot?platform=business&ref=github&utm_source=github&utm_medium=readme&utm_campaign=openbot-early-access)
 
 <sub>From [CopilotKit](https://www.copilotkit.ai), creators of [AG-UI](https://github.com/ag-ui-protocol/ag-ui).</sub>
 
@@ -42,7 +42,7 @@ https://github.com/user-attachments/assets/c60f07da-8b6d-46eb-a573-17fc1e65a644
 
 ### On your laptop
 
-The easiest way to get started is with the fully self-contained app that runs on your laptop, combining the OpenBot frontend and Docker-based backend in one application.
+The easiest way to get started is with the fully self-contained app that runs on your laptop, combining the FIN Bot frontend and Docker-based backend in one application.
 
 [Mac / Apple silicon](https://downloads.copilotkit.ai/latest/OpenBot-mac-arm64.dmg) · [Mac / Intel](https://downloads.copilotkit.ai/latest/OpenBot-mac-x64.dmg) · [Windows](https://downloads.copilotkit.ai/latest/OpenBot-windows-x64-setup.exe)
 
@@ -50,9 +50,9 @@ The easiest way to get started is with the fully self-contained app that runs on
 
 ### For your team
 
-**OpenBot for Business** brings your agents into one workspace with company sign-in, tool permissions, approvals, and audit. Deploy on your infrastructure or work with our engineers on hosting and customization.
+**FIN Bot for Business** brings your agents into one workspace with company sign-in, tool permissions, approvals, and audit. Deploy on your infrastructure or work with our engineers on hosting and customization.
 
-[**Get early access to OpenBot for Business →**](https://dashboard.operations.copilotkit.ai/early-access/openbot?platform=business&ref=github&utm_source=github&utm_medium=readme&utm_campaign=openbot-early-access) · [**Talk to an engineer**](https://open.bot/business) · [**Kubernetes setup**](#deploy-on-kubernetes)
+[**Get early access to FIN Bot for Business →**](https://dashboard.operations.copilotkit.ai/early-access/openbot?platform=business&ref=github&utm_source=github&utm_medium=readme&utm_campaign=openbot-early-access) · [**Talk to an engineer**](https://open.bot/business) · [**Kubernetes setup**](#deploy-on-kubernetes)
 
 <a id="early-access-platforms"></a>
 
@@ -65,42 +65,42 @@ The easiest way to get started is with the fully self-contained app that runs on
 <div align="center">
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/assets/openbot-stack-dark.svg">
-  <img src="docs/assets/openbot-stack-light.svg" alt="OpenBot's modular stack: an enterprise workspace over built-in or AG-UI agents, your models, MCP tools, configurable infrastructure, and deployment on your laptop or Kubernetes." width="90%">
+  <img src="docs/assets/openbot-stack-light.svg" alt="FIN Bot's modular stack: an enterprise workspace over built-in or AG-UI agents, your models, MCP tools, configurable infrastructure, and deployment on your laptop or Kubernetes." width="90%">
 </picture>
 </div>
 
 - **Choose your models.** Use OpenAI, Claude, Gemini, or open models through an OpenAI-compatible endpoint, hosted by a provider or on your own infrastructure. Keep your provider relationships and change models as your needs change.
-- **Bring your agents.** Run built-in Bots in the OpenBot server, or connect your existing agents through AG-UI from any agent execution platform. Agents built with different stacks can work in the same workspace.
+- **Bring your agents.** Run built-in Bots in the FIN Bot server, or connect your existing agents through AG-UI from any agent execution platform. Agents built with different stacks can work in the same workspace.
 - **Make it yours.** Use the MIT-licensed template as-is, white-label it, or customize it deeply. AG-UI connects agents, MCP connects tools, and the frontends and backend can evolve independently.
-- **Govern work across your team.** Company sign-in, roles, tool permissions, approvals, and audit apply across the workspace. Your agents use OpenBot's tools and computers under the same policies.
-- **Get help deploying it.** CopilotKit's engineers can work with your team to deploy OpenBot, connect your systems, and automate parts of specific jobs.
+- **Govern work across your team.** Company sign-in, roles, tool permissions, approvals, and audit apply across the workspace. Your agents use FIN Bot's tools and computers under the same policies.
+- **Get help deploying it.** CopilotKit's engineers can work with your team to deploy FIN Bot, connect your systems, and automate parts of specific jobs.
 
-[Connect your agent](#bring-your-own-agent) · [Configure models and tools](docs/configuration.md) · [Explore OpenBot for Business](https://open.bot/business)
+[Connect your agent](#bring-your-own-agent) · [Configure models and tools](docs/configuration.md) · [Explore FIN Bot for Business](https://open.bot/business)
 
 ## Built on CopilotKit and AG-UI
 
-OpenBot is built on [CopilotKit](https://www.copilotkit.ai), which is [used in production by a majority of Fortune 500 companies](https://www.copilotkit.ai/blog/series-a).
+FIN Bot (OpenBot) is built on [CopilotKit](https://www.copilotkit.ai), which is [used in production by a majority of Fortune 500 companies](https://www.copilotkit.ai/blog/series-a).
 
 **Your agent stack.** [AG-UI](https://docs.ag-ui.com/introduction#supported-integrations) has first-class integrations across the major agent frameworks and harnesses, including Anthropic's Claude Agent SDK, Microsoft Agent Framework and Agent Harness, Google ADK, AWS Strands, Oracle Agent Spec, LangChain, Mastra, Pydantic AI, Agno, and CrewAI. Many ship first-party support; [Amazon Bedrock AgentCore supports AG-UI directly](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime-agui.html).
 
-**Your execution platform.** Keep your agents on Amazon Bedrock AgentCore, Claude Managed Agents, [Google's Agent Platform](https://docs.cloud.google.com/gemini-enterprise-agent-platform), LangChain's Managed Deep Agents, [Microsoft Foundry Agent Service](https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/hosted-agents), or your own infrastructure. Connect them to OpenBot through an AG-UI endpoint, using an adapter where needed. Your choice of agent platform stays independent of your workspace.
+**Your execution platform.** Keep your agents on Amazon Bedrock AgentCore, Claude Managed Agents, [Google's Agent Platform](https://docs.cloud.google.com/gemini-enterprise-agent-platform), LangChain's Managed Deep Agents, [Microsoft Foundry Agent Service](https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/hosted-agents), or your own infrastructure. Connect them to FIN Bot through an AG-UI endpoint, using an adapter where needed. Your choice of agent platform stays independent of your workspace.
 
 ## Architecture
 
-OpenBot has three parts. On your laptop, setup runs the backend and Intelligence for you. For a team, the Helm charts deploy both on Kubernetes in your own infrastructure: `openbot-bundle` installs the two together, and `openbot` installs OpenBot beside an Intelligence that already runs.
+FIN Bot has three parts. On your laptop, setup runs the backend and Intelligence for you. For a team, the Helm charts deploy both on Kubernetes in your own infrastructure: `openbot-bundle` installs the two together, and `openbot` installs FIN Bot beside an Intelligence that already runs.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/assets/architecture-overview-dark.svg">
-  <img src="docs/assets/architecture-overview-light.svg" alt="Open-source frontends (web, Mac, Windows, iOS, Android, Slack, Teams, or your own) reach the OpenBot backend through the OpenBot API. Its core includes CopilotKit Intelligence for memory, learning, and governance. Lanes run from the core, each with a built-in option inside the backend and your own outside it: agents (Built-in Bots or your own custom agents, or any agent such as ADK, LangChain, or Claude Agent SDK, hosted on AgentCore, LangSmith, Gemini Agent Runtime, or elsewhere), computers (a virtual machine for every user and bot, or your own sandbox such as Daytona, E2B, or Modal), tools (thousands of built-in connectors, or any MCP server or hub), and vaults (the built-in vault, or 1Password, HashiCorp Vault, or AWS Secrets Manager). More lanes follow the same pattern." width="100%">
+  <img src="docs/assets/architecture-overview-light.svg" alt="Open-source frontends (web, Mac, Windows, iOS, Android, Slack, Teams, or your own) reach the FIN Bot backend through the FIN Bot API. Its core includes CopilotKit Intelligence for memory, learning, and governance. Lanes run from the core, each with a built-in option inside the backend and your own outside it: agents (Built-in Bots or your own custom agents, or any agent such as ADK, LangChain, or Claude Agent SDK, hosted on AgentCore, LangSmith, Gemini Agent Runtime, or elsewhere), computers (a virtual machine for every user and bot, or your own sandbox such as Daytona, E2B, or Modal), tools (thousands of built-in connectors, or any MCP server or hub), and vaults (the built-in vault, or 1Password, HashiCorp Vault, or AWS Secrets Manager). More lanes follow the same pattern." width="100%">
 </picture>
 
 | Part | What it does |
 | --- | --- |
-| **OpenBot frontends** | Mac, Windows, web, iOS, Android, Slack, and Teams connect people to the same workspace. Conversations, interactive results, computer view, and approvals adapt to each surface. [Choose a frontend](#getting-started). |
-| **OpenBot backend** | Runs the workspace API and built-in Bots, connects external agents and tools, manages Bot computers, and enforces identity, permissions, action policies, and audit. Published as signed images and Helm charts, and reached through [one API](#api). Deploys on Kubernetes with PostgreSQL and persistent storage. |
-| **CopilotKit Intelligence** | Durable conversations, memory, Automatic Learning, and enterprise governance services. Separately licensed; runs on Kubernetes alongside OpenBot. |
+| **FIN Bot frontends** | Mac, Windows, web, iOS, Android, Slack, and Teams connect people to the same workspace. Conversations, interactive results, computer view, and approvals adapt to each surface. [Choose a frontend](#getting-started). |
+| **FIN Bot backend** | Runs the workspace API and built-in Bots, connects external agents and tools, manages Bot computers, and enforces identity, permissions, action policies, and audit. Published as signed images and Helm charts, and reached through [one API](#api). Deploys on Kubernetes with PostgreSQL and persistent storage. |
+| **CopilotKit Intelligence** | Durable conversations, memory, Automatic Learning, and enterprise governance services. Separately licensed; runs on Kubernetes alongside FIN Bot. |
 
-OpenBot enforces sign-in, tool permissions, action policies, and audit at its API, alongside Intelligence's platform services. Built-in Bots run in the OpenBot server; your own agents can run alongside OpenBot or on any agent execution platform. Both use AG-UI and can share the same workspace.
+FIN Bot enforces sign-in, tool permissions, action policies, and audit at its API, alongside Intelligence's platform services. Built-in Bots run in the FIN Bot server; your own agents can run alongside FIN Bot or on any agent execution platform. Both use AG-UI and can share the same workspace.
 
 Computer execution is pluggable: use the default Kubernetes setup or connect a compatible external computer provider.
 
@@ -108,28 +108,28 @@ Computer execution is pluggable: use the default Kubernetes setup or connect a c
 
 ## Open source, local operation, and licensing
 
-**The OpenBot application template is open source under the [MIT license](LICENSE).** You can fork, modify, and white-label it. It uses **CopilotKit Intelligence**, which is separately licensed and can run entirely on your own machine or infrastructure.
+**The FIN Bot application template is open source under the [MIT license](LICENSE).** You can fork, modify, and white-label it. It uses **CopilotKit Intelligence**, which is separately licensed and can run entirely on your own machine or infrastructure.
 
 | Where you run it | CopilotKit Intelligence license |
 | --- | --- |
 | **Your laptop, for personal use and experimentation** | Requires a free local Intelligence license. Desktop setup handles this for you. |
 | **Kubernetes evaluation** | Requires a free Intelligence trial license. [Request a trial](https://dashboard.operations.copilotkit.ai/early-access/openbot?platform=business&ref=github&utm_source=github&utm_medium=readme&utm_campaign=openbot-early-access). |
-| **Kubernetes / production** | Requires a production Intelligence license beyond evaluation. OpenBot for Business includes Intelligence for use with OpenBot. [Plans and pricing](https://open.bot/pricing). |
+| **Kubernetes / production** | Requires a production Intelligence license beyond evaluation. FIN Bot for Business includes Intelligence for use with FIN Bot. [Plans and pricing](https://open.bot/pricing). |
 
-**Fully local is an option.** Run OpenBot, Intelligence, and a compatible model locally. A cloud model or connected online app still sends requests to that service. Initial downloads, account sign-in, and local license renewal need internet access.
+**Fully local is an option.** Run FIN Bot, Intelligence, and a compatible model locally. A cloud model or connected online app still sends requests to that service. Initial downloads, account sign-in, and local license renewal need internet access.
 
 ---
 
 ## Deploy on Kubernetes
 
-Deploy OpenBot on **AWS EKS, Azure AKS, Google GKE, or your own Kubernetes cluster**. Each release publishes two Helm charts, versioned with the release (`openbot-bundle-1.2.13.tgz` and `openbot-1.2.13.tgz` in v1.2.13):
+Deploy FIN Bot on **AWS EKS, Azure AKS, Google GKE, or your own Kubernetes cluster**. Each release publishes two Helm charts, versioned with the release (`openbot-bundle-1.2.13.tgz` and `openbot-1.2.13.tgz` in v1.2.13):
 
 | Chart | What it installs |
 | --- | --- |
-| **`openbot-bundle`** | OpenBot and CopilotKit Intelligence together, on one PostgreSQL server. Nobody signs in to Intelligence: the chart makes OpenBot's organization, project and key in it. The quickest way to try OpenBot on a cluster, and the evaluation below. |
-| **`openbot`** | OpenBot alone, pointed at an Intelligence that already runs, managed or self-hosted: its two addresses in `config.intelligence.apiUrl` and `config.intelligence.gatewayWsUrl`, and a project key. |
+| **`openbot-bundle`** | FIN Bot and CopilotKit Intelligence together, on one PostgreSQL server. Nobody signs in to Intelligence: the chart makes FIN Bot's organization, project and key in it. The quickest way to try FIN Bot on a cluster, and the evaluation below. |
+| **`openbot`** | FIN Bot alone, pointed at an Intelligence that already runs, managed or self-hosted: its two addresses in `config.intelligence.apiUrl` and `config.intelligence.gatewayWsUrl`, and a project key. |
 
-For a first evaluation, you need a cluster with a **default StorageClass**, `kubectl`, Helm, a **trial or production license**, and a model key. The install requests about 3.15 vCPU while it runs, plus about 0.4 vCPU while its install Jobs run; on EKS that is three t3.large nodes, not two. The commands below use an OpenAI key. For Anthropic, a model router, your own database, or OpenBot against an Intelligence you already run, use the Helm guide that comes with each chart (`helm show readme` on the chart).
+For a first evaluation, you need a cluster with a **default StorageClass**, `kubectl`, Helm, a **trial or production license**, and a model key. The install requests about 3.15 vCPU while it runs, plus about 0.4 vCPU while its install Jobs run; on EKS that is three t3.large nodes, not two. The commands below use an OpenAI key. For Anthropic, a model router, your own database, or FIN Bot against an Intelligence you already run, use the Helm guide that comes with each chart (`helm show readme` on the chart).
 
 > **Setting up with an AI assistant?** Give it this README and the Helm guide (`helm show readme` on the chart below). The guide covers cloud-specific values, storage, secrets, sign-in, networking, upgrades, and troubleshooting. Use the evaluation below only through a local port-forward; configure sign-in and TLS before sharing a deployment.
 
@@ -156,7 +156,7 @@ For a first evaluation, you need a cluster with a **default StorageClass**, `kub
      --timeout 15m
    ```
 
-   On arm64 nodes, add `--set intelligence.embeddings.enabled=false`. The OpenBot image runs on amd64 and arm64, but the embeddings server Intelligence runs for Memory is amd64 only. Without it, Memory recalls by keyword.
+   On arm64 nodes, add `--set intelligence.embeddings.enabled=false`. The FIN Bot image runs on amd64 and arm64, but the embeddings server Intelligence runs for Memory is amd64 only. Without it, Memory recalls by keyword.
 
    From the release after v1.1.2, the chart also installs CopilotKit's management agent into `openbot-system`, which connects a team-licensed install to CopilotKit by default (see [CopilotKit management](#copilotkit-management-on-by-default)). To leave it out, add `--set openbot.management.enabled=false`.
 
@@ -169,17 +169,17 @@ For a first evaluation, you need a cluster with a **default StorageClass**, `kub
 
    Open <http://127.0.0.1:3001>. This configuration is single-user: anyone who can reach it is an administrator. Keep the port-forward local.
 
-The chart generates every password, key and token both products need, creates both databases, and sets up Intelligence's organization, OpenBot's project and the Learning container. OpenBot's server migrates its own database as it starts and does the scheduled work itself, so there is no migration Job and no CronJob. Automatic Learning uses your model key too.
+The chart generates every password, key and token both products need, creates both databases, and sets up Intelligence's organization, FIN Bot's project and the Learning container. FIN Bot's server migrates its own database as it starts and does the scheduled work itself, so there is no migration Job and no CronJob. Automatic Learning uses your model key too.
 
-For OpenBot against managed Intelligence, or an Intelligence you already run, install the `openbot` chart instead (`https://github.com/CopilotKit/OpenBot/releases/download/v1.2.13/openbot-1.2.13.tgz`) with `config.intelligence.apiUrl`, `config.intelligence.gatewayWsUrl` and `secrets.intelligenceApiKey`; its guide has the commands. A release of the 0.2 chart that still runs the Intelligence it installed is refused at upgrade to any later chart: keep it on 0.2, or install `openbot-bundle` as a new release in a namespace of its own.
+For FIN Bot against managed Intelligence, or an Intelligence you already run, install the `openbot` chart instead (`https://github.com/CopilotKit/OpenBot/releases/download/v1.2.13/openbot-1.2.13.tgz`) with `config.intelligence.apiUrl`, `config.intelligence.gatewayWsUrl` and `secrets.intelligenceApiKey`; its guide has the commands. A release of the 0.2 chart that still runs the Intelligence it installed is refused at upgrade to any later chart: keep it on 0.2, or install `openbot-bundle` as a new release in a namespace of its own.
 
 For a team deployment, follow the Helm guide (`helm show readme` on the chart) to configure authentication, TLS, your database, secrets, persistent storage, and network policies. For a single-container alternative, see [Deploy it](#deploy-it).
 
 ### CopilotKit management, on by default
 
-From the release after v1.1.2, both charts install a management agent into the namespace `openbot-system` (`management.enabled`). With a team licence, the OpenBot server asks to connect the install to CopilotKit's management service by itself. On a server that asks for approval, an admin of the licence's organization approves it once at CopilotKit's approval page (Admin → Managed updates shows the code); 1.2.16 and earlier connect with the licence alone. It never connects on OpenBot Desktop, on the personal edition, on OpenBot Cloud, or without a team licence.
+From the release after v1.1.2, both charts install a management agent into the namespace `openbot-system` (`management.enabled`). With a team licence, the FIN Bot server asks to connect the install to CopilotKit's management service by itself. On a server that asks for approval, an admin of the licence's organization approves it once at CopilotKit's approval page (Admin → Managed updates shows the code); 1.2.16 and earlier connect with the licence alone. It never connects on FIN Bot Desktop, on the personal edition, on FIN Bot Cloud, or without a team licence.
 
-- **What it sends.** A heartbeat every minute over mutual TLS: OpenBot's version, chart and image digests, the last database migration, pod readiness counts, and upgrade state. No conversations, messages, files, prompts, names, secrets or logs.
+- **What it sends.** A heartbeat every minute over mutual TLS: FIN Bot's version, chart and image digests, the last database migration, pod readiness counts, and upgrade state. No conversations, messages, files, prompts, names, secrets or logs.
 - **What it does.** It can restart a workload and write a support bundle to a volume in your cluster, on commands CopilotKit signs. It upgrades nothing until you set managed upgrades up, and then only in a maintenance window, after a verified backup.
 - **How to turn it off.** Set `management.enabled=false` (`openbot.management.enabled=false` on `openbot-bundle`), or have an admin press Disconnect on Admin → Managed updates. Connect there turns it back on.
 
@@ -199,7 +199,7 @@ cd OpenBot
 To run the open-source template locally, you’ll need the following.
 
 - Docker, for PostgreSQL, the API server and the shipped Bots. The server and
-  the Bots' computers run from the published OpenBot images, which `scripts/start.sh` pulls at the
+  the Bots' computers run from the published FIN Bot images, which `scripts/start.sh` pulls at the
   tag in `backend-images.env`: `main` in a checkout of `main`, the images built from main, and the
   release's own version in a release (`v1.0.3` in the v1.0.3 tag). Nothing else is built or needed
   for them.
@@ -263,7 +263,7 @@ The example configuration sets `OPENBOT_SINGLE_USER=true`, so you can try the ap
 
    The helper provisions the selected project's runtime key, creates or reuses its
    `openbot` Learning container, then writes both settings to `.env`. It preserves
-   custom container assignments and never replaces an existing OpenBot key; with one
+   custom container assignments and never replaces an existing FIN Bot key; with one
    set, it only creates `openbot` in that key's project if it is missing.
    For fresh self-hosted setup, set `INTELLIGENCE_API_URL` to that deployment's
    HTTPS API origin (or `http://localhost` for a local one) and run the helper
@@ -281,7 +281,7 @@ The example configuration sets `OPENBOT_SINGLE_USER=true`, so you can try the ap
    Managed Intelligence needs no separate license token.
 
    The same CopilotKit CLI sign-in provisions Composio automatically when you run
-   `bash scripts/start.sh`. If that cannot complete, OpenBot still starts, with apps
+   `bash scripts/start.sh`. If that cannot complete, FIN Bot still starts, with apps
    unavailable. You can run `bun run setup:composio` first to prepare it separately, or
    later to retry; it does not need a Learning container. The helper creates or reuses one
    isolated Composio project for this installation and saves its project key to `.env`.
@@ -309,17 +309,17 @@ The example configuration sets `OPENBOT_SINGLE_USER=true`, so you can try the ap
 
 5. Open <http://localhost:3010>.
 
-`scripts/start.sh` pulls the OpenBot images at the tag in `backend-images.env`, starts Docker services, starts the API server on port 3001 from the OpenBot server image (it applies its own migrations as it starts and fires routines itself), starts the app from this checkout on port 3010, and checks that the services answer their own health routes before printing next steps. It pulls on every start, so a checkout of `main` runs the images built from main now; offline, it uses the copies already on the machine. The server's log is `docker compose logs server`.
+`scripts/start.sh` pulls the FIN Bot images at the tag in `backend-images.env`, starts Docker services, starts the API server on port 3001 from the FIN Bot server image (it applies its own migrations as it starts and fires routines itself), starts the app from this checkout on port 3010, and checks that the services answer their own health routes before printing next steps. It pulls on every start, so a checkout of `main` runs the images built from main now; offline, it uses the copies already on the machine. The server's log is `docker compose logs server`.
 
 `scripts/stop.sh` takes the same things down, including each Bot's computer, which compose does not own; `--keep-computers` leaves the computers running. Nothing is deleted: the database, the Bots' files and their browser profiles are volumes.
 
-Each checkout runs a stack of its own, so several can run side by side. The ports above are your main checkout's. Each `git worktree` gets a block of its own (printed when it starts) and a Compose project named after it, and `scripts/start.sh` and `scripts/stop.sh` only reuse or stop what runs from their own checkout: another worktree's stack, a stack another repository started and OpenBot Desktop are left running. `scripts/stack-own.sh` says how.
+Each checkout runs a stack of its own, so several can run side by side. The ports above are your main checkout's. Each `git worktree` gets a block of its own (printed when it starts) and a Compose project named after it, and `scripts/start.sh` and `scripts/stop.sh` only reuse or stop what runs from their own checkout: another worktree's stack, a stack another repository started and FIN Bot Desktop are left running. `scripts/stack-own.sh` says how.
 
 ### On Windows
 
 Run the clone inside WSL 2 with Ubuntu, and run every step above from an Ubuntu terminal.
 [Windows (WSL 2)](docs/development.md#windows-wsl-2) lists what to install in Ubuntu first. Keep an
-Ubuntu terminal open while you use OpenBot, and open the app from your Windows browser at
+Ubuntu terminal open while you use FIN Bot, and open the app from your Windows browser at
 <http://127.0.0.1:3010>. These steps were checked there with a managed project in step 2.
 
 ### Intelligence on your own machine
@@ -330,10 +330,10 @@ The example configuration expects Intelligence on this machine, installed by the
 `npx copilotkit@latest local renew` renews it as often as you need, while your account is in good
 standing. It is a preview for macOS with Docker Desktop,
 not a production installation. Run its
-`npx copilotkit@latest local connect` from the OpenBot root, where `.env` is.
+`npx copilotkit@latest local connect` from the FIN Bot root, where `.env` is.
 
 That command writes `INTELLIGENCE_API_URL`, `INTELLIGENCE_GATEWAY_WS_URL` and
-`CPK_INTELLIGENCE_API_KEY` to `.env`. OpenBot reads those settings directly; no key
+`CPK_INTELLIGENCE_API_KEY` to `.env`. FIN Bot reads those settings directly; no key
 copying or renaming is needed. `INTELLIGENCE_API_KEY` remains supported for older
 configurations. When both are set, the non-empty CLI key takes precedence so
 reconnecting uses the new project's key.
@@ -370,17 +370,17 @@ Pick a task you know well enough to review. For example, ask a Bot to check a ho
 
 ## What it is
 
-In Personal Edition, you start with one assistant on your computer. With the source template, Docker Compose starts the supporting services, PostgreSQL stores the workspace configuration, and you choose the model. OpenBot encrypts stored model credentials and keeps them out of logs.
+In Personal Edition, you start with one assistant on your computer. With the source template, Docker Compose starts the supporting services, PostgreSQL stores the workspace configuration, and you choose the model. FIN Bot encrypts stored model credentials and keeps them out of logs.
 
 The team template comes with two Bots. **General Assistant** helps with everyday work. **Knowledge** answers questions from the company documents you connect and cites its sources.
 
-To add a Bot, open `/bots` or start from one of the [YAML examples](examples/fintech/catalog/). For example, [Meeting Follow-ups](examples/fintech/catalog/meeting-follow-ups.yaml) reads meeting notes and lists who agreed to do what. Copy its file into `examples/fintech/agents/` and restart OpenBot to try it. You grant tool access separately, so you can let a Bot read a document without giving it permission to edit it.
+To add a Bot, open `/bots` or start from one of the [YAML examples](examples/fintech/catalog/). For example, [Meeting Follow-ups](examples/fintech/catalog/meeting-follow-ups.yaml) reads meeting notes and lists who agreed to do what. Copy its file into `examples/fintech/agents/` and restart FIN Bot to try it. You grant tool access separately, so you can let a Bot read a document without giving it permission to edit it.
 
 More at [open.bot](https://open.bot).
 
 ## Built on AG-UI
 
-A Bot is any endpoint speaking [AG-UI](https://github.com/ag-ui-protocol/ag-ui), the open protocol for agent-to-user interaction, so OpenBot is not tied to a framework and neither are you. Agents built with LangGraph, Mastra, CrewAI, Pydantic AI, Google ADK or written by hand all arrive the same way, and the governance rides the protocol rather than the framework.
+A Bot is any endpoint speaking [AG-UI](https://github.com/ag-ui-protocol/ag-ui), the open protocol for agent-to-user interaction, so FIN Bot is not tied to a framework and neither are you. Agents built with LangGraph, Mastra, CrewAI, Pydantic AI, Google ADK or written by hand all arrive the same way, and the governance rides the protocol rather than the framework.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/architecture-dark.svg">
@@ -390,7 +390,7 @@ A Bot is any endpoint speaking [AG-UI](https://github.com/ag-ui-protocol/ag-ui),
 ## Main surfaces
 
 A Bot has eight things, always listed in this order: Conversations, Routines, Memory, Skills, Apps,
-Computer, Approvals and Activity. [How OpenBot works](docs/how-openbot-works.md) explains each one.
+Computer, Approvals and Activity. [How FIN Bot works](docs/how-openbot-works.md) explains each one.
 Each is set in at most three places: for one Bot on its page, for every Bot in the main menu
 (Routines, Memory, Skills, Apps) or Settings (the rest), and, in the team edition, for
 everyone in Admin.
@@ -418,7 +418,7 @@ Beside the eight:
 | `/settings` | Your account and preferences. |
 | `/settings/notifications` | Where updates go, your devices, and recent deliveries. |
 | `/settings/vault` | Your saved logins and, in the personal edition, your keys. No Bot sees what is in it. |
-| `/settings/setup` | What OpenBot has and still needs. |
+| `/settings/setup` | What FIN Bot has and still needs. |
 | `/admin/credentials` | Admin → Vault: write-only encrypted credentials for the deployment. |
 | `/admin/people`, `/admin/permissions`, `/admin/identity-providers`, `/admin/providers` | Admin → Team: who can sign in, what they may do, and which models Bots use. |
 
@@ -446,7 +446,7 @@ Old addresses redirect to the pages above:
 - **A computer per person**: the supervisor gives each person their own container, with a folder and browser profile for each of their Bots. Tick Isolated on a Bot to give it a container of its own. Set `COMPUTER_RUNTIME=runsc` to run them under gVisor where the host supports it.
 - **A shell, not just a browser**: a Bot can run a command in its workspace, install what it needs, and process a file it saved. Through the same gate as everything else, so a rule can refuse a shell outright or refuse particular commands, and the command is on the record either way. The command inherits PATH, locale, terminal and proxy variables, not the rest of the deployment's environment.
 - **The gateway is the only way in**: it resolves the target from a server-held snapshot, evaluates the policy, writes the audit row, and only then calls the computer. There is no path that acts without the record existing first.
-- **Cedar policy, fail closed**: rules are [Cedar](https://docs.cedarpolicy.com/) policies, checked against OpenBot's schema when they are saved, and can inspect `tool.name`, `intent`, `bot.id`, `actor.id`, `page.url`, `page.host`, `element.*`, `key`, `command`, `file.*`, `mcp.*`, `app.*`, `window.*`, `delivery`, `run.*` and `initiator.*` (what started the run, so a rule can refuse a scheduled routine what it would allow a person). Forbid is evaluated before permit, a missing policy permits nothing, and a rule that can't be evaluated refuses rather than opens. Rules written in CEL keep working, and move to Cedar once a Cedar rule decides the same.
+- **Cedar policy, fail closed**: rules are [Cedar](https://docs.cedarpolicy.com/) policies, checked against FIN Bot's schema when they are saved, and can inspect `tool.name`, `intent`, `bot.id`, `actor.id`, `page.url`, `page.host`, `element.*`, `key`, `command`, `file.*`, `mcp.*`, `app.*`, `window.*`, `delivery`, `run.*` and `initiator.*` (what started the run, so a rule can refuse a scheduled routine what it would allow a person). Forbid is evaluated before permit, a missing policy permits nothing, and a rule that can't be evaluated refuses rather than opens. Rules written in CEL keep working, and move to Cedar once a Cedar rule decides the same.
 - **Watch what it is doing**: the screen shows what a Bot is looking at, and the Activity list under it shows what it ran, read and saved in this conversation, with the output. A command line in the transcript opens to the same thing. A saved file shows its path and size, never its contents.
 - **Take the wheel**: a Bot that hits a login wall or a 2FA prompt asks for help. Control is handed over in the same panel and recorded as `computer.help_requested`, `computer.control_taken` and `computer.control_released`. While a person is driving, Bot actions are refused rather than queued.
 - **Secrets never enter the transcript**: the trail records that a secret was requested and how long it was, not what it said.
@@ -473,7 +473,7 @@ From `/bots`, create a Bot with:
 - optional AG-UI endpoint, with the framework the agent is built on when it is one New Bot lists;
 - optional write-only authorization header.
 
-The server validates agent endpoints with the same target checks used for browser navigation, at registration and again on every redirect the endpoint answers with. If no custom endpoint is set, a new Bot runs on its instructions on OpenBot's LangGraph (TypeScript) engine (`agent-langgraph-ts`). With `OPENBOT_DEFAULT_BOT_ENGINE=built-in`, it uses `MANAGED_AGENT_AG_UI_URL` when that is configured, and otherwise runs in the OpenBot server.
+The server validates agent endpoints with the same target checks used for browser navigation, at registration and again on every redirect the endpoint answers with. If no custom endpoint is set, a new Bot runs on its instructions on FIN Bot's LangGraph (TypeScript) engine (`agent-langgraph-ts`). With `OPENBOT_DEFAULT_BOT_ENGINE=built-in`, it uses `MANAGED_AGENT_AG_UI_URL` when that is configured, and otherwise runs in the FIN Bot server.
 
 A private address is refused unless it is listed in `AGENT_ENDPOINT_ALLOWED_HOSTS`:
 
@@ -510,7 +510,7 @@ CopilotKit license: one that is invalid or expired stops startup with a sentence
 naming the variable, and the key is not tried instead. It is also forwarded to the
 runtime. The server also checks at start that Intelligence has every operation it
 calls, and names the oldest Intelligence version that does when one is missing. A self-hosted Intelligence
-also needs the license on its own deployment, or it refuses memory; OpenBot logs
+also needs the license on its own deployment, or it refuses memory; FIN Bot logs
 `intelligence-entitlement-not-ready` at boot when that is missing.
 
 Settings worth knowing:
@@ -533,7 +533,7 @@ Settings worth knowing:
 | `AGENT_ENDPOINT_ALLOWED_HOSTS`       | Private addresses an agent may be registered at, comma separated. A host, optionally with a port. |
 | `TENANT_PACKAGE_DIR`                 | Directory containing tenant YAML. Defaults to `../examples/fintech`.      |
 | `DEPLOYMENT_ID`                      | Names this deployment when two share one Intelligence project.            |
-| `OPENBOT_SELF_HOST_BANNER`           | Set `false` to hide the bar offering CopilotKit's help self-hosting OpenBot. It never shows on a paid Intelligence plan. |
+| `OPENBOT_SELF_HOST_BANNER`           | Set `false` to hide the bar offering CopilotKit's help self-hosting FIN Bot. It never shows on a paid Intelligence plan. |
 | `OPENBOT_BUG_REPORTS`                | From 1.2.14, Report a bug sends the report to CopilotKit, not to your admins. Set `off` to turn bug reporting off for the whole install. |
 
 Full reference: [docs/configuration.md](docs/configuration.md).
@@ -547,8 +547,8 @@ Full reference: [docs/configuration.md](docs/configuration.md).
 | `agent-computer`         | 4100                       | Chromium plus `/workspace` and browser profile.                                                  |
 | `agent-langgraph-agui`   | 4201 host / 4206 container | The managed Bot: the LangGraph harness the team edition's Risk Analyst runs on.                  |
 | `agent-langgraph-ts`     | 4215                       | The TypeScript LangGraph engine new Bots run on. Compose runs it in every edition.               |
-| `agent-harness`          | 4202 to 4216, per framework | The agent framework picked in OpenBot Desktop setup, behind the `harness` Compose profile.       |
-| `agent-claude-plan`, `agent-chatgpt-plan` | none on the host | The engines for a signed-in Claude or ChatGPT plan, which OpenBot Desktop starts when somebody signs in to one. |
+| `agent-harness`          | 4202 to 4216, per framework | The agent framework picked in FIN Bot Desktop setup, behind the `harness` Compose profile.       |
+| `agent-claude-plan`, `agent-chatgpt-plan` | none on the host | The engines for a signed-in Claude or ChatGPT plan, which FIN Bot Desktop starts when somebody signs in to one. |
 | `supervisor`             | 4500 host / 4300 container | Creates and manages one computer per person, and one per Isolated Bot.                           |
 | PostgreSQL               | 5432                       | Product data, policy, audit, credentials, grants, channels, and component metadata.              |
 | `object-storage`         | none on the host           | S3-compatible store with versioning, where artifacts and their versions are kept.                |
@@ -563,14 +563,14 @@ More detail: [docs/architecture.md](docs/architecture.md).
 
 ## API
 
-Every OpenBot client uses one API, and its spec is in this repository under [`api/`](api/README.md):
+Every FIN Bot client uses one API, and its spec is in this repository under [`api/`](api/README.md):
 
-- **REST**, in OpenAPI 3.1: [`api/openapi.yaml`](api/openapi.yaml), bundled from one file per area in `api/openapi/`. Every resource is under `/api/v2/organizations/{organizationId}/`, where `organizationId` is an organization's id or its slug, except the few that are the signed-in person's own, under `/api/v2/people/me/`. `default` is the first organization, the one that holds everything from before organizations, so its Bots are at `/api/v2/organizations/default/bots`. An OpenBot holds more than one when `OPENBOT_ORGANIZATION_AUTHORITY` is `intelligence-platform` or `ops`, and a caller who isn't a member of the organization an address names gets the same not found as one that doesn't exist.
+- **REST**, in OpenAPI 3.1: [`api/openapi.yaml`](api/openapi.yaml), bundled from one file per area in `api/openapi/`. Every resource is under `/api/v2/organizations/{organizationId}/`, where `organizationId` is an organization's id or its slug, except the few that are the signed-in person's own, under `/api/v2/people/me/`. `default` is the first organization, the one that holds everything from before organizations, so its Bots are at `/api/v2/organizations/default/bots`. A FIN Bot holds more than one when `OPENBOT_ORGANIZATION_AUTHORITY` is `intelligence-platform` or `ops`, and a caller who isn't a member of the organization an address names gets the same not found as one that doesn't exist.
 - **Live channels**, on WebSockets, in AsyncAPI 3.1: [`api/asyncapi.yaml`](api/asyncapi.yaml). A Bot's run as it streams, what changed in your conversations, a Bot's screen and its terminal.
 
 The conventions are the same everywhere. An error is a problem detail (`application/problem+json`, RFC 9457). A list pages with `cursor` and `limit`. Every write takes an `Idempotency-Key` header, and repeating a request with the same key within 24 hours does it once. The web app signs in with its session cookie; anything else sends `Authorization: Bearer` with an API key, which acts as the person who made it, or with an access token from OAuth 2.1 with PKCE. Both work on `/api/v2` only.
 
-A client is given one address, OpenBot's. An Intelligence that runs beside OpenBot is reached there too: on a laptop OpenBot's server carries the Intelligence gateway's socket on its own port, and on a cluster the Ingress or HTTPRoute sends that socket's path straight to Intelligence and everything else to OpenBot. Run from a source checkout, the app keeps the gateway's own port unless `OPENBOT_PUBLIC_URL` is set. [Configuration](docs/configuration.md#required-api-server-variables) has the settings.
+A client is given one address, FIN Bot's. An Intelligence that runs beside FIN Bot is reached there too: on a laptop FIN Bot's server carries the Intelligence gateway's socket on its own port, and on a cluster the Ingress or HTTPRoute sends that socket's path straight to Intelligence and everything else to FIN Bot. Run from a source checkout, the app keeps the gateway's own port unless `OPENBOT_PUBLIC_URL` is set. [Configuration](docs/configuration.md#required-api-server-variables) has the settings.
 
 The web app's client is generated from the spec (`bun run api:generate`, into `app/src/lib/api/generated`), and CI fails a pull request whose spec breaks an existing client. Every client is on the API now. The earlier `/api/...` addresses are retired, except those that stay outside it for a named reason, such as sign-in, the CopilotKit runtime, machine callbacks, webhooks and health checks, which [`api/client-boundary.allow.ts`](api/client-boundary.allow.ts) lists in `STAYS`. A script should call only `/api/v2`.
 
@@ -627,11 +627,11 @@ provider's discovery document listed in `TRUSTED_ORIGINS`, not only the issuer.
   the next time that person signs in.
 - `MICROSOFT_OAUTH_TENANT_ID` defaults to `common`, which admits personal Microsoft accounts as well
   as work ones. On a multi-tenant app registration Entra may send no `email` claim at all, so
-  OpenBot falls back to `upn` and then `preferred_username`. If none of the three arrives the
+  FIN Bot falls back to `upn` and then `preferred_username`. If none of the three arrives the
   sign-in is refused and the reason is logged: add `email` as an optional claim, or use your
   directory GUID here.
 - **Apple** accepts only HTTPS on a real domain, never `localhost`, and has no client secret to
-  copy: the server makes it from the `.p8` key. Register the address OpenBot's mail comes from with
+  copy: the server makes it from the `.p8` key. Register the address FIN Bot's mail comes from with
   Apple, or mail to people who hid their address bounces. [Sign in with
   Apple](docs/configuration.md#sign-in-with-apple) has the steps.
 - A half-configured provider is refused at start-up rather than at somebody's first attempt to sign
@@ -644,10 +644,10 @@ provider's discovery document listed in `TRUSTED_ORIGINS`, not only the issuer.
 - **Put TLS in front of any deployment.** A page served over plain `http://` on anything but
   localhost is not a secure context, and sign-in cookies want `Secure`.
 
-### Organization sign-in through another OpenBot
+### Organization sign-in through another FIN Bot
 
-A team deployment can leave sign-in to another OpenBot, the authority, configured with the Google,
-Microsoft or Okta settings above (your Kubernetes OpenBot can serve this role). Set
+A team deployment can leave sign-in to another FIN Bot, the authority, configured with the Google,
+Microsoft or Okta settings above (your Kubernetes FIN Bot can serve this role). Set
 `OPENBOT_ORGANIZATION_AUTH_URL=https://openbot.company.example` to the authority's origin. Use an
 HTTPS origin; HTTP is accepted only on loopback for local tests. Provider client secrets stay on
 that authority. The authority verifies the person and their current role; organization mode never
@@ -656,7 +656,7 @@ substitutes `dev@openbot.local`, and it decides sign-in ahead of `OPENBOT_SINGLE
 This optional URL is separate from `INTELLIGENCE_API_URL`, `INTELLIGENCE_GATEWAY_WS_URL` and
 `CPK_INTELLIGENCE_API_KEY`. Each deployment keeps its own Intelligence project credential.
 
-OpenBot Desktop does not offer organization sign-in. It installs the personal edition, which
+FIN Bot Desktop does not offer organization sign-in. It installs the personal edition, which
 refuses `OPENBOT_ORGANIZATION_AUTH_URL`, and removes that setting from its `.env` on every Start.
 
 ## Keeping it to your machine
@@ -689,7 +689,7 @@ Use `bash scripts/start.sh` for the whole stack and `bash scripts/stop.sh` to ta
 [![CI](https://github.com/CopilotKit/openbot/actions/workflows/ci.yml/badge.svg)](https://github.com/CopilotKit/openbot/actions/workflows/ci.yml)
 [![security](https://github.com/CopilotKit/openbot/actions/workflows/security_zizmor.yml/badge.svg)](https://github.com/CopilotKit/openbot/actions/workflows/security_zizmor.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](./LICENSE)
-[![Latest OpenBot release](https://img.shields.io/github/v/release/CopilotKit/OpenBot?label=release&color=blue)](https://github.com/CopilotKit/OpenBot/releases/latest)
+[![Latest FIN Bot release](https://img.shields.io/github/v/release/CopilotKit/OpenBot?label=release&color=blue)](https://github.com/CopilotKit/OpenBot/releases/latest)
 
 ## Documentation
 
@@ -698,7 +698,7 @@ Use `bash scripts/start.sh` for the whole stack and `bash scripts/stop.sh` to ta
 - [docs/README.md](docs/README.md)
 - [docs/architecture.md](docs/architecture.md)
 - [docs/configuration.md](docs/configuration.md)
-- [docs/personal-edition.md](docs/personal-edition.md): OpenBot for one person, with no sign-in and no Admin
+- [docs/personal-edition.md](docs/personal-edition.md): FIN Bot for one person, with no sign-in and no Admin
 - [docs/development.md](docs/development.md)
 - [api/README.md](api/README.md): the API's spec, and how to change it
 - [docs/coworkers.md](docs/coworkers.md)
@@ -707,7 +707,7 @@ Use `bash scripts/start.sh` for the whole stack and `bash scripts/stop.sh` to ta
 - [docs/deployment.md](docs/deployment.md)
 - The Helm charts, `openbot` and `openbot-bundle`, published with each release: `helm show readme` on either is its Helm guide
 - [docs/managed-upgrades.md](docs/managed-upgrades.md): CopilotKit management on Kubernetes, what it sends, how to turn it off, and managed upgrades
-- [docs/TELEMETRY.md](docs/TELEMETRY.md): what OpenBot sends, and how to turn it off
+- [docs/TELEMETRY.md](docs/TELEMETRY.md): what FIN Bot sends, and how to turn it off
 - [docs/releasing.md](docs/releasing.md)
 - [docs/web-research.md](docs/web-research.md): public-web search and extraction through Parallel, Exa or Firecrawl
 
@@ -720,4 +720,4 @@ Use `bash scripts/start.sh` for the whole stack and `bash scripts/stop.sh` to ta
 
 ## License
 
-The OpenBot application source is [MIT-licensed](./LICENSE) © CopilotKit. CopilotKit Intelligence is separately licensed. OpenBot for Business includes Intelligence for use with OpenBot. See [plans and pricing](https://open.bot/pricing).
+The FIN Bot application source is [MIT-licensed](./LICENSE) © CopilotKit. CopilotKit Intelligence is separately licensed. FIN Bot for Business includes Intelligence for use with FIN Bot. See [plans and pricing](https://open.bot/pricing).

@@ -33,7 +33,7 @@ step involves a terminal, a tag pushed by hand, or an image built on somebody's 
 5. Review the pull request it opens. It updates `package.json`, writes the notes into
    [CHANGELOG.md](../CHANGELOG.md) under `## X.Y.Z`, below an empty `## Unreleased`, moves the
    desktop Cargo package/lockfile to the same version, and pins `backend-images.env` to `vX.Y.Z`, so a checkout of the release runs the
-   OpenBot server, computer and supervisor images of that release. Those images must be published
+   FIN Bot server, computer and supervisor images of that release. Those images must be published
    at `vX.Y.Z` before it merges, with their release files (`ghcr.io/copilotkit/openbot:charts-vX.Y.Z`),
    which carry the two Helm charts and the name of the last migration. Tauri reads its version directly from the root `package.json`.
    Its `release freeze` check waits for them, read the way the publish reads them
@@ -54,7 +54,7 @@ and on `release/X.Y` for a candidate, beta or final.
 Kept for one release, so that the 1.0.2 and 1.0.3 apps can read and start a newer installation,
 and all dropped together in the release after:
 
-- `container-images.json` names `agent-bot` and `agent-langgraph` (both the OpenBot image, which
+- `container-images.json` names `agent-bot` and `agent-langgraph` (both the FIN Bot image, which
   runs the server, written in `.github/workflows/images.yml`).
 - `docker-compose.yml` defines two services of those names that nothing starts, behind the
   `for-older-apps` profile (`tests/older-apps.test.ts`).
@@ -62,7 +62,7 @@ and all dropped together in the release after:
   `openbot` profile. Those apps read a Compose file as current only when it defines `worker`, and
   ask for `migrate`'s image by name. The server applies its own migrations and does the scheduled
   work itself, which the file says on its `x-openbot-scheduled-work: server` line.
-- The two commands those services run in the OpenBot image, `/app/bin/openbot worker` and
+- The two commands those services run in the FIN Bot image, `/app/bin/openbot worker` and
   `/app/bin/openbot migrate`, which do nothing there now.
 - The `routine_sweeps` table, which nothing writes now.
 
@@ -82,7 +82,7 @@ other three are for a release candidate or beta, and are described under
 CI refuses one that does, so two pull requests never conflict over it. Each pull request carries its
 note in its own description, under `## Changelog`, in the shape the changelog uses: lines under a
 bold heading, such as `**API.**` or `**Before upgrading.**`. One that changes nothing a person
-running OpenBot would notice says `none` there.
+running FIN Bot would notice says `none` there.
 
 Create release PR reads the description of every pull request merged since the previous stable
 release (the highest `vX.Y.Z` tag below the new version) and merges their notes: one group per
@@ -164,7 +164,7 @@ ones people install, and [Windows signing](windows-signing.md) for signed NSIS b
 
 ## Signed Mac builds and the updater
 
-[Desktop macOS signing](../.github/workflows/desktop-macos-signing.yml) builds OpenBot with the
+[Desktop macOS signing](../.github/workflows/desktop-macos-signing.yml) builds FIN Bot with the
 Developer ID certificate, notarizes and staples both the `.app` and the `.dmg`, and produces the
 archive the in-app updater installs. It builds both architectures on the Apple silicon runner
 (`macos-15`), one job each, the Intel one for the Rust target `x86_64-apple-darwin` as
@@ -207,7 +207,7 @@ When it runs:
   commit it signed has exactly the release commit's tree (git's hash of every file, by
   [`scripts/release-signed-at-cut.ts`](../scripts/release-signed-at-cut.ts)), waits for it if it is
   still signing, and attaches its installers with the same scripts the signing runs use. The
-  installers carry the release PR's commit as theirs in About OpenBot: the same files as the
+  installers carry the release PR's commit as theirs in About FIN Bot: the same files as the
   release commit, a different commit.
 - otherwise publishing starts it from the tag: a candidate or beta (its signed build is pinned to
   the images it is published with), a release PR changed after its cut, or a signing run at the
@@ -280,27 +280,27 @@ install reads them the same way, so what the app offers and what it installs com
 `latest.json` attached to the release marked Latest, so the newest non-draft, non-prerelease release
 is always the one offered.
 
-When the feed lists a newer stable version, OpenBot's own window shows a bar, "OpenBot 0.3.2 is
+When the feed lists a newer stable version, FIN Bot's own window shows a bar, "FIN Bot 0.3.2 is
 available.", with **Update and restart** and a close button, and the setup window offers the same.
 Nothing installs without that click. Closing either hides both until a newer version comes out,
 through reloads and restarts. The click downloads the archive and verifies its signature while
-OpenBot keeps running, installs it, stops OpenBot (the local Intelligence keeps running), and
+FIN Bot keeps running, installs it, stops FIN Bot (the local Intelligence keeps running), and
 restarts the app; that Start [moves the installation to the app's release](desktop-updates.md#the-upgrade).
 On Windows the order differs, because Windows will not replace a running app: once the installer
-is downloaded and verified, OpenBot is stopped, the installer runs in update mode with a small
+is downloaded and verified, FIN Bot is stopped, the installer runs in update mode with a small
 progress window and no questions, and it starts the new version when it is done.
 The shell does all of it (`desktop/src-tauri/src/app_update.rs`); neither page reaches the feed or
-holds the updater's permissions. A self-hosted OpenBot in a browser has no shell, and never reads
+holds the updater's permissions. A self-hosted FIN Bot in a browser has no shell, and never reads
 the feed.
 
 To see the bar without a release, build the desktop in debug with `TAURI_CONFIG` set to an overlay
 that gives it its own `identifier` and a `plugins.updater` with the real `pubkey`,
 `"endpoints": ["http://127.0.0.1:<port>/latest.json"]` and
 `"dangerousInsecureTransportProtocol": true`. Serve a `latest.json` there with a newer `version`,
-start an OpenBot of your own (server and app), and run the binary with
+start a FIN Bot of your own (server and app), and run the binary with
 `OPENBOT_DESKTOP_TEST_APP_URL` set to that app's address: a debug build shows it in its window as
-its own OpenBot. Give the run its own `HOME` as well, so nothing it does can reach an installed
-OpenBot in `~/OpenBot`. Release builds never read the variable.
+its own FIN Bot. Give the run its own `HOME` as well, so nothing it does can reach an installed
+FIN Bot in `~/OpenBot`. Release builds never read the variable.
 
 To try the background download of an update (`desktop/src-tauri/src/update_ready.rs`) on a test
 machine, start an **internal** build with `OPENBOT_TEST_UPDATE_FEED` set to a folder holding a
@@ -503,18 +503,18 @@ gh workflow run internal-build.yml --ref my-branch -f backend_tag=v1.0.3
 
 The run builds the Bot images for that commit, then a Mac (Apple Silicon) installer and a Windows
 (x64) installer. The Bot images are pushed tagged `sha-<commit>` and never `latest`, so the release
-images stay where they are. The OpenBot images (`ghcr.io/copilotkit/openbot`, which runs the server
+images stay where they are. The FIN Bot images (`ghcr.io/copilotkit/openbot`, which runs the server
 and every Bot's computer, and `openbot-supervisor`) are the published ones at `backend_tag`: `main`
 unless you choose another, such as a version (`v1.0.3`) or a `test-<date>-<run>` tag.
 
 Each installer is pinned to what the run built:
 
 - its deployment version is `internal-<sha12>`, the first twelve characters of the commit
-- its Bot images are the `sha-<commit>` images of that commit, and its OpenBot images those at
+- its Bot images are the `sha-<commit>` images of that commit, and its FIN Bot images those at
   `backend_tag`, all by digest
 
 A pinned installer never asks for `releases/latest`. Opening it installs that exact build, and it
-replaces whatever deployment is installed on the machine, keeping its data. OpenBot's database does
+replaces whatever deployment is installed on the machine, keeping its data. FIN Bot's database does
 not migrate backwards, so switching to a build with older migrations is the tester's risk.
 
 The installers are run artifacts, kept 30 days. Share them by linking to them from the run
@@ -565,7 +565,7 @@ carries main's tree at a chosen commit, so the candidate is what main's CI teste
 
 Each candidate or beta is published as a GitHub prerelease. It is never Latest, so customers who
 check for the latest release do not see it. Its Bot images are tagged with the version and
-`sha-<commit>`, and never `latest`, and its OpenBot images are the ones published at that version.
+`sha-<commit>`, and never `latest`, and its FIN Bot images are the ones published at that version.
 A Mac (Apple Silicon) and a Windows (x64) installer are attached
 to it, pinned to that version and to those images, the same as an internal build is. They are built
 beside the release rather than before it, so the signing runs start as soon as the release and its
@@ -639,7 +639,7 @@ the changelog section and every fix made on the release branch exist only there 
 
 The PR comes from `merge-back/vX.Y.Z`, not from `release/X.Y`. The workflow makes that branch at the
 tip of `release/X.Y`, and puts main's `desktop/intelligence-cli.json` and `backend-images.env`
-back on it when they differ. The candidate pinned the CLI to an exact version and the OpenBot images
+back on it when they differ. The candidate pinned the CLI to an exact version and the FIN Bot images
 to the release's tag for the release only, so main keeps its own choices, such as `latest` and
 `main`. A push to `merge-back/vX.Y.Z` is not a release.
 
@@ -1000,15 +1000,15 @@ behavior it is never reached, and on the default behavior it serves what `latest
 ## Security floor
 
 A forced update, for a release with a security problem and for nothing else. The security floor
-names the lowest safe release of OpenBot Desktop, the back end OpenBot Desktop runs on the computer,
-OpenBot Mobile and the Recorder. An app below its floor shows one notice, "This version of OpenBot
-has a security problem. Update to keep using it.", and nothing else until it is updated. OpenBot
+names the lowest safe release of FIN Bot Desktop, the back end FIN Bot Desktop runs on the computer,
+FIN Bot Mobile and the Recorder. An app below its floor shows one notice, "This version of FIN Bot
+has a security problem. Update to keep using it.", and nothing else until it is updated. FIN Bot
 Desktop also stops the back end it runs on the computer: no Bot runs and routines pause, and nothing
 is deleted. Update and restart then upgrades the back end at the next start, as every update does.
 
-**Never for a company's own OpenBot.** OpenBot Desktop's own back end always follows the floor,
-because it ships with the app. Any other OpenBot follows it only when the floor lists its address
-under `cloud`, which names OpenBot Cloud's addresses and nothing else. So OpenBot Desktop, OpenBot
+**Never for a company's own FIN Bot.** FIN Bot Desktop's own back end always follows the floor,
+because it ships with the app. Any other FIN Bot follows it only when the floor lists its address
+under `cloud`, which names FIN Bot Cloud's addresses and nothing else. So FIN Bot Desktop, FIN Bot
 Mobile and the Recorder connected to a company's server ignore the floor, and so does that server.
 
 ### How it works
@@ -1016,7 +1016,7 @@ Mobile and the Recorder connected to a company's server ignore the floor, and so
 - **The document.** `security-floor.json`, beside `latest.json` on the Latest release, and copied by
   Downloads sync to `downloads.copilotkit.ai/latest/security-floor.json`. The apps read it from
   there first and from `releases/latest/download/security-floor.json` when that fails. Each app
-  names both itself, never `shared/`, which every self-hosted OpenBot ships
+  names both itself, never `shared/`, which every self-hosted FIN Bot ships
   ([`tests/security-floor-addresses.test.ts`](../tests/security-floor-addresses.test.ts) holds the
   copies equal).
 - **Its own signature.** Tauri signs each installer, and nothing signs `latest.json` itself, so a
@@ -1029,10 +1029,10 @@ Mobile and the Recorder connected to a company's server ignore the floor, and so
   lower one, so a replayed old floor can't lift a block. Each new floor's serial is the published
   one's plus one, and a floor raised by mistake is undone by signing a newer one with a lower floor
   (`lower`).
-- **When apps check.** At launch, then OpenBot Desktop every 12 to 18 minutes, on the update
+- **When apps check.** At launch, then FIN Bot Desktop every 12 to 18 minutes, on the update
   check's schedule, and the phone app and the Recorder every six hours. Offline, the floor the
   app kept still holds. An app that has never verified a floor runs as normal.
-- **OpenBot Cloud.** Cloud's server reads the same signed floor and raises its oldest supported app
+- **FIN Bot Cloud.** Cloud's server reads the same signed floor and raises its oldest supported app
   releases with it, so an app below the floor is refused with the update screen even if it has not
   read the floor yet. A server reads it only when its deployment turns that on; it is off by default.
 - **Releases carry it.** A release that becomes Latest carries the Latest release's floor on
@@ -1093,7 +1093,7 @@ Then, in order:
   CI suite, or, when a commit CI passed has a tree that differs from the release commit's only in
   the release files and tests, that run and only what differs: nothing for the same tree, the checks
   that read the release files, and the changed tests
-- the OpenBot images, `ghcr.io/copilotkit/openbot` (the server and every Bot's computer) and
+- the FIN Bot images, `ghcr.io/copilotkit/openbot` (the server and every Bot's computer) and
   `openbot-supervisor`, are taken at the tag `backend-images.env` names, the release's version,
   and pinned by digest in `container-images.json`, where `openbot`, `server` and `agent-computer`
   all name the one image. The run stops if one is missing or lacks an architecture it needs
@@ -1173,7 +1173,7 @@ export IMAGE_PULL_POLICY=missing
 docker compose up -d
 ```
 
-The OpenBot images are only ever pulled. `IMAGE_PULL_POLICY=missing` is what makes the Bot a pull
+The FIN Bot images are only ever pulled. `IMAGE_PULL_POLICY=missing` is what makes the Bot a pull
 too; without it `agent-langgraph-agui` builds from source, because a service with a `build` section
 builds by default whatever its image is called. A pull that fails still falls back to building, so a
 machine with no toolchain wants the `build` section overridden away rather than this variable alone.
@@ -1184,7 +1184,7 @@ tested is the one that runs, and rolling back is the same command with an earlie
 On Kubernetes the chart takes the same digest as `image.digest`; see "Pin the image by digest" in
 the Helm guide that comes with the chart.
 
-Before deploying, you can check an image is OpenBot's. The OpenBot images are signed with OpenBot's
+Before deploying, you can check an image is FIN Bot's. The FIN Bot images are signed with FIN Bot's
 own key, whose public half is [cosign.pub](cosign.pub), and every Bot image this repository built
 carries its own attestation:
 
@@ -1194,7 +1194,7 @@ cosign verify --key docs/cosign.pub --insecure-ignore-tlog=true ghcr.io/copilotk
 gh attestation verify oci://ghcr.io/copilotkit/openbot-agent-langgraph-agui:v1.0.3 -R CopilotKit/OpenBot
 ```
 
-The OpenBot images of releases up to 1.0.3 carry an attestation, checked the way the Bot image is.
+The FIN Bot images of releases up to 1.0.3 carry an attestation, checked the way the Bot image is.
 
 A Bot image a release reused from `main` verifies the same way; its provenance names the `main`
 commit that built it. Its promotion to the release's tags is checked with
@@ -1221,7 +1221,7 @@ A job added to `ci.yml` is covered by it without anybody updating a list.
 | `component list`, `component dockerfile (<image>)` | a Dockerfile the publish list has stopped covering, or one a release would publish that no longer builds, one check per image |
 | `release note` | on a pull request only: a change to `CHANGELOG.md`, a description with no note, or a deprecation the note doesn't name with its sunset |
 
-None of these runs the OpenBot server. It comes as published images, which a release pins by digest
+None of these runs the FIN Bot server. It comes as published images, which a release pins by digest
 and refuses to publish without (see [What merging does](#what-merging-does)).
 
 These checks gate the publish rather than the proposal, which is why the release PR arriving
@@ -1378,7 +1378,7 @@ catalogue reads it (`shared/model-lock.ts` has the rule): a live model the lock 
 the harness is hidden, and a conversation already set to one runs on the default and says so.
 
 - **Which harness.** A Claude plan runs every Bot through `agent-claude-sdk`, a ChatGPT plan through
-  `agent-langgraph-agui`, and with a key, the harness picked in setup when it takes OpenBot's model
+  `agent-langgraph-agui`, and with a key, the harness picked in setup when it takes FIN Bot's model
   choice.
 - **What is locked.** Only an engine and provider pair that has been checked. A pair never checked (a
   provider nobody has a key for, such as xAI today) stays open, and a gateway is never locked.
@@ -1416,7 +1416,7 @@ the harness is hidden, and a conversation already set to one runs on the default
 A provider retires models on its own schedule, and an older key may keep getting answers after a
 new person's can't. **Model lifecycle** (`.github/workflows/model-lifecycle.yml`) runs
 [`scripts/model-lifecycle.ts`](../scripts/model-lifecycle.ts) daily, and on a pull request that
-changes the lock, a default or the recording. It checks every model ID OpenBot ships (every model the
+changes the lock, a default or the recording. It checks every model ID FIN Bot ships (every model the
 lock verifies, and every default: `shared/model-providers.json`, the named address rows in
 `shared/ai-providers.ts`, the Desktop's learning model, the sign-in model and the example Bots)
 against:
@@ -1452,7 +1452,7 @@ refused reason carries it. `replacementOf(reason)` in `shared/model-lock.ts` rea
 also reads Google's own "update your code to use models/<id>"), so anything that moves a person off
 a retired model reads the same replacement the provider named.
 
-Model IDs hard-coded somewhere OpenBot can't read, such as another repository's or a deployment's
+Model IDs hard-coded somewhere FIN Bot can't read, such as another repository's or a deployment's
 own, are checked as defaults with `--defaults <file.json>` (repeatable): a JSON array of
 `{ "model": "openai/gpt-6.1-terra", "where": "src/sign-in.ts: fallback" }`. A scheduled shutdown of
 any of them on a provider's deprecations page fails the check before the provider starts answering
@@ -1500,7 +1500,7 @@ the server reaches the supervisor, the supervisor builds a computer, the gateway
 browser acts, and the trail records it. It cannot run in CI, and this is not a gap to be closed
 later.
 
-OpenBot only runs in Intelligence mode, and the server refuses to start without the project's
+FIN Bot only runs in Intelligence mode, and the server refuses to start without the project's
 Intelligence values, which a hosted runner has no business holding. The journey also asserts
 `licenseStatus` is `valid`, and no placeholder can make that true.
 

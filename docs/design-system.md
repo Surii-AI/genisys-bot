@@ -67,7 +67,7 @@ light fainter (6%). It is a border color, not a shadow, so nothing in the page g
 A line is one pixel of the screen: `--hairline`, 1px, and half a CSS pixel on a sharp (2x) screen.
 Tailwind's `border`, `border-t` and `divide-y` take it as their width, and a drawn line (a
 `Separator`, a menu's separator) is `h-(--hairline)`. A checkbox's and a radio's edge is the
-control itself, so they ask for `border-1` and keep the full pixel. Safari, OpenBot Desktop on a Mac
+control itself, so they ask for `border-1` and keep the full pixel. Safari, FIN Bot Desktop on a Mac
 and Firefox draw a half-pixel border; Chrome rounds a border up to 1px, so there only the drawn lines
 are halved.
 
@@ -181,8 +181,8 @@ with David on 2026-12-10.
   panel, a row in a list, a line of a diff, a pill in a table), take the tint from
   [`components/ui/status-tint.ts`](../app/src/components/ui/status-tint.ts): `statusFill` (the
   alert's, 10% and 20%), `statusWash` (a marked row, 5% and 10%) or `statusInk` (the badge's words
-  on its 10%). Never write `bg-destructive/10` or its `dark:` strength in a screen. OpenBot Mobile
-  has the same in `mobile/src/components/status-tint.ts`, and OpenBot Desktop sets each tint's dark
+  on its 10%). Never write `bg-destructive/10` or its `dark:` strength in a screen. FIN Bot Mobile
+  has the same in `mobile/src/components/status-tint.ts`, and FIN Bot Desktop sets each tint's dark
   strength in its stylesheet's dark block.
 
 [`tokens/tests/status-fill.test.ts`](../tokens/tests/status-fill.test.ts) holds each fill's hue
@@ -190,7 +190,7 @@ within 30° of its color and at least as colorful as light's, with its words at 
 [`app/tests/status-fill-paint.test.tsx`](../app/tests/status-fill-paint.test.tsx) measures the same on
 what Chrome and WebKit paint, a screen's notice in `statusFill` included;
 [`app/tests/status-tint-guard.test.ts`](../app/tests/status-tint-guard.test.ts) fails when a screen
-in the web app or OpenBot Mobile writes a status tint by hand, or OpenBot Desktop's stylesheet tints
+in the web app or FIN Bot Mobile writes a status tint by hand, or FIN Bot Desktop's stylesheet tints
 without a dark strength.
 
 ## The rest of the look
@@ -202,7 +202,7 @@ icons a screen draws with. What it leaves to this page:
   scale, never a smaller one. A look changes how things are drawn. A change of size is a change to
   a scale, for every screen at once, agreed first.
 - **One typeface and one icon set, in every app.** Inter and Hugeicons' free set today, in the
-  web app, OpenBot Desktop and the extension. Changing either is a change for all three at once,
+  web app, FIN Bot Desktop and the extension. Changing either is a change for all three at once,
   agreed first. It never lands in one app. Inter covers Latin, Cyrillic, Greek and
   Vietnamese, each subset fetched only when a page uses it; other scripts are drawn in the
   system's face.
@@ -269,13 +269,13 @@ A change to a token or a primitive changes every screen, so it lands differently
 | [`app/tests/ui-look-guard.test.ts`](../app/tests/ui-look-guard.test.ts) | No corner, shadow, text size, `dark:` color or hand-drawn card of a screen's own. |
 | [`app/tests/ui-primitives-look.test.ts`](../app/tests/ui-primitives-look.test.ts) | Every primitive keeps the look's corner and shadow steps, a copied shadcn one included. |
 | [`app/tests/ui-look-theme.test.ts`](../app/tests/ui-look-theme.test.ts) | The one radius, the icons' line, and every line in one see-through color. |
-| [`app/tests/icon-set.test.ts`](../app/tests/icon-set.test.ts) | One icon set in the web app, the extension and OpenBot Desktop, taken from its module. |
+| [`app/tests/icon-set.test.ts`](../app/tests/icon-set.test.ts) | One icon set in the web app, the extension and FIN Bot Desktop, taken from its module. |
 | [`tokens/tests/grays.test.ts`](../tokens/tests/grays.test.ts) | Each mode's grays stop being one family on the sidebar's hue. |
 | [`tokens/tests/contrast.test.ts`](../tokens/tests/contrast.test.ts) | Text reads on the surfaces it is set on (4.5:1) and the focus ring shows (3:1), in light and in dark. |
 | [`app/tests/skins.test.ts`](../app/tests/skins.test.ts) | A skin sets every light token for dark too, sets none of the scheme's colors and no radius of its own, and draws each state apart from, and stronger than, the one before. |
 | [`app/tests/checkbox-contrast.test.tsx`](../app/tests/checkbox-contrast.test.tsx) | A checkbox's edge can be seen. |
 | [`tokens/tests/status-fill.test.ts`](../tokens/tests/status-fill.test.ts), [`app/tests/status-fill-paint.test.tsx`](../app/tests/status-fill-paint.test.tsx) | A destructive or warning fill reads as its color in light and dark, and its words read on it ([Status fills](#status-fills)). |
-| [`app/tests/status-tint-guard.test.ts`](../app/tests/status-tint-guard.test.ts) | No screen draws a destructive or warning tint of its own, in the web app, OpenBot Mobile or OpenBot Desktop. |
+| [`app/tests/status-tint-guard.test.ts`](../app/tests/status-tint-guard.test.ts) | No screen draws a destructive or warning tint of its own, in the web app, FIN Bot Mobile or FIN Bot Desktop. |
 
 ## Before you ask for a review
 

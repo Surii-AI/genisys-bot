@@ -1,8 +1,8 @@
 # Personal edition
 
-`OPENBOT_EDITION=personal` runs OpenBot for one person on their own machine: nobody signs in, there
+`OPENBOT_EDITION=personal` runs FIN Bot for one person on their own machine: nobody signs in, there
 is one computer, and the deployment starts with a single Bot, the Personal Assistant. Unset, or
-`team`, is OpenBot as an organization runs it, unchanged.
+`team`, is FIN Bot as an organization runs it, unchanged.
 
 ## Set it up
 
@@ -24,12 +24,12 @@ because the Personal Assistant runs inside the server on the model in
 [`examples/personal/model.yaml`](../examples/personal/model.yaml).
 
 Your own browser, the one **Teach a Bot** records in, runs on that one computer and shows in the
-page, as in OpenBot Desktop (see [OpenBot Desktop](#openbot-desktop)). The server
-and the computer run from the published OpenBot images; the app runs from the checkout.
+page, as in FIN Bot Desktop (see [FIN Bot Desktop](#fin-bot-desktop)). The server
+and the computer run from the published FIN Bot images; the app runs from the checkout.
 
-## OpenBot Desktop
+## FIN Bot Desktop
 
-OpenBot Desktop installs the personal edition: it writes `OPENBOT_EDITION=personal` and the settings
+FIN Bot Desktop installs the personal edition: it writes `OPENBOT_EDITION=personal` and the settings
 below into its deployment's `.env` on every Start (`desktop/src-tauri/src/env.rs`). It runs
 PostgreSQL, the one computer and the server, and no supervisor and no bundled Bot
 containers.
@@ -46,8 +46,8 @@ agent. (powered by a LangChain agent; you can bring your own agent from any stac
 picked, as
 `start.sh` leaves it, `PICKED_HARNESS_URL` is empty, the `picked-harness` row in
 [`examples/personal/agents.yaml`](../examples/personal/agents.yaml) is dropped, and the Personal
-Assistant runs inside the server ("Everyday life. Powered by OpenBot."). Either way it is an
-ordinary Bot: its name, subtitle and instructions can be changed on its Setup page. On OpenBot
+Assistant runs inside the server ("Everyday life. Powered by FIN Bot."). Either way it is an
+ordinary Bot: its name, subtitle and instructions can be changed on its Setup page. On FIN Bot
 Desktop, after a change of AI provider, Start moves it to the new framework, renamed or not, and
 rewrites the "Powered by" part of its subtitle, keeping any words around it. A connection the person
 set on the Setup page is left alone.
@@ -56,10 +56,10 @@ The starter is seeded once, into a new installation only. An existing installati
 Assistant and the picked Bot are two Bots, they stay two, and neither is rewritten from the package
 on Start. Only the picked Bot's connection still follows the installer.
 
-**Teach a Bot** shows your browser inside the OpenBot window, as hosted OpenBot does: its tabs, its
-address bar and the live page, with the Recorder already in it and Record and Stop in OpenBot. It
+**Teach a Bot** shows your browser inside the FIN Bot window, as hosted FIN Bot does: its tabs, its
+address bar and the live page, with the Recorder already in it and Record and Stop in FIN Bot. It
 runs on the one computer, beside your Bots (see [Teach a Bot](#teach-a-bot) below); no separate
-Chrome window opens. Narration comes from the OpenBot window, as on hosted OpenBot. The window's web
+Chrome window opens. Narration comes from the FIN Bot window, as on hosted FIN Bot. The window's web
 view has no speech recognition that stays on your computer, so the desktop app does it instead: Apple's
 Speech framework with on-device recognition required on macOS, the in-process SAPI recognizer on
 Windows. Your voice never leaves the machine; where neither can recognize your language, narration is
@@ -67,14 +67,14 @@ off. macOS asks once for speech recognition and the microphone. The desktop runs
 no browser of its own on your machine, and writes no `OPENBOT_BROWSER_URL`; Start takes out one an
 earlier version wrote.
 
-The Recorder reaches OpenBot only at an https address or at this machine's loopback, so the browser
+The Recorder reaches FIN Bot only at an https address or at this machine's loopback, so the browser
 in the computer's container is handed `http://127.0.0.1:<port>`, which in there is the container.
 The desktop writes `COMPUTER_LOOPBACK_RELAYS` (`<port>=<host>:<port>`, comma-separated): the app's
 and the server's ports to the server's container, and a local Intelligence gateway's port to
 `host.docker.internal`. The computer listens on those ports at its own loopback and passes each
 connection on. Unset, it relays nothing.
 
-An installation from an earlier OpenBot Desktop, which ran the team edition, becomes the personal
+An installation from an earlier FIN Bot Desktop, which ran the team edition, becomes the personal
 edition on its next Start. Its Bots and conversations stay in the database. The team edition's
 settings stored there are not read (see [What is fixed](#what-is-fixed)). The package keeps the
 `openbot` tenant id so the picked Bot retains its package ownership across that switch. It was
@@ -106,14 +106,14 @@ variable to change:
 ## What is fixed
 
 Settings an admin changes in the team edition are fixed here. Admin shows each one where the team
-edition sets it, and says it applies when OpenBot runs for a team (see [Admin](#admin)). Values left
+edition sets it, and says it applies when FIN Bot runs for a team (see [Admin](#admin)). Values left
 in the database by a team deployment are not read: capability switches, enterprise settings, network policies, team approval
 settings and team rules, and a paused Automatic Learning. Every Bot takes part in Automatic
 Learning: a Bot those settings left out is taken back in at the next start, or its first run.
 
 | | Personal edition |
 | --- | --- |
-| Use Bots, cloud browser, network and computer, local computer access (folders, in OpenBot Desktop), custom rules, password manager, apps a Bot uses as you, proactivity | On |
+| Use Bots, cloud browser, network and computer, local computer access (folders, in FIN Bot Desktop), custom rules, password manager, apps a Bot uses as you, proactivity | On |
 | Slack and Teams, Team Bots, Isolated Bots | Off |
 | Extra vigilant | Off for anybody who has not chosen otherwise. Paying, and deleting, sending, sharing or posting in your apps and on websites, ask anyway, as does every edit or command in a folder on this computer. A Bot's own computer is its scratch space. See [Approvals](approvals.md) |
 | Stop idle computers | Never: there is one |
@@ -125,7 +125,7 @@ form, and taking over the browser is always offered.
 
 ### Folders on this computer
 
-In OpenBot Desktop, Settings → Computer → **Folders on this computer** lets a Bot use folders on
+In FIN Bot Desktop, Settings → Computer → **Folders on this computer** lets a Bot use folders on
 your own machine. Every safeguard the team edition has applies here too:
 
 - You pick each folder in the desktop's own folder picker (**Choose folder** on the Bot's row). A
@@ -134,16 +134,16 @@ your own machine. Every safeguard the team edition has applies here too:
   you in a dialog of its own. Set **Commands on your computer** in Settings → Approvals to Never to
   refuse every command.
 - Every folder chosen, every file read or changed and every command is in Activity.
-- Access ends when OpenBot stops, when the desktop app goes offline, or when you press **Revoke** or
+- Access ends when FIN Bot stops, when the desktop app goes offline, or when you press **Revoke** or
   **Stop folder access**. Nothing is remembered across a restart.
 - A Bot can't give itself a folder, on purpose, so asked to, it says so and points you at **Choose
   folder**. It can take one back or stop folder access when you ask, after you allow it on a card.
-  An OpenBot that runs on a server (OpenBot Cloud, or your company's) can't reach folders on your
-  computer at all, even from OpenBot Desktop, and a Bot there says that too.
+  A FIN Bot that runs on a server (FIN Bot Cloud, or your company's) can't reach folders on your
+  computer at all, even from FIN Bot Desktop, and a Bot there says that too.
 
 Only the desktop can open a folder. It hands the server a token minted on every Start
 (`OPENBOT_DESKTOP_HOST_TOKEN`), and its folder worker answers the server with it. A personal edition
-started with `scripts/start.sh` has no such token, so the section says it needs OpenBot Desktop and
+started with `scripts/start.sh` has no such token, so the section says it needs FIN Bot Desktop and
 offers no picker, and the server refuses a folder request at once (`409`) rather than waiting for a
 desktop that will never answer. See `desktop/src-tauri/src/desktop_host_access.rs`.
 
@@ -165,10 +165,10 @@ browser runs there instead.
 ## What the app shows
 
 The main menu is **Bots**, **Routines**, **Skills**, **Artifacts** and **Apps**. Under your name are
-**OpenBot for Business** and **Settings**, and Admin is reached from Settings, by the **Admin** side
+**FIN Bot for Business** and **Settings**, and Admin is reached from Settings, by the **Admin** side
 of the switch at the top of its sidebar. Each of the eight things a Bot has is set in two
 places, for one Bot on its page and for every Bot in the main menu or Settings. See
-[How OpenBot works](how-openbot-works.md).
+[How FIN Bot works](how-openbot-works.md).
 
 **Apps** (`/connections`) is every way a Bot signs in to something, because adding an app and
 connecting your account are the same decision when one person makes both:
@@ -214,28 +214,28 @@ yet.
 The main menu has **Bots**, **Routines**, **Skills**, **Artifacts** and **Apps**. **Teach a Bot**
 opens from the Skills page. **Settings** is in three
 groups: **You** (General, Notifications, Vault, Usage where the server counts tokens, and API keys),
-**Every Bot** (AI providers, Computer, Approvals and Activity) and **OpenBot** (Setup and the
+**Every Bot** (AI providers, Computer, Approvals and Activity) and **FIN Bot** (Setup and the
 Components gallery).
 Settings → Computer is the computer your Bots share with its Reset, the folders on this computer
-they may read, what OpenBot runs here (inside OpenBot Desktop), and the browsers signed in to the
-Recorder. Activity is the trail of everything your Bots did. Beside Settings, **OpenBot for Business**
+they may read, what FIN Bot runs here (inside FIN Bot Desktop), and the browsers signed in to the
+Recorder. Activity is the trail of everything your Bots did. Beside Settings, **FIN Bot for Business**
 opens a list of what the team edition adds. An old `/settings/plugins/...`, `/capabilities/...`,
 `/settings/skills/...` or `/settings/learning` address opens the same page where it is now. There is no Sharing, Visibility, Isolated, or Reaching you, which are
 all about other people, other computers or Slack and Teams.
 
 **Skills** lists **Your skills**: the skills you wrote and the skills learned from your
 recordings and conversations, each marked with where it came from, and a row opens one. The skills
-OpenBot learns wait for your review under **Proposed skills**, where you approve or reject
+FIN Bot learns wait for your review under **Proposed skills**, where you approve or reject
 them yourself, and **Learn from saved recordings** and **Learn from finished conversations** start
 a run on demand. A skill from your recordings reaches every Bot. A skill from
 conversations reaches the Bots that share its Learning container, which is every Bot unless one
 has a container of its own. There is no one to share with, so **Ask to share** is not offered here.
 
 **Approve new skills automatically** is on from the start, so you don't have to review each one. It
-approves what OpenBot proposes from your recordings and conversations. It runs when Skills opens,
+approves what FIN Bot proposes from your recordings and conversations. It runs when Skills opens,
 every 15 minutes, and when you switch it on. Turn it off on Skills to review each skill
 yourself. **Your recordings** on Teach a Bot lists what you have recorded, which needs Intelligence
-0.16 with recordings switched on. Recordings can't be deleted from OpenBot.
+0.16 with recordings switched on. Recordings can't be deleted from FIN Bot.
 
 ### Admin
 
@@ -244,13 +244,13 @@ page opens at its own address. Skills, Apps, and the Vault, Computer and Activit
 Settings stay where they are, so some pages can be reached both ways.
 
 A page or section that sets something only a team has keeps its place, and says "This applies when
-OpenBot runs for a team." with a button that opens OpenBot for Business. It offers no control,
+FIN Bot runs for a team." with a button that opens FIN Bot for Business. It offers no control,
 because the server reads no value saved for it here:
 
 | Admin page | In the personal edition |
 | --- | --- |
 | Proactivity | How proactivity went shows. The admin's proactivity switch and daily limit are for a team. Your own proactivity switch is in your Chief of Staff's settings and works here. |
-| Automatic learning | For a team. You review what OpenBot learns on **Skills**. |
+| Automatic learning | For a team. You review what FIN Bot learns on **Skills**. |
 | Apps | Works. The MCP server allowlist is for a team. |
 | Computers | Works. Idle computers and Network are for a team. |
 | Approvals, with Describe team rules and Guidance for auto-review | For a team. Your own approvals are in Settings → Approvals. |

@@ -1,6 +1,6 @@
 # App guidelines
 
-What we have agreed about OpenBot's apps: OpenBot Mobile (`mobile/`), and the web app and OpenBot
+What we have agreed about FIN Bot's apps: FIN Bot Mobile (`mobile/`), and the web app and FIN Bot
 Desktop (`app/`, `desktop/`). Read the part for the app you work on before you plan a screen or a
 feature for it.
 
@@ -55,10 +55,10 @@ copy, and the copies are written, never edited:
 | Copy | Written as |
 | --- | --- |
 | `app/src/theme.css` (the web app, and the Recorder's pages, which import it) | CSS custom properties, light in `:root` and dark in `.dark` |
-| `desktop/src/styles.css`, `desktop/src-tauri/src/connected/sign_in.rs` (OpenBot Desktop's setup window and sign-in page) | CSS custom properties, the tokens each uses |
+| `desktop/src/styles.css`, `desktop/src-tauri/src/connected/sign_in.rs` (FIN Bot Desktop's setup window and sign-in page) | CSS custom properties, the tokens each uses |
 | `desktop/src-tauri/src/first_paint.rs` (the window's color before the page draws) | RGB |
-| `mobile/src/scheme.ts` (OpenBot Mobile's old screens) | Hex, since React Native draws no `oklch()` |
-| `mobile/global.css` (OpenBot Mobile, under HeroUI Native's names) | CSS custom properties, light under `@variant light` and dark under `@variant dark` |
+| `mobile/src/scheme.ts` (FIN Bot Mobile's old screens) | Hex, since React Native draws no `oklch()` |
+| `mobile/global.css` (FIN Bot Mobile, under HeroUI Native's names) | CSS custom properties, light under `@variant light` and dark under `@variant dark` |
 | `app/public/manifest.webmanifest`, `app/public/manifest-staging.webmanifest` (the web app on a phone's home screen or installed) | Hex, the light `background` only |
 | `app/src/lib/artifacts/tokens.css` (the page a Bot builds as an artifact, which has none of the app's stylesheets) | CSS custom properties, light in `:root` and dark in `.dark`, with the app's `--radius` |
 
@@ -81,32 +81,32 @@ Two places don't keep these rules yet. Don't add to either:
   sidebar badge, a call button. The test lists them, and the list only gets shorter. Move a file's
   colors to tokens and take it off the list.
 
-## OpenBot Mobile
+## FIN Bot Mobile
 
 ### It is not a clone of the desktop app
 
-OpenBot Mobile doesn't have to do everything the web app and OpenBot Desktop do. A screen on the
+FIN Bot Mobile doesn't have to do everything the web app and FIN Bot Desktop do. A screen on the
 desktop is not a reason to build the same screen on the phone.
 
 ### For launch: the core Bot experience
 
-For launch, OpenBot Mobile focuses on three things:
+For launch, FIN Bot Mobile focuses on three things:
 
 - Bot screens
 - Conversations
 - Routines
 
-Before you start work on OpenBot Mobile, check that it is part of one of the three. If it isn't, it
+Before you start work on FIN Bot Mobile, check that it is part of one of the three. If it isn't, it
 is not launch work: raise it before you build it.
 
 ### A Bot's computer is a tool call
 
-For now OpenBot Mobile has no Computer screen. When a Bot uses its computer, the conversation shows
+For now FIN Bot Mobile has no Computer screen. When a Bot uses its computer, the conversation shows
 it as a tool call. The Computer screen `mobile/` has today is not part of launch.
 
 ### The stack
 
-OpenBot Mobile's stack is what `mobile/` has today, plus the styling and components of
+FIN Bot Mobile's stack is what `mobile/` has today, plus the styling and components of
 [Better-T-Stack's native Uniwind template](https://www.better-t-stack.dev/new?fe-w=none&fe-n=native-uniwind&rt=none&be=none&api=none&db=none&orm=none&au=none&add=none).
 That template has no backend, no API layer, no database and no sign-in of its own, because ours
 stay.
@@ -119,7 +119,7 @@ What `mobile/` has today, which stays:
 | Screens | Expo Router: a file under `mobile/app/` is a screen. |
 | The API | A client generated from `api/openapi.yaml` by Orval, in `src/api/generated`. Never edited by hand: see [mobile/AGENTS.md](../mobile/AGENTS.md). |
 | Data | TanStack Query (`mobile/src/query-client.ts`): one copy of each answer, shared by every screen that shows it, under keys that start with the kind of data (`mobile/src/queries.ts`). Nothing is read on a timer. What changed is read again when the conversation events socket says so (`mobile/src/live-updates.ts`), when the app comes back to the front, on a pull, and after the person's own change. |
-| Sign-in | OAuth 2.1 with PKCE, as the server's `openbot-mobile` client (`mobile/src/oauth.ts`), in the system browser's sign-in session. The refresh token is kept in `expo-secure-store`. It works on every OpenBot, OpenBot Cloud included, where the server has `EXPO_PROJECT_ID`. |
+| Sign-in | OAuth 2.1 with PKCE, as the server's `openbot-mobile` client (`mobile/src/oauth.ts`), in the system browser's sign-in session. The refresh token is kept in `expo-secure-store`. It works on every FIN Bot, FIN Bot Cloud included, where the server has `EXPO_PROJECT_ID`. |
 | Notifications | `expo-notifications`. |
 | Builds | EAS. In development it runs as a development client (`expo-dev-client`), not in Expo Go. |
 | Updates | EAS Update (`expo-updates`): new JavaScript for installed apps, without a store release. The runtime version is a fingerprint of the native side. See [mobile/README.md](../mobile/README.md). |
@@ -216,7 +216,7 @@ provider list's names, order and presets, are a written copy of `shared/` (`bun 
 
 ### The phone's components
 
-`mobile/src/components` is OpenBot Mobile's library, drawn from the scheme with Uniwind and HeroUI
+`mobile/src/components` is FIN Bot Mobile's library, drawn from the scheme with Uniwind and HeroUI
 Native: text in Inter, a Bot's orb, rows, conversation rows, messages, the message box, notices,
 empty states, cards, the switch, the segmented control, a choice list for options too long
 for it, and the search field and large title Android draws itself. A screen uses these first, then HeroUI
@@ -228,17 +228,17 @@ Native's, and builds its own only when neither fits. The development build shows
 - **HeroUI Native from its own paths:** `heroui-native/button`, never `heroui-native`, for the same
   reason.
 - **The look is the web app's, in its own type and icons.** Inter and Tabler at a 1.75 line (the
-  web app and OpenBot Desktop use Inter and Hugeicons), buttons as rounded rectangles
+  web app and FIN Bot Desktop use Inter and Hugeicons), buttons as rounded rectangles
   rather than HeroUI's pills, rows as one card with hairline dividers and 32px icon tiles, the
   person's messages in a quiet bubble and a Bot's as plain text, and the message box the one
   control that lights while someone types.
-- **Opening the app** is one movement (`mobile/src/launch.tsx`): the phone's splash is OpenBot's orb
+- **Opening the app** is one movement (`mobile/src/launch.tsx`): the phone's splash is FIN Bot's orb
   on the screen's background, the app draws the same frame over everything until the fonts, the
   security floor, the session and the version check have answered, and then the orb glides into
   Welcome, or swells and fades into a signed-in screen. Nothing else draws a loading screen of its
   own while the app opens.
 - **The tabs** are the signed-in app's four, in the platform's tab bar, as icons with no words:
-  Chats, Bots (OpenBot's orb as a flat glyph), Tasks, and your Account. Tasks' badge counts
+  Chats, Bots (FIN Bot's orb as a flat glyph), Tasks, and your Account. Tasks' badge counts
   what needs the person there. Each tab is a stack of its own with the native
   header, its title at the start of the bar. A conversation, a Bot and everything else opened from
   a tab open in the app's stack over the tabs, so the tab bar steps aside and the message box has
@@ -248,7 +248,7 @@ Native's, and builds its own only when neither fits. The development build shows
   Staff's settings where the server has one) and "Every Bot"
   (AI providers, Approvals, Routines, Memory, Skills, Connections). Each row opens its screen in
   the app's stack. Sign out and Delete account are the last rows, in red. Under them, in caption
-  type, which OpenBot the phone is signed in to and which OpenBot Mobile this is (its release and
+  type, which FIN Bot the phone is signed in to and which FIN Bot Mobile this is (its release and
   the store's build), which a person can copy into a bug report. What only a computer has
   (the computer, the setup checklist, troubleshooting logs) and an admin's consoles stay on the web
   app.
@@ -308,7 +308,7 @@ Native's, and builds its own only when neither fits. The development build shows
   answer with what it does. A refused or broken step says so ("Blocked: …", "…, didn't work"), a
   turn the server refused stays with why under it (`mobile/src/refused-turns.ts`), and in a group
   somebody else's message is on the left under their name. A step only an admin's page on the web
-  app can finish says to set it up in OpenBot on a computer. The development build shows each of
+  app can finish says to set it up in FIN Bot on a computer. The development build shows each of
   these under "Conversation cards" at `/gallery`.
 - **Each platform's own chrome.** The chrome around a screen is each platform's, not one look on
   both: a tab's title sits at the start of the bar with its buttons at the end, search among them
@@ -355,7 +355,7 @@ it at a phone's size.
   Partially Open, Open). Look at a change open, closed and half open, in light and in dark, and say
   in the pull request which you looked at.
 
-## The web app and OpenBot Desktop
+## The web app and FIN Bot Desktop
 
 Beyond the color scheme above, no product guidelines yet. What the design system is built on, and
 the rules for changing a token or a primitive or building from a design, are in
@@ -425,7 +425,7 @@ changes, for every screen at once, in a change agreed first.
     thing such as a Bot's tile. A list of rows is `PageRows`, which draws its own card. No screen
     draws a bordered `bg-card` box by hand.
 12. **One class, both themes.** No `dark:` override of a color: the token carries both values.
-13. **Home's orb.** Behind Home's message box, OpenBot's orb is spread out as a pale field with
+13. **Home's orb.** Behind Home's message box, FIN Bot's orb is spread out as a pale field with
     rings of dots (`components/home/home-field.tsx`), and typing lights it. It is the app's one
     decoration: no other screen draws one. On the first Home of a visit the field draws itself in
     while the heading, the box and Explore Bots rise in; coming back to Home shows it in place.

@@ -17,7 +17,7 @@ Fit scales the window to its available space; a fixed zoom lets the stage scroll
 changing theme preserve the current interaction. Host, OS and session changes restart the frame.
 
 The Setup preset is a first run you can click through, with the same build settings as a release
-installer (OpenBot Cloud on). Pick OpenBot (Self-Contained) and press Install. Sign-in waits for
+installer (FIN Bot Cloud on). Pick FIN Bot (Self-Contained) and press Install. Sign-in waits for
 the browser: press Open the sign-in page to stand in for approving it there. Then accept the
 agreement, and setup finishes after a few seconds. The fake for this is `#first-run` in
 `src/fakeNative/states.ts`.
@@ -47,7 +47,7 @@ There is no timeline or historical findings page.
 
 Advanced holds native answers, call and request logs, API overrides, native events, streams and
 sockets. These controls affect only the fake boundary of that frame. Nothing contacts a real
-OpenBot server.
+FIN Bot server.
 
 ## Capture a view
 

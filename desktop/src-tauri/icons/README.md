@@ -1,7 +1,7 @@
-# OpenBot Desktop icons
+# FIN Bot Desktop icons
 
-The app icon is the design's, from Figma: OpenBot (MASTER), section "App Icon" (`8185:29696`),
-frame "OpenBot Icon (Light)" (`8185:30684`). It is the orb on a white rounded square, drawn on
+The app icon is the design's, from Figma: FIN Bot (MASTER), section "App Icon" (`8185:29696`),
+frame "FIN Bot Icon (Light)" (`8185:30684`). It is the orb on a white rounded square, drawn on
 Apple's 1024px app icon template. Two masters here are the source of every other file:
 
 | File | What it is |

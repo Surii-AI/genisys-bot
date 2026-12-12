@@ -1,8 +1,8 @@
 # API versions and compatibility
 
-The rules for changing OpenBot's API and the apps that call it, what CI checks, and how to fix a
-failure. Read this before you change the spec (`api/`), an app's requests (the web app, OpenBot
-Desktop, OpenBot Mobile, the Recorder), what OpenBot Desktop hands the OpenBot it starts, or a
+The rules for changing FIN Bot's API and the apps that call it, what CI checks, and how to fix a
+failure. Read this before you change the spec (`api/`), an app's requests (the web app, FIN Bot
+Desktop, FIN Bot Mobile, the Recorder), what FIN Bot Desktop hands the FIN Bot it starts, or a
 release's `release-policy.json`.
 
 The short version, and the rules for the database, are in
@@ -10,7 +10,7 @@ The short version, and the rules for the database, are in
 
 Each rule lives in one place. This page holds the rules, what CI checks, and the checklist. The
 mechanics of marking a deprecation and opening an enum are in [api/README.md](../api/README.md),
-what OpenBot Desktop does with a release it can't launch is in
+what FIN Bot Desktop does with a release it can't launch is in
 [desktop-updates.md](desktop-updates.md), and the security floor and the release policy are in
 [releasing.md](releasing.md).
 
@@ -29,29 +29,29 @@ what OpenBot Desktop does with a release it can't launch is in
 
 The compatibility rules and their tests cover two pairings:
 
-- **OpenBot Desktop with its own OpenBot**, which the app runs on the computer and upgrades at the
+- **FIN Bot Desktop with its own FIN Bot**, which the app runs on the computer and upgrades at the
   next Start after the app updates.
-- **OpenBot Cloud**, one server serving every app version people have.
+- **FIN Bot Cloud**, one server serving every app version people have.
 
-A company that runs its own OpenBot keeps its apps and its server matched. Nothing here is built
+A company that runs its own FIN Bot keeps its apps and its server matched. Nothing here is built
 or tested for that pairing. Where a company's server and an app don't fit, the app says so in one
 sentence (below).
 
 ## The one API, and what breaking means
 
-OpenBot has one public API, `/api/v2`: REST in `api/openapi.yaml` and the live channels in
+FIN Bot has one public API, `/api/v2`: REST in `api/openapi.yaml` and the live channels in
 `api/asyncapi.yaml`. Every app uses only it. **`/api/v2` only grows.** Anything additive ships any
 day. Anything breaking does not ship in place.
 
 ### Breaking
 
 A change is breaking when a client written against the spec before it can stop working after it.
-In OpenBot that is:
+In FIN Bot that is:
 
 - Removing or renaming an operation, path, parameter, field, enum value or channel.
 - Changing a field's type, format or meaning, or what `null` or a missing field means.
 - Making an optional input required, or adding a new required input: a body field, a header, a
-  query parameter, or a setting OpenBot Desktop must supply (see [launcherApi](#launcherapi-and-extensionapi)).
+  query parameter, or a setting FIN Bot Desktop must supply (see [launcherApi](#launcherapi-and-extensionapi)).
 - Tightening validation: a shorter maximum length, a new pattern, a narrower enum on a request.
 - Changing a default, so the same request does something different.
 - Adding a value to an enum in a response, unless the spec declared that enum open from the start
@@ -110,7 +110,7 @@ change incompatibly becomes a new message beside the old one.
 | Change a problem's `code` for an existing refusal | No | Keep the code. A new situation may get a new code. |
 | Remove an operation added since the last release | Yes, with a line | List it in `accepted-breaking-changes.md` with "no release serves it". CI checks that against every release whose apps are still served. |
 | Remove a deprecated operation once its sunset has passed and nothing uses it | Yes | Delete it from the spec (see [Deprecation](#deprecation)). |
-| The server starts needing a setting OpenBot Desktop must write | Only with a bump | Raise `launcherApi` (see [launcherApi](#launcherapi-and-extensionapi)). |
+| The server starts needing a setting FIN Bot Desktop must write | Only with a bump | Raise `launcherApi` (see [launcherApi](#launcherapi-and-extensionapi)). |
 
 ## Deprecation
 
@@ -129,8 +129,8 @@ only once nothing uses it.
   `Link: <changelog>; rel="deprecation"`, refusals included. The server reads the marks from the
   spec it is generated from.
 - **Counted per app.** Each use is counted by the app that made it, from the `OpenBot-Client`
-  header: each OpenBot app and release the header names, `unknown` with no header, `other` for a
-  header that names no OpenBot app. The count that decides removal is OpenBot Cloud's.
+  header: each FIN Bot app and release the header names, `unknown` with no header, `other` for a
+  header that names no FIN Bot app. The count that decides removal is FIN Bot Cloud's.
 - **Announced in the changelog.** One line in the release note of the pull request that deprecates
   it, under `## Changelog` in its description and "Before upgrading" there, naming it as the server
   counts it, with its replacement and its sunset. The release writes it into the Deprecated list of
@@ -148,7 +148,7 @@ CI fails a value added to a response enum. An enum whose list is expected to gro
 `x-extensible-enum` in place of `enum`, with today's values. CI then lets a value be added. How,
 and which enums may be open: [api/README.md, "Enums that grow"](../api/README.md#enums-that-grow).
 
-**Every OpenBot app is a tolerant reader:**
+**Every FIN Bot app is a tolerant reader:**
 
 - It ignores a response field it doesn't know.
 - It reads an enum value it doesn't know as "other": never a crash, never "undefined", never a
@@ -170,7 +170,7 @@ in `shared/client-version.ts`).
 ### How an app and a server find out
 
 - **Every app names itself on every request:** `OpenBot-Client: <kind>/<version>`, kind `web`,
-  `desktop`, `mobile` or `recorder`. A header may name several, separated by spaces: OpenBot
+  `desktop`, `mobile` or `recorder`. A header may name several, separated by spaces: FIN Bot
   Desktop adds its own after its window page's (`web/1.1.0 desktop/1.1.0`). A program of your own
   sends nothing, or its own name, and is never refused for a version.
 - **Every server publishes what it serves** on `GET /api/v2/organizations/{organizationId}/deployment`,
@@ -186,18 +186,18 @@ in `shared/client-version.ts`).
   comparing versions.
 
 `shared/client-version.ts` holds these rules and `shared/fixtures/client-version/cases.json` holds
-the cases. The web app and the Recorder read the module; OpenBot Desktop (Rust) and OpenBot Mobile
+the cases. The web app and the Recorder read the module; FIN Bot Desktop (Rust) and FIN Bot Mobile
 carry their own copy, and their tests run every case.
 
 ### Where minimums come from
 
 - **Built in, per release:** `MINIMUM_CLIENTS` in `shared/client-version.ts`. A release may name an
-  app's minimum only at a release published more than 12 months before it. Every OpenBot release is
+  app's minimum only at a release published more than 12 months before it. Every FIN Bot release is
   younger than that, so it is empty, and nothing released is refused by it.
 - **Per server:** `OPENBOT_MINIMUM_CLIENTS` on the server, `<app>=<release>,...`, for example
   `desktop=1.2.0,mobile=1.2.0`. It raises a minimum for that server and never lowers one. This is
-  how OpenBot Cloud raises its own. A server leaves it unset unless its admin chooses otherwise.
-- **The security floor**, on OpenBot Cloud only (below).
+  how FIN Bot Cloud raises its own. A server leaves it unset unless its admin chooses otherwise.
+- **The security floor**, on FIN Bot Cloud only (below).
 
 Each app's minimum is the highest of the three. Nothing lowers a minimum.
 
@@ -205,26 +205,26 @@ Each app's minimum is the highest of the three. Nothing lowers a minimum.
 
 | App | Too old for the server | Below a security minimum |
 | --- | --- | --- |
-| Web app | "Update OpenBot", "This page is from an older version of OpenBot.", with **Update**, which loads the new page. A tab left open across an upgrade gets it on its next request. Inside the OpenBot Desktop window, when the refusal names Desktop, **Update and restart**. | "This version of OpenBot has a security problem. Update to keep using it." |
-| OpenBot Desktop, its own OpenBot | "Update OpenBot" with **Update and restart**, before the window opens. | The same security sentence. |
-| OpenBot Desktop, connected | "The OpenBot at {host} needs a newer version of this app. Update OpenBot, then connect again.", with **Update and restart**, when the person connects and on every launch. | The same security sentence. |
-| OpenBot Mobile | "Update OpenBot" with the server's sentence and **Try again**. | The same security sentence. |
-| Recorder | The server's sentence on the popup, the Connect page and Connect with OpenBot Desktop. | The same security sentence. |
+| Web app | "Update FIN Bot", "This page is from an older version of FIN Bot.", with **Update**, which loads the new page. A tab left open across an upgrade gets it on its next request. Inside the FIN Bot Desktop window, when the refusal names Desktop, **Update and restart**. | "This version of FIN Bot has a security problem. Update to keep using it." |
+| FIN Bot Desktop, its own FIN Bot | "Update FIN Bot" with **Update and restart**, before the window opens. | The same security sentence. |
+| FIN Bot Desktop, connected | "The FIN Bot at {host} needs a newer version of this app. Update FIN Bot, then connect again.", with **Update and restart**, when the person connects and on every launch. | The same security sentence. |
+| FIN Bot Mobile | "Update FIN Bot" with the server's sentence and **Try again**. | The same security sentence. |
+| Recorder | The server's sentence on the popup, the Connect page and Connect with FIN Bot Desktop. | The same security sentence. |
 
 When the server is older than the app can use (it serves only older API majors), the web app says
-"Ask whoever runs your OpenBot to update it", and OpenBot Desktop's connected mode says "The
-OpenBot at {host} is on a release this app can't connect to yet. Ask whoever runs it to update
-OpenBot, or open it in your browser."
+"Ask whoever runs your FIN Bot to update it", and FIN Bot Desktop's connected mode says "The
+FIN Bot at {host} is on a release this app can't connect to yet. Ask whoever runs it to update
+FIN Bot, or open it in your browser."
 
 ## launcherApi and extensionApi
 
 `release-policy.json` carries three contract numbers under `compatibility`, and every release
 publishes them in its `release-manifest.json`. Two of them are about apps:
 
-- **`launcherApi`**: what OpenBot Desktop writes into `.env` and hands Compose when it starts an
-  OpenBot on the computer (`desktop/src-tauri/src/env.rs`, `docker-compose.yml`): the launcher
+- **`launcherApi`**: what FIN Bot Desktop writes into `.env` and hands Compose when it starts an
+  FIN Bot on the computer (`desktop/src-tauri/src/env.rs`, `docker-compose.yml`): the launcher
   inputs.
-- **`extensionApi`**: what the Recorder and OpenBot exchange.
+- **`extensionApi`**: what the Recorder and FIN Bot exchange.
 
 ### What a launcherApi bump means
 
@@ -233,7 +233,7 @@ An app is built with its release's `launcherApi`. Against a release whose number
 - **A first install** lays out the app's own release instead of the latest, and the update bar
   offers the newer app. An unreadable manifest also lays out the app's own release.
 - **Start** doesn't start it and doesn't move the installation back. The window says "Update
-  OpenBot", "The OpenBot on this computer needs a newer version of this app. Update OpenBot to keep
+  FIN Bot", "The FIN Bot on this computer needs a newer version of this app. Update FIN Bot to keep
   going.", with **Update and restart**.
 - A release one number behind starts as before.
 
@@ -245,15 +245,15 @@ release pull request, in the policy it writes.
 
 ### When you must raise launcherApi
 
-**When the OpenBot server needs a launcher input that an app of the current number doesn't
+**When the FIN Bot server needs a launcher input that an app of the current number doesn't
 supply:** a new required setting, or an optional one made required. A server that starts as before
 without the new setting doesn't need a bump.
 
-### How an older OpenBot Desktop gets the update page
+### How an older FIN Bot Desktop gets the update page
 
-When OpenBot Desktop started the server and a launcher input is missing, the server doesn't exit.
-It answers `/health` and `/api/capabilities`, and serves one page at `/`: "Update OpenBot. This
-OpenBot needs a newer version of the OpenBot app. Update the app, then open it again." Everything
+When FIN Bot Desktop started the server and a launcher input is missing, the server doesn't exit.
+It answers `/health` and `/api/capabilities`, and serves one page at `/`: "Update FIN Bot. This
+FIN Bot needs a newer version of the FIN Bot app. Update the app, then open it again." Everything
 else is refused with the same sentence. A server started any other way is refused at start, naming
 the setting.
 
@@ -266,8 +266,8 @@ reads it yet.
 ## The security floor
 
 A forced update, for a release with a security problem and for nothing else. The floor names the
-lowest safe release of OpenBot Desktop, the OpenBot Desktop runs on the computer, OpenBot Mobile and
-the Recorder. Below it an app shows one notice, "This version of OpenBot has a security problem.
+lowest safe release of FIN Bot Desktop, the FIN Bot Desktop runs on the computer, FIN Bot Mobile and
+the Recorder. Below it an app shows one notice, "This version of FIN Bot has a security problem.
 Update to keep using it.", and nothing else until it is updated.
 
 - **Signed.** `security-floor.json` beside `latest.json` on the Latest release, with its own
@@ -276,15 +276,15 @@ Update to keep using it.", and nothing else until it is updated.
 - **Who signs it.** The Security floor workflow, run by hand on `main` after the fixed release is
   Latest. A required reviewer of the `security-floor` environment approves the signing job, the
   only place the key can be read.
-- **How apps enforce it.** At launch, then every 12 to 18 minutes in OpenBot Desktop and every six
+- **How apps enforce it.** At launch, then every 12 to 18 minutes in FIN Bot Desktop and every six
   hours in the phone app and the Recorder. Each app keeps the floor with the highest
   serial it has verified and ignores a lower one. Offline, the kept floor
-  holds; a first launch that never reached it runs. OpenBot Desktop also stops the OpenBot it runs
+  holds; a first launch that never reached it runs. FIN Bot Desktop also stops the FIN Bot it runs
   on the computer (no Bot runs, routines pause, nothing is deleted), and the Recorder stops
   recording.
-- **Where it doesn't apply.** Never for a company's own OpenBot. Desktop's own OpenBot always
-  follows the floor; any other OpenBot only when the floor lists its address under `cloud`, which
-  names OpenBot Cloud's addresses and nothing else. On OpenBot Cloud the floor also raises the
+- **Where it doesn't apply.** Never for a company's own FIN Bot. Desktop's own FIN Bot always
+  follows the floor; any other FIN Bot only when the floor lists its address under `cloud`, which
+  names FIN Bot Cloud's addresses and nothing else. On FIN Bot Cloud the floor also raises the
   server's minimums: an app below it is refused with `CLIENT_UPDATE_REQUIRED` and `security: true`.
 
 A floor overrides the 12-month window. How to raise one, and the one-time setup: [releasing.md, "Security floor"](releasing.md#security-floor).
@@ -325,17 +325,17 @@ The live channels are compared with the base branch only.
 | `api/openapi-extensible-enums.test.ts` | A parameter or request body reaches an open enum, or an open enum also has `enum`. |
 | `app/tests/tolerant-reader.test.ts`, `mobile/tests/tolerant-reader.test.ts` | A generated client throws on an unknown field or enum value. |
 | `app/tests/unknown-enum-values.test.tsx`, `mobile/tests/unknown-statuses.test.ts` | A screen crashes, says "undefined" or guesses a known value for a status, role or kind it doesn't know. |
-| `shared/tests/client-version.test.ts`, and Desktop's, OpenBot Mobile's and the Recorder's client-version tests | An app decides differently from a case in `shared/fixtures/client-version/cases.json`, or drops its `OpenBot-Client` header. |
-| `desktop/src-tauri/src/deployment_release.rs` tests | OpenBot Desktop lays out or starts a release whose `launcherApi` is above its own. |
+| `shared/tests/client-version.test.ts`, and Desktop's, FIN Bot Mobile's and the Recorder's client-version tests | An app decides differently from a case in `shared/fixtures/client-version/cases.json`, or drops its `OpenBot-Client` header. |
+| `desktop/src-tauri/src/deployment_release.rs` tests | FIN Bot Desktop lays out or starts a release whose `launcherApi` is above its own. |
 | `tests/release-policy.test.ts` | `release-manifest.ts --validate-policy` accepts a policy whose `requiresDowntime` disagrees with the chart. |
 
 Fix the code, not the test. A failing case in `cases.json` is a rule every app keeps.
 
 ### Desktop upgrade (`.github/workflows/desktop-upgrade.yml`)
 
-Runs OpenBot Desktop's own upgrade code (stop, back the database up, set the previous version
+Runs FIN Bot Desktop's own upgrade code (stop, back the database up, set the previous version
 aside, lay out, pull, start, put everything back on failure) from real published releases to this
-tree. On a pull request that touches OpenBot Desktop's own code (`desktop/src-tauri`),
+tree. On a pull request that touches FIN Bot Desktop's own code (`desktop/src-tauri`),
 `docker-compose.yml`, `backend-images.env` or `release-policy.json`, it upgrades from the previous
 release. Nightly and on demand, from every
 release of the last 12 months an installation can still be on (`desktop/scripts/upgrade-legs.ts`).
@@ -369,7 +369,7 @@ Never by dropping a release from the legs.
 - [ ] A new response field is optional to the app: the screen works without it, against an older
       server.
 
-**I'm changing what OpenBot Desktop hands the OpenBot it starts.**
+**I'm changing what FIN Bot Desktop hands the FIN Bot it starts.**
 
 - [ ] If the server now needs an input apps of the current `launcherApi` don't supply, the release
       that ships it raises `launcherApi`.

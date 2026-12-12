@@ -1,6 +1,6 @@
-# OpenBot Mobile
+# FIN Bot Mobile
 
-OpenBot for iOS and Android. It is an Expo app (React Native, Expo Router) and it talks to OpenBot
+FIN Bot for iOS and Android. It is an Expo app (React Native, Expo Router) and it talks to FIN Bot
 Cloud.
 
 - What the app is for, and the stack it is built with:
@@ -31,10 +31,10 @@ Run `npm run ios` or `npm run android` again after you add a native dependency o
 
 The app is on Expo SDK 58, which builds with Xcode 27.
 
-`.env` holds the address of the OpenBot the app talks to: OpenBot Cloud's API,
-`https://api.open.bot`. To build the app for your own OpenBot, also set
+`.env` holds the address of the FIN Bot the app talks to: FIN Bot Cloud's API,
+`https://api.open.bot`. To build the app for your own FIN Bot, also set
 `EXPO_PUBLIC_EAS_PROJECT_ID` to your own Expo project's id; left empty, the app is built for
-OpenBot Cloud's project.
+FIN Bot Cloud's project.
 
 Add a dependency with `npx expo install <name>`. It picks the version this Expo SDK was built with.
 
@@ -58,7 +58,7 @@ nothing. When it fails on your machine, `npx expo install --check` updates the p
 ## Builds on Expo
 
 Expo's build service, EAS Build, compiles and signs the app on Expo's machines. The builds belong
-to the OpenBot project in CopilotKit's Expo organization, and each one is listed on expo.dev with
+to the FIN Bot project in CopilotKit's Expo organization, and each one is listed on expo.dev with
 a link to install it. `eas.json` holds the build profiles:
 
 | Profile | What it builds | Use it for |
@@ -68,7 +68,7 @@ a link to install it. `eas.json` holds the build profiles:
 | `preview` | The app as people will get it, installed from a link. | A try of a change before the stores. |
 | `production` | The build for the App Store and Google Play. | A release. |
 
-Every profile builds the app for OpenBot Cloud.
+Every profile builds the app for FIN Bot Cloud.
 
 To start a build from your machine, you must be a member of the Expo organization:
 
@@ -81,7 +81,7 @@ eas build --profile development --platform ios
 An iOS `development` or `preview` build installs only on phones the project knows. Register a
 phone with `eas device:create`, then build.
 
-To start a build from GitHub, run the **OpenBot Mobile build** workflow (Actions, then OpenBot
+To start a build from GitHub, run the **FIN Bot Mobile build** workflow (Actions, then FIN Bot
 Mobile build, then Run workflow). Pick the branch to build, a profile and a platform. It starts
 the same build as a robot user and prints the link.
 
@@ -105,7 +105,7 @@ Expo holds what an upload needs. This repository holds none of it.
 
 | Store | What Expo holds | What `eas.json` says |
 | --- | --- | --- |
-| App Store | An App Store Connect API key, the distribution certificate, the provisioning profile and the push key. | `submit.production.ios`: `appleTeamId` (`FHRBUNLTRH`), and `ascAppId` (`6839378233`), the number of the app's record in App Store Connect, "OpenBot by CopilotKit". |
+| App Store | An App Store Connect API key, the distribution certificate, the provisioning profile and the push key. | `submit.production.ios`: `appleTeamId` (`FHRBUNLTRH`), and `ascAppId` (`6839378233`), the number of the app's record in App Store Connect, "FIN Bot by CopilotKit". |
 | Google Play | The upload keystore, and the key of a Google service account that may release to testing tracks. | `submit.production.android`: the `internal` track. |
 
 Add or replace a key with `eas credentials`, from a terminal. Expo takes no new key from a run
@@ -173,7 +173,7 @@ read your `.env`. Expo holds `EXPO_PUBLIC_SERVER_URL` for every environment, wit
 Try every update on a real phone with a `preview` build before it goes further.
 
 Do not publish to `production` from your machine. An update reaches every installed app the next
-time it starts. Publish it with the **OpenBot Mobile update** workflow
+time it starts. Publish it with the **FIN Bot Mobile update** workflow
 (`.github/workflows/mobile-update.yml`), run by hand from the Actions tab: pick the channel and say
 what changed. A `preview` update starts from any branch. A `production` update runs in the
 `mobile-release` environment, so a reviewer approves it, and only `main` and `mobile` may start it.

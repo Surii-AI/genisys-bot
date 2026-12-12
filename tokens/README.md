@@ -1,6 +1,6 @@
 # @openbot/tokens
 
-OpenBot's color scheme: every color every app draws with, light and dark, and what each one means.
+FIN Bot's color scheme: every color every app draws with, light and dark, and what each one means.
 The source is [`src/scheme.ts`](src/scheme.ts).
 
 ```sh

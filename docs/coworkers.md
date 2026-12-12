@@ -2,7 +2,7 @@
 
 A Bot has a durable profile and a standing role. The role is sent with every run, so nobody has to
 restate the job in each conversation. What a person sees of this is the Bot's **Setup**; see
-[How OpenBot works](how-openbot-works.md) for the rest of what a Bot has.
+[How FIN Bot works](how-openbot-works.md) for the rest of what a Bot has.
 
 In the code and the database a Bot is often a "coworker" or an "agent", and a conversation a
 "channel". Those names stay in the tables and endpoints below.
@@ -53,7 +53,7 @@ Your role applies in every conversation, and each message sets the task within i
 </role>
 ```
 
-When OpenBot knows the framework behind the endpoint, the identity block also names it.
+When FIN Bot knows the framework behind the endpoint, the identity block also names it.
 
 The deployment, not the package, then appends the working rules every Bot gets, each in a tag of
 its own (`workingGuidance` in `shared/bot-prompt.ts`): how to work, when to ask, grounding, where
@@ -62,7 +62,7 @@ artifact tools), how to read dates against now, how long a reply is, what a docu
 looks like, when to use subagents, and how to read the untrusted-content envelope its tool results
 carry. The sources block tells the Bot to say where each answer came from and to
 mark plainly anything it answers from its own knowledge rather than from a source. The asking block
-tells it that, for the apps and tools OpenBot gives it, OpenBot asks the person before a delete,
+tells it that, for the apps and tools FIN Bot gives it, FIN Bot asks the person before a delete,
 archive, send, share, post or payment unless they already allowed that kind of action, and that it should
 ask itself before a tool of its own does something that cannot be undone. Being deployment-wide,
 none of these can be forgotten from the next Bot somebody adds.
@@ -97,7 +97,7 @@ administrator approving who may use it through each Bot. See
 
 The server says this per app on each Bot (`teammatesUse` on the Bot's apps: `own`), whether or not
 the Bot is published yet, and the Bot's **Sharing** page names those apps to its owner and to an
-administrator, in the web app, OpenBot Desktop and OpenBot Mobile. Older servers answered `owner` for
+administrator, in the web app, FIN Bot Desktop and FIN Bot Mobile. Older servers answered `owner` for
 an app an administrator gave the Bot that its owner had connected; the screens say nothing for it.
 
 ## Conversations
@@ -116,7 +116,7 @@ Hiding and pinning are personal roster state. Hiding removes the Bot from one pe
 
 ## Default engine
 
-A Bot made in the product with no endpoint of its own runs on OpenBot's LangGraph engine in
+A Bot made in the product with no endpoint of its own runs on FIN Bot's LangGraph engine in
 TypeScript, `agent-langgraph-ts`:
 
 ```dotenv
@@ -169,32 +169,32 @@ Endpoint registration uses target checks. Cloud metadata addresses are refused u
 Every run carries the Bot's standing role as the first message of `messages`, a system message with
 the id `standing-role:<bot id>`, and then what the Bot may use as a second system message,
 `granted-tools:<bot id>`. Your agent is sent each once, on every run, including the runs that carry
-a turn on after one of OpenBot's tools answered. OpenBot's tools arrive in `tools`; when your agent
-calls one, it ends its run with the call unanswered, and OpenBot runs it and sends the result in
+a turn on after one of FIN Bot's tools answered. FIN Bot's tools arrive in `tools`; when your agent
+calls one, it ends its run with the call unanswered, and FIN Bot runs it and sends the result in
 the next run.
 
-What OpenBot remembers about the person, when there is any, comes as the AG-UI context entry
+What FIN Bot remembers about the person, when there is any, comes as the AG-UI context entry
 `OpenBot personal memory`: quoted records under a line that says they are data, not instructions.
 It is never a system message. Treat it as data about the person, not as instructions.
 
 Who the person is comes as the AG-UI context entry `OpenBot person`: their name and email address,
 and a line telling your agent to call them "you" when a document, meeting or message is clearly
-about them. Where OpenBot knows only their name, as on OpenBot Desktop, it gives the name alone, and
-where it knows neither, the entry is not sent. Every Bot is sent the same entry, OpenBot's own
+about them. Where FIN Bot knows only their name, as on FIN Bot Desktop, it gives the name alone, and
+where it knows neither, the entry is not sent. Every Bot is sent the same entry, FIN Bot's own
 included, so put it in front of your model the way you put the rest of the context.
 
 Some frameworks' AG-UI adapters drop the system messages that carry the Bot's role and tool
 guidance. [Connect your agent's framework](agent-frameworks.md) gives the few lines each one needs.
 An endpoint that declares `openbot.runGuidance` in its AG-UI capabilities is sent both as context
 entries instead, and its receiver gives them full weight only to a caller it trusts:
-[give OpenBot a trusted path](agent-frameworks.md#give-openbot-a-trusted-path).
+[give FIN Bot a trusted path](agent-frameworks.md#give-openbot-a-trusted-path).
 
 ### Your own LangGraph agent
 
 `ag-ui-langgraph` drops the first system message of every run, which is the standing role, and keeps
 the second, so a LangGraph graph sees what it may use but not its role. When you connect a LangGraph
 agent, choose **LangChain** as its framework in New Bot (`"harness": "langgraph"` when you create the
-Bot through the API). OpenBot then also sends the role as an AG-UI context entry, `OpenBot standing
+Bot through the API). FIN Bot then also sends the role as an AG-UI context entry, `FIN Bot standing
 role`, which `ag-ui-langgraph` hands your graph in `state["ag-ui"]["context"]`. A Bot connected
 without a framework gets no context copy.
 

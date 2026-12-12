@@ -1,4 +1,4 @@
-# OpenBot's API spec
+# FIN Bot's API spec
 
 **Before you change anything here, read [docs/api-and-migrations.md](../docs/api-and-migrations.md).
 Not optional.** Anything a released app uses keeps working for 12 months.
@@ -25,20 +25,20 @@ not touch the same lines:
 | `web-push.yaml` | Web push: the key a browser subscribes with, and each browser's push subscription |
 | `components.yaml` | The components a Bot draws, their drafts and publishing, their data functions, and which a Bot may use |
 | `skills.yaml` | Skills |
-| `apps.yaml` | The apps added to OpenBot, the app directory, app setup and each app's account mode and OAuth client |
+| `apps.yaml` | The apps added to FIN Bot, the app directory, app setup and each app's account mode and OAuth client |
 | `connections.yaml` | A person's connections to apps and their accounts, and an app's shared connection |
 | `bot-grants.yaml` | What a Bot was given: its grants and apps, giving and taking back an app, and app access requests |
 | `schedules.yaml` | Routines, check-ins and what they found, goals with their triggers and GitHub event sources, and a Bot's follow-ups |
 | `approvals.yaml` | Approvals and questions, approval rules and settings, reviewer guidance, boundaries, what-if, shared app accounts and folder access |
 | `organizations.yaml` | The organizations a person is a member of, and each one's members |
 | `computers.yaml` | A Bot's computer: its state, screen, control, a Bot's actions on it, its files, and the administrator's list |
-| `browsers.yaml` | A Bot's browser and a person's own OpenBot browser |
+| `browsers.yaml` | A Bot's browser and a person's own FIN Bot browser |
 | `passwords-and-recorder.yaml` | Sign-in requests, saved logins and the Recorder |
-| `learning.yaml` | OpenBot's side of Automatic learning: Learning settings, each person's spaces and sharing choices, sharing requests, and the skills delivered to Bots |
+| `learning.yaml` | FIN Bot's side of Automatic learning: Learning settings, each person's spaces and sharing choices, sharing requests, and the skills delivered to Bots |
 | `memory.yaml` | A person's memories and memory sources |
 | `agents.yaml` | The agents Bots hand work to (`bot-agents`), their callback tokens, and each Bot's delegation |
-| `management.yaml` | Connecting a self-hosted OpenBot to CopilotKit's management service: where it stands, starting and stopping it |
-| `moves.yaml` | Moving to OpenBot Cloud: exporting what a person has in an OpenBot on their own computer, importing it into a Cloud organization, and checking it all arrived |
+| `management.yaml` | Connecting a self-hosted FIN Bot to CopilotKit's management service: where it stands, starting and stopping it |
+| `moves.yaml` | Moving to FIN Bot Cloud: exporting what a person has in a FIN Bot on their own computer, importing it into a Cloud organization, and checking it all arrived |
 | `artifacts.yaml` | Artifacts: their records, the content of every version, saves, edits, JSON patches, restores, diffs, duplicates and the files they use |
 | `artifact-exports.yaml` | Turning a version of an artifact into a real file: PDF, Word, Markdown, PowerPoint, PNG, Excel, CSV, SVG or one HTML file, by kind |
 | `bug-reports.yaml` | Bug reports: making one with its files, a person's own reports and an admin's list of everybody's, and downloading a report's files |
@@ -78,7 +78,7 @@ The `API spec` job in `.github/workflows/ci.yml` fails a pull request when:
 
 - `api/openapi.yaml` is not what its sources bundle to, or `app/src/lib/api/generated` is not what
   it generates;
-- `bun run api:lint` fails. It runs Redocly's strict rules and OpenBot's conventions
+- `bun run api:lint` fails. It runs Redocly's strict rules and FIN Bot's conventions
   (`redocly.yaml`, `api/redocly/rules.mjs`): OpenAPI 3.1, every path under
   `/api/v2/organizations/{organizationId}/`, no path CopilotKit Intelligence already serves
   (`api/intelligence-reserved.yaml`), errors as `application/problem+json`, an `Idempotency-Key` on
@@ -102,7 +102,7 @@ tolerant reader, so a client written against a newer spec still works against an
 Something a client uses is never removed in place. It is marked deprecated in the spec, answers
 with the standard headers from then on, and is removed only when two things are both true: its
 sunset has passed, at least 12 months after it was deprecated, and nothing has used it over the
-last 12 months, by the count OpenBot Cloud keeps of every use. A property of a response is the one
+last 12 months, by the count FIN Bot Cloud keeps of every use. A property of a response is the one
 exception: nothing can count it, so its sunset alone decides (below).
 
 1. Mark it in its area file: `deprecated: true` on the operation, the query or header parameter, or
@@ -169,7 +169,7 @@ status:
   x-extensible-enum: [queued, running, succeeded, failed]
 ```
 
-Every OpenBot client is a tolerant reader: it ignores a response field it doesn't know, and reads an
+Every FIN Bot client is a tolerant reader: it ignores a response field it doesn't know, and reads an
 enum value it doesn't know as "other" instead of failing. `app/tests/tolerant-reader.test.ts` and
 `mobile/tests/tolerant-reader.test.ts` hand the generated clients both and check nothing throws.
 
