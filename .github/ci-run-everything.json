@@ -36,6 +36,7 @@
     "desktop/src-tauri/.gitignore": "Git's own list of untracked files: no build, test or job reads it.",
     "examples/business-intelligence/.gitignore": "Git's own list of untracked files: no build, test or job reads it.",
     "examples/pydantic-ai-bot/.gitignore": "Git's own list of untracked files: no build, test or job reads it.",
+    "fin-mastra-app/.gitignore": "Git's own list of untracked files: no build, test or job reads it.",
     "mobile/.gitignore": "Git's own list of untracked files: no build, test or job reads it."
   }
 }
