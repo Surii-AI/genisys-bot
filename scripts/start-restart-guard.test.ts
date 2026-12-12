@@ -55,6 +55,8 @@ type Run = {
   composeFile?: string;
   /** A sentence an earlier start's server left in `.openbot/refusal`. */
   staleRefusal?: string;
+  /** What the fake app's page answers as its title, instead of the pre-rename OpenBot. */
+  appTitle?: string;
 };
 
 async function runStart({
@@ -69,6 +71,7 @@ async function runStart({
   pinnedTag = "sha-pinned-for-the-test",
   composeFile,
   staleRefusal,
+  appTitle,
 }: Run = {}) {
   const root =
     await Bun.$`mktemp -d ${tmpdir()}/openbot-start-guard-XXXXXX`.text();
@@ -111,6 +114,11 @@ async function runStart({
     await mkdir(join(directory, ".openbot"), { recursive: true });
     await writeFile(join(directory, ".openbot", "refusal"), staleRefusal);
   }
+  if (appTitle !== undefined)
+    await writeFile(
+      join(directory, "fake-app-title"),
+      `<title>${appTitle}</title>`,
+    );
   await writeFile(
     join(scripts, "start.sh"),
     await readFile("scripts/start.sh"),
@@ -224,7 +232,7 @@ if [[ "$args" == *"/api/copilotkit/info"* ]]; then
   exit 0
 fi
 if [[ "$args" == *"http://localhost:3010/"* ]]; then
-  printf '<title>OpenBot</title>'
+  if [ -f fake-app-title ]; then cat fake-app-title; else printf '<title>OpenBot</title>'; fi
   exit 0
 fi
 exit 0
@@ -908,6 +916,17 @@ describe("start.sh and the health check cadence", () => {
     expect(result.exitCode).toBe(0);
     // Compose reads it from .env itself; this script exports nothing over it.
     expect(result.composeFileSetting).toBe("unset");
+  });
+});
+
+describe("start.sh and the app it verifies", () => {
+  test("an app whose page says FIN Bot answers as the app, under the name it was renamed to", async () => {
+    // The identity check reads the title, which the rename changed. A page still saying the old
+    // name verifies through every other test here, whose fake answers OpenBot.
+    const result = await runStart({ appTitle: "FIN Bot" });
+    expect(result.exitCode).toBe(0);
+    expect(result.stdout).toContain("app ready");
+    expect(result.stdout).not.toContain("never answered as OpenBot");
   });
 });
 

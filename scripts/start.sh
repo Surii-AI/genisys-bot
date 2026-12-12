@@ -310,9 +310,10 @@ identifies_as_openbot() {
         | grep '"licenseStatus"' >/dev/null
       ;;
     # The app is static HTML with nothing to interrogate, so its title is the identity available.
+    # The title says FIN Bot and said OpenBot before the rename, so an app of either vintage is ours.
     app)
       curl -fsS --max-time 3 "http://localhost:$port/" 2>/dev/null \
-        | grep -i '<title>[^<]*OpenBot' >/dev/null
+        | grep -Ei '<title>[^<]*(OpenBot|FIN Bot)' >/dev/null
       ;;
     # Compose services on dedicated loopback ports, answering a route named for this stack.
     *)

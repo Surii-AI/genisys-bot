@@ -104,8 +104,9 @@ identifies_as_openbot() {
         | grep '"licenseStatus"' >/dev/null
       ;;
     app)
+      # The title says FIN Bot and said OpenBot before the rename: either vintage is our app.
       curl -fsS --max-time 3 "http://localhost:$port/" 2>/dev/null \
-        | grep -i '<title>[^<]*OpenBot' >/dev/null
+        | grep -Ei '<title>[^<]*(OpenBot|FIN Bot)' >/dev/null
       ;;
   esac
 }
