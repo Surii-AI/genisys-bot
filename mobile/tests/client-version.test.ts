@@ -51,20 +51,20 @@ test("OpenBot Mobile's rule decides every case in the shared fixture as the othe
 
 test("the update screen names the release it needs when OpenBot said one, in OpenBot's own words for OpenBot Mobile", () => {
   expect(phoneUpdateDetail("1.2.0")).toBe(
-    "This OpenBot needs OpenBot Mobile 1.2.0 or later. Update OpenBot, then try again.",
+    "This FIN Bot needs FIN Bot Mobile 1.2.0 or later. Update FIN Bot, then try again.",
   );
   // The sentence a server refuses OpenBot Mobile with, so the screen says the same whichever way it learned.
   expect(phoneUpdateDetail("v1.2.0")).toBe(
     clientUpdateDetail("mobile", "1.2.0"),
   );
   expect(phoneUpdateDetail(undefined)).toBe(
-    "This OpenBot needs a newer version of OpenBot Mobile. Update OpenBot, then try again.",
+    "This FIN Bot needs a newer FIN Bot Mobile. Update FIN Bot, then try again.",
   );
 });
 
 test("a minimum raised for a security problem says so, in OpenBot's own words", () => {
   expect(phoneUpdateDetail("1.2.0", true)).toBe(
-    "This version of OpenBot has a security problem. Update to keep using it.",
+    "This version of FIN Bot has a security problem. Update to keep using it.",
   );
   expect(phoneUpdateDetail("1.2.0", true)).toBe(
     clientUpdateDetail("mobile", "1.2.0", true),

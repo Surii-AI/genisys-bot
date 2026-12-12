@@ -64,9 +64,9 @@ describe("artifacts first", () => {
       "read it again and make your change on the current version",
     );
     // OpenBot's design by default, the person's when they name one.
-    expect(said).toContain("look like openbot by default");
+    expect(said).toContain("look like fin bot by default");
     expect(said).toContain("shadcn");
-    expect(said).toContain("openbot's own icons");
+    expect(said).toContain("fin bot's own icons");
     expect(said).toContain("imported from @openbot/ui");
     expect(said).not.toContain("tabler");
     expect(said).toContain("use theirs instead");

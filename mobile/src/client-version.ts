@@ -17,10 +17,10 @@ export const CLIENT_UPDATE_REQUIRED = "CLIENT_UPDATE_REQUIRED";
 export const API_VERSIONS: readonly string[] = ["v2"];
 
 /** What a person reads when the app is older than the OpenBot it talks to serves. */
-export const APP_UPDATE_SENTENCE = "Update OpenBot";
+export const APP_UPDATE_SENTENCE = "Update FIN Bot";
 /** What a person reads in its place when the minimum the app is below was raised for a security problem. */
 export const SECURITY_UPDATE_SENTENCE =
-  "This version of OpenBot has a security problem. Update to keep using it.";
+  "This version of FIN Bot has a security problem. Update to keep using it.";
 
 /** The apps that name themselves, as the server's minimums list them. */
 type ClientKind = "web" | "desktop" | "mobile" | "recorder";
@@ -80,7 +80,7 @@ function major(version: string): number | undefined {
 
 /**
  * - `ok`: they can. Features the server lacks are hidden by the fields that offer them, never by a version.
- * - `app`: the app is too old. "Update OpenBot". `security` when the minimum it is below was raised for a security
+ * - `app`: the app is too old. "Update FIN Bot". `security` when the minimum it is below was raised for a security
  *   problem in older releases (the server names the app in `securityMinimumClients` above its version too).
  * - `server`: the server serves only API versions older than any the app speaks. OpenBot Mobile adds nothing for it:
  *   whoever runs that OpenBot keeps it and their apps matched, and the screens say what failed, as they always have.
@@ -141,8 +141,8 @@ function below(version: string, minimum: string): boolean {
 }
 
 /**
- * What the update screen says under "Update OpenBot": OpenBot's own sentence for refusing this app (as
- * shared/client-version.ts `clientUpdateDetail` words it for OpenBot Mobile), with the release it needs when known, or
+ * What the update screen says under "Update FIN Bot": FIN Bot's own sentence for refusing this app (as
+ * shared/client-version.ts `clientUpdateDetail` words it for FIN Bot Mobile), with the release it needs when known, or
  * the security sentence when the minimum was raised for a security problem.
  */
 export function phoneUpdateDetail(
@@ -151,11 +151,11 @@ export function phoneUpdateDetail(
 ): string {
   if (security) return SECURITY_UPDATE_SENTENCE;
   return isVersion(minimum)
-    ? `This OpenBot needs OpenBot Mobile ${minimum.replace(/^v/, "")} or later. Update OpenBot, then try again.`
-    : "This OpenBot needs a newer version of OpenBot Mobile. Update OpenBot, then try again.";
+    ? `This FIN Bot needs FIN Bot Mobile ${minimum.replace(/^v/, "")} or later. Update FIN Bot, then try again.`
+    : "This FIN Bot needs a newer FIN Bot Mobile. Update FIN Bot, then try again.";
 }
 
-/** What the root layout shows: the app, or "Update OpenBot" (`security` when it is for a security problem). */
+/** What the root layout shows: the app, or "Update FIN Bot" (`security` when it is for a security problem). */
 export type VersionVerdict =
   | { kind: "ok" }
   | { kind: "app"; detail: string; security?: true };

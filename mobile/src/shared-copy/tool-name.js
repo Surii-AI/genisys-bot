@@ -83,7 +83,7 @@ var RESEARCH_APP_NAMES = Object.freeze([
   "Firecrawl"
 ]);
 var OWN_APPS = {
-  "openbot-settings": "OpenBot settings",
+  "openbot-settings": "FIN Bot settings",
   routines: "Routines",
   notion: "Notion",
   "google-drive": "Google Drive",
@@ -6112,7 +6112,7 @@ var CONTENT_SHAPES = [
   'An image is "asset:<sha256>" for a file stored with the artifact, an https:// address, or a small data:image/... address.',
   'diagram: {"format": "mermaid" | "svg", "source": "..."}.',
   'page: {"files": {"<path>": "<source>"}, "entry": "<path>", "packages"?: {"<npm name>": "<exact version>"}}, an HTML or React page compiled into one file.',
-  `theme, where a kind takes one, is {"colors"?: {...}, "fontFamily"?: "...", "radius"?: "..."} over OpenBot's own design.`
+  `theme, where a kind takes one, is {"colors"?: {...}, "fontFamily"?: "...", "radius"?: "..."} over FIN Bot's own design.`
 ].join(" ");
 var artifactContentParameter = record(string2(), unknown()).describe(CONTENT_SHAPES);
 var artifactId = string2().min(1).max(64).describe("The artifact's id, as an earlier artifact answer gave it.");
@@ -6200,7 +6200,7 @@ var ARTIFACT_TOOL_DESCRIPTIONS = {
   [ARTIFACT_VERSIONS_TOOL]: "List an artifact's versions, newest first, with who made each one (the person, a Bot for them, or a connected Bot), what changed and when.",
   [ARTIFACT_RESTORE_TOOL]: "Bring back an earlier version of an artifact. It becomes a new version on top, and nothing is lost: restoring version 2 of an artifact at version 5 makes version 6, a copy of 2. Answers with the new version and the link.",
   [ARTIFACT_EXPORT_TOOL]: "Turn an artifact into a real file the person can download, such as a .pptx, .docx, .xlsx or .pdf, and put it in this conversation. Use it only when the person asks for a file; otherwise the artifact itself is the result. Answers with the file.",
-  [ARTIFACT_SHARE_TOOL]: "Change who can open an artifact: make it visible to the organization or to anyone with its link, or back to private, and share it with people or teams as viewers or editors, or take them off. OpenBot asks the person before anything changes, so don't ask them first. Answers with who can open it now.",
+  [ARTIFACT_SHARE_TOOL]: "Change who can open an artifact: make it visible to the organization or to anyone with its link, or back to private, and share it with people or teams as viewers or editors, or take them off. FIN Bot asks the person before anything changes, so don't ask them first. Answers with who can open it now.",
   [ARTIFACT_PIN_TOOL]: "Pin an artifact for the person you work for, or unpin it with pinned false. A pin is theirs alone: the artifact goes on their Pinned list on the Artifacts page, nobody else sees it pinned, and its content, versions and who can open it stay as they are. Use it only when the person asks to pin or unpin something, never on your own. Answers with the artifact and whether it is pinned now."
 };
 var ARTIFACT_TOOL_PARAMETERS = {
@@ -6618,7 +6618,7 @@ var RUN_PAUSED_TOOL = "openbot_run_paused";
 var SEND_FILE_TOOL = "computer_send_file";
 var SEND_FILE_TOOL_DESCRIPTION = `Send a file from your workspace to the person, into this conversation, where they and everyone in it can open and download it. Use this whenever you made a file for them (a chart, a report, a spreadsheet, a slide deck, a CSV, a PDF) instead of only saying where it is: they cannot reach your computer's files any other way. Give the path relative to your workspace, such as reports/august.pdf. You can send ${acceptedFilesInWords()}; anything else is refused. You are told whether it arrived. It shows in the conversation as a card with its own Download button; to link it in your words, link the url the answer gives, never its path on your computer, which nobody else can open. A file that isn't in your workspace goes with send_file instead, with its contents.`;
 var SEND_FILE_CONTENTS_TOOL = "send_file";
-var SEND_FILE_CONTENTS_TOOL_DESCRIPTION = `Send a file you made to the person, into this conversation, where they and everyone in it can open and download it. Give its name with its extension, such as report.md or chart.png, and its whole contents: the text itself for a text file (Markdown, plain text, CSV, JSON, HTML), or the bytes in base64 with encoding "base64" for anything else (a PDF, a picture, a spreadsheet, a slide deck). Use this whenever you made a file for them anywhere OpenBot can't reach, such as on your own machine, or wrote one out yourself: the person can't open any path on your machine, so never tell them to pick a file up from one. For a file in your OpenBot computer's workspace, use ${SEND_FILE_TOOL} with its path instead. You can send ${acceptedFilesInWords()}; anything else is refused, and so is a file over the size limit. You are told whether it arrived. It shows in the conversation as a card with its own Download button; to link it in your words, link the url the answer gives.`;
+var SEND_FILE_CONTENTS_TOOL_DESCRIPTION = `Send a file you made to the person, into this conversation, where they and everyone in it can open and download it. Give its name with its extension, such as report.md or chart.png, and its whole contents: the text itself for a text file (Markdown, plain text, CSV, JSON, HTML), or the bytes in base64 with encoding "base64" for anything else (a PDF, a picture, a spreadsheet, a slide deck). Use this whenever you made a file for them anywhere FIN Bot can't reach, such as on your own machine, or wrote one out yourself: the person can't open any path on your machine, so never tell them to pick a file up from one. For a file in your FIN Bot computer's workspace, use ${SEND_FILE_TOOL} with its path instead. You can send ${acceptedFilesInWords()}; anything else is refused, and so is a file over the size limit. You are told whether it arrived. It shows in the conversation as a card with its own Download button; to link it in your words, link the url the answer gives.`;
 
 var SUBAGENT_TOOL = "run_subagent";
 
@@ -9800,6 +9800,13 @@ var CURRENT_ZONE_NAMES = (() => {
     for (const name of all)
       names.set(name, current);
   }
+  for (const [old, current] of [
+    ["EST5EDT", "America/New_York"],
+    ["CST6CDT", "America/Chicago"],
+    ["MST7MDT", "America/Denver"],
+    ["PST8PDT", "America/Los_Angeles"]
+  ])
+    names.set(old, current);
   return names;
 })();
 function currentZoneName(zone) {
@@ -9815,7 +9822,10 @@ function personTimeZone(value) {
   if (zone.length === 0 || zone.length > MAX_TIME_ZONE_LENGTH || !IANA_TIME_ZONE_NAME.test(zone))
     return;
   const known = intlZone(zone);
-  return known === undefined ? undefined : currentZoneName(known);
+  if (known !== undefined)
+    return currentZoneName(known);
+  const current = CURRENT_ZONE_NAMES.get(zone);
+  return current !== undefined && intlZone(current) !== undefined ? currentZoneName(current) : undefined;
 }
 function offsetAt(zone, at) {
   const parts = new Intl.DateTimeFormat("en-US", {

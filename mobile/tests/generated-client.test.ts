@@ -136,7 +136,7 @@ const server = Bun.serve({
           title: "This app is too old for this OpenBot.",
           status: 400,
           detail:
-            "This version of OpenBot has a security problem. Update to keep using it.",
+            "This version of FIN Bot has a security problem. Update to keep using it.",
           code: "CLIENT_UPDATE_REQUIRED",
           category: "validation",
           retryable: false,
@@ -228,7 +228,7 @@ const server = Bun.serve({
           title: "This app is too old for this OpenBot.",
           status: 400,
           detail:
-            "This OpenBot needs OpenBot Mobile 1.2.0 or later. Update OpenBot, then try again.",
+            "This FIN Bot needs FIN Bot Mobile 1.2.0 or later. Update FIN Bot, then try again.",
           code: "CLIENT_UPDATE_REQUIRED",
           category: "validation",
           retryable: false,
@@ -680,7 +680,7 @@ test("every request names OpenBot Mobile and the OpenBot release it was built fr
   for (const header of named) expect(header).toBe(`mobile/${RELEASE}`);
 });
 
-test("before sign-in the app reads the deployment and decides: this release's OpenBot is fine, one that serves only newer versions of OpenBot Mobile says Update OpenBot", async () => {
+test("before sign-in the app reads the deployment and decides: this release's OpenBot is fine, one that serves only newer versions of OpenBot Mobile says Update FIN Bot", async () => {
   token = null;
   expect(await checkVersion()).toEqual({ kind: "ok" });
   expect(named).toEqual([`mobile/${RELEASE}`]);
@@ -696,14 +696,14 @@ test("before sign-in the app reads the deployment and decides: this release's Op
   expect(await checkVersion()).toEqual({
     kind: "app",
     detail:
-      "This OpenBot needs OpenBot Mobile 9.0.0 or later. Update OpenBot, then try again.",
+      "This FIN Bot needs FIN Bot Mobile 9.0.0 or later. Update FIN Bot, then try again.",
   });
 
   deploymentAnswer = { status: 200, body: fixture.deployments["v3-only"] };
   expect(await checkVersion()).toEqual({
     kind: "app",
     detail:
-      "This OpenBot needs a newer version of OpenBot Mobile. Update OpenBot, then try again.",
+      "This FIN Bot needs a newer FIN Bot Mobile. Update FIN Bot, then try again.",
   });
 });
 
@@ -728,7 +728,7 @@ test("an OpenBot that raised OpenBot Mobile's minimum for a security problem say
   expect(await checkVersion()).toEqual({
     kind: "app",
     detail:
-      "This version of OpenBot has a security problem. Update to keep using it.",
+      "This version of FIN Bot has a security problem. Update to keep using it.",
     security: true,
   });
   const heard: [string, boolean][] = [];
@@ -739,7 +739,7 @@ test("an OpenBot that raised OpenBot Mobile's minimum for a security problem say
     await getBot(ORGANIZATION_ID, "insecure").catch(() => undefined);
     expect(heard).toEqual([
       [
-        "This version of OpenBot has a security problem. Update to keep using it.",
+        "This version of FIN Bot has a security problem. Update to keep using it.",
         true,
       ],
     ]);
@@ -747,7 +747,7 @@ test("an OpenBot that raised OpenBot Mobile's minimum for a security problem say
       status: 400,
       body: {
         detail:
-          "This version of OpenBot has a security problem. Update to keep using it.",
+          "This version of FIN Bot has a security problem. Update to keep using it.",
         code: "CLIENT_UPDATE_REQUIRED",
         minimumVersion: "1.2.0",
         security: true,
@@ -756,7 +756,7 @@ test("an OpenBot that raised OpenBot Mobile's minimum for a security problem say
     expect(await checkVersion()).toEqual({
       kind: "app",
       detail:
-        "This version of OpenBot has a security problem. Update to keep using it.",
+        "This version of FIN Bot has a security problem. Update to keep using it.",
       security: true,
     });
   } finally {
@@ -764,7 +764,7 @@ test("an OpenBot that raised OpenBot Mobile's minimum for a security problem say
   }
 });
 
-test("a refusal of this app as too old, on any request, reaches the root layout as Update OpenBot with the server's sentence", async () => {
+test("a refusal of this app as too old, on any request, reaches the root layout as Update FIN Bot with the server's sentence", async () => {
   const heard: string[] = [];
   const stop = onUpdateRequired((detail, security) => {
     heard.push(detail);
@@ -779,10 +779,10 @@ test("a refusal of this app as too old, on any request, reaches the root layout 
       status: 400,
       code: "CLIENT_UPDATE_REQUIRED",
       message:
-        "This OpenBot needs OpenBot Mobile 1.2.0 or later. Update OpenBot, then try again.",
+        "This FIN Bot needs FIN Bot Mobile 1.2.0 or later. Update FIN Bot, then try again.",
     });
     expect(heard).toEqual([
-      "This OpenBot needs OpenBot Mobile 1.2.0 or later. Update OpenBot, then try again.",
+      "This FIN Bot needs FIN Bot Mobile 1.2.0 or later. Update FIN Bot, then try again.",
     ]);
 
     // The deployment read itself can be refused too; the gate says the same.
@@ -790,7 +790,7 @@ test("a refusal of this app as too old, on any request, reaches the root layout 
       status: 400,
       body: {
         detail:
-          "This OpenBot needs OpenBot Mobile 1.2.0 or later. Update OpenBot, then try again.",
+          "This FIN Bot needs FIN Bot Mobile 1.2.0 or later. Update FIN Bot, then try again.",
         code: "CLIENT_UPDATE_REQUIRED",
         minimumVersion: "1.2.0",
       },
@@ -798,7 +798,7 @@ test("a refusal of this app as too old, on any request, reaches the root layout 
     expect(await checkVersion()).toEqual({
       kind: "app",
       detail:
-        "This OpenBot needs OpenBot Mobile 1.2.0 or later. Update OpenBot, then try again.",
+        "This FIN Bot needs FIN Bot Mobile 1.2.0 or later. Update FIN Bot, then try again.",
     });
   } finally {
     stop();

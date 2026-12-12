@@ -215,7 +215,8 @@ describe("computerGuidance", () => {
     // A model reading an emphatic rule beside a calm one picks the emphatic one, and current
     // models overtrigger on capitals. Tool names are lower case, so any capitalised word of two
     // letters or more is emphasis.
-    const acronyms = new Set(["CAPTCHA"]);
+    // "FIN" is FIN Bot's own name, not emphasis.
+    const acronyms = new Set(["CAPTCHA", "FIN"]);
     const shouted = (guidance.match(/\b[A-Z]{2,}\b/g) ?? []).filter(
       (word) => !acronyms.has(word),
     );
@@ -433,9 +434,9 @@ describe("how a Bot asks, and how an unattended run ends", () => {
 
   test("a brought Bot is told FIN Bot asks only for what FIN Bot gives it", () => {
     const said = flat(BROUGHT_BOT_ASKING_GUIDANCE);
-    expect(said).toContain("when you use the apps and tools openbot gives you");
+    expect(said).toContain("when you use the apps and tools fin bot gives you");
     expect(said).toContain(
-      "tools of your own that openbot did not give you are not covered",
+      "tools of your own that fin bot did not give you are not covered",
     );
     expect(flat(ASKING_GUIDANCE)).not.toContain("tools of your own");
   });
@@ -563,7 +564,7 @@ describe("how a Bot asks, and how an unattended run ends", () => {
         "a sign-in on the way is theirs to do, the way your computer's instructions say, never a password they give you in this conversation",
       );
       expect(said).toContain(
-        "openbot still asks before what it always asks about",
+        "fin bot still asks before what it always asks about",
       );
       expect(said).toContain(
         "anything this deployment blocks in your browser stays blocked",
@@ -1312,7 +1313,7 @@ describe("how a Bot asks, and how an unattended run ends", () => {
 
   test("no working rule shouts", () => {
     // "ID" and "AI" (Settings' AI providers) are acronyms, not emphasis, and a spreadsheet's error
-    // codes (#REF!) are what it shows.
+    // codes (#REF!) are what it shows. "FIN" is FIN Bot's own name.
     for (const guidance of [
       HOW_TO_WORK_GUIDANCE,
       REPLY_GUIDANCE,
@@ -1330,7 +1331,7 @@ describe("how a Bot asks, and how an unattended run ends", () => {
           guidance
             .replace(/#[A-Z]+(?:\/0)?[!?]/g, "")
             .match(/\b[A-Z]{2,}\b/g) ?? []
-        ).filter((word) => word !== "ID" && word !== "AI"),
+        ).filter((word) => word !== "ID" && word !== "AI" && word !== "FIN"),
       ).toEqual([]);
   });
 });
