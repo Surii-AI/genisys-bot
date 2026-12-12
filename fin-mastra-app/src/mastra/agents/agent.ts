@@ -1,10 +1,16 @@
-import { pathToFileURL } from 'node:url';
-import { Agent } from '@mastra/core/agent';
-import { TaskSignalProvider } from '@mastra/core/signals';
-import { askUserTool, webFetchTool, webSearchTool } from '@mastra/core/tools';
-import { LocalFilesystem, LocalSandbox, WORKSPACE_TOOLS, Workspace } from '@mastra/core/workspace';
-import { Memory } from '@mastra/memory';
-import { startScheduleTool, stopScheduleTool } from '../tools/schedule-tools';
+import { pathToFileURL } from "node:url";
+import { mastraRunGuidanceProcessor } from "@ag-ui/mastra/run-guidance";
+import { Agent } from "@mastra/core/agent";
+import { TaskSignalProvider } from "@mastra/core/signals";
+import { askUserTool, webFetchTool, webSearchTool } from "@mastra/core/tools";
+import {
+  LocalFilesystem,
+  LocalSandbox,
+  WORKSPACE_TOOLS,
+  Workspace,
+} from "@mastra/core/workspace";
+import { Memory } from "@mastra/memory";
+import { startScheduleTool, stopScheduleTool } from "../tools/schedule-tools";
 
 const workspacePath = "workspace";
 
@@ -33,6 +39,7 @@ const workspace = new Workspace({
 export const agent = new Agent({
   id: "agent",
   name: "Agent",
+  inputProcessors: [mastraRunGuidanceProcessor],
   description:
     "A general-purpose assistant that can research, manage tasks, work with local files, run approved commands, and create recurring schedules.",
   metadata: {

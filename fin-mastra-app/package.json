@@ -17,6 +17,9 @@
     "node": ">=22.13.0"
   },
   "dependencies": {
+    "@ag-ui/client": "^1.0.5",
+    "@ag-ui/core": "^1.0.5",
+    "@ag-ui/mastra": "^2.1.0",
     "@mastra/core": "1.89.0",
     "@mastra/duckdb": "1.19.4",
     "@mastra/libsql": "1.34.0",
