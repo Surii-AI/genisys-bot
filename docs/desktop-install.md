@@ -88,10 +88,10 @@ sequenceDiagram
   W->>N: connect_local_eval, run_local_eval
   N->>C: local connect, local start / status
   W->>N: start_stack
-  Note over W: Finishing setup says OpenBot is ready
-  P->>W: Open OpenBot
+  Note over W: Finishing setup says FIN Bot is ready
+  P->>W: Open FIN Bot
   W->>N: show_openbot
-  Note over W: The window becomes OpenBot
+  Note over W: The window becomes FIN Bot
 ```
 
 1. **Welcome.** The big downloads start as soon as this screen shows, before any click: the
@@ -201,6 +201,20 @@ fill a gap. Three rules hold that boundary:
   reads as unknown, and unknown keeps chat closed.
 
 ## Decisions and the reasons for them
+
+- **The app a person runs is FIN Bot; the release keeps the OpenBot identity.** Everything the
+  system shows for the running app says FIN Bot: the window title, and on macOS the menu bar, the
+  Dock, About and the permission prompts (`CFBundleName` and `CFBundleDisplayName` in
+  `src-tauri/Info.plist`, which Tauri merges over the bundle it generates). What keeps OpenBot is
+  the release identity a released install answers to: the bundle (`OpenBot.app`, the executable),
+  the install directory, the Windows uninstall entry and Start Menu shortcut, the artifacts
+  (`OpenBot-mac-arm64.dmg`, `OpenBot_…_x64-setup.exe`) and the updater feed's addresses. Renaming
+  those moves an installed app's directory and uninstall key, and released Windows installs would
+  install side by side instead of upgrading; that is its own release, planned end to end, not a
+  copy change. The installer's wizard still reads OpenBot from the product name; the sentences the
+  person reads in its dialogs say FIN Bot (`windows/installer-english.nsh`, and hooks.nsh replaces
+  `{{product_name}}` with FIN Bot at runtime), and its Finish page waits for the window by its
+  visible title (`OPENBOT_WINDOW_TITLE`, which `tauri.conf.json`'s title must match).
 
 - **Install before sign-in, sign-in before the engine.** Downloading software needs no account, and
   it is the slow part. Starting it on the first click means the person signs in while it runs. The

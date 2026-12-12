@@ -111,6 +111,8 @@ for (const [build, config] of Object.entries(builds)) {
 
 test("installing over a running OpenBot asks to close it in plain words", () => {
   const strings = englishStrings();
+  // hooks.nsh replaces {{product_name}} with FIN Bot at runtime, so the person reads the name
+  // the app itself shows.
   expect(strings.get("appRunningOkKill")).toBe(
     "{{product_name}} is open. Click OK to close it and continue.",
   );
@@ -132,17 +134,17 @@ test("installing over a running OpenBot asks to close it in plain words", () => 
  * WebView2 or a bootstrapper is; they need to know it is part of Windows, that OpenBot needs it,
  * and that it takes a minute.
  */
-test("the installer says what it brings for OpenBot's window in plain words", () => {
+test("the installer says what it brings for FIN Bot's window in plain words", () => {
   const strings = englishStrings();
   expect(strings.get("installingWebview2")).toBe(
-    "Installing a part of Windows that OpenBot's window needs. This takes a minute.",
+    "Installing a part of Windows that FIN Bot's window needs. This takes a minute.",
   );
   for (const name of TAURI_STRINGS.filter((name) => /webview2/i.test(name))) {
     const text = strings.get(name) ?? "";
     expect({ name, text }).toEqual({
       name,
       text: expect.stringContaining(
-        "a part of Windows that OpenBot's window needs",
+        "a part of Windows that FIN Bot's window needs",
       ),
     });
     expect({

@@ -3778,13 +3778,13 @@ for (const platform of ["macOS", "Windows"] as const) {
     // Once everything is installed, the AI step says so, and what comes next.
     const installed = beats.find(({ beat }) => beat === "AI, installed");
     expect(installed?.text).toContain(
-      "FIN Bot is installedCompleteOpenBot starts as soon as you connect your AI.",
+      "FIN Bot is installedCompleteFIN Bot starts as soon as you connect your AI.",
     );
     // The Install step's own rows say how far along, the time so far and the time left. Its row
     // is not named as the heading above it is: on Windows F both said "Installing OpenBot".
     const install = beats.find(({ beat }) => beat === "install");
     expect(install?.text).toMatch(
-      /Downloading OpenBotStep 2 of 4 · \d+s elapsedLess than a minute left\./,
+      /Downloading FIN BotStep 2 of 4 · \d+s elapsedLess than a minute left\./,
     );
     expect(install?.text).not.toContain("Installing OpenBotStep");
   });

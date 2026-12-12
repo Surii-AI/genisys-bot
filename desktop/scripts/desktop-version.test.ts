@@ -154,6 +154,21 @@ test("macOS can ask Docker Desktop to quit while OpenBot updates it", () => {
   );
 });
 
+test("the menu bar, the Dock and About name the app FIN Bot on macOS", () => {
+  // Tauri merges src-tauri/Info.plist over the bundle it generates, whose CFBundleName is
+  // tauri.conf.json's productName (OpenBot): the running app says FIN Bot everywhere the system
+  // names it, while the bundle, the install directory and the release artifacts keep the identity
+  // released installs answer to.
+  const plist = readFileSync(
+    resolve(import.meta.dir, "../src-tauri/Info.plist"),
+    "utf8",
+  );
+  for (const key of ["CFBundleName", "CFBundleDisplayName"])
+    expect(plist).toMatch(
+      new RegExp(`<key>${key}</key>\\s*<string>FIN Bot</string>`),
+    );
+});
+
 test("sync changes only the desktop package versions and check rejects drift", () => {
   const f = fixture();
   f.write("package.json", '{"version":"0.0.11"}');

@@ -70,8 +70,8 @@ for (const [build, config] of Object.entries(builds)) {
     expect(publisherOf(config)).toBe("CopilotKit");
   });
 
-  test(`the ${build} build's copyright reads OpenBot by CopilotKit`, () => {
-    expect(config.bundle.copyright).toBe("OpenBot by CopilotKit");
+  test(`the ${build} build's copyright reads FIN Bot by CopilotKit`, () => {
+    expect(config.bundle.copyright).toBe("FIN Bot by CopilotKit");
   });
 
   test(`the ${build} build keeps the identifier and the registry key an update reads`, () => {

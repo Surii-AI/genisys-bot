@@ -233,8 +233,10 @@ test("a running OpenBot is asked about and closed when the person leaves the pag
     "!macro OPENBOT_BEFORE_OLD_UNINSTALLER\n",
     "!macroend",
   );
-  // The words a running OpenBot gets everywhere else (#1428). Cancel stays on the page.
+  // The words a running OpenBot gets everywhere else (#1428). Cancel stays on the page. The
+  // name the person reads is the app's own, FIN Bot, not the installer's product name.
   expect(macro).toContain('"$(appRunningOkKill)"');
+  expect(macro).toContain('"{{product_name}}" "FIN Bot"');
   expect(macro).toContain("MB_OKCANCEL");
   expect(macro).toMatch(/IDCANCEL`\n\s*Abort/);
   // OK closes it there and then, as the words say, before the next page.
@@ -508,9 +510,10 @@ test("the Installing page's status line says plain lines, never a folder or a fi
 
 /**
  * Box H: after Finish on a clean computer nothing was on screen for about ten seconds, the
- * installer gone and OpenBot's window not up yet. The last page stays, saying OpenBot is opening,
- * until a visible window with the class and title Tauri gives OpenBot's (tauri-runtime-wry's
- * "Tauri Window", tauri.conf.json's title), for a minute at most; nothing on it can be pressed
+ * installer gone and FIN Bot's window not up yet. The last page stays, saying FIN Bot is opening,
+ * until a visible window with the class and the title the app's window has (tauri-runtime-wry's
+ * "Tauri Window", tauri.conf.json's title, which OPENBOT_WINDOW_TITLE in the hooks must match),
+ * for a minute at most; nothing on it can be pressed
  * meanwhile, and it hands on its messages so Windows never shows it as not responding.
  */
 test("after Finish the installer stays on screen until OpenBot's window is up", () => {
@@ -518,7 +521,14 @@ test("after Finish the installer stays on screen until OpenBot's window is up", 
   const main = config.app.windows.find(
     (window: { label?: string }) => (window.label ?? "main") === "main",
   );
-  expect(main.title).toBe(config.productName);
+  // The window's visible title is FIN Bot, and the wait finds the window by it
+  // (OPENBOT_WINDOW_TITLE): change one and change the other. The release identity stays OpenBot
+  // (tauri.conf.json's productName): it names the bundle, the install directory, the uninstall
+  // entry and the artifacts, which released installs answer to.
+  expect(main.title).toBe("FIN Bot");
+  expect(config.productName).toBe("OpenBot");
+  expect(hooks()).toContain('!define OPENBOT_WINDOW_CLASS "Tauri Window"');
+  expect(hooks()).toContain('!define OPENBOT_WINDOW_TITLE "FIN Bot"');
   expect(hooks()).toContain('!define OPENBOT_WINDOW_CLASS "Tauri Window"');
   expect(hooks()).toContain("!define OPENBOT_OPEN_WAIT_TENTHS 600");
   const stay = code(
@@ -539,10 +549,10 @@ test("after Finish the installer stays on screen until OpenBot's window is up", 
     "System::Call 'user32::EnableMenuItem(p $OpenBotWaitWindow, i ${SC_CLOSE}, i ${MF_GRAYED})'",
   );
   const said = at(
-    'SendMessage $mui.FinishPage.Text ${WM_SETTEXT} 0 "STR:Opening OpenBot. This can take a minute."',
+    'SendMessage $mui.FinishPage.Text ${WM_SETTEXT} 0 "STR:Opening FIN Bot. This can take a minute."',
   );
   const found = at(
-    'FindWindow $OpenBotWaitWindow "${OPENBOT_WINDOW_CLASS}" "${PRODUCTNAME}"',
+    'FindWindow $OpenBotWaitWindow "${OPENBOT_WINDOW_CLASS}" "${OPENBOT_WINDOW_TITLE}"',
   );
   const visible = at(
     "System::Call 'user32::IsWindowVisible(p $OpenBotWaitWindow) i.s'",

@@ -72,7 +72,9 @@ Var OpenBotRunning
     !endif
     Pop $OpenBotRunning
     ${If} $OpenBotRunning = 0
-      nsis_tauri_utils::StrReplace "$(appRunningOkKill)" "{{product_name}}" "${PRODUCTNAME}"
+      ; The name the person reads is the app's own, FIN Bot, the name its window and tray show;
+      ; not the installer's product name (tauri.conf.json's productName), which names the release.
+      nsis_tauri_utils::StrReplace "$(appRunningOkKill)" "{{product_name}}" "FIN Bot"
       Pop $OpenBotRunning
       ${If} ${Cmd} `MessageBox MB_OKCANCEL "$OpenBotRunning" IDCANCEL`
         Abort
@@ -86,7 +88,7 @@ Var OpenBotRunning
       Sleep 500
       ${If} $OpenBotRunning <> 0
       ${AndIf} $OpenBotRunning <> 2
-        nsis_tauri_utils::StrReplace "$(failedToKillApp)" "{{product_name}}" "${PRODUCTNAME}"
+        nsis_tauri_utils::StrReplace "$(failedToKillApp)" "{{product_name}}" "FIN Bot"
         Pop $OpenBotRunning
         MessageBox MB_OK|MB_ICONEXCLAMATION "$OpenBotRunning"
         Abort
@@ -196,11 +198,13 @@ Var OpenBotFlagAt
 
 ; Box H: after Finish on a clean computer, nothing was on screen for about ten seconds: this
 ; installer had closed, and OpenBot's window wasn't up yet. So from the last page the installer
-; stays, saying OpenBot is opening, until OpenBot's window is on screen (the class and title Tauri
-; gives it), for a minute at most. Nothing on the page can be pressed meanwhile, its close button
+; stays, saying FIN Bot is opening, until FIN Bot's window is on screen (the class, and the title
+; OPENBOT_WINDOW_TITLE names, which tauri.conf.json's title must match), for a minute at most. Nothing on the page can be pressed meanwhile, its close button
 ; included. It keeps answering Windows: every tenth of a second it hands on whatever messages are
 ; waiting for it, as its own loop would, so the page never shows as not responding.
 !define OPENBOT_WINDOW_CLASS "Tauri Window"
+; The window's title, which tauri.conf.json's title must match: the wait finds the window by it.
+!define OPENBOT_WINDOW_TITLE "FIN Bot"
 !define OPENBOT_OPEN_WAIT_TENTHS 600
 !define /ifndef SC_CLOSE 0xF060
 !define /ifndef MF_GRAYED 0x0001
@@ -222,13 +226,13 @@ Var OpenBotWaitAnswer
     System::Call 'user32::GetSystemMenu(p $HWNDPARENT, i 0) p.s'
     Pop $OpenBotWaitWindow
     System::Call 'user32::EnableMenuItem(p $OpenBotWaitWindow, i ${SC_CLOSE}, i ${MF_GRAYED})'
-    SendMessage $mui.FinishPage.Text ${WM_SETTEXT} 0 "STR:Opening OpenBot. This can take a minute."
+    SendMessage $mui.FinishPage.Text ${WM_SETTEXT} 0 "STR:Opening FIN Bot. This can take a minute."
     ; A MSG, with room to spare.
     System::Alloc 64
     Pop $OpenBotWaitMessage
     StrCpy $OpenBotWaitTenths 0
     ${Do}
-      FindWindow $OpenBotWaitWindow "${OPENBOT_WINDOW_CLASS}" "${PRODUCTNAME}"
+      FindWindow $OpenBotWaitWindow "${OPENBOT_WINDOW_CLASS}" "${OPENBOT_WINDOW_TITLE}"
       ${If} $OpenBotWaitWindow <> 0
         System::Call 'user32::IsWindowVisible(p $OpenBotWaitWindow) i.s'
         Pop $OpenBotWaitAnswer
