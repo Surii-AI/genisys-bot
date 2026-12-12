@@ -6,11 +6,11 @@ import { LocalFilesystem, LocalSandbox, WORKSPACE_TOOLS, Workspace } from '@mast
 import { Memory } from '@mastra/memory';
 import { startScheduleTool, stopScheduleTool } from '../tools/schedule-tools';
 
-const workspacePath = 'workspace';
+const workspacePath = "workspace";
 
 const workspace = new Workspace({
-  id: 'agent-workspace',
-  name: 'Agent Workspace',
+  id: "agent-workspace",
+  name: "Agent Workspace",
   filesystem: new LocalFilesystem({
     basePath: workspacePath,
   }),
@@ -31,15 +31,15 @@ const workspace = new Workspace({
 });
 
 export const agent = new Agent({
-  id: 'agent',
-  name: 'Agent',
+  id: "agent",
+  name: "Agent",
   description:
-    'A general-purpose assistant that can research, manage tasks, work with local files, run approved commands, and create recurring schedules.',
+    "A general-purpose assistant that can research, manage tasks, work with local files, run approved commands, and create recurring schedules.",
   metadata: {
     suggestedPrompts: [
       "What's the weather in Austin this weekend?",
       "What's the SPCX stock price right now?",
-      'Build a Japanese sakura festival landing page.',
+      "Build a Japanese sakura festival landing page.",
     ],
   },
   instructions: `You are a friendly starter agent for exploring what Mastra can do. Help the user try useful capabilities, build small projects, answer current questions, and shape this harness into a starting point for future work.
@@ -52,7 +52,7 @@ Ask concise questions when something is unclear or a good question could surface
 
 For local file changes, end with a plain-text URL using ${pathToFileURL(`${workspacePath}/`).href}; avoid Markdown links, localhost, /workspace, relative paths, and static-file servers.
 `,
-  model: 'google/gemini-3.8-flash',
+  model: "google/gemini-3.8-flash",
   defaultOptions: {
     maxSteps: 100,
     autoResumeSuspendedTools: true,
@@ -61,7 +61,7 @@ For local file changes, end with a plain-text URL using ${pathToFileURL(`${works
     options: {
       generateTitle: true,
       observationalMemory: {
-        model: 'google/gemini-3.8-flash',
+        model: "google/gemini-3.8-flash",
       },
     },
   }),
