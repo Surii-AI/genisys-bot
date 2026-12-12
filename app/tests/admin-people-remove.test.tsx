@@ -175,7 +175,7 @@ test("Remove asks first, naming the person and what ends, and Cancel changes not
     await view.findByRole("button", { name: "Remove Sam Ortiz" }),
   );
   const dialog = await view.findByRole("dialog", {
-    name: "Remove Sam Ortiz from OpenBot?",
+    name: "Remove Sam Ortiz from FIN Bot?",
   });
   // Asked first: nothing is sent until the answer.
   expect(writes).toEqual([]);
@@ -195,7 +195,7 @@ test("confirming removes the person, whose row then says so and offers Restore",
     await view.findByRole("button", { name: "Remove Sam Ortiz" }),
   );
   const dialog = await view.findByRole("dialog", {
-    name: "Remove Sam Ortiz from OpenBot?",
+    name: "Remove Sam Ortiz from FIN Bot?",
   });
   fireEvent.click(within(dialog).getByRole("button", { name: "Remove" }));
 
@@ -218,7 +218,7 @@ test("somebody with no name is asked about by their address", async () => {
   );
   expect(
     await view.findByRole("dialog", {
-      name: "Remove lee@acme.test from OpenBot?",
+      name: "Remove lee@acme.test from FIN Bot?",
     }),
   ).toBeTruthy();
   expect(writes).toEqual([]);
@@ -248,7 +248,7 @@ test("with several organizations, Remove says it takes them out of this one alon
   expect(said).not.toContain("signed out");
   expect(said).not.toContain("can't sign in");
   expect(said).not.toContain("API keys");
-  expect(said).not.toContain("OpenBot");
+  expect(said).not.toContain("FIN Bot");
 
   fireEvent.click(within(dialog).getByRole("button", { name: "Remove" }));
   await waitFor(() =>
@@ -302,7 +302,7 @@ test("a removal the server refuses is said in the dialog, and the person stays",
     await view.findByRole("button", { name: "Remove Sam Ortiz" }),
   );
   const dialog = await view.findByRole("dialog", {
-    name: "Remove Sam Ortiz from OpenBot?",
+    name: "Remove Sam Ortiz from FIN Bot?",
   });
   fireEvent.click(within(dialog).getByRole("button", { name: "Remove" }));
 

@@ -552,7 +552,7 @@ test("a pick on a stopped connection stays on it, even when that connection list
  * at all; it is removed in Settings → AI providers.
  */
 const RETIRED_SAYS =
-  "OpenBot no longer offers this AI provider. Remove it and connect another AI.";
+  "FIN Bot no longer offers this AI provider. Remove it and connect another AI.";
 const RETIRED = connection({
   id: "retired-ai",
   provider: "retired-ai",
@@ -565,7 +565,7 @@ const RETIRED = connection({
   listed: false,
 });
 
-test("a connection for a provider OpenBot no longer offers isn't offered; a pick on it is shown stopped, by its id", async () => {
+test("a connection for a provider FIN Bot no longer offers isn't offered; a pick on it is shown stopped, by its id", async () => {
   const catalogue = catalogueOf([CHATGPT, CLAUDE, RETIRED]);
   const selected = {
     model: "retired-model",

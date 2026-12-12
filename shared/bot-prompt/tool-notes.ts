@@ -16,7 +16,7 @@ import { notRun } from "../approval-outcomes";
  * that never does.
  */
 export const DESTRUCTIVE_TOOL_NOTE =
-  "This tool deletes or overwrites something, so OpenBot asks the person before it runs on anything that was already there. On what you made in this conversation it doesn't ask. Don't ask them first.";
+  "This tool deletes or overwrites something, so FIN Bot asks the person before it runs on anything that was already there. On what you made in this conversation it doesn't ask. Don't ask them first.";
 
 /**
  * What a tool call is given when its answer never came.

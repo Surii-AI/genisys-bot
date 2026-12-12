@@ -43,7 +43,7 @@ import { settleReactWork } from "./settle-react-work";
  */
 
 const PRIVATE_REFUSAL =
-  "That address is inside OpenBot's own network, so an agent may not live there.";
+  "That address is inside FIN Bot's own network, so an agent may not live there.";
 
 const BOT: AgentProfile = {
   assignedToMe: false,
@@ -276,7 +276,7 @@ test("the same address saved back sends nothing", async () => {
   expect(router.state.location.pathname).toBe(SETUP);
 });
 
-test("the Agent URL is read-only to anyone who can't manage the Bot, and a Bot that runs inside OpenBot has no Connection section", async () => {
+test("the Agent URL is read-only to anyone who can't manage the Bot, and a Bot that runs inside FIN Bot has no Connection section", async () => {
   const view = draw({ ...BOT, canManage: false, mine: false });
   const section = await connection(view);
   expect(section.getByText(BOT.endpoint ?? "")).toBeTruthy();

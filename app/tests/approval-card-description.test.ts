@@ -11,9 +11,9 @@ import { GALLERY } from "@/components/gallery/decisions";
  */
 const approval = GALLERY.find((component) => component.name === "askApproval");
 
-test("the Approval card does not tell a Bot that OpenBot asks for it", () => {
+test("the Approval card does not tell a Bot that FIN Bot asks for it", () => {
   expect(approval?.description).toBeDefined();
-  expect(approval?.description).not.toMatch(/OpenBot asks/i);
+  expect(approval?.description).not.toMatch(/FIN Bot asks/i);
   expect(approval?.description).not.toMatch(/do not use it before/i);
 });
 

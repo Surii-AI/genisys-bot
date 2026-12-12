@@ -302,7 +302,7 @@ test("Settings in the account menu closes the sheet and opens Settings", async (
   expect(app.router.state.location.pathname).toBe("/settings");
 });
 
-test("OpenBot for Business in the account menu closes the sheet and opens its dialog", async () => {
+test("FIN Bot for Business in the account menu closes the sheet and opens its dialog", async () => {
   const app = renderNarrowApp();
   const sheet = await app.openSheet();
   await app.user.click(
@@ -310,10 +310,10 @@ test("OpenBot for Business in the account menu closes the sheet and opens its di
   );
   const menu = await app.view.findByRole("menu");
   await app.user.click(
-    within(menu).getByRole("menuitem", { name: "OpenBot for Business" }),
+    within(menu).getByRole("menuitem", { name: "FIN Bot for Business" }),
   );
   await app.sheetCloses();
-  await app.view.findByRole("dialog", { name: "OpenBot for Business" });
+  await app.view.findByRole("dialog", { name: "FIN Bot for Business" });
   expect(app.router.state.location.pathname).toBe("/channel/models");
 });
 

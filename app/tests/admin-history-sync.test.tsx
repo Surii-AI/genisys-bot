@@ -479,7 +479,7 @@ test("the last sync's counts and a failure's sentence are shown in plain words",
       "Claude Enterprise refused the key. Connect again with a new key to keep syncing.",
     ),
   ).toBeTruthy();
-  expect(view.getByText("Members without an OpenBot account")).toBeTruthy();
+  expect(view.getByText("Members without a FIN Bot account")).toBeTruthy();
   expect(view.getByText("12")).toBeTruthy();
   expect(view.getByText("Projects brought in as Bots")).toBeTruthy();
 });

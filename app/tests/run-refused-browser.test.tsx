@@ -59,7 +59,7 @@ const BOT_PATH = `${ORGANIZATION}/bots/${BOT_ID}`;
 const ASKED = "Summarise last week's customer meetings for Nicky.";
 
 const UNREACHABLE =
-  "OpenBot couldn't reach its backend, so your message wasn't sent. Try again, or quit and reopen OpenBot.";
+  "FIN Bot couldn't reach its backend, so your message wasn't sent. Try again, or quit and reopen FIN Bot.";
 const MODEL_NOT_ALLOWED =
   "This Bot uses openai/gpt-6.1-terra, which isn't an allowed model. Ask an admin to allow it.";
 

@@ -148,7 +148,7 @@ function draw(node: ReactNode) {
 
 // Settings, Notifications
 
-test("an admin chooses where they hear about requests for apps, from the ways OpenBot can tell them, and the choice is read back", async () => {
+test("an admin chooses where they hear about requests for apps, from the ways FIN Bot can tell them, and the choice is read back", async () => {
   signedIn("admin");
   const today: TodayReachability = { appAccessRequestChannels: CHANNELS };
   const sent = serving(today, () => []);
@@ -222,15 +222,15 @@ test("an admin's earlier choice shows as they made it", async () => {
   ).toBe("false");
 });
 
-test("with no way set up to tell an admin, it says requests stay in OpenBot", async () => {
+test("with no way set up to tell an admin, it says requests stay in FIN Bot", async () => {
   signedIn("admin");
   serving({ appAccessRequestChannels: [] }, () => []);
   const { view } = draw(<AppRequestRoutingSection />);
-  expect(await view.findByText("Requests stay in OpenBot")).toBeTruthy();
+  expect(await view.findByText("Requests stay in FIN Bot")).toBeTruthy();
   expect(view.queryAllByRole("switch")).toHaveLength(0);
 });
 
-test("a member, whom nobody asks, never sees it; nor does the one person of a personal OpenBot", async () => {
+test("a member, whom nobody asks, never sees it; nor does the one person of a personal FIN Bot", async () => {
   for (const [role, edition] of [
     ["member", "team"],
     ["admin", "personal"],
@@ -323,7 +323,7 @@ async function readAgain() {
   await settleReactWork();
 }
 
-test("a new request while OpenBot is out of sight raises one notice, never for what was waiting nor for the admin's own", async () => {
+test("a new request while FIN Bot is out of sight raises one notice, never for what was waiting nor for the admin's own", async () => {
   const notices = outOfSight();
   try {
     signedIn("admin");
@@ -429,7 +429,7 @@ test("a waiting request that moves to a different step is announced once more; a
   }
 });
 
-test("an admin who turned push off for requests gets no notice from OpenBot", async () => {
+test("an admin who turned push off for requests gets no notice from FIN Bot", async () => {
   const notices = outOfSight();
   try {
     signedIn("admin");

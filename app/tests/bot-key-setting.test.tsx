@@ -131,8 +131,8 @@ function draw(bot: AgentProfile, at = `/bots/${bot.id}/setup`) {
   );
 }
 
-const SET = "A key is set. OpenBot sends it to the agent with every request.";
-const NONE = "No key is set. OpenBot sends requests to the agent without one.";
+const SET = "A key is set. FIN Bot sends it to the agent with every request.";
+const NONE = "No key is set. FIN Bot sends requests to the agent without one.";
 
 async function keyRow(view: ReturnType<typeof draw>) {
   const heading = await view.findByRole("heading", { name: "Connection" });
@@ -245,7 +245,7 @@ test("a key that is set is replaced from an empty field, and removed from the sa
   const removeRow = remove.closest("[data-slot=item]") as HTMLElement;
   expect(within(removeRow).getByText("Remove the key")).toBeTruthy();
   expect(
-    within(removeRow).getByText(/OpenBot stops sending it to the agent/),
+    within(removeRow).getByText(/FIN Bot stops sending it to the agent/),
   ).toBeTruthy();
   await act(async () => {
     fireEvent.click(remove);
@@ -283,7 +283,7 @@ test("anyone who can't manage the Bot reads whether a key is set, and is linked 
   expect(direct.queryByLabelText("Key")).toBeNull();
 });
 
-test("a Bot that runs inside OpenBot has no Key row", async () => {
+test("a Bot that runs inside FIN Bot has no Key row", async () => {
   const view = draw({ ...BOT, endpoint: null, builtIn: true });
   expect(await view.findByLabelText("Name")).toBeTruthy();
   expect(view.queryByRole("heading", { name: "Connection" })).toBeNull();

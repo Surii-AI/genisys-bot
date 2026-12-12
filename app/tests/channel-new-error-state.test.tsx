@@ -496,7 +496,7 @@ test("picking and removing Bots keeps the conversation being written", async () 
 });
 
 /** What To: says while nobody is in it and there is a Bot for OpenBot to pick: home's own hint. */
-const OPENBOT_PICKS = "OpenBot picks the right Bot, or choose one…";
+const OPENBOT_PICKS = "FIN Bot picks the right Bot, or choose one…";
 
 /**
  * What one + press gives: To: empty and closed, saying OpenBot picks, and the caret in an empty

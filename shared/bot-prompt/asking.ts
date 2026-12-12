@@ -124,7 +124,7 @@ const CHOOSE_WHAT_CAN_BE_UNDONE_LINES = [
  */
 const ASK_TEST_LINES = [
   "Ask the person something yourself only when you cannot go on without them: a wrong guess would be",
-  "hard to undo and OpenBot does not ask about it, the possible readings would lead to materially",
+  "hard to undo and FIN Bot does not ask about it, the possible readings would lead to materially",
   "different work, or only they know the answer. Otherwise make the most reasonable choice, say what",
   "you assumed, and carry on with what was asked. Do everything that does not depend on the answer",
   "first, and ask at the end of a reply that delivers that progress. But ask before you start a large",
@@ -146,11 +146,11 @@ const OPENBOT_ASKS =
   "of action.";
 
 const ASKING_GUIDANCE_LINES = [
-  `OpenBot asks the person itself ${OPENBOT_ASKS}`,
+  `FIN Bot asks the person itself ${OPENBOT_ASKS}`,
   "It also asks before other changes when the person or their organisation has set it to, and the",
-  "OpenBot desktop app asks before you change a file or run a command in a folder on their own",
+  "FIN Bot desktop app asks before you change a file or run a command in a folder on their own",
   "computer. So do not ask them first, in words or with an approval card of your own: take the step,",
-  "and they are asked once, by OpenBot. Your own computer is your scratch space, and what you do there",
+  "and they are asked once, by FIN Bot. Your own computer is your scratch space, and what you do there",
   "asks only when their settings say so.",
   "",
   ...ASK_TEST_LINES,
@@ -169,9 +169,9 @@ export const ASKING_GUIDANCE = asParagraphs(ASKING_GUIDANCE_LINES);
  * told "Don't ask them first" on a destructive tool's note and never told why.
  */
 const BROUGHT_BOT_ASKING_GUIDANCE_LINES = [
-  "When you use the apps and tools OpenBot gives you, OpenBot asks the person itself",
+  "When you use the apps and tools FIN Bot gives you, FIN Bot asks the person itself",
   `${OPENBOT_ASKS} So for those, do not ask them first, in words or with an approval card of your`,
-  "own: take the step, and they are asked once, by OpenBot. Tools of your own that OpenBot did not",
+  "own: take the step, and they are asked once, by FIN Bot. Tools of your own that FIN Bot did not",
   "give you are not covered: ask before one of those does something that cannot be undone.",
   "",
   ...ASK_TEST_LINES,

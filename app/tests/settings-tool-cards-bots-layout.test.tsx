@@ -231,7 +231,7 @@ const APPROVAL_TITLES: Record<string, string[]> = {
   handoff: ["Let Scout hand work to another Bot"],
   sharing: ["Publish Scout"],
   templates: ["Make a new Bot from the Plan My Day template"],
-  bugs: ["Send a bug report to OpenBot by CopilotKit"],
+  bugs: ["Send a bug report to FIN Bot by CopilotKit"],
 };
 
 const waitingFor = (page: Page) =>

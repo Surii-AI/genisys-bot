@@ -152,7 +152,7 @@ function drawn(container: HTMLElement) {
 test("Activity names the data a component was given, and a Bot's routine once, under its Bot", async () => {
   // Seeded only under the page's query: rows drawn mean it asked the server to leave the call out.
   const view = await renderPage("personal", { [ACTIVITY_QUERY]: ROWS });
-  const openbot = ["-", "Started by OpenBot"];
+  const openbot = ["-", "Started by FIN Bot"];
   expect(drawn(view.container)).toEqual([
     {
       what: ["Create a routine"],

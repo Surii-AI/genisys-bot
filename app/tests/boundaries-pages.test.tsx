@@ -275,7 +275,7 @@ test("a server from before Cedar is still read: its CEL rules by their labels, a
   expect(view.queryByText("Rewrite this")).toBeNull();
 });
 
-test("a rule OpenBot couldn't move is marked on its row, and the list says how many", async () => {
+test("a rule FIN Bot couldn't move is marked on its row, and the list says how many", async () => {
   serving(
     boundaries([
       rule("rule_moved", {

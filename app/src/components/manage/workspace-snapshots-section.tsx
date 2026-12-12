@@ -83,7 +83,7 @@ export function copyLabel(snapshot: ComputerSnapshot): string {
 }
 
 const SECTION_DESCRIPTION =
-  "OpenBot saves this computer's files and browser sign-ins once a day and keeps the last 7. Restoring a copy puts the computer back the way it was then.";
+  "FIN Bot saves this computer's files and browser sign-ins once a day and keeps the last 7. Restoring a copy puts the computer back the way it was then.";
 
 /**
  * The section on a Bot's Computer page: the copies of the computer this Bot runs on for the person
@@ -146,7 +146,7 @@ export function RestoreComputerDialog({
             <FailureNotice error={snapshots.error} />
           ) : !snapshots.data.available ? (
             <p className="text-muted-foreground text-sm">
-              This OpenBot doesn't keep saved copies of computers.
+              This FIN Bot doesn't keep saved copies of computers.
             </p>
           ) : (
             <SnapshotsBody
@@ -251,7 +251,7 @@ function SnapshotsBody({
 
       {data.snapshots.length === 0 ? (
         <PageEmpty icon={IconHistory} title="No saved copies yet">
-          OpenBot saves the first one within a day.
+          FIN Bot saves the first one within a day.
         </PageEmpty>
       ) : inDialog ? (
         <ItemGroup>
@@ -289,7 +289,7 @@ function SnapshotsBody({
               since is replaced.
             </p>
             <p>
-              OpenBot first saves the computer as it is now, listed as “Before
+              FIN Bot first saves the computer as it is now, listed as “Before
               restore”, so you can undo this. The computer restarts, and
               routines wait until it's back.
             </p>

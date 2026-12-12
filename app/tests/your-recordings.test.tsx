@@ -313,7 +313,7 @@ test("the list asks again every few seconds while a stopped recording has not re
   ).toBe(RECORDINGS_POLL_MS);
 });
 
-test("starting or stopping a recording from OpenBot refreshes the list", async () => {
+test("starting or stopping a recording from FIN Bot refreshes the list", async () => {
   const invalidated: unknown[] = [];
   const invalidate = queryClient.invalidateQueries.bind(queryClient);
   queryClient.invalidateQueries = ((filters: {

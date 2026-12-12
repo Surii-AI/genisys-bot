@@ -331,7 +331,7 @@ describe.skipIf(!asked)("the personal settings cards", () => {
                 was: "Reply in British English.",
                 now: "Reply in British English. Keep answers short and lead with the decision.",
               },
-              { label: "Skin", was: "OpenBot", now: "OpenDuet" },
+              { label: "Skin", was: "FIN Bot", now: "OpenDuet" },
               {
                 label: "Proactivity from all your Bots",
                 was: "Off",
@@ -397,7 +397,7 @@ describe.skipIf(!asked)("the personal settings cards", () => {
               { label: "Title", was: "Research", now: "Research lead" },
               {
                 label: "Default model",
-                was: "OpenBot's default",
+                was: "FIN Bot's default",
                 now: "Claude Sonnet 4.5 · High",
               },
               { label: "Visibility", was: "Private", now: "Public" },

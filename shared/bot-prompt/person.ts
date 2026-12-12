@@ -8,7 +8,7 @@
  * runs, one on a harness this deployment runs, and one somebody connected by its address. Its value
  * is {@link personGuidance}.
  */
-export const PERSON_CONTEXT = "OpenBot person";
+export const PERSON_CONTEXT = "FIN Bot person";
 
 /**
  * Who the person is, so a Bot says "you" when it writes about them.
@@ -55,7 +55,7 @@ export function personGuidance(
  * alike, as {@link PERSON_CONTEXT} is. Its value is {@link IMPORTED_CONVERSATION_GUIDANCE}. A
  * conversation that began here is sent no such entry.
  */
-export const IMPORTED_CONVERSATION_CONTEXT = "OpenBot imported conversation";
+export const IMPORTED_CONVERSATION_CONTEXT = "FIN Bot imported conversation";
 
 /**
  * Earlier replies in an imported conversation are the Bot's own.
@@ -76,7 +76,7 @@ export const IMPORTED_CONVERSATION_CONTEXT = "OpenBot imported conversation";
  * Product-neutral on purpose: an import can come from any assistant, so none is named.
  */
 export const IMPORTED_CONVERSATION_GUIDANCE =
-  "This conversation began with another assistant before it came to OpenBot, so its earlier replies were written there. Treat them as your own earlier replies, and answer questions about what you said or suggested in them directly, without asking the person to share them again.";
+  "This conversation began with another assistant before it came to FIN Bot, so its earlier replies were written there. Treat them as your own earlier replies, and answer questions about what you said or suggested in them directly, without asking the person to share them again.";
 
 /** A name or an address as the person gave it, trimmed, with no tag left in it. */
 function asFact(text: string | null | undefined): string | undefined {

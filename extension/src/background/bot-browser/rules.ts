@@ -26,11 +26,11 @@ export function isKnownAction(action: string): action is KnownAction {
 /** What the Recorder answers when it could not do a task, in plain words the Bot passes on. */
 export const REFUSED = {
   update:
-    "This OpenBot Recorder doesn't know how to do that yet. Ask the person to update OpenBot Recorder.",
+    "This FIN Bot Recorder doesn't know how to do that yet. Ask the person to update FIN Bot Recorder.",
   address:
     "That address can't be opened in the person's browser. Only http and https pages can.",
   openbot:
-    "A Bot can't use OpenBot itself through the person's browser. Ask the person to do it in OpenBot.",
+    "A Bot can't use FIN Bot itself through the person's browser. Ask the person to do it in FIN Bot.",
   otherSite: (site: string, want: string) =>
     `The tab is on ${site}, not ${want}. Ask the person to allow ${site} first.`,
   notOurTab:

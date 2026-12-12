@@ -109,7 +109,7 @@ test("apps are open by default, and locking them down asks first and takes back 
   const dialog = await view.findByRole("dialog", { name: "Lock apps down?" });
   expect(dialog).toBeTruthy();
   const box = view.getByRole("checkbox", {
-    name: /Also take back what OpenBot gave Bots while apps were open/,
+    name: /Also take back what FIN Bot gave Bots while apps were open/,
   });
   expect(box.getAttribute("aria-checked")).toBe("false");
   expect(writes).toEqual([]);
@@ -152,7 +152,7 @@ test("apps are open by default, and locking them down asks first and takes back 
   await view.findByRole("dialog", { name: "Lock apps down?" });
   await person.click(
     view.getByRole("checkbox", {
-      name: /Also take back what OpenBot gave Bots while apps were open/,
+      name: /Also take back what FIN Bot gave Bots while apps were open/,
     }),
   );
   await person.click(view.getByRole("button", { name: "Lock apps down" }));

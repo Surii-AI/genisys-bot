@@ -92,7 +92,7 @@ function bot(id: string, name: string, overrides: Partial<Bot> = {}): Bot {
 
 const GENERAL = bot("general-assistant", "General Assistant");
 const MADE = bot("bot-expense-review", "Expense Review", {
-  title: "Powered by OpenBot",
+  title: "Powered by FIN Bot",
 });
 
 /** A routine in the API's own shape. */

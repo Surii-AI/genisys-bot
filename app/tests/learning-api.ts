@@ -276,7 +276,7 @@ export const learnedSkillBody = (skill: Body) => ({
 /** A how-Learning-stands answer for a space with no dashboard to count from. */
 export const overviewBody = (overview: Body = {}) => ({
   configuration: "configured",
-  container: { id: "openbot", name: "OpenBot" },
+  container: { id: "openbot", name: "FIN Bot" },
   pendingThreadCount: null,
   pendingCandidateCount: 0,
   publishedSkillCount: null,

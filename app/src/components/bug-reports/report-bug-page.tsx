@@ -121,14 +121,14 @@ export function ReportBugPage({ at, from }: { at?: string; from?: string }) {
       description={
         off
           ? undefined
-          : "Tell OpenBot by CopilotKit what went wrong, and they'll look into it."
+          : "Tell FIN Bot by CopilotKit what went wrong, and they'll look into it."
       }
       title="Report a bug"
     >
       {off ? (
         <PageCard>
           <p className="text-muted-foreground text-sm">
-            Bug reporting is turned off for this OpenBot.
+            Bug reporting is turned off for this FIN Bot.
           </p>
         </PageCard>
       ) : sent ? (
@@ -174,7 +174,7 @@ export function ReportBugPage({ at, from }: { at?: string; from?: string }) {
  */
 function sentHeading(sent: BugReport): string {
   return sent.sentTo === "copilotkit"
-    ? "Sent to OpenBot by CopilotKit"
+    ? "Sent to FIN Bot by CopilotKit"
     : `${reportName(sent.number)} is sent`;
 }
 
@@ -189,8 +189,8 @@ function isAppPath(path: string | undefined): path is string {
 
 function sentWords(sent: BugReport): string {
   return sent.issue
-    ? `The OpenBot team will look into it. Its reference is ${sent.issue}.`
-    : "The OpenBot team will look into it.";
+    ? `The FIN Bot team will look into it. Its reference is ${sent.issue}.`
+    : "The FIN Bot team will look into it.";
 }
 
 /**
@@ -415,7 +415,7 @@ function ReportForm({
           </Field>
         </FieldGroup>
         <p className="mt-6 text-muted-foreground text-sm">
-          OpenBot adds the technical details itself, such as its version and
+          FIN Bot adds the technical details itself, such as its version and
           recent errors. None of your messages are sent.
         </p>
         {error ? (

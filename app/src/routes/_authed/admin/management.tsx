@@ -81,21 +81,21 @@ const APPROVE_STEP =
   "Open the approval page and sign in to CopilotKit as an admin of the organization your licence belongs to. Check the code matches, then approve it. This page moves on by itself.";
 /** Where OpenBot's chart installs the agent: approving is the only step, with no command to run. */
 const APPROVE_ONLY_STEP =
-  "Open the approval page and sign in to CopilotKit as an admin of the organization your licence belongs to. Check the code matches, then approve it. OpenBot then connects by itself, with nothing to install.";
+  "Open the approval page and sign in to CopilotKit as an admin of the organization your licence belongs to. Check the code matches, then approve it. FIN Bot then connects by itself, with nothing to install.";
 const INSTALL_STEP =
-  "Run this command where kubectl reaches OpenBot's cluster. It holds nothing secret. This page updates itself when the agent reports in.";
+  "Run this command where kubectl reaches FIN Bot's cluster. It holds nothing secret. This page updates itself when the agent reports in.";
 /** Where OpenBot's chart installs the agent and the last try failed: it tries again by itself. */
-const TRIES_AGAIN = "OpenBot tries again every hour. Connect to try now.";
+const TRIES_AGAIN = "FIN Bot tries again every hour. Connect to try now.";
 /**
  * The agent OpenBot's chart installed is collecting its certificate. A server that connects by its
  * licence alone (before every connection needed an admin's approval) comes here with no code, so
  * the line says the code is approved only when this page showed one waiting first.
  */
-const CONNECTING = "OpenBot is connecting. This page updates itself.";
+const CONNECTING = "FIN Bot is connecting. This page updates itself.";
 const CONNECTING_APPROVED =
-  "The code is approved, and OpenBot is connecting. This page updates itself.";
+  "The code is approved, and FIN Bot is connecting. This page updates itself.";
 const TURNED_OFF =
-  "Managed updates are off, so OpenBot doesn't connect by itself. Connect to turn them back on.";
+  "Managed updates are off, so FIN Bot doesn't connect by itself. Connect to turn them back on.";
 const UPGRADES_NOT_SET_UP = "Needs a one-time setup in the cluster.";
 
 const APPROVE_FLOW =
@@ -161,8 +161,8 @@ export function ManagementPage() {
     return (
       <PageShell title={TITLE}>
         <PageEmpty icon={IconCloudCog} title="Not available here">
-          Managed updates are for OpenBot that your company runs in its own
-          cluster. Ask whoever runs OpenBot about them.
+          Managed updates are for FIN Bot that your company runs in its own
+          cluster. Ask whoever runs FIN Bot about them.
         </PageEmpty>
       </PageShell>
     );
@@ -319,9 +319,9 @@ function ConfirmDialog({
     ? "Connect turns them back on."
     : "Connecting again needs a new code and a new approval.";
   const description = disconnect
-    ? `OpenBot stops getting managed updates, and you upgrade it yourself. ${again}`
+    ? `FIN Bot stops getting managed updates, and you upgrade it yourself. ${again}`
     : confirming === "stop-connecting"
-      ? "OpenBot stops connecting and doesn't try again by itself. Connect turns managed updates back on."
+      ? "FIN Bot stops connecting and doesn't try again by itself. Connect turns managed updates back on."
       : "The code is already approved. Stopping forgets it, and connecting again needs a new code and a new approval.";
   return (
     <Dialog
@@ -579,7 +579,7 @@ function Connected({
         // The chart's agent: nothing to uninstall. Disconnect stops managed updates on its own.
         <PageSection
           action={disconnectButton}
-          description="Managed updates stop, and you upgrade OpenBot yourself. Connect turns them back on."
+          description="Managed updates stop, and you upgrade FIN Bot yourself. Connect turns them back on."
           title="Turn off managed updates"
         />
       ) : status.agentRemovedWithChart === true ? (
@@ -592,7 +592,7 @@ function Connected({
         />
       ) : (
         <PageSection
-          description="Uninstall the management agent with Helm, then choose Disconnect. OpenBot keeps running as it is, and you upgrade it yourself from then on."
+          description="Uninstall the management agent with Helm, then choose Disconnect. FIN Bot keeps running as it is, and you upgrade it yourself from then on."
           title="Disconnect"
         >
           <PageCard className="mt-4" footer={disconnectButton}>
@@ -612,4 +612,4 @@ function Connected({
 /** For an agent installed as its own Helm release (the Helm command, or the release that runs upgrades). */
 const UNINSTALL = "helm uninstall openbot-agent --namespace openbot-system";
 const REMOVED_WITH_CHART =
-  "Turning management off with Helm removed the management agent along with OpenBot's own release, so there is nothing to uninstall. Choose Disconnect to finish. OpenBot keeps running as it is, and you upgrade it yourself from then on.";
+  "Turning management off with Helm removed the management agent along with FIN Bot's own release, so there is nothing to uninstall. Choose Disconnect to finish. FIN Bot keeps running as it is, and you upgrade it yourself from then on.";

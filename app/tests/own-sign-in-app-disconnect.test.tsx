@@ -194,7 +194,7 @@ async function pressDisconnect(
   );
 }
 
-describe("Disconnect on the page of an app OpenBot signs you in to", () => {
+describe("Disconnect on the page of an app FIN Bot signs you in to", () => {
   test("ends the connection, and the page offers Connect again", async () => {
     const { view, user } = draw();
     await pressDisconnect(view, user);

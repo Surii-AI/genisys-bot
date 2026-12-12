@@ -207,7 +207,7 @@ const ownerHint = async () => {
   return view;
 };
 
-test("an owner's row where OpenBot lists no organizations says only that owners are admins", async () => {
+test("an owner's row where FIN Bot lists no organizations says only that owners are admins", async () => {
   roles.sam = "owner";
   const view = await ownerHint();
   expect(await view.findByText("Owners are always admins.")).toBeTruthy();

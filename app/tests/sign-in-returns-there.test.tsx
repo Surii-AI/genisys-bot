@@ -507,7 +507,7 @@ async function withBrowser(
 async function signIn(page: Page, way: Way) {
   if (way === "hosted") {
     await page
-      .getByRole("heading", { level: 1, name: "Sign in to OpenBot" })
+      .getByRole("heading", { level: 1, name: "Sign in to FIN Bot" })
       .waitFor();
     await page
       .getByRole("link", { name: "Sign in or start a free trial" })

@@ -39,8 +39,8 @@ function SetupSettingsPage() {
     <PageShell
       description={
         hosted
-          ? "See what's ready and what still needs setting up. Fix what you can on the page a row links to, then check again here. OpenBot by CopilotKit looks after the rest."
-          : "See what's ready and what still needs setting up. After you change a setting and restart OpenBot, check again here."
+          ? "See what's ready and what still needs setting up. Fix what you can on the page a row links to, then check again here. FIN Bot by CopilotKit looks after the rest."
+          : "See what's ready and what still needs setting up. After you change a setting and restart FIN Bot, check again here."
       }
       title="Setup"
     >

@@ -92,7 +92,7 @@ test("a Quit's bar and time so far never go back, in the gap between its steps",
  * On a Mac where OpenBot paused the person's own Podman while it ran, Quit starts it again last,
  * and says so. Anywhere else there is no such part, and nothing waits on it.
  */
-test("Quit says it is starting the person's Podman again only when OpenBot paused it", () => {
+test("Quit says it is starting the person's Podman again only when FIN Bot paused it", () => {
   setSystemTime(new Date("2026-11-10T07:14:24Z"));
   const done = (step: string) => ({
     step,
@@ -141,7 +141,7 @@ test("Quit says it is starting the person's Podman again only when OpenBot pause
     />,
   );
   expect(view.container.querySelector(".journey-said")?.textContent).toBe(
-    "Stopping the software OpenBot runs on",
+    "Stopping the software FIN Bot runs on",
   );
   // With no services OpenBot created, their part never runs, and is not what Quit says it is
   // doing once a later part has begun (a Windows box, before sign-in).
@@ -157,7 +157,7 @@ test("Quit says it is starting the person's Podman again only when OpenBot pause
     />,
   );
   expect(view.container.querySelector(".journey-said")?.textContent).toBe(
-    "Stopping the software OpenBot runs on",
+    "Stopping the software FIN Bot runs on",
   );
 });
 

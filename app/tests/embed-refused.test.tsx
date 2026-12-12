@@ -72,7 +72,7 @@ function openPage(start: string) {
 
 test("a known code is said in the page's own sentence", async () => {
   const view = openPage("/embed-refused?code=EMBED_REFUSED_REVOKED");
-  await view.findByText("Your access to OpenBot was removed. Ask an admin.");
+  await view.findByText("Your access to FIN Bot was removed. Ask an admin.");
   expect(view.getByRole("button", { name: "Try again" })).toBeTruthy();
 });
 
@@ -83,10 +83,10 @@ test("an address taken by another account says to ask an admin", async () => {
   );
 });
 
-test("an organization nobody has set up yet says to ask an admin to open OpenBot", async () => {
+test("an organization nobody has set up yet says to ask an admin to open FIN Bot", async () => {
   const view = openPage("/embed-refused?code=EMBED_NO_ORGANIZATION");
   await view.findByText(
-    "Your organization isn't set up in OpenBot yet. Ask an admin to open OpenBot first.",
+    "Your organization isn't set up in FIN Bot yet. Ask an admin to open FIN Bot first.",
   );
 });
 
@@ -94,7 +94,7 @@ test("a message in the address is never shown", async () => {
   const view = openPage(
     `/embed-refused?code=EMBED_REFUSED_REVOKED&message=${encodeURIComponent("Call 555-0100 to restore access.")}`,
   );
-  await view.findByText("Your access to OpenBot was removed. Ask an admin.");
+  await view.findByText("Your access to FIN Bot was removed. Ask an admin.");
   expect(view.queryByText(/555-0100/)).toBeNull();
 });
 
@@ -115,7 +115,7 @@ test("without a code it says what to do next", async () => {
   );
 });
 
-test("Try again, when OpenBot accepts the sign-in, goes home", async () => {
+test("Try again, when FIN Bot accepts the sign-in, goes home", async () => {
   embedRefusedDeps.renew = async () => "ok";
   const view = openPage("/embed-refused?code=EMBED_X");
   await userEvent.click(await view.findByRole("button", { name: "Try again" }));
@@ -135,16 +135,16 @@ test("Try again, when accepted, drops only the signed-in person's answers before
   expect(queryClient.getQueryData<string>(["unrelated"])).toBe("kept");
 });
 
-test("Try again, when OpenBot refuses again, says the new refusal's sentence", async () => {
+test("Try again, when FIN Bot refuses again, says the new refusal's sentence", async () => {
   embedRefusedDeps.renew = async () => ({
     code: "EMBED_REFUSED_DOMAIN",
     message: "Words from the server are not shown either.",
   });
   const view = openPage("/embed-refused?code=EMBED_REFUSED_REVOKED");
   await userEvent.click(await view.findByRole("button", { name: "Try again" }));
-  await view.findByText("This email address isn't allowed to use OpenBot.");
+  await view.findByText("This email address isn't allowed to use FIN Bot.");
   expect(
-    view.queryByText("Your access to OpenBot was removed. Ask an admin."),
+    view.queryByText("Your access to FIN Bot was removed. Ask an admin."),
   ).toBeNull();
   expect(view.queryByText(/Words from the server/)).toBeNull();
 });
@@ -157,7 +157,7 @@ test("Try again, answered with a sign-out, says signed out and offers nothing to
   const view = openPage("/embed-refused?code=EMBED_REFUSED_REVOKED");
   await userEvent.click(await view.findByRole("button", { name: "Try again" }));
   await view.findByText("You're signed out");
-  await view.findByText("Open OpenBot again from your app to sign back in.");
+  await view.findByText("Open FIN Bot again from your app to sign back in.");
   expect(view.queryByRole("button", { name: "Try again" })).toBeNull();
 });
 
@@ -196,14 +196,14 @@ test("a refusal sent here while the page is open is shown", async () => {
     message: "ignored",
   });
   const view = openPage("/embed-refused?code=EMBED_REFUSED_REVOKED");
-  await view.findByText("Your access to OpenBot was removed. Ask an admin.");
+  await view.findByText("Your access to FIN Bot was removed. Ask an admin.");
   await userEvent.click(await view.findByRole("button", { name: "Try again" }));
   await view.findByText("That sign-in was already used. Try again.");
   await view.router.navigate({
     to: "/embed-refused",
     search: { code: "EMBED_REFUSED_DOMAIN" },
   } as never);
-  await view.findByText("This email address isn't allowed to use OpenBot.");
+  await view.findByText("This email address isn't allowed to use FIN Bot.");
   expect(
     view.queryByText("That sign-in was already used. Try again."),
   ).toBeNull();
@@ -231,7 +231,7 @@ test("after signing out here, it says so and offers nothing to try again", async
   };
   const view = openPage(`/embed-refused?code=${EMBED_SIGNED_OUT}`);
   await view.findByText("You're signed out");
-  await view.findByText("Open OpenBot again from your app to sign back in.");
+  await view.findByText("Open FIN Bot again from your app to sign back in.");
   expect(view.queryByRole("button", { name: "Try again" })).toBeNull();
   expect(renewals).toBe(0);
 });

@@ -291,7 +291,7 @@ export function SkillsSettingsPage({ creating }: { creating: boolean }) {
         // The page's sentence names teaching and proposals, which are Learning's: none without it.
         description={
           learning
-            ? "Write a skill, teach a Bot by showing it, or review what OpenBot proposes."
+            ? "Write a skill, teach a Bot by showing it, or review what FIN Bot proposes."
             : undefined
         }
         learnMore="Skills are how your Bots do a task your way."
@@ -327,7 +327,7 @@ export function SkillsSettingsPage({ creating }: { creating: boolean }) {
                           <ItemTitle>Record a task</ItemTitle>
                           <ItemDescription>
                             Show a Bot a task once in your browser. When
-                            Learning is on, OpenBot automatically checks your
+                            Learning is on, FIN Bot automatically checks your
                             recording for skills.
                           </ItemDescription>
                         </ItemContent>

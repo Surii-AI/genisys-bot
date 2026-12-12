@@ -63,7 +63,7 @@ describe.concurrent.skipIf(!asked)("a hold longer than one Retry-After", () => {
   for (const engine of engines)
     for (const hold of HOLDS)
       for (const look of LOOKS) {
-        test(`${hold.name}: the open page fills in by itself once OpenBot answers, in ${engine}, ${look.width}, ${look.theme}`, async () => {
+        test(`${hold.name}: the open page fills in by itself once FIN Bot answers, in ${engine}, ${look.width}, ${look.theme}`, async () => {
           const server = new FakeServer();
           const page = await open(engine, look, server, "/");
           try {

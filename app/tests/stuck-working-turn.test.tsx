@@ -76,7 +76,7 @@ setCurrentOrganization("default");
 const ASKED = "can you find the notion doc dave made about arcade?";
 const CONNECT = "I can't search your Notion yet. The card above connects it.";
 const SEARCHING = "Searching your Notion now.";
-const FOUND = "I found it: Arcade.dev and OpenBot, a partnership wish list.";
+const FOUND = "I found it: Arcade.dev and FIN Bot, a partnership wish list.";
 const STEER = "try now";
 const STEERED = "Trying again now.";
 

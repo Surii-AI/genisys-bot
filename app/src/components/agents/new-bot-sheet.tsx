@@ -1452,8 +1452,8 @@ function TrustedGuidanceHint({ harness }: { harness: string | null }) {
   return (
     <FieldDescription className="text-pretty">
       For the Bot to get its full role and tool guidance, your agent has to
-      trust OpenBot. Add your agent's key below, or give the address of a
-      listener only OpenBot can reach, with trusted ingress turned on. Set it up
+      trust FIN Bot. Add your agent's key below, or give the address of a
+      listener only FIN Bot can reach, with trusted ingress turned on. Set it up
       for{" "}
       {setup.map((entry, index) => (
         // A fragment, not a span: the description underlines only the links that are its children.
@@ -1543,12 +1543,12 @@ export function EndpointStep({
           ) : mastra ? (
             <FieldDescription className="nth-last-2:mt-0">
               Give the address of your Mastra server. It needs to run one agent,
-              and OpenBot's server has to be able to reach it.
+              and FIN Bot's server has to be able to reach it.
             </FieldDescription>
           ) : (
             <FieldDescription className="nth-last-2:mt-0">
-              Any agent that speaks AG-UI works. OpenBot connects to it, so it
-              has to be reachable from OpenBot's server.
+              Any agent that speaks AG-UI works. FIN Bot connects to it, so it
+              has to be reachable from FIN Bot's server.
             </FieldDescription>
           )}
           <TrustedGuidanceHint harness={harness} />

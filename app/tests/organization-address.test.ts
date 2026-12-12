@@ -148,12 +148,12 @@ const EXPECTED: { file: string; what: string; why: string }[] = [
   {
     file: "app/src/lib/organizations/queries.ts",
     what: 'ONLY_ORGANIZATION = "default"',
-    why: "an OpenBot that keeps one organization lists none, and the API addresses its one as default",
+    why: "a FIN Bot that keeps one organization lists none, and the API addresses its one as default",
   },
   {
     file: "mobile/src/api/request.ts",
     what: 'DEPLOYMENT_ORGANIZATION_ID = "default"',
-    why: "the phone's same two cases: the question before sign-in, and an OpenBot with no list",
+    why: "the phone's same two cases: the question before sign-in, and a FIN Bot with no list",
   },
   {
     file: "mobile/src/api/request.ts",

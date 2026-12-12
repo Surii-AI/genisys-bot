@@ -134,7 +134,7 @@ export function audienceChoice(
       policy === "allowed"
         ? null
         : policy === "unavailable"
-          ? "This OpenBot has no public address for links."
+          ? "This FIN Bot has no public address for links."
           : "An admin turned off public links.",
   };
 }
@@ -151,8 +151,8 @@ export function noPublicAddress(
 ): string | null {
   if (knownPolicy(sharing.policy.publicLinks) !== "unavailable") return null;
   return edition === "personal"
-    ? "This OpenBot runs only on your computer, so nobody else can open its links. To share with anyone, use OpenBot Cloud."
-    : "This OpenBot has no public address, so people outside the organization can't open its links or be invited.";
+    ? "This FIN Bot runs only on your computer, so nobody else can open its links. To share with anyone, use FIN Bot Cloud."
+    : "This FIN Bot has no public address, so people outside the organization can't open its links or be invited.";
 }
 
 /** Why outside people can't be invited, or null when they can. */
@@ -163,6 +163,6 @@ export function outsideInvitesUnavailable(
   return policy === "allowed"
     ? null
     : policy === "unavailable"
-      ? "This OpenBot can't invite people from outside the organization."
+      ? "This FIN Bot can't invite people from outside the organization."
       : "An admin turned off invitations to people outside the organization.";
 }

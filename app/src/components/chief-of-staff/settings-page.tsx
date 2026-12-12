@@ -612,7 +612,7 @@ function HowItWorksSection({
                   "Couldn't load the instructions. Try again in a moment.",
                 )
               : said
-                ? `${said.isDefault ? "OpenBot's default" : `Your version ${said.version}`} · ${firstLine(said.text)}`
+                ? `${said.isDefault ? "FIN Bot's default" : `Your version ${said.version}`} · ${firstLine(said.text)}`
                 : "How it decides what needs you, and how it tells you."
           }
           link={<Link to="/chief-of-staff/settings/instructions" />}

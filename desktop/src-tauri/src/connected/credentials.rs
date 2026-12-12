@@ -134,9 +134,9 @@ mod tests {
         assert_eq!(
             problem.said,
             if cfg!(windows) {
-                "OpenBot couldn't save your sign-in on this computer. Check Windows Credential Manager, then try again."
+                "FIN Bot couldn't save your sign-in on this computer. Check Windows Credential Manager, then try again."
             } else {
-                "OpenBot couldn't save your sign-in on this computer. Unlock your keychain, then try again."
+                "FIN Bot couldn't save your sign-in on this computer. Unlock your keychain, then try again."
             }
         );
         let detail = problem.detail.unwrap();

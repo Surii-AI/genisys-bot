@@ -124,7 +124,7 @@ export function BrowserPage() {
       <PageShell backButton={BACK} title={TITLE}>
         <PageEmpty>
           {state.data.note ??
-            "OpenBot isn't set up to run a browser for you. Ask an admin."}
+            "FIN Bot isn't set up to run a browser for you. Ask an admin."}
         </PageEmpty>
         <YourRecordings action={<LearnedLink />} />
       </PageShell>

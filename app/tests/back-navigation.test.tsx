@@ -401,7 +401,7 @@ describe.skipIf(!asked)("Back goes back to where the person came from", () => {
       ["MacIntel", "Meta+BracketLeft", "Meta+BracketRight"],
       ["Win32", "Alt+ArrowLeft", "Alt+ArrowRight"],
     ] as const)
-      test(`OpenBot Desktop on ${platform}: ${back} and ${forward} go back and forward, never out of OpenBot, in ${name}`, async () => {
+      test(`FIN Bot Desktop on ${platform}: ${back} and ${forward} go back and forward, never out of FIN Bot, in ${name}`, async () => {
         const page = await open(browser(), "/", { desktop: platform });
         try {
           await on(page, "Conversations");
@@ -436,7 +436,7 @@ describe.skipIf(!asked)("Back goes back to where the person came from", () => {
         }
       }, 60_000);
 
-    test(`OpenBot Desktop: ⌘/ opens the list of shortcuts and ⌘⇧O a new conversation, in ${name}`, async () => {
+    test(`FIN Bot Desktop: ⌘/ opens the list of shortcuts and ⌘⇧O a new conversation, in ${name}`, async () => {
       const page = await open(browser(), "/", { desktop: "MacIntel" });
       try {
         await on(page, "Conversations");

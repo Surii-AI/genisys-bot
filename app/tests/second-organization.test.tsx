@@ -67,7 +67,7 @@ const DEPLOYMENT_ADMINS_ONLY = {
 const INSTALL_TOKEN_REFUSAL = {
   ...DEPLOYMENT_ADMINS_ONLY,
   detail:
-    "This OpenBot only answers its own app. Open it from the OpenBot app, or use an API key.",
+    "This FIN Bot only answers its own app. Open it from the FIN Bot app, or use an API key.",
 };
 const NOT_FOUND = {
   type: "https://open.bot/errors/organization-not-found",
@@ -192,13 +192,13 @@ test("Harbor's admin registers Harbor's own identity providers, which sign in Ha
   expect(
     view.getAllByRole("button", { name: "Add a provider" }).length,
   ).toBeGreaterThan(0);
-  expect(view.queryByText("Set up for all of OpenBot")).toBeNull();
+  expect(view.queryByText("Set up for all of FIN Bot")).toBeNull();
   expect(document.body.textContent).not.toMatch(
     /apply to everyone who signs in here/,
   );
 });
 
-test("in Harbor, the providers set up for all of OpenBot are listed read-only, and while Harbor has its own each says it isn't used for Harbor's rule", async () => {
+test("in Harbor, the providers set up for all of FIN Bot are listed read-only, and while Harbor has its own each says it isn't used for Harbor's rule", async () => {
   setCurrentOrganization(HARBOR.id);
   answer = (path) =>
     path === `/api/v2/organizations/${HARBOR.id}/identity-providers`
@@ -231,13 +231,13 @@ test("in Harbor, the providers set up for all of OpenBot are listed read-only, a
   // Harbor's own, to remove; the deployment's, read-only in a section of its own.
   expect(view.getByRole("button", { name: "Remove" })).toBeTruthy();
   const everybody = view
-    .getByRole("heading", { name: "For all of OpenBot" })
+    .getByRole("heading", { name: "For all of FIN Bot" })
     .closest("section") as HTMLElement;
   expect(within(everybody).getByText("company-entra")).toBeTruthy();
   // Harbor has its own, so only those count for its Require SSO: each of the deployment's says so.
   expect(
     within(everybody).getByText(
-      "Set up for everyone who signs in to OpenBot. This organization has its own, so only those count for its Require SSO. Ask whoever runs OpenBot to change one of these.",
+      "Set up for everyone who signs in to FIN Bot. This organization has its own, so only those count for its Require SSO. Ask whoever runs FIN Bot to change one of these.",
     ),
   ).toBeTruthy();
   const entra = within(everybody)
@@ -274,22 +274,22 @@ test("in Harbor with none of its own, the deployment's providers count for it an
   await view.findByText("company-entra");
   expect(
     view.getByText(
-      "Set up for everyone who signs in to OpenBot. They count for this organization too. Ask whoever runs OpenBot to change one.",
+      "Set up for everyone who signs in to FIN Bot. They count for this organization too. Ask whoever runs FIN Bot to change one.",
     ),
   ).toBeTruthy();
   expect(view.queryByText("Not used for this organization's rule")).toBeNull();
 });
 
-test("an admin of `default` who doesn't run OpenBot reads that its identity providers are set up for all of OpenBot, with no error and nothing to press", async () => {
+test("an admin of `default` who doesn't run FIN Bot reads that its identity providers are set up for all of FIN Bot, with no error and nothing to press", async () => {
   setCurrentOrganization("default");
   answer = (path) =>
     path === "/api/v2/organizations/default/identity-providers"
       ? problem(DEPLOYMENT_ADMINS_ONLY)
       : problem(NOT_FOUND);
   const view = identityProviders();
-  await view.findByText("Set up for all of OpenBot");
+  await view.findByText("Set up for all of FIN Bot");
   view.getByText(
-    "Identity providers and SSO apply to everyone who signs in here, not to one organization. Ask whoever runs OpenBot to add or change one.",
+    "Identity providers and SSO apply to everyone who signs in here, not to one organization. Ask whoever runs FIN Bot to add or change one.",
   );
   expect(view.queryByRole("alert")).toBeNull();
   expect(view.queryByText(/Couldn't load identity providers/)).toBeNull();
@@ -312,10 +312,10 @@ test("an admin of `default` still registers providers there", async () => {
   expect(
     view.getAllByRole("button", { name: "Add a provider" }).length,
   ).toBeGreaterThan(0);
-  expect(view.queryByText("Set up for all of OpenBot")).toBeNull();
+  expect(view.queryByText("Set up for all of FIN Bot")).toBeNull();
 });
 
-test("signed in outside `default`, the app's first load learns what OpenBot offers and who she is with nothing refused", async () => {
+test("signed in outside `default`, the app's first load learns what FIN Bot offers and who she is with nothing refused", async () => {
   // The self-hosted end-to-end run: before the organization was known, the deployment was asked at `default` with
   // Ines's session, and a signed-in person outside `default` is told "not found" there. The page worked; the console
   // showed the 404. Asked as nobody it is answered, and then everything is asked in Harbor.
@@ -360,7 +360,7 @@ test("signed in outside `default`, the app's first load learns what OpenBot offe
   ]);
 });
 
-test("an OpenBot that answers only the browser it let in is asked again with that browser's cookies", async () => {
+test("a FIN Bot that answers only the browser it let in is asked again with that browser's cookies", async () => {
   // A single-user OpenBot in a container knows its one browser by a cookie, and refuses a request without it: the
   // deployment asked as nobody, on every page. Refused that way, it is asked once more as the page.
   setCurrentOrganization(undefined);
@@ -380,7 +380,7 @@ test("an OpenBot that answers only the browser it let in is asked again with tha
   expect(refused).toHaveLength(1);
 });
 
-test("a browser that came in through that OpenBot's entry address asks with its cookies, and nothing is refused", async () => {
+test("a browser that came in through that FIN Bot's entry address asks with its cookies, and nothing is refused", async () => {
   // The owner click-through of 10 Dec 2026: two red 403s on `deployment` in the console on every load. The entry
   // address now also sets a cookie the page can read, and the page asks with its cookies from the start.
   setCurrentOrganization(undefined);
@@ -431,7 +431,7 @@ test("with that cookie left over, a person signed in outside `default` is told n
   }
 });
 
-test("once the organization is known, what OpenBot offers is asked there, and nobody signed in asks at `default`", async () => {
+test("once the organization is known, what FIN Bot offers is asked there, and nobody signed in asks at `default`", async () => {
   setCurrentOrganization(HARBOR.id);
   answer = (path) =>
     path === `/api/v2/organizations/${HARBOR.id}/deployment` ||

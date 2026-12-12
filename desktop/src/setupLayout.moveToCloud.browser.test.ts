@@ -32,7 +32,7 @@ withSetupWindow();
  * light and dark, taken before anything is asserted.
  */
 describe.concurrent.skipIf(!asked)(
-  "the move to OpenBot Cloud at the window's size",
+  "the move to FIN Bot Cloud at the window's size",
   () => {
     const shots = process.env.OPENBOT_APP_SHOTS;
     const engine = process.env.OPENBOT_APP_ENGINE ?? "chromium";
@@ -55,18 +55,18 @@ describe.concurrent.skipIf(!asked)(
       /** Nothing to press: sending, past signing in, has no Cancel. */
       noButtons?: boolean;
     }[] = [
-      { hash: "#move-choice", heading: "Move to OpenBot Cloud?" },
-      { hash: "#move-confirm", heading: "Move to OpenBot Cloud" },
-      { hash: "#move-confirm-loading", heading: "Move to OpenBot Cloud" },
+      { hash: "#move-choice", heading: "Move to FIN Bot Cloud?" },
+      { hash: "#move-confirm", heading: "Move to FIN Bot Cloud" },
+      { hash: "#move-confirm-loading", heading: "Move to FIN Bot Cloud" },
       {
         hash: "#move-confirm-many",
-        heading: "Move to OpenBot Cloud",
+        heading: "Move to FIN Bot Cloud",
         scrolls: true,
       },
-      { hash: "#move-signin", heading: "Moving to OpenBot Cloud", move: true },
+      { hash: "#move-signin", heading: "Moving to FIN Bot Cloud", move: true },
       {
         hash: "#move-midway",
-        heading: "Moving to OpenBot Cloud",
+        heading: "Moving to FIN Bot Cloud",
         move: true,
         noButtons: true,
       },
@@ -103,34 +103,34 @@ describe.concurrent.skipIf(!asked)(
         move: true,
         scrolls: true,
       },
-      { hash: "#move-done", heading: "You're on OpenBot Cloud", move: true },
+      { hash: "#move-done", heading: "You're on FIN Bot Cloud", move: true },
       {
         hash: "#move-done-held",
-        heading: "You're on OpenBot Cloud",
+        heading: "You're on FIN Bot Cloud",
         move: true,
       },
       {
         hash: "#move-done-left",
-        heading: "You're on OpenBot Cloud",
+        heading: "You're on FIN Bot Cloud",
         move: true,
       },
-      { hash: "#move-done-ai", heading: "You're on OpenBot Cloud", move: true },
+      { hash: "#move-done-ai", heading: "You're on FIN Bot Cloud", move: true },
       // Apps connected with a key come across connected, apart from those signed in to again: two
       // lists, which scroll inside the card above its buttons, as many apps do.
       {
         hash: "#move-confirm-carried",
-        heading: "Move to OpenBot Cloud",
+        heading: "Move to FIN Bot Cloud",
         scrolls: true,
       },
       {
         hash: "#move-done-carried",
-        heading: "You're on OpenBot Cloud",
+        heading: "You're on FIN Bot Cloud",
         move: true,
         scrolls: true,
       },
       {
         hash: "#move-done-ai-carried",
-        heading: "You're on OpenBot Cloud",
+        heading: "You're on FIN Bot Cloud",
         move: true,
         scrolls: true,
       },
@@ -142,9 +142,9 @@ describe.concurrent.skipIf(!asked)(
      */
     const MOVE_CHOICE_ROWS = {
       names: [
-        "OpenBot Cloud Recommended",
-        "OpenBot for Business",
-        "OpenBot (Self-Contained)",
+        "FIN Bot Cloud Recommended",
+        "FIN Bot for Business",
+        "FIN Bot (Self-Contained)",
       ],
       stacked: true,
       drawn: [
@@ -220,7 +220,7 @@ describe.concurrent.skipIf(!asked)(
               if (screen.move) {
                 await page.getByRole("list", { name: "What moves" }).waitFor();
                 await page
-                  .getByRole("button", { name: "Move to OpenBot Cloud" })
+                  .getByRole("button", { name: "Move to FIN Bot Cloud" })
                   .click();
               }
               await page
@@ -345,16 +345,16 @@ describe.concurrent.skipIf(!asked)(
               );
               if (screen.hash === "#move-choice") {
                 expect(said).toContain(
-                  "This removes about 20.2 GB of OpenBot files from this computer.",
+                  "This removes about 20.2 GB of FIN Bot files from this computer.",
                 );
                 expect(await moveChoiceRows(page)).toEqual(MOVE_CHOICE_ROWS);
               }
               if (screen.hash === "#move-confirm")
                 expect(said).toContain(
-                  "Removes about 20.2 GB of OpenBot files.",
+                  "Removes about 20.2 GB of FIN Bot files.",
                 );
               if (screen.hash.startsWith("#move-done"))
-                expect(said).toContain("20.2 GB of OpenBot files removed");
+                expect(said).toContain("20.2 GB of FIN Bot files removed");
               // Their own organization first and picked, then the others; one held, saying why.
               if (screen.hash === "#move-where")
                 expect(
@@ -417,13 +417,13 @@ describe.concurrent.skipIf(!asked)(
       [1000, 800],
       [720, 560],
     ] as const)
-      test(`at ${width}x${height}, Keep on a failed move with its technical details open opens OpenBot here`, async () => {
+      test(`at ${width}x${height}, Keep on a failed move with its technical details open opens FIN Bot here`, async () => {
         const page = await browser.newPage({ viewport: { width, height } });
         try {
           await open(page, "#move-failed-detail", cloudBuilt);
           await page.getByRole("list", { name: "What moves" }).waitFor();
           await page
-            .getByRole("button", { name: "Move to OpenBot Cloud" })
+            .getByRole("button", { name: "Move to FIN Bot Cloud" })
             .click();
           await page
             .getByRole("heading", {
@@ -438,7 +438,7 @@ describe.concurrent.skipIf(!asked)(
           });
           await page.waitForTimeout(600);
           const keep = await page
-            .getByRole("button", { name: "Keep OpenBot on this computer" })
+            .getByRole("button", { name: "Keep FIN Bot on this computer" })
             .boundingBox();
           expect(keep).not.toBeNull();
           if (!keep) return;
@@ -480,7 +480,7 @@ describe.concurrent.skipIf(!asked)(
       [720, 560],
     ] as const)
       for (const colorScheme of ["light", "dark"] as const)
-        test(`at ${width}x${height}, OpenBot for Business on the move screen books a demo in the card and moves nothing (${colorScheme})`, async () => {
+        test(`at ${width}x${height}, FIN Bot for Business on the move screen books a demo in the card and moves nothing (${colorScheme})`, async () => {
           const page = await browser.newPage({
             viewport: { width, height },
             colorScheme,
@@ -490,7 +490,7 @@ describe.concurrent.skipIf(!asked)(
             await open(page, "#move-choice", cloudBuilt);
             await page
               .getByRole("heading", {
-                name: "Move to OpenBot Cloud?",
+                name: "Move to FIN Bot Cloud?",
                 exact: true,
               })
               .waitFor();
@@ -558,7 +558,7 @@ describe.concurrent.skipIf(!asked)(
               cardScrolls: true,
               sideways: true,
               wider: [],
-              chosen: "OpenBot for Business",
+              chosen: "FIN Bot for Business",
               underRows: true,
               bookerShows: true,
               own: [],
@@ -589,7 +589,7 @@ describe.concurrent.skipIf(!asked)(
             expect(made).not.toContain("move_to_cloud");
             expect(made).not.toContain("keep_self_contained");
             // OpenBot Cloud again: Continue and the promise, in view, the calendar gone.
-            await page.getByText(/move to your OpenBot Cloud account/).click();
+            await page.getByText(/move to your FIN Bot Cloud account/).click();
             await page
               .getByRole("button", { name: "Continue", exact: true })
               .waitFor();
@@ -619,7 +619,7 @@ describe.concurrent.skipIf(!asked)(
               calendar: 0,
               continueInView: true,
               footnote:
-                "Nothing is removed from this computer until everything has arrived in OpenBot Cloud and been checked.",
+                "Nothing is removed from this computer until everything has arrived in FIN Bot Cloud and been checked.",
             });
           } finally {
             await page.close();
@@ -670,7 +670,7 @@ const headingsSeen = (page: Page) =>
  * `OPENBOT_APP_SHOTS=<folder>` keeps a screenshot of each screen.
  */
 describe.concurrent.skipIf(!asked)(
-  "the move to OpenBot Cloud, due at a relaunch that would update OpenBot",
+  "the move to FIN Bot Cloud, due at a relaunch that would update FIN Bot",
   () => {
     const shots = process.env.OPENBOT_APP_SHOTS;
     const engine = process.env.OPENBOT_APP_ENGINE ?? "chromium";
@@ -683,14 +683,14 @@ describe.concurrent.skipIf(!asked)(
         });
     };
 
-    test("OpenBot Cloud: asked before any update, then no Self-Contained update screen, and the move completes", async () => {
+    test("FIN Bot Cloud: asked before any update, then no Self-Contained update screen, and the move completes", async () => {
       const page = await browser.newPage({
         viewport: { width: 1000, height: 760 },
       });
       try {
         await open(page, "#move-first", cloudBuilt);
         await page
-          .getByRole("heading", { name: "Move to OpenBot Cloud?", exact: true })
+          .getByRole("heading", { name: "Move to FIN Bot Cloud?", exact: true })
           .waitFor();
         await watchHeadings(page);
         await shoot(page, "choice");
@@ -718,7 +718,7 @@ describe.concurrent.skipIf(!asked)(
           await page.evaluate(
             () => document.querySelector("main h1")?.textContent,
           ),
-        ).toBe("Move to OpenBot Cloud");
+        ).toBe("Move to FIN Bot Cloud");
 
         await page.evaluate(() =>
           (
@@ -728,10 +728,10 @@ describe.concurrent.skipIf(!asked)(
         await page.getByRole("list", { name: "What moves" }).waitFor();
         await shoot(page, "confirm");
         await page
-          .getByRole("button", { name: "Move to OpenBot Cloud" })
+          .getByRole("button", { name: "Move to FIN Bot Cloud" })
           .click();
         await page
-          .getByRole("heading", { name: "You're on OpenBot Cloud" })
+          .getByRole("heading", { name: "You're on FIN Bot Cloud" })
           .waitFor();
         await shoot(page, "done");
 
@@ -745,17 +745,17 @@ describe.concurrent.skipIf(!asked)(
           made.indexOf("upgrade_and_start"),
         );
         const headings = await headingsSeen(page);
-        expect(headings).not.toContain("Updating OpenBot");
-        expect(headings).not.toContain("Starting OpenBot");
+        expect(headings).not.toContain("Updating FIN Bot");
+        expect(headings).not.toContain("Starting FIN Bot");
         // Only the move's own screens, from the question to the end.
         expect(
           headings.filter(
             (heading) =>
               ![
-                "Move to OpenBot Cloud?",
-                "Move to OpenBot Cloud",
-                "Moving to OpenBot Cloud",
-                "You're on OpenBot Cloud",
+                "Move to FIN Bot Cloud?",
+                "Move to FIN Bot Cloud",
+                "Moving to FIN Bot Cloud",
+                "You're on FIN Bot Cloud",
               ].includes(heading),
           ),
         ).toEqual([]);
@@ -770,7 +770,7 @@ describe.concurrent.skipIf(!asked)(
      * no figure while the update is still to come, and the next screen says the updated one only.
      */
     for (const colorScheme of ["light", "dark"] as const)
-      test(`one size for what the move removes, from the updated OpenBot (${colorScheme})`, async () => {
+      test(`one size for what the move removes, from the updated FIN Bot (${colorScheme})`, async () => {
         const page = await browser.newPage({
           viewport: { width: 1000, height: 760 },
           colorScheme,
@@ -788,7 +788,7 @@ describe.concurrent.skipIf(!asked)(
           await open(page, "#move-first", cloudBuilt);
           await page
             .getByRole("heading", {
-              name: "Move to OpenBot Cloud?",
+              name: "Move to FIN Bot Cloud?",
               exact: true,
             })
             .waitFor();
@@ -809,24 +809,24 @@ describe.concurrent.skipIf(!asked)(
           );
           await page.getByRole("list", { name: "What moves" }).waitFor();
           const confirm = await sized("confirm");
-          expect(choice).toContain("move to your OpenBot Cloud account.");
+          expect(choice).toContain("move to your FIN Bot Cloud account.");
           expect(choice).not.toContain("GB");
           expect(ready).not.toContain("GB");
-          expect(confirm).toContain("Removes about 26.6 GB of OpenBot files.");
+          expect(confirm).toContain("Removes about 26.6 GB of FIN Bot files.");
           expect(confirm).not.toContain("23.1 GB");
         } finally {
           await page.close();
         }
       }, 40_000);
 
-    test("Keep: asked before any update, then the update runs as before and OpenBot opens", async () => {
+    test("Keep: asked before any update, then the update runs as before and FIN Bot opens", async () => {
       const page = await browser.newPage({
         viewport: { width: 1000, height: 760 },
       });
       try {
         await open(page, "#move-first", cloudBuilt);
         await page
-          .getByRole("heading", { name: "Move to OpenBot Cloud?", exact: true })
+          .getByRole("heading", { name: "Move to FIN Bot Cloud?", exact: true })
           .waitFor();
         expect(
           (await calls(page)).filter((call) =>
@@ -838,9 +838,9 @@ describe.concurrent.skipIf(!asked)(
           .click();
         await shoot(page, "keep-picked");
         await page
-          .getByRole("button", { name: "Keep OpenBot on this computer" })
+          .getByRole("button", { name: "Keep FIN Bot on this computer" })
           .click();
-        await page.getByRole("heading", { name: "Updating OpenBot" }).waitFor();
+        await page.getByRole("heading", { name: "Updating FIN Bot" }).waitFor();
         await shoot(page, "keep-updating");
         const made = await calls(page);
         expect(made.indexOf("keep_self_contained")).toBeGreaterThan(-1);

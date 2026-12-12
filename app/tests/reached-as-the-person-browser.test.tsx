@@ -224,10 +224,10 @@ function read(page: Page): Promise<{ card: string; row: Row | null }> {
 
 const EXPECTED = {
   orders: {
-    card: "This server answers as whoever is asking. Each call carries that person's token from the app OpenBot is part of. A Bot only sees what they can see.",
+    card: "This server answers as whoever is asking. Each call carries that person's token from the app FIN Bot is part of. A Bot only sees what they can see.",
     row: {
       description:
-        "As the person asking, through the app OpenBot is part of. There is no token to paste.",
+        "As the person asking, through the app FIN Bot is part of. There is no token to paste.",
       source: "https://auth.example.com/oauth/token",
       badge: "auth.example.com",
       inside: true,
@@ -255,7 +255,7 @@ describe.skipIf(!asked)(
           { width: 390, height: 844 },
         ])
           for (const app of ["orders", "sharepoint"] as const)
-            test(`${app === "orders" ? "through the app OpenBot is part of" : "through Microsoft Entra"}, in ${engine}, ${theme}, ${window.width}px`, async () => {
+            test(`${app === "orders" ? "through the app FIN Bot is part of" : "through Microsoft Entra"}, in ${engine}, ${theme}, ${window.width}px`, async () => {
               const page = await open(engine, theme, window, app);
               try {
                 if (shots) {

@@ -63,7 +63,7 @@ export function SavedLogins() {
             icon={IconDeviceDesktopOff}
             title="Saved logins aren't available"
           >
-            Saved logins need a computer for Bots, and this OpenBot has none. An
+            Saved logins need a computer for Bots, and this FIN Bot has none. An
             admin can set computers up.
           </PageEmpty>
         ) : (

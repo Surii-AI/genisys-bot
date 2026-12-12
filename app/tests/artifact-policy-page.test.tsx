@@ -151,7 +151,7 @@ test("turning outside invitations off asks first too; connected apps saves at on
   expect(view.queryByRole("dialog")).toBeNull();
 });
 
-test("an OpenBot with no public address says so and offers no public links", async () => {
+test("a FIN Bot with no public address says so and offers no public links", async () => {
   policy = { ...policy, publicLinksAvailable: false };
   const { view } = await draw();
   const toggle = await view.findByRole("switch", { name: "Public links" });
@@ -159,7 +159,7 @@ test("an OpenBot with no public address says so and offers no public links", asy
   expect(toggle.hasAttribute("data-disabled")).toBe(true);
   expect(
     view.getByText(
-      "This OpenBot has no public address, so artifacts can't be opened to anyone with the link.",
+      "This FIN Bot has no public address, so artifacts can't be opened to anyone with the link.",
     ),
   ).toBeTruthy();
 });

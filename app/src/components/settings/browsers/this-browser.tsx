@@ -186,7 +186,7 @@ export function ThisBrowser({
         <PageRows>
           <Item size="sm">
             <ItemContent>
-              <ItemTitle>OpenBot Recorder</ItemTitle>
+              <ItemTitle>FIN Bot Recorder</ItemTitle>
               <ItemDescription>
                 {describe(detected, connected, attempt)}
               </ItemDescription>
@@ -241,17 +241,17 @@ function describe(
   connected: boolean,
   attempt: Attempt,
 ): ReactNode {
-  if (!detected) return "The OpenBot Recorder isn't installed in this browser.";
+  if (!detected) return "The FIN Bot Recorder isn't installed in this browser.";
   if (connected) return "Connected";
   switch (attempt.state) {
     case "awaiting":
-      return "Confirm in the OpenBot Recorder tab that opened.";
+      return "Confirm in the FIN Bot Recorder tab that opened.";
     case "expired":
       return "The request expired. Try again.";
     case "cancelled":
-      return "You cancelled in the OpenBot Recorder tab. Nothing was connected.";
+      return "You cancelled in the FIN Bot Recorder tab. Nothing was connected.";
     case "closed":
-      return "The OpenBot Recorder tab closed before you confirmed. Nothing was connected.";
+      return "The FIN Bot Recorder tab closed before you confirmed. Nothing was connected.";
     case "failed":
       return failureSaid(attempt.failure);
     default:

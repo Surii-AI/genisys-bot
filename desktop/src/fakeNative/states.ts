@@ -83,20 +83,20 @@ const MOVE_DESTINATIONS = [
 // this computer needing a newer app once Start has it running.
 const CONNECTED_PROBLEMS: Record<string, Problem> = {
   "#connect-app-too-old": {
-    said: "The OpenBot at openbot.example.com needs a newer version of this app. Update OpenBot, then connect again.",
+    said: "The FIN Bot at openbot.example.com needs a newer version of this app. Update FIN Bot, then connect again.",
     kind: "app-too-old",
   },
   "#connect-app-too-old-security": {
-    said: "This version of OpenBot has a security problem. Update to keep using it.",
+    said: "This version of FIN Bot has a security problem. Update to keep using it.",
     kind: "app-too-old-security",
   },
   "#connect-session-ended": {
-    said: "The OpenBot at openbot.example.com ended your sign-in. You may have signed out somewhere else, or an admin changed your access. Sign in again to keep going.",
+    said: "The FIN Bot at openbot.example.com ended your sign-in. You may have signed out somewhere else, or an admin changed your access. Sign in again to keep going.",
     kind: "session-ended",
   },
   // Offline, or that OpenBot not answering: the sign-in is kept, and the window reconnects.
   "#connect-offline": {
-    said: "OpenBot couldn't reach openbot.example.com. Check the address and your network, then try again.",
+    said: "FIN Bot couldn't reach openbot.example.com. Check the address and your network, then try again.",
     kind: "unreachable",
   },
 };
@@ -113,12 +113,12 @@ const WINDOW_NOTICES: Record<string, { kind: string; message: string }> = {
   },
   "#connect-window-refused": {
     message:
-      "OpenBot couldn't sign you in at openbot.example.com. Try again, or ask whoever runs your OpenBot.",
+      "FIN Bot couldn't sign you in at openbot.example.com. Try again, or ask whoever runs your FIN Bot.",
     kind: "sign-in-failed",
   },
   "#connect-window-unreachable": {
     message:
-      "OpenBot couldn't reach openbot.example.com. Check the address and your network, then try again.",
+      "FIN Bot couldn't reach openbot.example.com. Check the address and your network, then try again.",
     kind: "unreachable",
   },
 };
@@ -248,7 +248,7 @@ function createStates(where: Where): States {
       progress("upload", "done");
       progress("import", "running");
       throw {
-        said: "\"Field Researcher\" has new messages on your computer, and was also carried on in OpenBot Cloud. OpenBot won't overwrite what was said in OpenBot Cloud, so the new messages can't move.",
+        said: "\"Field Researcher\" has new messages on your computer, and was also carried on in FIN Bot Cloud. FIN Bot won't overwrite what was said in FIN Bot Cloud, so the new messages can't move.",
         detail: null,
         kind: "move-stopped",
       } satisfies Problem;
@@ -257,13 +257,13 @@ function createStates(where: Where): States {
     if (move === "midway") return new Promise(() => {});
     if (move === "failed")
       throw {
-        said: "OpenBot couldn't send everything to OpenBot Cloud. Check your internet connection and try again.",
+        said: "FIN Bot couldn't send everything to FIN Bot Cloud. Check your internet connection and try again.",
         kind: "move-failed",
       } satisfies Problem;
     // As most real failures are: with the technical details for the log.
     if (move === "failed-detail")
       throw {
-        said: "OpenBot couldn't send everything to OpenBot Cloud. Check your internet connection and try again.",
+        said: "FIN Bot couldn't send everything to FIN Bot Cloud. Check your internet connection and try again.",
         detail:
           "part 3 of 7: the connection was reset while sending (tried 3 times over 41s); the last try answered 502 bad-gateway with no body",
         kind: "move-failed",
@@ -281,13 +281,13 @@ function createStates(where: Where): States {
       notes:
         move === "done" || move === "done-held"
           ? [
-              "Research runs on an ordinary computer here, because OpenBot Cloud has no isolated computers.",
+              "Research runs on an ordinary computer here, because FIN Bot Cloud has no isolated computers.",
             ]
           : [],
       leftBehind:
         move === "done-left"
           ? [
-              "Some of OpenBot's software is still on this computer. Restart your computer to finish removing it.",
+              "Some of FIN Bot's software is still on this computer. Restart your computer to finish removing it.",
             ]
           : [],
       account: {
@@ -438,18 +438,18 @@ function createStates(where: Where): States {
     }
     if (runningFails && command === "show_openbot")
       throw {
-        said: "Part of OpenBot needs recovery. Try starting OpenBot once more.",
+        said: "Part of FIN Bot needs recovery. Try starting FIN Bot once more.",
       } satisfies Problem;
     if (localSecurity && command === "show_openbot")
       throw {
-        said: "This version of OpenBot has a security problem. Update to keep using it.",
+        said: "This version of FIN Bot has a security problem. Update to keep using it.",
         detail:
           "the deployment's minimumClients.desktop is 1.2.0, raised for a security problem (securityMinimumClients); this app is desktop/1.1.0 and speaks v2",
         kind: "app-too-old-security",
       } satisfies Problem;
     if ((localTooOld || runningTooOld) && command === "show_openbot")
       throw {
-        said: "The OpenBot on this computer needs a newer version of this app. Update OpenBot to keep going.",
+        said: "The FIN Bot on this computer needs a newer version of this app. Update FIN Bot to keep going.",
         detail:
           "the deployment's minimumClients.desktop is 1.2.0; this app is desktop/1.1.0 and speaks v2",
         kind: "app-too-old",
@@ -552,7 +552,7 @@ function createStates(where: Where): States {
             ok: true,
             running: true,
             detail:
-              "Updating OpenBot. Your Bots, sign-ins and data stay as they are.",
+              "Updating FIN Bot. Your Bots, sign-ins and data stay as they are.",
           });
           return updated;
         }
@@ -665,7 +665,7 @@ function createStates(where: Where): States {
             running: true,
             asks: true,
             detail:
-              "Your Podman is set up in a way OpenBot can't use. OpenBot will use its own, and pause yours while OpenBot is running. Yours starts again when you quit OpenBot.",
+              "Your Podman is set up in a way FIN Bot can't use. FIN Bot will use its own, and pause yours while FIN Bot is running. Yours starts again when you quit FIN Bot.",
           });
           return new Promise(() => {});
         }
@@ -673,7 +673,7 @@ function createStates(where: Where): States {
           step: "engine",
           ok: true,
           running: false,
-          detail: "The software OpenBot runs on is ready.",
+          detail: "The software FIN Bot runs on is ready.",
         });
         // Offline, so the install Start asked for cannot download the list again.
         if (imageListGone) {
@@ -685,7 +685,7 @@ function createStates(where: Where): States {
               "could not fetch the image list for v1.1.2: error sending request",
           });
           throw {
-            said: "OpenBot could not download what it needs to run. Check the internet connection and try again.",
+            said: "FIN Bot could not download what it needs to run. Check the internet connection and try again.",
             detail:
               "could not fetch the image list for v1.1.2: error sending request",
           } satisfies Problem;
@@ -765,16 +765,16 @@ function createStates(where: Where): States {
       case "start_stack":
         if (imageListGone)
           throw {
-            said: "Finish installing OpenBot's local software before signing in or starting. Return to Install and try again.",
+            said: "Finish installing FIN Bot's local software before signing in or starting. Return to Install and try again.",
             detail:
               "The image list /Users/you/OpenBot/container-images.json is missing. Install downloads it again.",
             connection: "installation",
           } satisfies Problem;
         if (launcherAhead)
           throw {
-            said: "The OpenBot on this computer needs a newer version of this app. Update OpenBot to keep going.",
+            said: "The FIN Bot on this computer needs a newer version of this app. Update FIN Bot to keep going.",
             detail:
-              "OpenBot v1.3.0 needs launcherApi 2; this app is v1.1.1 and speaks launcherApi 1",
+              "FIN Bot v1.3.0 needs launcherApi 2; this app is v1.1.1 and speaks launcherApi 1",
             kind: "app-too-old",
           } satisfies Problem;
         return localTooOld ? null : started;

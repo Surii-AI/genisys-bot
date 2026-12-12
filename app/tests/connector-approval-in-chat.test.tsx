@@ -100,7 +100,7 @@ function draw() {
   );
 }
 
-test("an app's call OpenBot asks about draws its card in the conversation", async () => {
+test("an app's call FIN Bot asks about draws its card in the conversation", async () => {
   inbox = [
     {
       id: "approval-1",

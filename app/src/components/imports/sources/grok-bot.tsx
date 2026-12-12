@@ -11,7 +11,7 @@ import { SourceStep } from "./grok";
  * too. The server reads it, and
  * keeps the same text as `GROK_BOT_EXPORT_PROMPT`: change both together.
  */
-export const GROK_BOT_EXPORT_PROMPT = `I'm moving to OpenBot and need a complete, machine-readable copy of your setup. Do not change, pause or delete anything.
+export const GROK_BOT_EXPORT_PROMPT = `I'm moving to FIN Bot and need a complete, machine-readable copy of your setup. Do not change, pause or delete anything.
 
 Write one JSON document with exactly this shape, then save it as grok-bot-export-<your name>.json (your name in lowercase, spaces as hyphens): in my Downloads folder if you can write to my computer, otherwise in your workspace, and attach it to your reply. If you cannot attach files, put the whole document in a single \`\`\`json code block instead.
 

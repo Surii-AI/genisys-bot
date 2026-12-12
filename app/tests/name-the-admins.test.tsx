@@ -333,7 +333,7 @@ describe("a member is told who the admins are", () => {
     ).toHaveLength(1);
   });
 
-  test("an OpenBot from before the role filter lists everybody, and the card still names only the admins", async () => {
+  test("a FIN Bot from before the role filter lists everybody, and the card still names only the admins", async () => {
     const sent = serving({ role: "member", gmail: notGiven, older: true });
     const view = drawn(<AppAccessCard prompt={prompt()} />);
     const found = await card(view);

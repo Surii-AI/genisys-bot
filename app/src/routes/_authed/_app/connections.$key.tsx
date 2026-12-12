@@ -926,7 +926,7 @@ function AppConnectionPage({
         >
           {app
             ? "Bots use one shared account for this app, the same for everybody."
-            : "OpenBot has no app by that name."}
+            : "FIN Bot has no app by that name."}
         </PageEmpty>
         {switchSection}
       </PageShell>
@@ -1074,7 +1074,7 @@ function AppConnectionPage({
 
       {connection && !withdrawn ? (
         <PageSection
-          description={`Review the permissions recorded by ${app.vendor}. They may include fewer permissions than OpenBot requested.`}
+          description={`Review the permissions recorded by ${app.vendor}. They may include fewer permissions than FIN Bot requested.`}
           title="Access"
         >
           <PageRows>

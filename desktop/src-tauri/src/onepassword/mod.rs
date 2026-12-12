@@ -91,45 +91,45 @@ impl Refusal {
     /// about 1Password names it.
     pub fn said(&self) -> String {
         let sentence = match self {
-            Refusal::Unavailable => "This copy of OpenBot Desktop can't fill from 1Password.",
+            Refusal::Unavailable => "This copy of FIN Bot Desktop can't fill from 1Password.",
             Refusal::NotFilled => "Nothing was filled from 1Password.",
             Refusal::NotEnabled => {
-                "1Password isn't set up for OpenBot Desktop. In 1Password, turn on Settings → \
+                "1Password isn't set up for FIN Bot Desktop. In 1Password, turn on Settings → \
                  Developer → Integrate with 1Password SDKs, then try again."
             }
             Refusal::Locked => "1Password is locked. Unlock it, then try again.",
-            Refusal::Denied => "1Password didn't allow OpenBot Desktop to read your logins.",
+            Refusal::Denied => "1Password didn't allow FIN Bot Desktop to read your logins.",
             Refusal::NotFound => {
                 "1Password couldn't find that login. It may have been moved or deleted."
             }
             Refusal::Refused => "1Password refused to read that login.",
             Refusal::UntrustedLibrary => {
-                "OpenBot Desktop didn't use 1Password, because the 1Password app's files aren't \
+                "FIN Bot Desktop didn't use 1Password, because the 1Password app's files aren't \
                  signed by 1Password. Reinstall 1Password from 1password.com, then try again."
             }
             Refusal::Unreachable => {
-                "OpenBot Desktop couldn't reach the 1Password app. Make sure it is open, then try \
+                "FIN Bot Desktop couldn't reach the 1Password app. Make sure it is open, then try \
                  again."
             }
-            Refusal::Busy => "A fill from 1Password is already open in OpenBot Desktop.",
+            Refusal::Busy => "A fill from 1Password is already open in FIN Bot Desktop.",
             Refusal::Paused => {
-                "OpenBot Desktop stopped asking 1Password after several sign-ins weren't filled. \
-                 To allow it again, choose Allow 1Password Fills Again in OpenBot Desktop's menu, \
+                "FIN Bot Desktop stopped asking 1Password after several sign-ins weren't filled. \
+                 To allow it again, choose Allow 1Password Fills Again in FIN Bot Desktop's menu, \
                  or wait an hour."
             }
             Refusal::WindowFailed => {
-                "OpenBot Desktop couldn't open its 1Password window. Nothing was filled. Try again."
+                "FIN Bot Desktop couldn't open its 1Password window. Nothing was filled. Try again."
             }
             Refusal::NotOpen => "This sign-in request is no longer open.",
-            Refusal::NotSignedIn => "OpenBot Desktop isn't signed in to that OpenBot.",
-            Refusal::BadRequest => "That isn't a sign-in request OpenBot Desktop can fill.",
+            Refusal::NotSignedIn => "FIN Bot Desktop isn't signed in to that FIN Bot.",
+            Refusal::BadRequest => "That isn't a sign-in request FIN Bot Desktop can fill.",
             Refusal::SentUnknown => {
-                "OpenBot Desktop sent the login, but couldn't read OpenBot's answer. Check the \
+                "FIN Bot Desktop sent the login, but couldn't read FIN Bot's answer. Check the \
                  sign-in before you try again."
             }
             Refusal::Server(Some(detail)) if !detail.trim().is_empty() => return detail.clone(),
             Refusal::Server(_) => {
-                "OpenBot Desktop couldn't complete this sign-in with OpenBot. Try again."
+                "FIN Bot Desktop couldn't complete this sign-in with FIN Bot. Try again."
             }
         };
         sentence.to_owned()
@@ -196,23 +196,23 @@ mod tests {
     #[test]
     fn every_refusal_says_its_sentence_byte_for_byte() {
         let expected = [
-            "This copy of OpenBot Desktop can't fill from 1Password.",
+            "This copy of FIN Bot Desktop can't fill from 1Password.",
             "Nothing was filled from 1Password.",
-            "1Password isn't set up for OpenBot Desktop. In 1Password, turn on Settings → Developer → Integrate with 1Password SDKs, then try again.",
+            "1Password isn't set up for FIN Bot Desktop. In 1Password, turn on Settings → Developer → Integrate with 1Password SDKs, then try again.",
             "1Password is locked. Unlock it, then try again.",
-            "1Password didn't allow OpenBot Desktop to read your logins.",
+            "1Password didn't allow FIN Bot Desktop to read your logins.",
             "1Password couldn't find that login. It may have been moved or deleted.",
             "1Password refused to read that login.",
-            "OpenBot Desktop didn't use 1Password, because the 1Password app's files aren't signed by 1Password. Reinstall 1Password from 1password.com, then try again.",
-            "OpenBot Desktop couldn't reach the 1Password app. Make sure it is open, then try again.",
-            "A fill from 1Password is already open in OpenBot Desktop.",
-            "OpenBot Desktop stopped asking 1Password after several sign-ins weren't filled. To allow it again, choose Allow 1Password Fills Again in OpenBot Desktop's menu, or wait an hour.",
-            "OpenBot Desktop couldn't open its 1Password window. Nothing was filled. Try again.",
+            "FIN Bot Desktop didn't use 1Password, because the 1Password app's files aren't signed by 1Password. Reinstall 1Password from 1password.com, then try again.",
+            "FIN Bot Desktop couldn't reach the 1Password app. Make sure it is open, then try again.",
+            "A fill from 1Password is already open in FIN Bot Desktop.",
+            "FIN Bot Desktop stopped asking 1Password after several sign-ins weren't filled. To allow it again, choose Allow 1Password Fills Again in FIN Bot Desktop's menu, or wait an hour.",
+            "FIN Bot Desktop couldn't open its 1Password window. Nothing was filled. Try again.",
             "This sign-in request is no longer open.",
-            "OpenBot Desktop isn't signed in to that OpenBot.",
-            "That isn't a sign-in request OpenBot Desktop can fill.",
-            "OpenBot Desktop sent the login, but couldn't read OpenBot's answer. Check the sign-in before you try again.",
-            "OpenBot Desktop couldn't complete this sign-in with OpenBot. Try again.",
+            "FIN Bot Desktop isn't signed in to that FIN Bot.",
+            "That isn't a sign-in request FIN Bot Desktop can fill.",
+            "FIN Bot Desktop sent the login, but couldn't read FIN Bot's answer. Check the sign-in before you try again.",
+            "FIN Bot Desktop couldn't complete this sign-in with FIN Bot. Try again.",
             "That sign-in request has expired.",
         ];
         let said: Vec<String> = every_refusal().iter().map(Refusal::said).collect();

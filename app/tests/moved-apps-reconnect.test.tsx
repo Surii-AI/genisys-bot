@@ -384,7 +384,7 @@ const MOVE_UNAVAILABLE = {
   type: "https://open.bot/errors/move-unavailable",
   title: "Moving isn't available here.",
   status: 404,
-  detail: "Importing is available only on OpenBot Cloud.",
+  detail: "Importing is available only on FIN Bot Cloud.",
   code: "MOVE_UNAVAILABLE",
 };
 
@@ -1110,7 +1110,7 @@ describe.concurrent.skipIf(!asked)("apps to reconnect after a move", () => {
         await row(page, "googlecalendar")
           .getByRole("button", { name: "Reconnect" })
           .waitFor();
-        await page.getByRole("button", { name: "Go to OpenBot" }).waitFor();
+        await page.getByRole("button", { name: "Go to FIN Bot" }).waitFor();
 
         // Google Calendar, whose sign-in comes back to its own page: the last one, so home.
         await row(page, "googlecalendar")
@@ -1314,7 +1314,7 @@ describe.concurrent.skipIf(!asked)("apps to reconnect after a move", () => {
         await expectSettled(() =>
           page
             .getByText(
-              "These apps were connected in OpenBot on your computer. Connect each one again here.",
+              "These apps were connected in FIN Bot on your computer. Connect each one again here.",
             )
             .count(),
         ).toBe(1);
@@ -1354,7 +1354,7 @@ describe.concurrent.skipIf(!asked)("apps to reconnect after a move", () => {
         await expectSettled(() => name.inputValue()).toBe("S4 Orders");
         await page
           .getByText(
-            "S4 Orders was added by its address in OpenBot on your computer. Add it here with the same address, and its key if it needs one.",
+            "S4 Orders was added by its address in FIN Bot on your computer. Add it here with the same address, and its key if it needs one.",
           )
           .waitFor();
         // Never asked of the directory, which doesn't have it.
@@ -1401,7 +1401,7 @@ describe.concurrent.skipIf(!asked)("apps to reconnect after a move", () => {
    * once saved comes back to the list, done.
    */
   for (const engine of engines)
-    test(`an admin's Reconnect on an app of OpenBot's catalogue adds it from there, or opens its key form, in ${engine}`, async () => {
+    test(`an admin's Reconnect on an app of FIN Bot's catalogue adds it from there, or opens its key form, in ${engine}`, async () => {
       const server = new FakeServer(
         [finishedMove([DRIVE, EXA, GMAIL])],
         "admin",
@@ -1789,7 +1789,7 @@ describe.concurrent.skipIf(!asked)("apps to reconnect after a move", () => {
     }, 60_000);
 
   for (const engine of engines)
-    test(`an OpenBot that takes no moves shows none of it, in ${engine}`, async () => {
+    test(`a FIN Bot that takes no moves shows none of it, in ${engine}`, async () => {
       const server = new FakeServer(null);
       server.connected.add("composio-gmail");
       const page = await open("/connections", server, engine);
@@ -1823,7 +1823,7 @@ describe.concurrent.skipIf(!asked)("apps to reconnect after a move", () => {
    * made a failing request. An OpenBot that isn't hosted is never asked.
    */
   for (const engine of engines)
-    test(`an OpenBot that isn't OpenBot Cloud is never asked for moves, on any page, in ${engine}`, async () => {
+    test(`a FIN Bot that isn't FIN Bot Cloud is never asked for moves, on any page, in ${engine}`, async () => {
       const server = new FakeServer(null, "member", false);
       server.connected.add("composio-gmail");
       const page = await open("/", server, engine);

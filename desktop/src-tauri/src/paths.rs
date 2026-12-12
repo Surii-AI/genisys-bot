@@ -98,7 +98,7 @@ mod tests {
     #[test]
     fn a_name_means_itself_without_the_prefix_unless_windows_would_rewrite_it() {
         for name in [
-            "OpenBot",
+            "FIN Bot",
             "Administrator",
             "My Documents",
             ".openbot",
@@ -195,8 +195,8 @@ mod tests {
     #[test]
     fn a_canonical_folder_comes_back_plain_and_still_the_same_folder() {
         let root = crate::test_support::temp_root("plain-path");
-        std::fs::create_dir_all(root.join("OpenBot")).unwrap();
-        let canonical = std::fs::canonicalize(root.join("OpenBot")).unwrap();
+        std::fs::create_dir_all(root.join("FIN Bot")).unwrap();
+        let canonical = std::fs::canonicalize(root.join("FIN Bot")).unwrap();
         let shown = plain(canonical.clone());
         assert!(
             !shown.to_string_lossy().starts_with(r"\\?\"),

@@ -211,7 +211,7 @@ describe("the built page's icons", () => {
     for (const entry of head) expect(entry.href).not.toStartWith("data:");
   });
 
-  test("a tab's icon: favicon.ico, 16, 32 and 48 pixels, OpenBot's orb", async () => {
+  test("a tab's icon: favicon.ico, 16, 32 and 48 pixels, FIN Bot's orb", async () => {
     const icon = link("icon");
     const file = await served(icon.href);
     expect(file.status).toBe(200);
@@ -246,15 +246,15 @@ describe("the built page's icons", () => {
     expectOrbInTheMiddle(png);
   });
 
-  test("an installed app: the manifest names OpenBot, the scheme's colors and its icons", async () => {
+  test("an installed app: the manifest names FIN Bot, the scheme's colors and its icons", async () => {
     const file = await served(link("manifest").href);
     expect(file.status).toBe(200);
     expect(file.type).toBe("application/manifest+json");
     const manifest = JSON.parse(file.body.toString("utf8"));
     expect(manifest).toMatchObject({
       id: "/",
-      name: "OpenBot",
-      short_name: "OpenBot",
+      name: "FIN Bot",
+      short_name: "FIN Bot",
       start_url: "/",
       scope: "/",
       // An app of its own on a phone's Home Screen, which an iPhone needs before it allows push.
@@ -347,7 +347,7 @@ function expectColoredOrb(png: ReturnType<typeof decodePng>) {
   expect(Math.max(r, g, b) - Math.min(r, g, b)).toBeGreaterThan(20);
 }
 
-describe("OpenBot Cloud's staging copy: the same icons in grey", () => {
+describe("FIN Bot Cloud's staging copy: the same icons in grey", () => {
   test("its tab's icon: favicon-staging.ico, the same sizes, the orb in grey", async () => {
     const file = await served(STAGING.icon);
     expect(`${file.status} ${file.type}`).toBe("200 image/x-icon");
@@ -370,7 +370,7 @@ describe("OpenBot Cloud's staging copy: the same icons in grey", () => {
     expectGreyOrb(png);
   });
 
-  test("its manifest is OpenBot's, naming the grey icons in the same sizes", async () => {
+  test("its manifest is FIN Bot's, naming the grey icons in the same sizes", async () => {
     const file = await served(STAGING.manifest);
     expect(`${file.status} ${file.type}`).toBe("200 application/manifest+json");
     const staging = JSON.parse(file.body.toString("utf8"));
@@ -418,15 +418,15 @@ describe("OpenBot Cloud's staging copy: the same icons in grey", () => {
 describe("the built page's link preview", () => {
   test("names a title, a description and a large card, in the page as sent", () => {
     expect(meta.get("og:type")).toBe("website");
-    expect(meta.get("og:site_name")).toBe("OpenBot");
-    expect(meta.get("og:title")).toBe("OpenBot");
+    expect(meta.get("og:site_name")).toBe("FIN Bot");
+    expect(meta.get("og:title")).toBe("FIN Bot");
     expect(meta.get("og:description")?.length ?? 0).toBeGreaterThan(50);
     expect(meta.get("description")).toBe(meta.get("og:description"));
     // X's large card; X reads og:title, og:description and og:image for the rest.
     expect(meta.get("twitter:card")).toBe("summary_large_image");
     expect(meta.get("og:url")).toBe("/");
     expect(meta.get("og:image:alt")).toBe(
-      "OpenBot: Open Source & Enterprise-Ready Agent Workspace",
+      "FIN Bot: Open Source & Enterprise-Ready Agent Workspace",
     );
   });
 

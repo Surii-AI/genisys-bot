@@ -277,7 +277,7 @@ describe("lineForReadError", () => {
   });
 
   test("a held 503 says the server's sentence", () => {
-    const said = "OpenBot is moving this organization. Try again in a moment.";
+    const said = "FIN Bot is moving this organization. Try again in a moment.";
     const held = new ClientError(said, 503, undefined, { error: said }, 1000);
     expect(lineForReadError(held, "b1")).toMatchObject({
       kind: "unread",
@@ -337,11 +337,11 @@ describe("lineForWriteError", () => {
   });
 
   test("a held 503 says the server's sentence", () => {
-    const said = "OpenBot is moving this organization. Try again in a moment.";
+    const said = "FIN Bot is moving this organization. Try again in a moment.";
     const held = new ClientError(said, 503, undefined, { error: said }, 1000);
     expect(lineForWriteError(held, "b1")).toMatchObject({
       kind: "refused",
-      text: "OpenBot is moving this organization. Try again in a moment.",
+      text: "FIN Bot is moving this organization. Try again in a moment.",
     });
   });
 });

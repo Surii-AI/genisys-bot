@@ -70,7 +70,7 @@ export function reachSummary(transports: readonly string[]): string {
   const places = [...new Set(transports)]
     .map((transport) => TRANSPORT_LABEL[transport] ?? transport)
     .sort((a, b) => a.localeCompare(b));
-  return places.length ? places.join(", ") : "Only in OpenBot";
+  return places.length ? places.join(", ") : "Only in FIN Bot";
 }
 
 /** The apps feeding this Bot facts. Its check-ins are routines, counted on the Routines row. */

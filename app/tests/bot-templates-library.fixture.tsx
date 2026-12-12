@@ -141,7 +141,7 @@ function botOf(id: string, body: Record<string, unknown>): Bot {
     systemOwned: false,
     canManage: true,
     mine: true,
-    framework: "OpenBot",
+    framework: "FIN Bot",
   };
 }
 

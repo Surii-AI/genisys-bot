@@ -24,7 +24,7 @@ pub struct Sent {
 
 /// Why an upload didn't go in.
 pub const TOO_MANY: &str =
-    "OpenBot has taken all the imports it takes today. It will try again later.";
+    "FIN Bot has taken all the imports it takes today. It will try again later.";
 
 pub trait Upload {
     /// Send one zip as an import from `source`, and wait for it to be imported.
@@ -107,7 +107,7 @@ impl<'a> ImportApi<'a> {
         let said = problem
             .as_ref()
             .and_then(|problem| problem.detail.clone())
-            .unwrap_or_else(|| format!("OpenBot answered {status}."));
+            .unwrap_or_else(|| format!("FIN Bot answered {status}."));
         log::warn!(
             "[agent-sync] {method} {path} refused: {status} {}",
             problem.and_then(|problem| problem.code).unwrap_or_default()
@@ -133,7 +133,7 @@ impl Upload for ImportApi<'_> {
         if let Some(max) = created.max_file_bytes {
             if zip.len() as u64 > max {
                 return Err(format!(
-                    "This sync is larger than OpenBot takes in one file ({} MB).",
+                    "This sync is larger than FIN Bot takes in one file ({} MB).",
                     max / 1_000_000
                 ));
             }
@@ -174,12 +174,12 @@ impl Upload for ImportApi<'_> {
                 "failed" => {
                     return Err(now
                         .error
-                        .unwrap_or_else(|| "OpenBot couldn't import it.".to_owned()))
+                        .unwrap_or_else(|| "FIN Bot couldn't import it.".to_owned()))
                 }
                 _ => {}
             }
             if Instant::now() >= deadline {
-                return Err("OpenBot is still importing. It will carry on.".to_owned());
+                return Err("FIN Bot is still importing. It will carry on.".to_owned());
             }
             std::thread::sleep(Duration::from_secs(2));
             now = self.call(

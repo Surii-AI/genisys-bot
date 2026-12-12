@@ -250,7 +250,7 @@ function replayWords(
     lines.push(`Would add ${counted(replay.addedAsks, "ask")}.`);
   if (lines.length === 0) lines.push("Would have changed no decisions.");
   lines.push(
-    `Replayed over the last ${counted(replay.scanned, "action")} OpenBot checked.`,
+    `Replayed over the last ${counted(replay.scanned, "action")} FIN Bot checked.`,
   );
   return lines;
 }

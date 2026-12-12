@@ -89,7 +89,7 @@ export function ComputerRetentionNotice({
     >
       <IconInfoCircle />
       <AlertTitle>
-        On {copyDay(data.removedAt)}, OpenBot removed this computer's files and
+        On {copyDay(data.removedAt)}, FIN Bot removed this computer's files and
         browser sign-ins.
       </AlertTitle>
       <AlertDescription>

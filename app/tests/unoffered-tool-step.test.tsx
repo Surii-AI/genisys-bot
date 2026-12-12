@@ -98,12 +98,12 @@ function expectOneSentence(container: HTMLElement) {
 
 function lone(result: string): Message[] {
   return [
-    { id: "u1", role: "user", content: "Search the web for OpenBot." },
+    { id: "u1", role: "user", content: "Search the web for FIN Bot." },
     {
       id: "a1",
       role: "assistant",
       content: "",
-      toolCalls: [call("c1", "web_search", '{"query":"OpenBot"}')],
+      toolCalls: [call("c1", "web_search", '{"query":"FIN Bot"}')],
     },
     { id: "t1", role: "tool", toolCallId: "c1", content: result },
     { id: "a2", role: "assistant", content: "Here is what I found." },
@@ -131,13 +131,13 @@ test("LangGraph's wording, and the runtime's when the Bot has no tools at all, r
 
 test("the same call among other steps opens to the same sentence and counts as an issue", async () => {
   const view = draw([
-    { id: "u1", role: "user", content: "Search the web for OpenBot." },
+    { id: "u1", role: "user", content: "Search the web for FIN Bot." },
     {
       id: "a1",
       role: "assistant",
       content: "",
       toolCalls: [
-        call("c1", "web_search", '{"query":"OpenBot"}'),
+        call("c1", "web_search", '{"query":"FIN Bot"}'),
         call("c2", "list_bots"),
       ],
     },

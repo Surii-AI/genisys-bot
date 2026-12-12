@@ -57,7 +57,7 @@ function Screen() {
     <SidebarShell className="h-svh overflow-hidden">
       <Sidebar variant="inset">
         <SidebarHeader>
-          <span className="px-2 font-semibold text-sm">OpenBot</span>
+          <span className="px-2 font-semibold text-sm">FIN Bot</span>
         </SidebarHeader>
         <SidebarContent />
       </Sidebar>

@@ -484,7 +484,7 @@ async function comeBack(card: ReturnType<typeof mounted>) {
   await settleReactWork();
 }
 
-test("in OpenBot Desktop, coming back finishes a held consent in the background, once, and stays put", async () => {
+test("in FIN Bot Desktop, coming back finishes a held consent in the background, once, and stays put", async () => {
   (window as unknown as Record<string, unknown>).__TAURI_INTERNALS__ = {
     invoke: async () => null,
     transformCallback: () => 0,

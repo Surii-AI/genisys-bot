@@ -141,27 +141,27 @@ const DEFAULT_RETRY_ESCALATE_MS = 1_800_000;
 
 // The table's sentences (Task 11 "Error handling"); the pass rows' own sentences live in grant.ts PASS_HINTS.
 const BUSY =
-  "OpenBot's backend is busy or unreachable. Retrying; nothing is lost.";
+  "FIN Bot's backend is busy or unreachable. Retrying; nothing is lost.";
 const MARKETPLACE =
-  "OpenBot's backend needs its marketplace licence before it can capture. Retrying; nothing is lost.";
+  "FIN Bot's backend needs its marketplace licence before it can capture. Retrying; nothing is lost.";
 const ENTITLEMENT =
-  "OpenBot's backend could not confirm this organization's licence (entitlement_unavailable). Retrying; nothing is lost.";
+  "FIN Bot's backend could not confirm this organization's licence (entitlement_unavailable). Retrying; nothing is lost.";
 const GATEWAY_OFF =
-  "Learning capture is off: OpenBot's backend has trajectory capture turned off.";
+  "Learning capture is off: FIN Bot's backend has trajectory capture turned off.";
 const PASS_REFUSED =
-  "Learning capture is off: OpenBot's backend refused the capture pass.";
+  "Learning capture is off: FIN Bot's backend refused the capture pass.";
 const NOT_ENABLED =
-  "Learning capture is paused: OpenBot's backend says this organization's licence does not include Product Trajectories, or that its billing is blocked.";
+  "Learning capture is paused: FIN Bot's backend says this organization's licence does not include Product Trajectories, or that its billing is blocked.";
 const MESSAGES_REFUSED =
-  "Learning capture is off: OpenBot's backend refused the recorder's messages.";
+  "Learning capture is off: FIN Bot's backend refused the recorder's messages.";
 const SESSIONS_ENDED =
-  "Learning capture is paused: OpenBot's backend ended this person's capture sessions.";
+  "Learning capture is paused: FIN Bot's backend ended this person's capture sessions.";
 const joinRefusedSentence = (reason: string) =>
-  `Learning capture is paused: OpenBot's backend refused to open the capture channel (${reason}).`;
+  `Learning capture is paused: FIN Bot's backend refused to open the capture channel (${reason}).`;
 const messagesRefusedSentence = (reason: string) =>
-  `Learning capture is paused: OpenBot's backend refused the recorder's messages (${reason}).`;
+  `Learning capture is paused: FIN Bot's backend refused the recorder's messages (${reason}).`;
 const sessionEndedSentence = (reason: string) =>
-  `Learning capture is paused: OpenBot's backend ended the capture session (${reason}).`;
+  `Learning capture is paused: FIN Bot's backend ended the capture session (${reason}).`;
 /**
  * Said when the socket a recording streams on is refused three times before it opens. A browser does not say why a
  * socket was refused, but it does say where it went, and that is who refused it.
@@ -170,12 +170,12 @@ const sessionEndedSentence = (reason: string) =>
  * backend behind it never sees this browser's origin, so its list of allowed origins is not the cause.
  */
 const RELAY_REFUSED =
-  "Learning capture is paused: OpenBot didn't accept this browser's connection for recordings. If it keeps happening, ask an admin to check that OpenBot is up to date.";
+  "Learning capture is paused: FIN Bot didn't accept this browser's connection for recordings. If it keeps happening, ask an admin to check that FIN Bot is up to date.";
 /** Straight to the backend's own address: the backend refused it, and the usual cause is its list of allowed origins.
  * Names the id this copy runs under: the Recorder's fixed id unpacked, under policy or from the Chrome Web Store, and
  * the id Edge Add-ons assigned it in Edge, never the fixed one in its place. */
 const backendRefusedSentence = () =>
-  `Learning capture is paused: OpenBot's backend refused this browser's connection. If the backend only accepts listed origins, an admin must add chrome-extension://${chrome.runtime.id}.`;
+  `Learning capture is paused: FIN Bot's backend refused this browser's connection. If the backend only accepts listed origins, an admin must add chrome-extension://${chrome.runtime.id}.`;
 
 /** Whether a socket address is on OpenBot's own origin (`ws:` for `http:`, `wss:` for `https:`). */
 export function onOpenBotsOwnAddress(
@@ -448,7 +448,7 @@ export async function createStreamer(
 ): Promise<Streamer> {
   if (!session.title.trim()) {
     throw new Error(
-      "A recording needs a title: OpenBot's backend refuses an outcome without a workflow.",
+      "A recording needs a title: FIN Bot's backend refuses an outcome without a workflow.",
     );
   }
   const timers = deps.timers ?? realTimers;
@@ -1396,7 +1396,7 @@ export async function createStreamer(
     async rotate(next) {
       if (!next.title.trim()) {
         throw new Error(
-          "A recording needs a title: OpenBot's backend refuses an outcome without a workflow.",
+          "A recording needs a title: FIN Bot's backend refuses an outcome without a workflow.",
         );
       }
       const previous = recordingId;

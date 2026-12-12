@@ -62,7 +62,7 @@ pub const TOOK_TOO_LONG: &str = "The sign-in took too long. Start it again.";
 pub const PORT_WANTED: &str = "Another app on this computer took over the sign-in. Start it again.";
 /// What a sign-in this computer could not listen for is said.
 pub const COULDNT_LISTEN: &str =
-    "OpenBot couldn't wait for the sign-in on this computer. Try again.";
+    "FIN Bot couldn't wait for the sign-in on this computer. Try again.";
 
 /**
 What each way a wait ended is said.
@@ -281,7 +281,7 @@ impl Listener {
             Reply(stream).page(
                 "400 Bad Request",
                 "This sign-in link is out of date",
-                &["OpenBot started a newer sign-in. Finish it in the newest tab OpenBot opened, or close this one."],
+                &["FIN Bot started a newer sign-in. Finish it in the newest tab FIN Bot opened, or close this one."],
             );
             return Received::Answered;
         }

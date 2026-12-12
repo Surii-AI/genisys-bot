@@ -119,7 +119,7 @@ function serving() {
           problem(
             404,
             "MANAGEMENT_UNAVAILABLE",
-            "Managed updates aren't available for this OpenBot.",
+            "Managed updates aren't available for this FIN Bot.",
           ).body,
         );
       return json(answer.status, answer.body);
@@ -191,7 +191,7 @@ test("the Admin rail leaves it out where the server answers MANAGEMENT_UNAVAILAB
   answer = problem(
     404,
     "MANAGEMENT_UNAVAILABLE",
-    "Managed updates aren't available for this OpenBot.",
+    "Managed updates aren't available for this FIN Bot.",
   );
   const view = await draw(Rail);
   expect(await view.findByText("Identity providers")).toBeTruthy();
@@ -207,7 +207,7 @@ test("where it doesn't apply, the page says so and offers nothing to press", asy
   answer = problem(
     404,
     "MANAGEMENT_UNAVAILABLE",
-    "Managed updates aren't available for this OpenBot.",
+    "Managed updates aren't available for this FIN Bot.",
   );
   const view = await draw(ManagementPage);
   expect(await view.findByText("Not available here")).toBeTruthy();
@@ -227,7 +227,7 @@ test("not connected offers Connect, which starts connecting with an Idempotency-
     "the CopilotKit account your licence is under",
   );
   expect(
-    view.queryByText(/OpenBot account|OpenBot by CopilotKit account/),
+    view.queryByText(/FIN Bot account|FIN Bot by CopilotKit account/),
   ).toBeNull();
   fireEvent.click(view.getByRole("button", { name: "Connect" }));
   await waitFor(() => expect(writes).toHaveLength(1));
@@ -298,7 +298,7 @@ test("waiting for the agent shows the Helm command to copy, and nothing secret",
 
 test("on a build that isn't a release, the server's note sits beside the command, and only then", async () => {
   const NOTE =
-    "This OpenBot isn't a published release, so the command installs the newest published agent.";
+    "This FIN Bot isn't a published release, so the command installs the newest published agent.";
   answer = {
     status: 200,
     body: {
@@ -450,11 +450,11 @@ test("a refused Connect says why, in the server's own sentence", async () => {
   writeAnswer = problem(
     409,
     "MANAGEMENT_REFUSED",
-    "The licence in COPILOTKIT_LICENSE_TOKEN wasn't accepted. Check it, or contact OpenBot by CopilotKit.",
+    "The licence in COPILOTKIT_LICENSE_TOKEN wasn't accepted. Check it, or contact FIN Bot by CopilotKit.",
   );
   fireEvent.click(view.getByRole("button", { name: "Connect" }));
   expect((await view.findByRole("alert")).textContent).toBe(
-    "The licence in COPILOTKIT_LICENSE_TOKEN wasn't accepted. Check it, or contact OpenBot by CopilotKit.",
+    "The licence in COPILOTKIT_LICENSE_TOKEN wasn't accepted. Check it, or contact FIN Bot by CopilotKit.",
   );
 });
 
@@ -558,7 +558,7 @@ const CHART_CONNECTED = {
   upgrades: "not-set-up",
 };
 
-test("asked by itself, OpenBot shows the code to approve as the only step, with no Helm command, and Stop asks first", async () => {
+test("asked by itself, FIN Bot shows the code to approve as the only step, with no Helm command, and Stop asks first", async () => {
   answer = {
     status: 200,
     body: {
@@ -691,7 +691,7 @@ test("connected with the chart's agent says whether upgrades are set up, and lin
   expect(view.getByText("Turn off managed updates")).toBeTruthy();
   expect(
     view.getByText(
-      "Managed updates stop, and you upgrade OpenBot yourself. Connect turns them back on.",
+      "Managed updates stop, and you upgrade FIN Bot yourself. Connect turns them back on.",
     ),
   ).toBeTruthy();
   // The chart's agent: no uninstall command to run before Disconnect.
@@ -712,9 +712,9 @@ test("Disconnect of the chart's agent asks first, says Connect turns them back o
   fireEvent.click(view.getByRole("button", { name: "Disconnect" }));
   expect(await view.findByText("Disconnect managed updates?")).toBeTruthy();
   expect(
-    view.getByText(/OpenBot stops getting managed updates/).textContent,
+    view.getByText(/FIN Bot stops getting managed updates/).textContent,
   ).toBe(
-    "OpenBot stops getting managed updates, and you upgrade it yourself. Connect turns them back on.",
+    "FIN Bot stops getting managed updates, and you upgrade it yourself. Connect turns them back on.",
   );
   answer = {
     status: 200,
@@ -742,7 +742,7 @@ const REMOVED_WITH_CHART = {
   agentRemovedWithChart: true,
 };
 
-test("after management is turned off with Helm, the chart's agent is gone with OpenBot's release: no uninstall command, Disconnect finishes", async () => {
+test("after management is turned off with Helm, the chart's agent is gone with FIN Bot's release: no uninstall command, Disconnect finishes", async () => {
   answer = { status: 200, body: REMOVED_WITH_CHART };
   const view = await draw(ManagementPage);
   expect(await view.findByText("Upgrades")).toBeTruthy();
@@ -754,15 +754,15 @@ test("after management is turned off with Helm, the chart's agent is gone with O
   expect(
     view.getByText(/Turning management off with Helm removed/).textContent,
   ).toBe(
-    "Turning management off with Helm removed the management agent along with OpenBot's own release, so there is nothing to uninstall. Choose Disconnect to finish. OpenBot keeps running as it is, and you upgrade it yourself from then on.",
+    "Turning management off with Helm removed the management agent along with FIN Bot's own release, so there is nothing to uninstall. Choose Disconnect to finish. FIN Bot keeps running as it is, and you upgrade it yourself from then on.",
   );
   fireEvent.click(view.getByRole("button", { name: "Disconnect" }));
   expect(await view.findByText("Disconnect managed updates?")).toBeTruthy();
   // The chart no longer installs the agent, so coming back is the approval flow.
   expect(
-    view.getByText(/OpenBot stops getting managed updates/).textContent,
+    view.getByText(/FIN Bot stops getting managed updates/).textContent,
   ).toBe(
-    "OpenBot stops getting managed updates, and you upgrade it yourself. Connecting again needs a new code and a new approval.",
+    "FIN Bot stops getting managed updates, and you upgrade it yourself. Connecting again needs a new code and a new approval.",
   );
   answer = { status: 200, body: { state: "not-connected" } };
   fireEvent.click(
@@ -783,21 +783,21 @@ test("turned off offers Connect, which turns managed updates back on", async () 
   const view = await draw(ManagementPage);
   expect(await view.findByText("Turned off")).toBeTruthy();
   expect(view.getByText(/Managed updates are off/).textContent).toBe(
-    "Managed updates are off, so OpenBot doesn't connect by itself. Connect to turn them back on. CopilotKit sees this install's version and health, and upgrades it during a maintenance window. The window is agreed with CopilotKit; the default is Tuesdays, 14:00 to 18:00 UTC.",
+    "Managed updates are off, so FIN Bot doesn't connect by itself. Connect to turn them back on. CopilotKit sees this install's version and health, and upgrades it during a maintenance window. The window is agreed with CopilotKit; the default is Tuesdays, 14:00 to 18:00 UTC.",
   );
   fireEvent.click(view.getByRole("button", { name: "Connect" }));
   await waitFor(() => expect(writes).toHaveLength(1));
   expect(writes[0]).toMatchObject({ method: "POST", path: ENROLLMENT });
 });
 
-test("not connected with the chart's agent says OpenBot tries again every hour, and offers Connect", async () => {
+test("not connected with the chart's agent says FIN Bot tries again every hour, and offers Connect", async () => {
   answer = {
     status: 200,
     body: {
       state: "not-connected",
       agentInstalledByChart: true,
       lastError:
-        "Couldn't reach the managed updates service at enroll.bot.copilotkit.ai. Check that OpenBot can reach it, then try again.",
+        "Couldn't reach the managed updates service at enroll.bot.copilotkit.ai. Check that FIN Bot can reach it, then try again.",
       lastErrorCode: "unreachable",
     },
   };
@@ -808,7 +808,7 @@ test("not connected with the chart's agent says OpenBot tries again every hour, 
   );
   // Under the server's error, an instruction, never a claim that it connects by itself.
   expect(view.getByText(/tries again every hour/).textContent).toContain(
-    "OpenBot tries again every hour. Connect to try now.",
+    "FIN Bot tries again every hour. Connect to try now.",
   );
   expect(view.queryByText(/connects by itself/)).toBeNull();
   expect(view.queryByText(/approve a code/)).toBeNull();
@@ -820,7 +820,7 @@ test("on the personal edition Admin never asks for managed updates, so no reques
   answer = problem(
     404,
     "MANAGEMENT_UNAVAILABLE",
-    "Managed updates aren't available for this OpenBot.",
+    "Managed updates aren't available for this FIN Bot.",
   );
   const rail = await draw(Rail);
   expect(await rail.findByText("Identity providers")).toBeTruthy();
@@ -841,7 +841,7 @@ test("on the personal edition Admin never asks for managed updates, so no reques
  * 404, in every organization. Management is never an organization admin's there, and it is answered
  * only in `default` anywhere, so Admin asks nowhere else.
  */
-test("on OpenBot Cloud Admin never asks for managed updates, so no Admin page gets a 404", async () => {
+test("on FIN Bot Cloud Admin never asks for managed updates, so no Admin page gets a 404", async () => {
   hostedSignIn = true;
   setCurrentOrganization("01a2117e-8fe4-7a8c-b7ae-62d649749aaa");
   const rail = await draw(Rail);
@@ -859,7 +859,7 @@ test("on OpenBot Cloud Admin never asks for managed updates, so no Admin page ge
   expect(reads).toBe(0);
 });
 
-test("on a hosted OpenBot Admin doesn't ask even in default", async () => {
+test("on a hosted FIN Bot Admin doesn't ask even in default", async () => {
   hostedSignIn = true;
   const rail = await draw(Rail);
   expect(await rail.findByText("AI providers")).toBeTruthy();
@@ -872,7 +872,7 @@ test("on a hosted OpenBot Admin doesn't ask even in default", async () => {
   expect(reads).toBe(0);
 });
 
-test("a team OpenBot's other organizations don't ask either: only default is answered", async () => {
+test("a team FIN Bot's other organizations don't ask either: only default is answered", async () => {
   setCurrentOrganization("acme");
   const rail = await draw(Rail);
   expect(await rail.findByText("Identity providers")).toBeTruthy();

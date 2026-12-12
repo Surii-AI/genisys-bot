@@ -208,7 +208,7 @@ function FixedConnectionRow({
         <ItemDescription>
           {connection.editable
             ? `${described?.summary ?? "No AI provider yet."} Change it in Settings.`
-            : `${described?.summary ?? "No AI provider yet."} Set by whoever runs OpenBot.`}
+            : `${described?.summary ?? "No AI provider yet."} Set by whoever runs FIN Bot.`}
         </ItemDescription>
       </ItemContent>
     </Item>
@@ -889,7 +889,7 @@ export function usageModelName(
  */
 export function usageSourceWords(model: string, source: string): string {
   // The model OpenBot ran it on: a Bot's own setting, a person's pick, or the default.
-  if (source === "configured") return "set in OpenBot";
+  if (source === "configured") return "set in FIN Bot";
   if (source === "observed") return "reported by the Bot";
   const bot = UNREPORTED.exec(model)?.[1];
   return bot

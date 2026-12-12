@@ -181,7 +181,7 @@ test("an approved connect says which organization this browser now records into,
   ).toEqual({ ok: true });
 });
 
-test("the popup names the organization from OpenBot's latest answer, else the grant's, else nothing", async () => {
+test("the popup names the organization from FIN Bot's latest answer, else the grant's, else nothing", async () => {
   const connection = {
     openbotUrl: "https://openbot.example.test",
     token: "obr_fixture",

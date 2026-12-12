@@ -312,7 +312,7 @@ describe.skipIf(!asked)("the docs card", () => {
             expect(found).toMatchObject({
               state: "done",
               title: "What's the difference between a routine and a goal",
-              caption: "From OpenBot's docs.",
+              caption: "From FIN Bot's docs.",
             });
             expect(found?.docs.map((doc) => doc.id)).toEqual(
               ANSWERS.search.results.map((one) => one.id),
@@ -324,7 +324,7 @@ describe.skipIf(!asked)("the docs card", () => {
               readMore: {
                 href: ANSWERS.search.results[0]?.link,
                 target: "_blank",
-                label: "Read more about The box in OpenBot's docs",
+                label: "Read more about The box in FIN Bot's docs",
               },
             });
             expect(found?.docs[1]).toMatchObject({
@@ -340,7 +340,7 @@ describe.skipIf(!asked)("the docs card", () => {
             expect(section).toMatchObject({
               state: "done",
               title: "What an admin can close",
-              caption: "From OpenBot's docs.",
+              caption: "From FIN Bot's docs.",
             });
             // A section read whole is not cut.
             expect(section?.docs).toHaveLength(1);
@@ -355,7 +355,7 @@ describe.skipIf(!asked)("the docs card", () => {
               docs: [],
             });
             expect(none?.text).toContain(
-              "Nothing in OpenBot's docs matches this.",
+              "Nothing in FIN Bot's docs matches this.",
             );
 
             expect(cards["docs-running"]).toMatchObject({

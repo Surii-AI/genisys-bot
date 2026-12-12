@@ -184,8 +184,8 @@ export function inABrowserSaid(
 ): string {
   const host = cloudHost();
   return account
-    ? `In a browser, OpenBot Cloud is at ${host}. Sign in there as ${account.email}.`
-    : `In a browser, OpenBot Cloud is at ${host}.`;
+    ? `In a browser, FIN Bot Cloud is at ${host}. Sign in there as ${account.email}.`
+    : `In a browser, FIN Bot Cloud is at ${host}.`;
 }
 
 export type MoveStage =
@@ -205,12 +205,12 @@ export type MoveProgress = {
 
 /** The move's rows, in order, as the person reads them. */
 export const MOVE_STAGES: readonly { stage: MoveStage; label: string }[] = [
-  { stage: "sign-in", label: "Signing in to OpenBot Cloud" },
+  { stage: "sign-in", label: "Signing in to FIN Bot Cloud" },
   { stage: "export", label: "Packing up your Bots and their work" },
-  { stage: "upload", label: "Sending to OpenBot Cloud" },
-  { stage: "import", label: "Adding them to OpenBot Cloud" },
+  { stage: "upload", label: "Sending to FIN Bot Cloud" },
+  { stage: "import", label: "Adding them to FIN Bot Cloud" },
   { stage: "verify", label: "Checking everything arrived" },
-  { stage: "remove", label: "Removing OpenBot from this computer" },
+  { stage: "remove", label: "Removing FIN Bot from this computer" },
 ];
 
 /** What moves, said the same way on every screen. */
@@ -219,11 +219,11 @@ export const WHAT_MOVES =
 
 /** The promise every screen before the end keeps. */
 export const NOTHING_REMOVED_UNTIL_CHECKED =
-  "Nothing is removed from this computer until everything has arrived in OpenBot Cloud and been checked.";
+  "Nothing is removed from this computer until everything has arrived in FIN Bot Cloud and been checked.";
 
 /** Under the choice while Keep is picked: the move stays on offer. */
 export const MOVE_LATER_IN_SETTINGS =
-  "You can still move to OpenBot Cloud later in Settings.";
+  "You can still move to FIN Bot Cloud later in Settings.";
 
 /** Why an app the person signed in to doesn't move, said on the preview. */
 export const SIGN_INS_CANT_MOVE =
@@ -235,21 +235,21 @@ export const SIGN_INS_DIDNT_MOVE =
 
 /** The same, on a result that sends the person to Connect your AI first. */
 export const SIGN_INS_AFTER_AI =
-  "Sign-ins can't move. Once your AI is connected, you'll reconnect each one from a list in OpenBot Cloud.";
+  "Sign-ins can't move. Once your AI is connected, you'll reconnect each one from a list in FIN Bot Cloud.";
 
 /** Over the apps connected with a key, on the preview. */
 export const CARRIED_HEADING = "These apps come across connected";
 
 /** Why they can: said in the voice of the AI key's own line. */
 export const CARRIED_SEALED =
-  "Their keys are sealed so only your OpenBot Cloud account can read them.";
+  "Their keys are sealed so only your FIN Bot Cloud account can read them.";
 
 /** Over the apps that came across connected, on the result. */
 export const CARRIED_DONE_HEADING = "These apps came across connected";
 
 /** What that means for the person's Bots. */
 export const CARRIED_DONE_SAID =
-  "Your Bots can use them in OpenBot Cloud as before.";
+  "Your Bots can use them in FIN Bot Cloud as before.";
 
 /** Said when a move stopped: the one thing the person needs to know first. */
 export const NOTHING_WAS_REMOVED = "Nothing was removed from this computer.";
@@ -311,7 +311,7 @@ export function countLines(
  * way: "OpenBot files", never "frees", because the disk can show less of it free for a while.
  */
 export function removesSaid(bytes: number): string {
-  return `This removes about ${formatSpace(bytes)} of OpenBot files from this computer.`;
+  return `This removes about ${formatSpace(bytes)} of FIN Bot files from this computer.`;
 }
 
 /**
@@ -653,9 +653,9 @@ export function MoveToCloud({
     const signingIn = stages["sign-in"].state === "running";
     return (
       <Sheet>
-        <h1>Moving to OpenBot Cloud</h1>
+        <h1>Moving to FIN Bot Cloud</h1>
         <p className="lede">
-          Keep OpenBot open while it moves. This can take a few minutes.
+          Keep FIN Bot open while it moves. This can take a few minutes.
         </p>
         <SetupProgress steps={stageRows(stages)} label="Move progress" />
         {/* Pinned, so Cancel shows in the smallest window while the rows scroll above it. */}
@@ -710,8 +710,8 @@ export function MoveToCloud({
             Your Bots and their work are on this computer, just as they were.
             {/* OpenBot Cloud said why it stopped, and what to do: no try again of our own. */}
             {problem.kind === "move-stopped"
-              ? " You can keep using OpenBot here."
-              : " You can try again, or keep using OpenBot here."}
+              ? " You can keep using FIN Bot here."
+              : " You can try again, or keep using FIN Bot here."}
           </p>
         </div>
         <SetupProgress steps={stageRows(stages)} label="Move progress" />
@@ -740,7 +740,7 @@ export function MoveToCloud({
               disabled={keeping}
               onClick={() => void keep()}
             >
-              Keep OpenBot on this computer
+              Keep FIN Bot on this computer
             </button>
           </div>
         </StepFooter>
@@ -771,7 +771,7 @@ function Sheet({ children }: { children: ReactNode }) {
       <div className="lockup">
         <div className="orb" aria-hidden="true" />
         <span>
-          OpenBot
+          FIN Bot
           <sup className="trademark" aria-hidden="true">
             ™
           </sup>
@@ -806,13 +806,13 @@ function Choice({
     chosen ? `${base} chosen` : base;
   return (
     <Sheet>
-      <h1>Move to OpenBot Cloud?</h1>
+      <h1>Move to FIN Bot Cloud?</h1>
       <p className="lede">
-        Choose where OpenBot runs from now on. If you keep it here, you can
+        Choose where FIN Bot runs from now on. If you keep it here, you can
         still move later in Settings.
       </p>
       <fieldset className="picker hosting">
-        <legend className="sr-only">Where OpenBot runs</legend>
+        <legend className="sr-only">Where FIN Bot runs</legend>
         <label className={rowClass(picked === "cloud")}>
           <input
             type="radio"
@@ -825,10 +825,10 @@ function Choice({
           />
           <Mark icon={IconCloud} />
           <span className="tile-name">
-            OpenBot Cloud <span className="move-badge">Recommended</span>
+            FIN Bot Cloud <span className="move-badge">Recommended</span>
           </span>
           <span className="tile-summary">
-            {WHAT_MOVES} move to your OpenBot Cloud account.
+            {WHAT_MOVES} move to your FIN Bot Cloud account.
             {footprintBytes != null && ` ${removesSaid(footprintBytes)}`}
             {` ${CLOUD_TRIAL}`}
           </span>
@@ -847,7 +847,7 @@ function Choice({
           <HostingMark>
             <IconBuilding />
           </HostingMark>
-          <span className="tile-name">OpenBot for Business</span>
+          <span className="tile-name">FIN Bot for Business</span>
           <span className="tile-summary">{BUSINESS_SUMMARY}</span>
           <CloudMarks />
         </label>
@@ -862,7 +862,7 @@ function Choice({
             onChange={() => setPicked("keep")}
           />
           <Mark icon={IconDeviceLaptop} />
-          <span className="tile-name">OpenBot (Self-Contained)</span>
+          <span className="tile-name">FIN Bot (Self-Contained)</span>
           <span className="tile-summary">
             Everything stays on this computer, as it is now.
           </span>
@@ -880,12 +880,12 @@ function Choice({
               </button>
             ) : (
               <button type="button" disabled={keeping} onClick={onKeep}>
-                Keep OpenBot on this computer
+                Keep FIN Bot on this computer
               </button>
             )}
           </div>
           {keeping ? (
-            <StatusLine>Opening OpenBot…</StatusLine>
+            <StatusLine>Opening FIN Bot…</StatusLine>
           ) : (
             <p className="footnote">
               {picked === "cloud"
@@ -921,7 +921,7 @@ function Where({
     <Sheet>
       <h1>Where should your Bots go?</h1>
       <p className="lede">
-        You belong to more than one organization in OpenBot Cloud. Choose the
+        You belong to more than one organization in FIN Bot Cloud. Choose the
         one your Bots move to.
       </p>
       <fieldset className="picker hosting">
@@ -1000,11 +1000,11 @@ function Confirm({
   const carried = preview?.carried ?? [];
   return (
     <Sheet>
-      <h1>Move to OpenBot Cloud</h1>
+      <h1>Move to FIN Bot Cloud</h1>
       <p className="lede">
         {lines.length > 0
-          ? "Here's what moves to your OpenBot Cloud account."
-          : `${WHAT_MOVES} move to your OpenBot Cloud account.`}
+          ? "Here's what moves to your FIN Bot Cloud account."
+          : `${WHAT_MOVES} move to your FIN Bot Cloud account.`}
       </p>
       {problem ? (
         <div className="local-alert" role="alert">
@@ -1038,7 +1038,7 @@ function Confirm({
               aria-labelledby="move-apps-heading"
             >
               <h2 id="move-apps-heading">
-                You'll reconnect these apps in OpenBot Cloud
+                You'll reconnect these apps in FIN Bot Cloud
               </h2>
               <p>{SIGN_INS_CANT_MOVE}</p>
               <AppList apps={preview.apps} />
@@ -1053,17 +1053,17 @@ function Confirm({
               />
               <span>
                 <span className="move-key-name">
-                  Bring my AI key to OpenBot Cloud
+                  Bring my AI key to FIN Bot Cloud
                 </span>
                 <span className="move-key-said">
-                  It's sealed so only your OpenBot Cloud account can read it.
-                  Without it, you'll connect your AI in OpenBot Cloud.
+                  It's sealed so only your FIN Bot Cloud account can read it.
+                  Without it, you'll connect your AI in FIN Bot Cloud.
                 </span>
               </span>
             </label>
           ) : (
             <p className="move-key-said move-key-none">
-              You'll connect your AI in OpenBot Cloud after the move.
+              You'll connect your AI in FIN Bot Cloud after the move.
             </p>
           )}
           {/* Last, calm, in the bordered group: nothing to do for these. */}
@@ -1082,7 +1082,7 @@ function Confirm({
       <StepFooter>
         <div className="row">
           <button type="button" disabled={!preview || keeping} onClick={onMove}>
-            Move to OpenBot Cloud
+            Move to FIN Bot Cloud
           </button>
           <button
             type="button"
@@ -1090,15 +1090,15 @@ function Confirm({
             disabled={keeping}
             onClick={onKeep}
           >
-            Keep OpenBot on this computer
+            Keep FIN Bot on this computer
           </button>
         </div>
         {keeping ? (
-          <StatusLine>Opening OpenBot…</StatusLine>
+          <StatusLine>Opening FIN Bot…</StatusLine>
         ) : (
           <p className="footnote">
             {footprintBytes != null &&
-              `Removes about ${formatSpace(footprintBytes)} of OpenBot files. `}
+              `Removes about ${formatSpace(footprintBytes)} of FIN Bot files. `}
             {NOTHING_REMOVED_UNTIL_CHECKED}
           </p>
         )}
@@ -1207,9 +1207,9 @@ function Done({ moved }: { moved: Moved }) {
   const carried = moved.carried ?? [];
   return (
     <Sheet>
-      <h1>You're on OpenBot Cloud</h1>
+      <h1>You're on FIN Bot Cloud</h1>
       <p className="lede">
-        {WHAT_MOVES} are in your OpenBot Cloud account now.
+        {WHAT_MOVES} are in your FIN Bot Cloud account now.
         {moved.account && ` ${signedInAsSaid(moved.account)}`}
       </p>
       {moved.removedBytes != null && moved.removedBytes > 0 && (
@@ -1218,7 +1218,7 @@ function Done({ moved }: { moved: Moved }) {
           <div>
             <p>
               <strong>
-                {formatSpace(moved.removedBytes)} of OpenBot files removed
+                {formatSpace(moved.removedBytes)} of FIN Bot files removed
               </strong>{" "}
               from this computer
             </p>
@@ -1239,7 +1239,7 @@ function Done({ moved }: { moved: Moved }) {
         >
           <h2 id="moved-ai-heading">Connect your AI first</h2>
           <p>
-            Your Bots can't work in OpenBot Cloud until you connect your AI.
+            Your Bots can't work in FIN Bot Cloud until you connect your AI.
           </p>
         </section>
       )}
@@ -1256,7 +1256,7 @@ function Done({ moved }: { moved: Moved }) {
             aria-labelledby="moved-apps-heading"
           >
             <h2 id="moved-apps-heading">
-              Reconnect your apps in OpenBot Cloud
+              Reconnect your apps in FIN Bot Cloud
             </h2>
             <p>{SIGN_INS_DIDNT_MOVE}</p>
             <AppList
@@ -1313,7 +1313,7 @@ function Done({ moved }: { moved: Moved }) {
                 void open(moved.apps.length > 0 ? RECONNECT_LIST : "/")
               }
             >
-              Open OpenBot
+              Open FIN Bot
             </button>
           )}
           {/* The same account in the person's own browser, where they may look for it next. */}
@@ -1322,7 +1322,7 @@ function Done({ moved }: { moved: Moved }) {
           </ExternalLink>
         </div>
         {opening !== null ? (
-          <StatusLine>Opening OpenBot Cloud…</StatusLine>
+          <StatusLine>Opening FIN Bot Cloud…</StatusLine>
         ) : (
           <p className="footnote">{inABrowserSaid(moved.account)}</p>
         )}

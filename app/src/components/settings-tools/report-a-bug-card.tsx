@@ -95,7 +95,7 @@ function ReportFields({
               <IconInfoCircle aria-hidden="true" />
             </ItemMedia>
             <ItemContent className="min-w-0">
-              <ItemTitle>OpenBot adds</ItemTitle>
+              <ItemTitle>FIN Bot adds</ItemTitle>
               {/* Every word of what is sent is read before it goes: never cut short. */}
               <ItemDescription className="line-clamp-none">
                 {added}
@@ -128,7 +128,7 @@ export function ReportABugCard({
     <BotCardFrame
       bot={null}
       caption={
-        sent && state === "done" ? "Sent to OpenBot by CopilotKit." : undefined
+        sent && state === "done" ? "Sent to FIN Bot by CopilotKit." : undefined
       }
       fallbackTitle="Bug report"
       icon={IconBug}
@@ -151,7 +151,7 @@ export function ReportABugCard({
               className="mt-0.5 size-4 shrink-0 text-success"
             />
             <p className="text-muted-foreground text-sm">
-              {`The OpenBot team will look into it. Its reference is ${sent.issue}.`}
+              {`The FIN Bot team will look into it. Its reference is ${sent.issue}.`}
             </p>
           </div>
         </div>
@@ -184,7 +184,7 @@ export function ReportABugApproval({
       <div>
         <CardLabel>What is sent</CardLabel>
         <ReportFields
-          added={field("OpenBot adds")}
+          added={field("FIN Bot adds")}
           expected={field("What did you expect")}
           whatHappened={field("What went wrong") ?? ""}
         />

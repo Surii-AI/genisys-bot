@@ -139,8 +139,8 @@ async function report(page: Page, count: number): Promise<Report> {
   return all[count - 1];
 }
 
-describe.skipIf(!asked)("OpenBot Desktop's window and the system", () => {
-  test("an OpenBot following the system tells the window to follow it, and says when the system changes", async () => {
+describe.skipIf(!asked)("FIN Bot Desktop's window and the system", () => {
+  test("a FIN Bot following the system tells the window to follow it, and says when the system changes", async () => {
     const page = await open("dark");
     expect(await report(page, 1)).toEqual({ dark: true, system: true });
     await page.emulateMedia({ colorScheme: "light" });
@@ -167,7 +167,7 @@ describe.skipIf(!asked)("OpenBot Desktop's window and the system", () => {
   });
 
   // An OpenBot from before it followed the system: no choice on its root, and its own light or dark.
-  test("an OpenBot that names no choice keeps its window pinned", async () => {
+  test("a FIN Bot that names no choice keeps its window pinned", async () => {
     const page = await open("dark");
     await page.evaluate(() => {
       (window as unknown as { __reports: unknown[] }).__reports.length = 0;

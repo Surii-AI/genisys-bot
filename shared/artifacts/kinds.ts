@@ -90,7 +90,7 @@ const themeColorFields = {
 
 export const ThemeColors = z
   .strictObject(themeColorFields)
-  .describe("Colours laid over OpenBot's own. Leave out any to keep ours");
+  .describe("Colours laid over FIN Bot's own. Leave out any to keep ours");
 export type ThemeColors = z.infer<typeof ThemeColors>;
 
 /** A font family stack. Letters, digits, spaces, commas, quotes and hyphens only. */
@@ -128,11 +128,11 @@ export const ThemeOverride = z
       .max(2)
       .optional()
       .describe(
-        "Corner radius in rem. 0 is square, OpenBot's is 0.5, 1 is very round",
+        "Corner radius in rem. 0 is square, FIN Bot's is 0.5, 1 is very round",
       ),
   })
   .describe(
-    "Restyle this artifact over OpenBot's design system. Leave it out for OpenBot's default look, Ink and blue; set it for a brand or other colours.",
+    "Restyle this artifact over FIN Bot's design system. Leave it out for FIN Bot's default look, Ink and blue; set it for a brand or other colours.",
   );
 export type ThemeOverride = z.infer<typeof ThemeOverride>;
 

@@ -1028,7 +1028,7 @@ test("a run the person stopped is not shown as a failure, live or after a reload
 });
 
 const UNREACHABLE =
-  "OpenBot couldn't reach its backend, so your message wasn't sent. Try again, or quit and reopen OpenBot.";
+  "FIN Bot couldn't reach its backend, so your message wasn't sent. Try again, or quit and reopen FIN Bot.";
 
 test.each(["intelligence", "sse"] as const)(
   "a message to a Bot that was taken away from the person says the Bot isn't shared with them any more (runs over %s)",
@@ -1339,7 +1339,7 @@ test("two turns refused in a row each keep their own notice, under their own mes
  */
 test("a turn refused because the Bot's engine isn't answering keeps its notice under its message, through the next turn and after a reload", async () => {
   const ENGINE_DOWN =
-    "Tide Table Clerk can't run because OpenBot's LangGraph engine isn't answering. Try again in a moment, or ask an admin to check that it's running.";
+    "Tide Table Clerk can't run because FIN Bot's LangGraph engine isn't answering. Try again in a moment, or ask an admin to check that it's running.";
   const ASKED = "What is a spring tide, in one sentence?";
   const AGAIN = "And again: what is a spring tide?";
   const ANSWER = "A spring tide is an unusually large tide. Fair winds!";
@@ -1395,7 +1395,7 @@ test("a turn refused because the Bot's engine isn't answering keeps its notice u
  */
 test("a conversation whose last turn the engine refused shows the notice once after a reload, under its message", async () => {
   const ENGINE_DOWN =
-    "Tide Table Clerk can't run because OpenBot's LangGraph engine isn't answering. Try again in a moment, or ask an admin to check that it's running.";
+    "Tide Table Clerk can't run because FIN Bot's LangGraph engine isn't answering. Try again in a moment, or ask an admin to check that it's running.";
   const ASKED = "What is a neap tide, in one sentence?";
   plans = [{ kind: "engineRefused", message: ENGINE_DOWN }];
   const live = open();

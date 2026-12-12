@@ -66,7 +66,7 @@ const welcome = renderToStaticMarkup(
       index={0}
       intro={
         <StepIntro
-          title="Welcome to OpenBot"
+          title="Welcome to FIN Bot"
           after={
             <section className="flex flex-col gap-3 text-left">
               <div className="flex flex-col gap-1">
@@ -91,7 +91,7 @@ const welcome = renderToStaticMarkup(
       onPick={() => {}}
       primary={{ label: "Continue", onClick: () => {} }}
       reached={0}
-      titles={["Welcome to OpenBot", "OpenBot for Business", "Your name"]}
+      titles={["Welcome to FIN Bot", "FIN Bot for Business", "Your name"]}
     />
   </QueryClientProvider>,
 );

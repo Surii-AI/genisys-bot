@@ -83,7 +83,7 @@ test("the page left open measures memory twice a minute, not twelve times", asyn
   );
   await clock.pass(10);
   expect(
-    await view.findByRole("heading", { name: "OpenBot's services" }),
+    await view.findByRole("heading", { name: "FIN Bot's services" }),
   ).toBeTruthy();
   expect(measures).toBe(1);
 

@@ -169,7 +169,7 @@ describe("a theme's text reads in light and in dark", () => {
       });
 });
 
-test("a cream deck stays cream in dark mode, with dark text and OpenBot's light cards", () => {
+test("a cream deck stays cream in dark mode, with dark text and FIN Bot's light cards", () => {
   const vars = resolveThemeVariables(CREAM, "dark");
   expect(vars["--background"]).toBe("#f7f6ef");
   expect(vars["--card"]).toBe(scheme.light.card);
@@ -221,7 +221,7 @@ test("only a brand colour: text on it is derived, and nothing else is touched", 
   }
 });
 
-test("chart colours: the person's are kept even when faint; OpenBot's are held to 3:1 on the cards", () => {
+test("chart colours: the person's are kept even when faint; FIN Bot's are held to 3:1 on the cards", () => {
   const faint: ThemeOverride = {
     colors: { background: "#f7f6ef", chart: ["#f0eedd"] },
   };

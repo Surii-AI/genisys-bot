@@ -228,7 +228,7 @@ describe.skipIf(!asked)("Errors the page did not handle", () => {
       }
     }, 60_000);
 
-    test(`${engine}: Cloudflare's errors are not reported, and OpenBot's own Trusted Types refusals are`, async () => {
+    test(`${engine}: Cloudflare's errors are not reported, and FIN Bot's own Trusted Types refusals are`, async () => {
       const { page, reports } = await open(engine, "cloudflare");
       try {
         const sent = await reportsUpTo(reports, "the page is done");

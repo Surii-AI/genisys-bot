@@ -27,7 +27,7 @@ export const ISOLATED_MAKING_PUBLIC =
 
 /** Why it cannot be ticked on this deployment. */
 export const ISOLATION_UNAVAILABLE =
-  "This OpenBot can't give a Bot a computer of its own.";
+  "This FIN Bot can't give a Bot a computer of its own.";
 
 /** Why it cannot be ticked by this person. */
 export const ISOLATION_NOT_ALLOWED =
@@ -39,7 +39,7 @@ export const ISOLATION_WITHDRAWN =
 
 /** An isolated Bot on a deployment that can no longer make it a computer of its own. */
 export const ISOLATION_GONE =
-  "This OpenBot can't give a Bot a computer of its own, so this Bot runs on your computer.";
+  "This FIN Bot can't give a Bot a computer of its own, so this Bot runs on your computer.";
 
 /**
  * Why it cannot be ticked on OpenBot Cloud (`hostedSignIn`), which gives each person one computer.
@@ -47,11 +47,11 @@ export const ISOLATION_GONE =
  * one of its own.
  */
 export const ISOLATION_UNAVAILABLE_CLOUD =
-  "OpenBot Cloud gives each person one computer, not one per Bot.";
+  "FIN Bot Cloud gives each person one computer, not one per Bot.";
 
 /** An isolated Bot on OpenBot Cloud, which runs on its owner's one computer. Shown with the same link. */
 export const ISOLATION_GONE_CLOUD =
-  "OpenBot Cloud gives each person one computer, not one per Bot, so this Bot runs on your computer.";
+  "FIN Bot Cloud gives each person one computer, not one per Bot, so this Bot runs on your computer.";
 
 /**
  * Why no Bot can have a computer of its own here. OpenBot Cloud says what it gives instead, and

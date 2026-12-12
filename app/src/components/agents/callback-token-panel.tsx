@@ -29,13 +29,13 @@ import { failureSaid } from "@/lib/load-failure";
  * tell the personal starter it "can't use tools" while it searched the web and used the browser.
  */
 export const KEY_FROM_OPENBOT =
-  "OpenBot runs this Bot, so it can use its tools without a key.";
+  "FIN Bot runs this Bot, so it can use its tools without a key.";
 
 const NO_KEY_NEEDED =
-  "This Bot can use OpenBot's tools in its conversations without a key. Generate a key only if your agent calls OpenBot's tools itself.";
+  "This Bot can use FIN Bot's tools in its conversations without a key. Generate a key only if your agent calls FIN Bot's tools itself.";
 
 const KEY_HELD =
-  "This Bot has a key, so your agent can call OpenBot's tools itself. If you make a new key, the old one stops working right away.";
+  "This Bot has a key, so your agent can call FIN Bot's tools itself. If you make a new key, the old one stops working right away.";
 
 export function CallbackTokenPanel({
   agentId,

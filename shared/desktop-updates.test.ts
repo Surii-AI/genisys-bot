@@ -10,7 +10,7 @@ const ROOT = join(import.meta.dir, "..");
 
 test("a build that doesn't update itself says what happened and what to do", () => {
   expect(DOESNT_UPDATE_ITSELF).toBe(
-    "This version of OpenBot doesn't update itself. Install a released version of OpenBot to get updates.",
+    "This version of FIN Bot doesn't update itself. Install a released version of FIN Bot to get updates.",
   );
 });
 
@@ -35,11 +35,11 @@ test("the setup window and Settings say it only through the shared sentence", as
 });
 
 test("a newer version says how ready it is, in one plain sentence", () => {
-  expect(updateOffered("1.0.1")).toBe("OpenBot 1.0.1 is available.");
-  expect(updateOffered("1.0.1", null)).toBe("OpenBot 1.0.1 is available.");
+  expect(updateOffered("1.0.1")).toBe("FIN Bot 1.0.1 is available.");
+  expect(updateOffered("1.0.1", null)).toBe("FIN Bot 1.0.1 is available.");
   expect(
     updateOffered("1.0.1", { state: "preparing", done: 40, total: 100 }),
-  ).toBe("OpenBot 1.0.1 is downloading in the background (40%).");
+  ).toBe("FIN Bot 1.0.1 is downloading in the background (40%).");
   // Never 100% until every byte is in and the app says it is ready.
   expect(
     updateOffered("1.0.1", { state: "preparing", done: 999, total: 1000 }),
@@ -48,7 +48,7 @@ test("a newer version says how ready it is, in one plain sentence", () => {
     updateOffered("1.0.1", { state: "preparing", done: 0, total: 0 }),
   ).toContain("(0%)");
   expect(updateOffered("1.0.1", { state: "ready" })).toBe(
-    "OpenBot 1.0.1 is ready to install. It takes a few minutes.",
+    "FIN Bot 1.0.1 is ready to install. It takes a few minutes.",
   );
 });
 
@@ -56,18 +56,18 @@ test("a newer version says how ready it is, in one plain sentence", () => {
  * Reported from OpenBot Desktop connected to OpenBot Cloud on v1.2.10: the banner said "OpenBot
  * 1.2.9 is available", which read as an update of that OpenBot, down. The banner names the app.
  */
-test("the banner in OpenBot's page names the app it updates", () => {
-  expect(updateOffered("1.2.9", null, "OpenBot Desktop")).toBe(
-    "OpenBot Desktop 1.2.9 is available.",
+test("the banner in FIN Bot's page names the app it updates", () => {
+  expect(updateOffered("1.2.9", null, "FIN Bot Desktop")).toBe(
+    "FIN Bot Desktop 1.2.9 is available.",
   );
   expect(
     updateOffered(
       "1.2.9",
       { state: "preparing", done: 40, total: 100 },
-      "OpenBot Desktop",
+      "FIN Bot Desktop",
     ),
-  ).toBe("OpenBot Desktop 1.2.9 is downloading in the background (40%).");
-  expect(updateOffered("1.2.9", { state: "ready" }, "OpenBot Desktop")).toBe(
-    "OpenBot Desktop 1.2.9 is ready to install. It takes a few minutes.",
+  ).toBe("FIN Bot Desktop 1.2.9 is downloading in the background (40%).");
+  expect(updateOffered("1.2.9", { state: "ready" }, "FIN Bot Desktop")).toBe(
+    "FIN Bot Desktop 1.2.9 is ready to install. It takes a few minutes.",
   );
 });

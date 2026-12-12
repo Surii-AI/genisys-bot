@@ -192,32 +192,32 @@ pub enum Now {
 pub fn now_said(now: Now, root: &Path, own: &Own) -> StepLine {
     match now {
         Now::Checking => StepLine::here("Checking there's room for the update."),
-        Now::Stopping => StepLine::here("Stopping OpenBot."),
+        Now::Stopping => StepLine::here("Stopping FIN Bot."),
         Now::BackingUp => {
-            StepLine::here("Backing up your data.").logged("Backing up OpenBot's database.")
+            StepLine::here("Backing up your data.").logged("Backing up FIN Bot's database.")
         }
         Now::Downloading => StepLine::here("Downloading the update.")
-            .logged(format!("Downloading OpenBot {}.", own.version)),
+            .logged(format!("Downloading FIN Bot {}.", own.version)),
         Now::Installing => StepLine::here("Installing the update.")
-            .logged(format!("Installing OpenBot {}.", own.version)),
+            .logged(format!("Installing FIN Bot {}.", own.version)),
         Now::Starting => {
-            StepLine::here("Starting OpenBot.").logged(match deployment::installed(root) {
-                Some(found) => format!("Starting OpenBot {}.", found.version),
-                None => "Starting OpenBot.".into(),
+            StepLine::here("Starting FIN Bot.").logged(match deployment::installed(root) {
+                Some(found) => format!("Starting FIN Bot {}.", found.version),
+                None => "Starting FIN Bot.".into(),
             })
         }
         Now::Restoring => {
-            StepLine::here("Putting your data back.").logged("Putting OpenBot's database back.")
+            StepLine::here("Putting your data back.").logged("Putting FIN Bot's database back.")
         }
     }
 }
 
 /// An upgrade the app stopped part way is back on the version it was updating from.
 pub fn put_back_said(root: &Path) -> StepLine {
-    StepLine::here("OpenBot is back on the version it had.").logged(
+    StepLine::here("FIN Bot is back on the version it had.").logged(
         match deployment::installed(root) {
-            Some(found) => format!("OpenBot is back on {}.", found.version),
-            None => "OpenBot is back on the version it was updating from.".into(),
+            Some(found) => format!("FIN Bot is back on {}.", found.version),
+            None => "FIN Bot is back on the version it was updating from.".into(),
         },
     )
 }
@@ -323,7 +323,7 @@ fn undo(root: &Path, steps: &mut dyn Steps) -> Result<(), Problem> {
     said(steps, Now::Stopping, |steps| steps.stop())?;
     let moved = put_back(root).map_err(|error| {
         Problem::with(
-            "OpenBot could not put its previous version's files back.",
+            "FIN Bot could not put its previous version's files back.",
             error,
         )
     })?;
@@ -353,7 +353,7 @@ fn said(
     step(steps)
 }
 
-const UNCHANGED: &str = "OpenBot could not set its previous version aside, so nothing changed.";
+const UNCHANGED: &str = "FIN Bot could not set its previous version aside, so nothing changed.";
 
 /// Move the previous version's files into `PREVIOUS`, recording which first.
 fn keep(root: &Path) -> Result<(), String> {
@@ -437,13 +437,13 @@ fn write_synced(path: &PathBuf, bytes: &[u8]) -> Result<(), String> {
 
 /// What Start says while it upgrades. The releases are the log's: `moved_log`.
 pub fn moving_said(planned: &Move) -> StepLine {
-    StepLine::here("Updating OpenBot. Your Bots, sign-ins and data stay as they are.")
+    StepLine::here("Updating FIN Bot. Your Bots, sign-ins and data stay as they are.")
         .logged(moved_log(planned))
 }
 
 /// The upgrade, by its releases, for the log beside what the screen says.
 pub fn moved_log(planned: &Move) -> String {
-    format!("updating OpenBot from {} to {}", planned.from, planned.to)
+    format!("updating FIN Bot from {} to {}", planned.from, planned.to)
 }
 
 /// This computer is short of `short` for the update (`local_eval::update_room`): the problem Start
@@ -460,20 +460,20 @@ pub fn short_problem(short: crate::local_eval::Shortfall) -> Problem {
 
 /// The upgrade failed, and the previous version is running again.
 pub fn kept_said(_planned: &Move) -> String {
-    "OpenBot couldn't update, so it's still on the version it had, with your data as it was.".into()
+    "FIN Bot couldn't update, so it's still on the version it had, with your data as it was.".into()
 }
 
 /// The upgrade failed, the previous version is back, and it did not start.
 pub fn back_said(_planned: &Move, start: &Problem) -> String {
     format!(
-        "OpenBot couldn't update and went back to the version it had. {}",
+        "FIN Bot couldn't update and went back to the version it had. {}",
         start.said
     )
 }
 
 /// The upgrade failed, and the previous version could not be put back.
 pub fn stuck_said(_planned: &Move) -> String {
-    "OpenBot couldn't update or put the version it had back. Choose Retry to try putting it back \
+    "FIN Bot couldn't update or put the version it had back. Choose Retry to try putting it back \
      again."
         .into()
 }
@@ -661,7 +661,7 @@ mod tests {
         }
         assert_eq!(
             kept_said(&planned),
-            "OpenBot couldn't update, so it's still on the version it had, with your data as it was."
+            "FIN Bot couldn't update, so it's still on the version it had, with your data as it was."
         );
         assert!(moving_said(&planned)
             .log_entry()
@@ -899,11 +899,11 @@ mod tests {
         assert_eq!(
             lines(&steps),
             said(&[
-                ("stop", "Stopping OpenBot."),
+                ("stop", "Stopping FIN Bot."),
                 ("back_up", "Backing up your data."),
                 ("lay_out", "Downloading the update."),
                 ("install", "Installing the update."),
-                ("start", "Starting OpenBot."),
+                ("start", "Starting FIN Bot."),
             ])
         );
         std::fs::remove_dir_all(root).unwrap();
@@ -915,10 +915,10 @@ mod tests {
         assert_eq!(
             lines(&steps),
             said(&[
-                ("stop", "Stopping OpenBot."),
+                ("stop", "Stopping FIN Bot."),
                 ("lay_out", "Downloading the update."),
                 ("install", "Installing the update."),
-                ("start", "Starting OpenBot."),
+                ("start", "Starting FIN Bot."),
             ])
         );
         std::fs::remove_dir_all(root).unwrap();
@@ -930,22 +930,22 @@ mod tests {
         assert_eq!(
             lines(&steps),
             said(&[
-                ("stop", "Stopping OpenBot."),
+                ("stop", "Stopping FIN Bot."),
                 ("back_up", "Backing up your data."),
                 ("lay_out", "Downloading the update."),
                 ("install", "Installing the update."),
-                ("stop", "Stopping OpenBot."),
+                ("stop", "Stopping FIN Bot."),
                 ("restore", "Putting your data back."),
-                ("start", "Starting OpenBot."),
+                ("start", "Starting FIN Bot."),
             ])
         );
         assert_eq!(
             put_back_said(&root).said,
-            "OpenBot is back on the version it had."
+            "FIN Bot is back on the version it had."
         );
         assert_eq!(
             put_back_said(&root).detail.as_deref(),
-            Some("OpenBot is back on v0.3.0.")
+            Some("FIN Bot is back on v0.3.0.")
         );
         std::fs::remove_dir_all(root).unwrap();
     }
@@ -1181,7 +1181,7 @@ mod real_engine {
             "create table if not exists fixture_migrations(version text not null, ran_at timestamptz not null default now()); insert into fixture_migrations(version) values ('{version}');"
         );
         format!(
-            r#"# OpenBot fixture {version}
+            r#"# FIN Bot fixture {version}
 services:
   postgres:
     image: {POSTGRES}
@@ -1189,7 +1189,7 @@ services:
       POSTGRES_DB: openbot
       POSTGRES_USER: openbot
       POSTGRES_PASSWORD: openbot
-    # Published on loopback, as OpenBot's own Compose file does, so a client on the host can reach it.
+    # Published on loopback, as FIN Bot's own Compose file does, so a client on the host can reach it.
     ports:
       - "127.0.0.1:${{POSTGRES_PORT:-5432}}:5432"
     volumes:

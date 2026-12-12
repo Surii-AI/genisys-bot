@@ -31,7 +31,7 @@ export const REDACTION_NOTE =
 
 /** OpenBot Desktop's answer to `save_logs` when it has the command and couldn't save the file. */
 export const DESKTOP_COULD_NOT_SAVE =
-  "OpenBot couldn't save the troubleshooting logs. Try again.";
+  "FIN Bot couldn't save the troubleshooting logs. Try again.";
 
 /** What the person reads once the file is saved, after where it was saved. */
 export const REMOVED =
@@ -124,13 +124,13 @@ export function troubleshootingText(context: TroubleshootingContext): string {
     .filter(({ at }) => context.now - at < KEPT_FOR_MS)
     .sort((a, b) => a.at - b.at);
   return [
-    "OpenBot troubleshooting logs",
+    "FIN Bot troubleshooting logs",
     REDACTION_NOTE,
     `Made ${made}, covering the last 30 minutes (from ${from}).`,
     "",
     `Address: ${redact(context.address)}`,
     `Front end: ${context.frontEnd ?? "version not known"}`,
-    `OpenBot: ${context.server ? redactKeepingIds(context.server) : "version not known"}`,
+    `FIN Bot: ${context.server ? redactKeepingIds(context.server) : "version not known"}`,
     `Organization: ${context.organizationId ? redactKeepingIds(context.organizationId) : "not known"}`,
     `Account: ${context.personId ? redactKeepingIds(context.personId) : "not known"}`,
     `Browser: ${redact(context.browser)}`,
@@ -193,7 +193,7 @@ export async function saveTroubleshootingLogs(
       await invokeDesktop("save_logs");
       return {
         where: "desktop",
-        said: `Saved in OpenBot Desktop's log folder. ${REMOVED}`,
+        said: `Saved in FIN Bot Desktop's log folder. ${REMOVED}`,
       };
     } catch (error) {
       // A desktop app that has the command but couldn't save says so in its own sentence, and that

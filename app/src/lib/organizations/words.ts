@@ -41,7 +41,7 @@ export function roleInSentence(role: string): string {
 export const UNNAMED_PERSON = "Unnamed member";
 
 /** What a member's row says of somebody who is a member and hasn't opened OpenBot yet. */
-export const NOT_OPENED_YET = "Hasn't opened OpenBot yet";
+export const NOT_OPENED_YET = "Hasn't opened FIN Bot yet";
 
 /**
  * The label beside a member whose account is still being deleted (`deactivated`, the server's
@@ -122,7 +122,7 @@ export function removeMemberWords(
   organizationName: string,
 ): string {
   return member.notOpenedYet
-    ? `This takes them out of ${organizationName}. They haven't opened OpenBot yet.`
+    ? `This takes them out of ${organizationName}. They haven't opened FIN Bot yet.`
     : "They keep their account and their other organizations. What they made here stays here.";
 }
 

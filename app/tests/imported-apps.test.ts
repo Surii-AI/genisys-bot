@@ -77,7 +77,7 @@ describe("the apps imports from other assistants listed", () => {
 
 describe("what the list says about where its apps were connected", () => {
   test("a move's apps, one assistant's, or several places", () => {
-    expect(connectedWhere([{}, {}])).toBe("in OpenBot on your computer");
+    expect(connectedWhere([{}, {}])).toBe("in FIN Bot on your computer");
     expect(connectedWhere([gmail, notion])).toBe("in ChatGPT");
     expect(connectedWhere([gmail, {}])).toBe("where you worked before");
     expect(connectedWhere([gmail, { ...notion, importedFrom: "Claude" }])).toBe(

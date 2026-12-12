@@ -83,7 +83,7 @@ afterAll(async () => {
 const BOT = "esign";
 const DOCUSIGN = "composio-docusign";
 const SAID =
-  "DocuSign only allows sign-ins through apps registered with DocuSign. That's DocuSign's rule, not OpenBot's. To use DocuSign here, OpenBot has to be registered with DocuSign first.";
+  "DocuSign only allows sign-ins through apps registered with DocuSign. That's DocuSign's rule, not FIN Bot's. To use DocuSign here, FIN Bot has to be registered with DocuSign first.";
 
 const MEMBERS: OrganizationMember[] = [
   organizationMember("Priya Raman", "priya@northwind.test", "owner"),
@@ -195,7 +195,7 @@ async function card(words: string) {
   };
 }
 
-describe("an app nobody can connect on this OpenBot", () => {
+describe("an app nobody can connect on this FIN Bot", () => {
   test.each([
     ["an admin", { edition: "team", role: "admin", open: true, mine: true }],
     [
@@ -211,7 +211,7 @@ describe("an app nobody can connect on this OpenBot", () => {
       { edition: "team", role: "member", open: true, mine: false },
     ],
     [
-      "the one person of a personal OpenBot",
+      "the one person of a personal FIN Bot",
       { edition: "personal", role: "admin", open: true, mine: true },
     ],
   ] as const)("says why and offers nothing to press: %s", async (_, who) => {

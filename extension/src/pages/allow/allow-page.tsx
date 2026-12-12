@@ -105,7 +105,7 @@ export function AllowPage({
               <ItemContent>
                 <ItemTitle>{question.botName}</ItemTitle>
                 <ItemDescription className="line-clamp-none">
-                  A Bot in your OpenBot at{" "}
+                  A Bot in your FIN Bot at{" "}
                   <span className="font-mono">{question.openbot}</span>. It
                   wants to start on {question.site}.
                 </ItemDescription>
@@ -120,7 +120,7 @@ export function AllowPage({
                 <ItemTitle>Works in its own tabs</ItemTitle>
                 <ItemDescription className="line-clamp-none">
                   Its tabs are grouped together, and each one shows which Bot is
-                  using it. OpenBot asks you before the Bot uses each site.
+                  using it. FIN Bot asks you before the Bot uses each site.
                 </ItemDescription>
               </ItemContent>
             </Item>

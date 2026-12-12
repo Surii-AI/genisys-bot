@@ -150,7 +150,7 @@ describe("the hand-off address Desktop builds", () => {
     expect(window.location.href).toBe(withoutFragment(fixture.with_id));
   });
 
-  test("without it (another OpenBot than Cloud, usage data off, an older Desktop): no id", async () => {
+  test("without it (another FIN Bot than Cloud, usage data off, an older Desktop): no id", async () => {
     const { page } = await newPage(fixture.without_id);
     expect(page.takeWindowSignIn().installationId).toBeNull();
   });

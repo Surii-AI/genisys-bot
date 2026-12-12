@@ -82,14 +82,14 @@ export const QUIT_PARTS: { step: string; plan: Plan }[] = [
     step: "stop-openbot",
     plan: {
       milestones: {},
-      stages: [{ said: "Closing OpenBot's apps", until: 14 }],
+      stages: [{ said: "Closing FIN Bot's apps", until: 14 }],
     },
   },
   {
     step: "stop-intelligence",
     plan: {
       milestones: {},
-      stages: [{ said: "Closing OpenBot's services", until: 14 }],
+      stages: [{ said: "Closing FIN Bot's services", until: 14 }],
     },
   },
   // Only when OpenBot runs on Podman and its own machine was running (`stop_own_machine`).
@@ -97,7 +97,7 @@ export const QUIT_PARTS: { step: string; plan: Plan }[] = [
     step: "stop-engine",
     plan: {
       milestones: {},
-      stages: [{ said: "Stopping the software OpenBot runs on", until: 10 }],
+      stages: [{ said: "Stopping the software FIN Bot runs on", until: 10 }],
     },
   },
   // Only on a Mac where OpenBot paused the person's own Podman while it ran (`own_machine`).
@@ -166,7 +166,7 @@ export function quitTick(
   next.best = Math.max(next.best, Math.min(0.99, fraction));
   return {
     clock: next,
-    said: where.said || "Closing OpenBot",
+    said: where.said || "Closing FIN Bot",
     fraction: next.best,
     left: where.left === null ? null : Math.round(next.shown.left),
   };
@@ -230,12 +230,12 @@ export function ShuttingDown({ status }: { status: QuitStatus | null }) {
   const clock = useRef<QuitClock | null>(null);
   const running = !failed && status !== null;
   const explanation = failed
-    ? "Part of it couldn't be stopped. OpenBot will tell you what happened the next time it opens."
-    : "OpenBot is stopping everything it runs on this computer. Then it closes.";
+    ? "Part of it couldn't be stopped. FIN Bot will tell you what happened the next time it opens."
+    : "FIN Bot is stopping everything it runs on this computer. Then it closes.";
   return (
     <SetupPage
       className="quit-layout"
-      heading="Shutting down OpenBot"
+      heading="Shutting down FIN Bot"
       rail={
         <aside
           className="rail update-history quit-rail"
@@ -243,7 +243,7 @@ export function ShuttingDown({ status }: { status: QuitStatus | null }) {
         >
           <Lockup />
           <header>
-            <h1 className="rail-title">Shutting down OpenBot</h1>
+            <h1 className="rail-title">Shutting down FIN Bot</h1>
             <p className="update-scope">On this computer</p>
           </header>
           <SetupProgress
@@ -252,7 +252,7 @@ export function ShuttingDown({ status }: { status: QuitStatus | null }) {
             showElapsed={false}
             quiet
           />
-          <div className="rail-foot">OpenBot (Self-Contained)</div>
+          <div className="rail-foot">FIN Bot (Self-Contained)</div>
         </aside>
       }
       footer={

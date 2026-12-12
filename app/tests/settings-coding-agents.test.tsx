@@ -179,7 +179,7 @@ test("a tool that is off says nothing is read, and what it brings can be chosen 
   expect(checked(keep)).toBe("false");
   expect(
     claude.getByText(
-      "Off. OpenBot reads nothing from it until you turn this on.",
+      "Off. FIN Bot reads nothing from it until you turn this on.",
     ),
   ).toBeTruthy();
   expect(claude.queryByRole("button", { name: "Sync now" })).toBeNull();
@@ -275,7 +275,7 @@ test("a desktop app from before Coding agents says to update, and draws no row o
   const view = renderScreen();
   expect(
     await view.findByText(
-      "This version of OpenBot Desktop can't do this. Update it to bring your coding agents over.",
+      "This version of FIN Bot Desktop can't do this. Update it to bring your coding agents over.",
     ),
   ).toBeTruthy();
   cleanup();

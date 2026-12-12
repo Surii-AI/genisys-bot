@@ -123,14 +123,14 @@ export function earlyDownloadsSaid(
   switch (state) {
     case "downloading": {
       if (downloads.paused) return PAUSED_FOR_SPACE;
-      if (time?.slow) return `Downloading OpenBot. ${leftSaid(null)}.`;
+      if (time?.slow) return `Downloading FIN Bot. ${leftSaid(null)}.`;
       return time?.left != null
-        ? `Downloading OpenBot. ${leftSaid(time.left)}.`
-        : "Downloading OpenBot.";
+        ? `Downloading FIN Bot. ${leftSaid(time.left)}.`
+        : "Downloading FIN Bot.";
     }
     case "short":
       return free != null && needed != null
-        ? `This computer has ${gigabytes(free)} of free space, and OpenBot needs ${gigabytes(needed)}${downloadSaid(download)}. Free up some space and the download starts by itself.`
+        ? `This computer has ${gigabytes(free)} of free space, and FIN Bot needs ${gigabytes(needed)}${downloadSaid(download)}. Free up some space and the download starts by itself.`
         : null;
     case "done":
       return null;
@@ -199,12 +199,12 @@ function MoveEngine({ to }: { to: string }) {
   const [move, setMove] = useState<"offered" | "moving" | "moved">("offered");
   const [problem, setProblem] = useState<Problem | null>(null);
   if (move === "moving") {
-    return <StatusLine>Moving OpenBot's storage to {to}…</StatusLine>;
+    return <StatusLine>Moving FIN Bot's storage to {to}…</StatusLine>;
   }
   if (move === "moved") {
     return (
       <p className="caution">
-        OpenBot's storage is on {to} now. OpenBot checks the free space again.
+        FIN Bot's storage is on {to} now. FIN Bot checks the free space again.
       </p>
     );
   }
@@ -226,7 +226,7 @@ function MoveEngine({ to }: { to: string }) {
             );
           }}
         >
-          Move OpenBot's storage to {to}
+          Move FIN Bot's storage to {to}
         </button>
       </div>
       <p className="caution">

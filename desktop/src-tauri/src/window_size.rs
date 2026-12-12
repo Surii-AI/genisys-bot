@@ -189,7 +189,7 @@ mod tests {
         // Launch: the size the plugin saved at the last quit.
         state.remember_app(FREE);
         // The setup page loads, and loads again (a reload): nothing moves.
-        let never = || -> Option<AppSize> { panic!("setup is not OpenBot's size") };
+        let never = || -> Option<AppSize> { panic!("setup is not FIN Bot's size") };
         assert_eq!(state.show(true, never), Change::Stays);
         assert_eq!(state.show(true, never), Change::Stays);
         // The handover: OpenBot gets its size back.

@@ -73,7 +73,7 @@ test("a Google Sheets rule reads by its settings' names", () => {
   });
 });
 
-test("nothing on those cards is the raw edit, a cut value or OpenBot's own pin", () => {
+test("nothing on those cards is the raw edit, a cut value or FIN Bot's own pin", () => {
   for (const args of [DOCS_LAYOUT, DOCS_PAGE_BREAK, SHEETS_RULE]) {
     const shown = lines(args);
     expect(shown).not.toContain("…");

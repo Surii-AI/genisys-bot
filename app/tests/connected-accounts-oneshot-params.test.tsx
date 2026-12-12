@@ -100,7 +100,7 @@ test("a sign-in the app refused says the app said no and how to get in, with its
   );
   const said = await view.findByText(/said no/);
   const alert = said.closest('[role="alert"]');
-  expect(alert?.textContent).toContain("allow OpenBot");
+  expect(alert?.textContent).toContain("allow FIN Bot");
   expect(alert?.textContent).not.toContain("Try again");
   expect(alert?.textContent).toContain("cf_0123456789ab (access_denied)");
   await waitFor(() => expect(searchOf(router)).toEqual({}));

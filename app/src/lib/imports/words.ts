@@ -166,7 +166,7 @@ export function importDescription(
       hour: "numeric",
       minute: "2-digit",
     });
-    return `OpenBot Desktop kept ${one.sourceName ?? "a coding tool"} in step on ${day} at ${time}.`;
+    return `FIN Bot Desktop kept ${one.sourceName ?? "a coding tool"} in step on ${day} at ${time}.`;
   }
   return one.fileName
     ? `You added ${one.fileName} (${fileSize(one.sizeBytes)}) on ${day}.`

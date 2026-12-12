@@ -7,5 +7,5 @@
  * page under Apps in either edition, and a person's page for it in the team edition.
  */
 export function disconnectedHere(title: string, where: string): string {
-  return `Disconnected. No Bot can use your ${title} account now. To remove OpenBot from it too, use your ${where} account's third-party access settings.`;
+  return `Disconnected. No Bot can use your ${title} account now. To remove FIN Bot from it too, use your ${where} account's third-party access settings.`;
 }

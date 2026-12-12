@@ -340,7 +340,7 @@ function Begin({
         Sign in to <strong>{session.site}</strong> with a login from 1Password.
       </p>
       <p className="footnote onepassword-requested-by">
-        Requested by the OpenBot on {session.requestedBy}
+        Requested by the FIN Bot on {session.requestedBy}
       </p>
       <div className="field">
         <label htmlFor={`${id}-account`}>1Password account</label>

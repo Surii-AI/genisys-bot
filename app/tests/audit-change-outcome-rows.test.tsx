@@ -91,7 +91,7 @@ test("Activity says a stop that did not stop did not happen, and why", async () 
       what: "Reset the computer",
       decision: [
         "Outcome unknown",
-        "OpenBot started this change and could not record how it ended.",
+        "FIN Bot started this change and could not record how it ended.",
       ],
     },
     { what: "Stop the computer", decision: ["A person pressed stop"] },

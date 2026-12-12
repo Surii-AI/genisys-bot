@@ -80,7 +80,7 @@ export function GrantList({
         consent.drop();
         setNotice({
           message:
-            "OpenBot answered without a consent link, so nothing was authorized. Try again, or ask an admin if it keeps happening.",
+            "FIN Bot answered without a consent link, so nothing was authorized. Try again, or ask an admin if it keeps happening.",
         });
         return;
       }

@@ -582,7 +582,7 @@ test("the consent starts carry the screen they were started from", async () => {
   ]);
 });
 
-test("the consent starts say when they were pressed in OpenBot Desktop", async () => {
+test("the consent starts say when they were pressed in FIN Bot Desktop", async () => {
   const scope = globalThis as unknown as { window?: Record<string, unknown> };
   const hadWindow = "window" in scope;
   const window = scope.window ?? {};

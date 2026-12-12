@@ -492,7 +492,7 @@ test("the list of the person's organizations decides where every request goes, a
 /** The one organization every OpenBot had before a person could be in several. */
 const ONLY = { id: "default", slug: "default", name: "Acme" };
 
-test("an OpenBot with one organization and no list of them is addressed as default, as before", async () => {
+test("a FIN Bot with one organization and no list of them is addressed as default, as before", async () => {
   server.list = "not-found";
   server.organizations = [ONLY];
   server.active = ONLY.id;
@@ -684,7 +684,7 @@ test("somebody who may create one makes an organization from the menu and is swi
   });
   // It says what a new organization is given: the starter Bots, as the server gives every one.
   expect(dialog.textContent).toContain(
-    "A new organization starts with OpenBot's starter Bots and skills, and no conversations.",
+    "A new organization starts with FIN Bot's starter Bots and skills, and no conversations.",
   );
   expect(dialog.textContent).not.toContain("no Bots");
   // Nothing to create until it has a name.
@@ -715,7 +715,7 @@ test("somebody who may create one makes an organization from the menu and is swi
 
 test("a create the server refuses says so in the dialog, in the server's own sentence", async () => {
   server.canCreate = true;
-  const refusal = "This OpenBot can't add another organization yet.";
+  const refusal = "This FIN Bot can't add another organization yet.";
   server.createRefusal = {
     status: 503,
     code: "SERVICE_UNAVAILABLE",
@@ -753,7 +753,7 @@ async function accountMenuMarkup(app: Awaited<ReturnType<typeof open>>) {
   return { row, menu: markup, words: menuWords(menu) };
 }
 
-test("on an OpenBot that lists no organizations the account menu has no organization row, and with one listed it shows that one", async () => {
+test("on a FIN Bot that lists no organizations the account menu has no organization row, and with one listed it shows that one", async () => {
   // Before there were organizations to list: a server with no list of them.
   server.list = "not-found";
   server.organizations = [ONLY];

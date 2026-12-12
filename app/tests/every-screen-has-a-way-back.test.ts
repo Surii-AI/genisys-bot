@@ -53,7 +53,7 @@ const NO_BACK_NEEDED: Record<string, string> = {
   "start.$startId.tsx": "a conversation being started",
   "s/$screen.tsx": "a skin's own top-level screen, in its rail",
   "reconnect.tsx":
-    "a task list after a move or an import, whose way out is its own Go to OpenBot",
+    "a task list after a move or an import, whose way out is its own Go to FIN Bot",
   "reconnect_.$appId.tsx":
     "a step on the way to one app's page, drawing the Reconnect list while it opens",
   "windows-computer.tsx":

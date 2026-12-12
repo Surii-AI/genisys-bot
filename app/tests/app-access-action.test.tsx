@@ -481,7 +481,7 @@ test("an app connected with a typed key goes to its page in Settings, with the k
 test.each([
   ["Composio's directory", "composio-gmail", "Gmail", "consent", "composio"],
   ["Arcade's directory", "arcade-Gmail", "Gmail", "consent", "arcade"],
-  ["OpenBot's own sign-in", "notion", "Notion", "oauth", "composio"],
+  ["FIN Bot's own sign-in", "notion", "Notion", "oauth", "composio"],
   [
     "an app's own sign-in server",
     "fireflies-mcp",
@@ -1217,7 +1217,7 @@ test.each([
   },
 );
 
-test("an admin on an OpenBot whose directory is Arcade's is sent to Arcade's page to set it up", async () => {
+test("an admin on a FIN Bot whose directory is Arcade's is sent to Arcade's page to set it up", async () => {
   const { view } = mounted(
     appAccess({
       state: "disabled",

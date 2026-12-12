@@ -54,7 +54,7 @@ const BOTS_PATH = `${ORGANIZATION}/bots`;
 const BOT = "fernhill-guide";
 
 /** What the server says about every computer where there are none. */
-const NO_COMPUTERS_SENTENCE = "This OpenBot has no computers for Bots.";
+const NO_COMPUTERS_SENTENCE = "This FIN Bot has no computers for Bots.";
 
 class SocketDouble {
   static readonly OPEN = 1;
@@ -259,7 +259,7 @@ const AdminComputers = AdminComputersRoute.options
 const FOOTER = /closes the computer's browsers/;
 
 describe("the Computer pages", () => {
-  test("Admin's Computers says this OpenBot has no computers for Bots, with no controls, and never asks for the list", async () => {
+  test("Admin's Computers says this FIN Bot has no computers for Bots, with no controls, and never asks for the list", async () => {
     const server = serve({ computers: false });
     const view = draw(<AdminComputers />);
 
@@ -334,7 +334,7 @@ describe("the Computer pages", () => {
 });
 
 describe("the Computer beside a conversation", () => {
-  test("says at once that this OpenBot has no computers for Bots, and reads no status, control or screenshot", async () => {
+  test("says at once that this FIN Bot has no computers for Bots, and reads no status, control or screenshot", async () => {
     const server = serve({ computers: false });
     const view = draw(
       <ComputerViewPanel agentId={BOT} name="Fernhill Guide" />,
@@ -472,13 +472,13 @@ describe("a conversation's check for a paused browser task", () => {
 });
 
 describe("the Vault's saved logins", () => {
-  test("say this OpenBot has no computer for Bots, not that an admin turned them off", async () => {
+  test("say this FIN Bot has no computer for Bots, not that an admin turned them off", async () => {
     serve({ computers: false });
     const view = draw(<SavedLogins />);
 
     expect(await view.findByText("Saved logins aren't available")).toBeTruthy();
     expect(
-      view.getByText(/need a computer for Bots, and this OpenBot has none/),
+      view.getByText(/need a computer for Bots, and this FIN Bot has none/),
     ).toBeTruthy();
     await settle();
     expect(view.queryByText("Saved logins are off")).toBeNull();

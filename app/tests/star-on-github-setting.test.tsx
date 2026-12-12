@@ -113,7 +113,7 @@ test("personal edition: Settings shows a Star on GitHub button, linking to the r
   expect(link.getAttribute("rel")).toBe("noopener noreferrer");
 });
 
-test("a team's OpenBot lists nothing", () => {
+test("a team's FIN Bot lists nothing", () => {
   const view = setup("team");
   expect(view.queryByRole("link", { name: "Star on GitHub" })).toBeNull();
 });

@@ -158,7 +158,7 @@ function throwAtWindow(
   );
 }
 
-test("Firefox's refusal of Cloudflare's loader is not reported, and OpenBot's own Firefox refusals are", async () => {
+test("Firefox's refusal of Cloudflare's loader is not reported, and FIN Bot's own Firefox refusals are", async () => {
   // Cloudflare's script at the end of the page's body, naming its loader.
   const cloudflare = document.createElement("script");
   cloudflare.text =
@@ -204,7 +204,7 @@ test("Firefox's refusal of Cloudflare's loader is not reported, and OpenBot's ow
  * Each as the browser hands it to the page, with OpenBot at this test page's address; the
  * extension's id is made up.
  */
-test("a browser extension's and an injected script's errors are not reported, and OpenBot's own still are", async () => {
+test("a browser extension's and an injected script's errors are not reported, and FIN Bot's own still are", async () => {
   installAppErrorReporting();
   const page = window.location.href;
   const extension = "chrome-extension://abcdefghijklmnopabcdefghijklmnop";
@@ -264,7 +264,7 @@ test("a browser extension's and an injected script's errors are not reported, an
  * Trusted Types policy of its own). The browser's noise is left out as Sentry leaves it out by
  * default; the extensions' by where they were thrown. Each as the browser hands it to the page.
  */
-test("the browser's own noise and these extensions' errors are not reported, and OpenBot's own still are", async () => {
+test("the browser's own noise and these extensions' errors are not reported, and FIN Bot's own still are", async () => {
   installAppErrorReporting();
   const page = window.location.href;
   // A resize that took more than a frame to settle: the browser fires a bare message, no error.

@@ -337,7 +337,7 @@ test("a brief opened again is its card, with what needs you, never a step or JSO
   noJson(view);
 });
 
-test("a brief this OpenBot no longer holds is still its card, drawn from what was said with it", async () => {
+test("a brief this FIN Bot no longer holds is still its card, drawn from what was said with it", async () => {
   held = null;
   opened(briefThread(MORNING_BRIEF_TOOL, { briefId: BRIEF_ID }));
   const view = await conversation();
@@ -369,7 +369,7 @@ test("a brief whose call came without its id is still its card, named by its ans
   noJson(view);
 });
 
-test("a card OpenBot says that this app has no card for is a named step, never JSON", async () => {
+test("a card FIN Bot says that this app has no card for is a named step, never JSON", async () => {
   // A newer OpenBot's card reaching an older app: its line, named without OpenBot's namespace.
   opened(briefThread("openbot_weekly_review", { reviewId: BRIEF_ID }));
   const view = await conversation();

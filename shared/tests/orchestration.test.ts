@@ -360,7 +360,7 @@ describe("how a Bot that holds delegate is told to work", () => {
     );
   });
 
-  test("a task OpenBot stopped is said to be stopped, never still working", () => {
+  test("a task FIN Bot stopped is said to be stopped, never still working", () => {
     // Read as "still working", a Bot told the person a task stopped at the step limit was going on.
     expect(taskStands("stopped")).toStartWith("stopped");
     expect(taskStands("stopped")).not.toContain("working");

@@ -42,13 +42,13 @@ test("no sentence names either broker", () => {
   expect(fromDirectory({ source: "directory" })).toBe(true);
 });
 
-test("a Composio deployment's words are OpenBot's", () => {
+test("a Composio deployment's words are FIN Bot's", () => {
   expect(providerVocabulary("composio")).toEqual({
     directoryLabel: "Browse apps",
     envVar: "COMPOSIO_API_KEY",
   });
   expect(moreAppsSectionDescription("composio")).toBe(
-    "More apps people can connect through OpenBot. Nobody here has reviewed them.",
+    "More apps people can connect through FIN Bot. Nobody here has reviewed them.",
   );
   expect(moreAppsRow("composio", true)).toEqual({
     title: "Browse apps",
@@ -63,15 +63,15 @@ test("a Composio deployment's words are OpenBot's", () => {
     linked: false,
   });
   expect(brokeredConnectionDescription("composio")).toBe(
-    "Each person connects their own account through OpenBot.",
+    "Each person connects their own account through FIN Bot.",
   );
   expect(brokeredReach("composio")).toEqual({
     description:
       "This deployment holds one key for every app like this. Each person connects their own account, and a Bot sees only what that person can see. There is no token to paste.",
-    badge: "Through OpenBot",
+    badge: "Through FIN Bot",
   });
   expect(brokeredDisconnectNote("composio")).toBe(
-    "Disconnecting also removes OpenBot's access to your account.",
+    "Disconnecting also removes FIN Bot's access to your account.",
   );
 });
 

@@ -64,12 +64,12 @@ pub fn lines(runs: &Runs, signed_in_as: Option<&str>, version: Option<&str>) -> 
     };
     let mode = match runs {
         Runs::NotSetUp => return Vec::new(),
-        Runs::SelfContained => return vec!["OpenBot (Self-Contained)".to_owned()],
-        Runs::Cloud => named("OpenBot Cloud"),
-        Runs::CloudStaging => named("OpenBot Cloud (staging)"),
+        Runs::SelfContained => return vec!["FIN Bot (Self-Contained)".to_owned()],
+        Runs::Cloud => named("FIN Bot Cloud"),
+        Runs::CloudStaging => named("FIN Bot Cloud (staging)"),
         Runs::Elsewhere(host) => match &version {
-            Some(version) => format!("Connected to OpenBot {version} at {host}"),
-            None => format!("Connected to the OpenBot at {host}"),
+            Some(version) => format!("Connected to FIN Bot {version} at {host}"),
+            None => format!("Connected to the FIN Bot at {host}"),
         },
     };
     let mut lines = vec![mode];
@@ -90,7 +90,7 @@ each is named for what it is. On this computer the two are one, and About's vers
 pub fn this_app(runs: &Runs, version: &str) -> Option<String> {
     match runs {
         Runs::Cloud | Runs::CloudStaging | Runs::Elsewhere(_) => {
-            Some(format!("OpenBot Desktop {}", shown_version(version)))
+            Some(format!("FIN Bot Desktop {}", shown_version(version)))
         }
         Runs::NotSetUp | Runs::SelfContained => None,
     }
@@ -171,17 +171,17 @@ mod tests {
         );
         assert_eq!(
             lines(&Runs::CloudStaging, Some("sam@copilotkit.ai"), None),
-            ["OpenBot Cloud (staging)", "Signed in as sam@copilotkit.ai"]
+            ["FIN Bot Cloud (staging)", "Signed in as sam@copilotkit.ai"]
         );
 
         assert_eq!(
             lines(&Runs::SelfContained, None, None),
-            ["OpenBot (Self-Contained)"]
+            ["FIN Bot (Self-Contained)"]
         );
-        assert_eq!(lines(&Runs::Cloud, None, None), ["OpenBot Cloud"]);
+        assert_eq!(lines(&Runs::Cloud, None, None), ["FIN Bot Cloud"]);
         assert_eq!(
             lines(&Runs::Cloud, Some(" sam@example.com "), None),
-            ["OpenBot Cloud", "Signed in as sam@example.com"]
+            ["FIN Bot Cloud", "Signed in as sam@example.com"]
         );
         assert_eq!(
             lines(
@@ -190,12 +190,12 @@ mod tests {
                 None
             ),
             [
-                "Connected to the OpenBot at openbot.example.com",
+                "Connected to the FIN Bot at openbot.example.com",
                 "Signed in as sam@example.com"
             ]
         );
         assert!(lines(&Runs::NotSetUp, Some("sam@example.com"), None).is_empty());
-        assert_eq!(lines(&Runs::Cloud, Some("  "), None), ["OpenBot Cloud"]);
+        assert_eq!(lines(&Runs::Cloud, Some("  "), None), ["FIN Bot Cloud"]);
     }
 
     /*
@@ -207,11 +207,11 @@ mod tests {
     fn about_names_the_connected_openbots_release_and_the_apps_own() {
         assert_eq!(
             lines(&Runs::Cloud, Some("sam@example.com"), Some("1.2.10")),
-            ["OpenBot Cloud v1.2.10", "Signed in as sam@example.com"]
+            ["FIN Bot Cloud v1.2.10", "Signed in as sam@example.com"]
         );
         assert_eq!(
             lines(&Runs::CloudStaging, None, Some("v1.2.10")),
-            ["OpenBot Cloud (staging) v1.2.10"]
+            ["FIN Bot Cloud (staging) v1.2.10"]
         );
         assert_eq!(
             lines(
@@ -219,23 +219,23 @@ mod tests {
                 None,
                 Some("main-20261113-9")
             ),
-            ["Connected to OpenBot main-20261113-9 at openbot.example.com"]
+            ["Connected to FIN Bot main-20261113-9 at openbot.example.com"]
         );
         // A server built without a version says nothing about one.
-        assert_eq!(lines(&Runs::Cloud, None, Some(" ")), ["OpenBot Cloud"]);
+        assert_eq!(lines(&Runs::Cloud, None, Some(" ")), ["FIN Bot Cloud"]);
         // On this computer the two are one release: About's own version says it.
         assert_eq!(
             lines(&Runs::SelfContained, None, Some("1.2.10")),
-            ["OpenBot (Self-Contained)"]
+            ["FIN Bot (Self-Contained)"]
         );
 
         assert_eq!(
             this_app(&Runs::Cloud, "1.2.8").as_deref(),
-            Some("OpenBot Desktop v1.2.8")
+            Some("FIN Bot Desktop v1.2.8")
         );
         assert_eq!(
             this_app(&Runs::Elsewhere("openbot.example.com".into()), "1.2.8").as_deref(),
-            Some("OpenBot Desktop v1.2.8")
+            Some("FIN Bot Desktop v1.2.8")
         );
         assert_eq!(this_app(&Runs::SelfContained, "1.2.8"), None);
         assert_eq!(this_app(&Runs::NotSetUp, "1.2.8"), None);

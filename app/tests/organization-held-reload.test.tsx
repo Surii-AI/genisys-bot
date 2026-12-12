@@ -51,7 +51,7 @@ describe.skipIf(!asked)("reloading while the organization is held", () => {
   for (const engine of engines)
     for (const hold of HOLDS)
       for (const look of LOOKS)
-        test(`${hold.name}: says OpenBot's sentence calmly and loads again by itself, in ${engine}, ${look.width}, ${look.theme}`, async () => {
+        test(`${hold.name}: says FIN Bot's sentence calmly and loads again by itself, in ${engine}, ${look.width}, ${look.theme}`, async () => {
           const server = new FakeServer();
           const page = await open(engine, look, server, "/routines");
           try {

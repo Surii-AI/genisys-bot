@@ -205,7 +205,7 @@ test("in the Desktop window, a return before the sign-in is finished does not en
  * (Neon, Notion, Vercel, Clay and others) was followed by a confirm the server refused with a 400,
  * though each had connected. Current Desktop sent it as well as older ones.
  */
-test("in the Desktop window, an app OpenBot signs the person in to itself is not confirmed, and the list shows it", async () => {
+test("in the Desktop window, an app FIN Bot signs the person in to itself is not confirmed, and the list shows it", async () => {
   inDesktopWindow();
   const server = deployment();
   const { listed, stop } = await connectFromAList("notion");

@@ -230,7 +230,7 @@ const bot = {
   pinned: false,
   mine: true,
   name: "Terra Bot",
-  roleDescription: "Answers on OpenBot's model.",
+  roleDescription: "Answers on FIN Bot's model.",
   systemOwned: false,
   title: "Analyst",
   visibility: "public",
@@ -339,7 +339,7 @@ function recordFrames() {
     const box = document.querySelector('[data-intro="box"]');
     if (heading && box) {
       const hint = [...document.querySelectorAll("p")].find((line) =>
-        line.textContent?.startsWith("OpenBot picks"),
+        line.textContent?.startsWith("FIN Bot picks"),
       );
       const hidden = !hint || getComputedStyle(hint).visibility === "hidden";
       frames.push({
@@ -547,7 +547,7 @@ describe.concurrent.skipIf(!asked)("Home while it loads", () => {
               if (!first || !last) throw new Error("no frame was recorded");
               expect(first.hint?.visibility).toBe("hidden");
               expect(last.hint?.visibility).toBe("visible");
-              expect(last.hint?.text).toContain("OpenBot picks the right Bot");
+              expect(last.hint?.text).toContain("FIN Bot picks the right Bot");
               expect(Math.abs(last.boxHeight - first.boxHeight)).toBeLessThan(
                 0.5,
               );
@@ -604,7 +604,7 @@ describe.concurrent.skipIf(!asked)("Home while it loads", () => {
      * conversation, made by OpenBot before they wrote anything, and Home said "Start a conversation".
      * Only a conversation they wrote in ends the greeting; one they did write in still does.
      */
-    test(`a conversation OpenBot opened keeps the first conversation's greeting, in ${engine}`, async () => {
+    test(`a conversation FIN Bot opened keeps the first conversation's greeting, in ${engine}`, async () => {
       const chiefOfStaff = {
         id: "chief-of-staff",
         name: "Chief of Staff",

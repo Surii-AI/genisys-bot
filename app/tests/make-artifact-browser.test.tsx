@@ -767,7 +767,7 @@ describe.skipIf(!asked)("Make this an artifact, under a drawn answer", () => {
  * (desktop/src/windowPageScripts.ts), which send a new-tab link to the system browser unless the
  * app already took the click.
  */
-const SURFACES = ["web app", "OpenBot Desktop"] as const;
+const SURFACES = ["web app", "FIN Bot Desktop"] as const;
 
 describe.skipIf(!asked)(
   "the artifact Make this an artifact made opens in the app",
@@ -808,7 +808,7 @@ describe.skipIf(!asked)(
               body: "<p>This artifact isn't there, or it hasn't been shared with you.</p>",
             });
           });
-          if (surface === "OpenBot Desktop") {
+          if (surface === "FIN Bot Desktop") {
             await context.addInitScript(() => {
               const sent: string[] = [];
               (window as unknown as { systemBrowser: string[] }).systemBrowser =

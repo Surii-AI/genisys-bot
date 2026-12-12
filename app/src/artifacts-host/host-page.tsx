@@ -230,7 +230,7 @@ function OpenInDesktop({
             <IconLock aria-hidden className="size-4" />
           </span>
           <p className="text-sm" role="alert">
-            This artifact is in OpenBot on this computer. Open it in OpenBot to
+            This artifact is in FIN Bot on this computer. Open it in FIN Bot to
             see it.
           </p>
         </div>
@@ -238,7 +238,7 @@ function OpenInDesktop({
           nativeButton={false}
           render={<a href={openInDesktopAddress(artifactId, version)} />}
         >
-          Open in OpenBot
+          Open in FIN Bot
         </Button>
       </Card>
     </div>
@@ -325,7 +325,7 @@ function HostFrame({
     <div className="flex h-svh min-h-0 flex-col bg-background text-foreground">
       <header className="flex h-12 shrink-0 items-center gap-2 border-border border-b px-4">
         <OpenBotLogo className="size-5" />
-        <span className="font-semibold text-sm tracking-tight">OpenBot</span>
+        <span className="font-semibold text-sm tracking-tight">FIN Bot</span>
         {outside ? (
           <div className="ml-auto flex items-center gap-2">
             <span
@@ -350,7 +350,7 @@ function HostFrame({
       </header>
       {outside ? (
         <p className="border-border border-b bg-muted px-4 py-2 text-muted-foreground text-xs">
-          A Bot made this for someone who uses OpenBot. OpenBot hasn't checked
+          A Bot made this for someone who uses FIN Bot. FIN Bot hasn't checked
           what it says.
         </p>
       ) : null}

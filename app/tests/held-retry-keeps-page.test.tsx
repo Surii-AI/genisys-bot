@@ -45,7 +45,7 @@ import { settleReactWork } from "./settle-react-work";
  */
 
 const NativeResponse = globalThis.Response;
-const HELD = "OpenBot is moving this organization. Try again in a moment.";
+const HELD = "FIN Bot is moving this organization. Try again in a moment.";
 /** What the page for somebody in no organization says when Try again found them still in none. */
 const STILL_IN_NONE =
   "You're still not in an organization here. Ask an admin to add you, then try again.";
@@ -510,13 +510,13 @@ test("in no organization, a Try again that fails says so and leaves no unhandled
     await settleReactWork();
     router.preloadRoute = (() =>
       Promise.reject(
-        new Error("Couldn't reach OpenBot."),
+        new Error("Couldn't reach FIN Bot."),
       )) as unknown as typeof router.preloadRoute;
 
     await person.click(view.getByRole("button", { name: "Try again" }));
     await waitFor(() =>
       expect(view.getByRole("status").textContent).toBe(
-        "Couldn't reach OpenBot.",
+        "Couldn't reach FIN Bot.",
       ),
     );
     expect(

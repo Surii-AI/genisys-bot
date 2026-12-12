@@ -328,7 +328,7 @@ async function said(page: Page) {
         ),
       lines: new Set(lines.map((line) => Math.round(line.top))).size,
       banner:
-        document.querySelector('[aria-label="OpenBot update"] p')
+        document.querySelector('[aria-label="FIN Bot update"] p')
           ?.textContent ?? null,
       text: document.body.innerText,
     };
@@ -353,7 +353,7 @@ async function helpVersion(page: Page): Promise<string | null> {
 async function drawn(page: Page, at: Case) {
   await page.getByRole("button", { name: /Sofía/ }).waitFor();
   if (at.desktop?.offered)
-    await page.getByRole("complementary", { name: "OpenBot update" }).waitFor();
+    await page.getByRole("complementary", { name: "FIN Bot update" }).waitFor();
   // clock: a look for something that may not come, so it stops looking after this long.
   await page
     .locator('[data-slot="strip"] [data-slot="openbot-version"]')
@@ -363,10 +363,10 @@ async function drawn(page: Page, at: Case) {
   await settled(page);
 }
 
-describe.skipIf(!asked)("the versions OpenBot Desktop shows", () => {
+describe.skipIf(!asked)("the versions FIN Bot Desktop shows", () => {
   for (const engine of engines)
     for (const theme of THEMES) {
-      test(`connected to OpenBot Cloud on v1.2.10, Desktop 1.2.8 shows its own version and offers OpenBot Desktop 1.2.9, in ${engine}, ${theme}`, async () => {
+      test(`connected to FIN Bot Cloud on v1.2.10, Desktop 1.2.8 shows its own version and offers FIN Bot Desktop 1.2.9, in ${engine}, ${theme}`, async () => {
         const page = await open(engine, theme, CONNECTED);
         try {
           await drawn(page, CONNECTED);
@@ -384,19 +384,19 @@ describe.skipIf(!asked)("the versions OpenBot Desktop shows", () => {
           expect(now.strip).toBe("v1.2.8");
           expect(now.inside).toBe(true);
           expect(now.lines).toBe(1);
-          expect(now.banner).toBe("OpenBot Desktop 1.2.9 is available.");
+          expect(now.banner).toBe("FIN Bot Desktop 1.2.9 is available.");
           // Nothing on screen names a version above the one offered: the server's is in About.
           expect(now.text).not.toContain("1.2.10");
 
           const help = await helpVersion(page);
           await shoot(page, CONNECTED, "help", engine, theme);
-          expect(help).toBe("OpenBot Desktop v1.2.8");
+          expect(help).toBe("FIN Bot Desktop v1.2.8");
         } finally {
           await page.close();
         }
       }, 120_000);
 
-      test(`with OpenBot on this computer, Desktop shows its own version at the strip's foot, in ${engine}, ${theme}`, async () => {
+      test(`with FIN Bot on this computer, Desktop shows its own version at the strip's foot, in ${engine}, ${theme}`, async () => {
         const page = await open(engine, theme, SELF_CONTAINED);
         try {
           await drawn(page, SELF_CONTAINED);
@@ -405,13 +405,13 @@ describe.skipIf(!asked)("the versions OpenBot Desktop shows", () => {
           expect(now.strip).toBe("v1.2.8");
           expect(now.inside).toBe(true);
           expect(now.banner).toBeNull();
-          expect(await helpVersion(page)).toBe("OpenBot Desktop v1.2.8");
+          expect(await helpVersion(page)).toBe("FIN Bot Desktop v1.2.8");
         } finally {
           await page.close();
         }
       }, 120_000);
 
-      test(`OpenBot Cloud in a browser still shows the release the server runs, in ${engine}, ${theme}`, async () => {
+      test(`FIN Bot Cloud in a browser still shows the release the server runs, in ${engine}, ${theme}`, async () => {
         const page = await open(engine, theme, WEB);
         try {
           await drawn(page, WEB);
@@ -419,7 +419,7 @@ describe.skipIf(!asked)("the versions OpenBot Desktop shows", () => {
           const now = await said(page);
           expect(now.strip).toBe("v1.2.10");
           expect(now.banner).toBeNull();
-          expect(await helpVersion(page)).toBe("OpenBot v1.2.10");
+          expect(await helpVersion(page)).toBe("FIN Bot v1.2.10");
         } finally {
           await page.close();
         }

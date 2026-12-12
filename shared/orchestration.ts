@@ -224,7 +224,7 @@ export function taskStands(status: string): string {
   // OpenBot stopped it before its Bot finished (the step limit, or going round in circles). Read as
   // "still working" until this said otherwise, so a Bot told a stopped task was still going.
   if (status === "stopped")
-    return "stopped by OpenBot before it finished: a reply in its thread carries it on";
+    return "stopped by FIN Bot before it finished: a reply in its thread carries it on";
   return "still working";
 }
 

@@ -101,14 +101,14 @@ export function DesktopReturn({
       ? `${name ?? "Your account"} is connected`
       : status === "failed"
         ? `Couldn't connect ${name ?? "your account"}`
-        : "Back to OpenBot";
+        : "Back to FIN Bot";
   const line =
     status === "success"
       ? `Bots that have ${name ?? "the app"} can use it now.`
       : said
         ? said.text
         : status === "failed"
-          ? "Nothing was connected. You can try again in OpenBot."
+          ? "Nothing was connected. You can try again in FIN Bot."
           : null;
 
   return (
@@ -136,19 +136,19 @@ export function DesktopReturn({
               handBack();
             }}
           >
-            Back to OpenBot
+            Back to FIN Bot
           </a>
         ) : handedBack ? (
           <>
             <p className="text-sm text-muted-foreground" role="status">
-              OpenBot opens on its own. You can close this tab.
+              FIN Bot opens on its own. You can close this tab.
             </p>
             {/* An anchor rather than Button: Base UI gives a rendered anchor role="button", and this is a link. */}
             <a
               className={buttonVariants({ variant: "outline" })}
               href={DESKTOP_LINK}
             >
-              Open OpenBot
+              Open FIN Bot
             </a>
           </>
         ) : (
@@ -158,7 +158,7 @@ export function DesktopReturn({
               className="font-medium text-sm tabular-nums"
               data-testid="return-countdown"
             >
-              Back to OpenBot in {Math.max(seconds, 0)}
+              Back to FIN Bot in {Math.max(seconds, 0)}
             </p>
             <a
               className={buttonVariants()}
@@ -168,7 +168,7 @@ export function DesktopReturn({
                 handBack();
               }}
             >
-              Back to OpenBot now
+              Back to FIN Bot now
             </a>
           </>
         )}

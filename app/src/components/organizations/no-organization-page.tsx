@@ -92,7 +92,7 @@ export function NoOrganizationPage({
             >
               <CopilotKitMark />
               <span className="flex-1 text-center">
-                Continue with OpenBot by CopilotKit
+                Continue with FIN Bot by CopilotKit
               </span>
               <span aria-hidden="true" className="size-[18px]" />
             </a>

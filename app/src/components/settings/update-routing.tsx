@@ -117,7 +117,7 @@ export function UpdateRoutingSection() {
   return (
     <PageSection
       // Said only above the switches: above the empty state it would point at nothing to choose.
-      description={choosing ? "Every update also stays in OpenBot." : undefined}
+      description={choosing ? "Every update also stays in FIN Bot." : undefined}
       title="Where updates go"
     >
       {routing.isPending || transports.isPending ? null : routing.error ? (
@@ -145,12 +145,12 @@ export function UpdateRoutingSection() {
             ) : undefined
           }
           icon={IconRoute}
-          title="Updates stay in OpenBot"
+          title="Updates stay in FIN Bot"
         >
           {desktop
-            ? "Push, Slack, Microsoft Teams and text messages need OpenBot running on a server."
+            ? "Push, Slack, Microsoft Teams and text messages need FIN Bot running on a server."
             : setsUp
-              ? "Push, Slack, Microsoft Teams and text messages show up here once they're set up where OpenBot runs."
+              ? "Push, Slack, Microsoft Teams and text messages show up here once they're set up where FIN Bot runs."
               : "Push, Slack, Microsoft Teams and text messages show up here once your admin sets them up."}
         </PageEmpty>
       ) : (
@@ -296,11 +296,11 @@ export function AppRequestRoutingSection() {
             )
           }
           icon={IconInbox}
-          title="Requests stay in OpenBot"
+          title="Requests stay in FIN Bot"
         >
           {desktop
-            ? "Requests wait in Admin, under Apps. Push, email, Slack, Microsoft Teams and text messages need OpenBot running on a server."
-            : "Requests wait in Admin, under Apps. Push, email, Slack, Microsoft Teams and text messages show up here once they're set up where OpenBot runs."}
+            ? "Requests wait in Admin, under Apps. Push, email, Slack, Microsoft Teams and text messages need FIN Bot running on a server."
+            : "Requests wait in Admin, under Apps. Push, email, Slack, Microsoft Teams and text messages show up here once they're set up where FIN Bot runs."}
         </PageEmpty>
       ) : (
         <PageRows>

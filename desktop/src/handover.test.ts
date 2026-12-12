@@ -33,7 +33,7 @@ afterEach(() => {
 const mark = () => document.documentElement.dataset.handover;
 const wait = (ms: number) => new Promise((done) => setTimeout(done, ms));
 
-test("setup fades out first, and only then asks the shell to show OpenBot", async () => {
+test("setup fades out first, and only then asks the shell to show FIN Bot", async () => {
   handover.fadeMs = 80;
   const began = performance.now();
   let asked: { after: number; mark: string | undefined } | null = null;
@@ -62,7 +62,7 @@ test("a failed show brings setup back at once, and the failure is the caller's t
   handover.fadeMs = 40;
   const leaving = leaveFor(async () => {
     expect(mark()).toBe("leaving");
-    throw new Error("OpenBot is not answering on port 3010 yet");
+    throw new Error("FIN Bot is not answering on port 3010 yet");
   });
   await expect(leaving).rejects.toThrow("not answering");
   expect(mark()).toBeUndefined();
@@ -85,7 +85,7 @@ test("with reduced motion nothing fades and the shell is asked at once", async (
   expect(mark()).toBeUndefined();
 });
 
-test("a page OpenBot has not replaced fades back in, then lets go of the mark", async () => {
+test("a page FIN Bot has not replaced fades back in, then lets go of the mark", async () => {
   handover.fadeMs = 100;
   handover.backMs = 50;
   await leaveFor(async () => null);

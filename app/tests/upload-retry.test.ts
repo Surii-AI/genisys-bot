@@ -14,7 +14,7 @@ import { ClientError, NoAnswerError } from "@/lib/client";
  */
 
 const busy = (retryAfterMs?: number) =>
-  new ClientError("OpenBot is busy.", 503, undefined, undefined, retryAfterMs);
+  new ClientError("FIN Bot is busy.", 503, undefined, undefined, retryAfterMs);
 const refused = () => new ClientError("That isn't allowed.", 400);
 
 describe("the wait before each try", () => {

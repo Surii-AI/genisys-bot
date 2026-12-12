@@ -483,13 +483,13 @@ impl Failure {
             Failure::Failed {
                 stage: Stage::Export,
                 ..
-            } => "OpenBot couldn't pack up your Bots and conversations on this computer. Try again.",
+            } => "FIN Bot couldn't pack up your Bots and conversations on this computer. Try again.",
             Failure::Failed {
                 stage: Stage::Upload,
                 ..
-            } => "OpenBot couldn't send everything to OpenBot Cloud. Check your internet connection and try again.",
-            Failure::Failed { .. } => "OpenBot Cloud couldn't add everything to your account. Try again in a moment.",
-            Failure::Mismatch { .. } => "Some of your things didn't arrive in OpenBot Cloud, so OpenBot stays on this computer. Try again.",
+            } => "FIN Bot couldn't send everything to FIN Bot Cloud. Check your internet connection and try again.",
+            Failure::Failed { .. } => "FIN Bot Cloud couldn't add everything to your account. Try again in a moment.",
+            Failure::Mismatch { .. } => "Some of your things didn't arrive in FIN Bot Cloud, so FIN Bot stays on this computer. Try again.",
         }
     }
 
@@ -724,7 +724,7 @@ own count. A kind the export counted that Cloud doesn't list at all is short.
 pub fn short_of(exported: &[Count], verification: &Verification) -> Option<String> {
     let mut short = Vec::new();
     if !verification.matches {
-        short.push("OpenBot Cloud's check didn't match".to_owned());
+        short.push("FIN Bot Cloud's check didn't match".to_owned());
     }
     for count in exported.iter().filter(|count| count.count > 0) {
         let there = verification
@@ -1317,7 +1317,7 @@ impl Api {
         )?;
         let email = answer.person.email.trim().to_owned();
         if email.is_empty() {
-            return Err("OpenBot Cloud named no email address for the person".to_owned());
+            return Err("FIN Bot Cloud named no email address for the person".to_owned());
         }
         let version = answer
             .openbot_version
@@ -1967,7 +1967,7 @@ impl Credentials for InstallToken {
 
     fn after_refused(&self, _used: &str) -> Result<(&'static str, String), CredentialFailure> {
         Err(CredentialFailure::NoCredential(
-            "the OpenBot on this computer didn't accept its own token".into(),
+            "the FIN Bot on this computer didn't accept its own token".into(),
         ))
     }
 }

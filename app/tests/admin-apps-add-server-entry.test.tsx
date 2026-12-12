@@ -116,7 +116,7 @@ describe("Admin, Apps", () => {
     });
   }
 
-  test("offers the one person of a personal OpenBot Add custom MCP", async () => {
+  test("offers the one person of a personal FIN Bot Add custom MCP", async () => {
     const view = draw("member", "personal");
     await view.findByRole("heading", { name: "Connected" });
     expect(view.getByRole("button", { name: "Add custom MCP" })).toBeTruthy();

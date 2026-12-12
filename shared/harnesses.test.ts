@@ -187,7 +187,7 @@ test("gives every row a credential the type actually names", () => {
  * starter is seeded today; other subtitles OpenBot wrote read by the current name; the person's own
  * words are not touched.
  */
-test("reads a subtitle OpenBot wrote under earlier names the way it writes it now", () => {
+test("reads a subtitle FIN Bot wrote under earlier names the way it writes it now", () => {
   const langchain =
     "Everyday life agent. (powered by a LangChain agent; you can bring your own agent from any stack.)";
   expect(starterSubtitle("LangChain")).toBe(langchain);
@@ -222,7 +222,7 @@ test("reads a subtitle OpenBot wrote under earlier names the way it writes it no
   // Already current, a Bot that runs here, or the person's own words: left as they are.
   for (const title of [
     langchain,
-    "Everyday life. Powered by OpenBot.",
+    "Everyday life. Powered by FIN Bot.",
     "Everyday life.",
     "Errands. Powered by LangChain.",
     "I like LangGraph for research.",

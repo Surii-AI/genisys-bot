@@ -35,7 +35,7 @@ test("bringing memory over says so", () => {
   );
 });
 
-test("no settings MCP v3 change is named as an app's tool on OpenBot settings", () => {
+test("no settings MCP v3 change is named as an app's tool on FIN Bot settings", () => {
   const changes: [string, string][] = [
     ["manage_chief_of_staff", "set_up"],
     ["manage_chief_of_staff", "change_coverage"],
@@ -55,5 +55,5 @@ test("no settings MCP v3 change is named as an app's tool on OpenBot settings", 
     ["report_a_bug", "send"],
   ];
   for (const [tool, action] of changes)
-    expect(asks(tool, { action })).not.toMatch(/OpenBot settings|_/);
+    expect(asks(tool, { action })).not.toMatch(/FIN Bot settings|_/);
 });

@@ -352,7 +352,7 @@ function WatchesSection({
                 : apps.length > 0
                   ? apps.join(", ")
                   : agent.endpoint
-                    ? "None OpenBot can see. It looks with its own agent's data."
+                    ? "None FIN Bot can see. It looks with its own agent's data."
                     : "No apps yet. It has nothing to read."}
             </ItemDescription>
           </ItemContent>

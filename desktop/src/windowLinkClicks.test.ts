@@ -121,7 +121,7 @@ for (const [platform, keys] of [
   ["Win32", [{ ctrlKey: true }, { shiftKey: true }, {}]],
 ] as const)
   for (const connected of [true, false])
-    test(`on ${platform}, ${connected ? "through the relay" : "on this computer"}, OpenBot's own page asked for in a new tab never goes to the system browser`, () => {
+    test(`on ${platform}, ${connected ? "through the relay" : "on this computer"}, FIN Bot's own page asked for in a new tab never goes to the system browser`, () => {
       const here = connected ? RELAY : "http://127.0.0.1:3010";
       const left = windowOn(`${here}/channel/channel_1`, platform, connected);
       for (const pressed of keys) {
@@ -136,7 +136,7 @@ for (const [platform, newTab] of [
   ["MacIntel", { metaKey: true }],
   ["Win32", { ctrlKey: true }],
 ] as const)
-  test(`on ${platform}, a site outside OpenBot asked for in a new tab goes to the window's guard`, () => {
+  test(`on ${platform}, a site outside FIN Bot asked for in a new tab goes to the window's guard`, () => {
     const left = windowOn(`${RELAY}/channel/channel_1`, platform, true);
     expect(click(link("https://docs.open.bot/bots"), newTab)).toBe(true);
     expect(click(link("https://docs.open.bot/apps"), { shiftKey: true })).toBe(
@@ -156,7 +156,7 @@ test("a mail link meant for a new tab opens in the mail app", () => {
   expect(left).toEqual({ browser: ["mailto:support@open.bot"], guard: [] });
 });
 
-test("on this computer's OpenBot, another address on this computer in a new tab opens in the browser", () => {
+test("on this computer's FIN Bot, another address on this computer in a new tab opens in the browser", () => {
   // The window's guard keeps every address on this computer in the window, so the shim hands it
   // to the browser itself, as the opener plugin's script did before.
   const left = windowOn("http://127.0.0.1:3010/channel/c1", "Win32", false);

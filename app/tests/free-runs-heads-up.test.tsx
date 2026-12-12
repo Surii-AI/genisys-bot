@@ -436,7 +436,7 @@ test("Settings shows the count the server bills by, and a Pricing row that opens
   expect(pricing.getAttribute("target")).toBe("_blank");
   expect(pricing.getAttribute("rel")).toBe("noopener noreferrer");
   expect(pricing.textContent).toContain(
-    "See what OpenBot costs once your free Bot runs are used.",
+    "See what FIN Bot costs once your free Bot runs are used.",
   );
   cleanup();
 

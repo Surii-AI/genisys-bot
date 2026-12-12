@@ -232,7 +232,7 @@ describe("uploadToChannel tries again by itself", () => {
     global.fetch = (async (_path: string, init: RequestInit) => {
       keys.push(new Headers(init.headers).get("Idempotency-Key"));
       return keys.length === 1
-        ? jsonResponse(problemBody(503, "OpenBot is busy."), 503)
+        ? jsonResponse(problemBody(503, "FIN Bot is busy."), 503)
         : jsonResponse(
             {
               id: "att_1",

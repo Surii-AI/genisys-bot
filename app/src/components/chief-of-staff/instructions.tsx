@@ -88,7 +88,7 @@ export function ChiefOfStaffInstructionsPage() {
         linkProps: { to: "/chief-of-staff/settings" },
       }}
       description="How your Chief of Staff decides what needs you, and how it tells you."
-      learnMore="Every save is kept as a version. Reset to default puts back OpenBot's current instructions, as a new version, so you can always go back."
+      learnMore="Every save is kept as a version. Reset to default puts back FIN Bot's current instructions, as a new version, so you can always go back."
       title="Instructions"
     >
       <PageSection>

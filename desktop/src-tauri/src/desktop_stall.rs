@@ -333,7 +333,7 @@ fn tick<R: tauri::Runtime>(
             waited.as_secs()
         ),
         Some(stall::PageAct::GiveUp { quiet, waited }) => log::warn!(
-            "[ui] the setup page still {} {}s after its reload; asking the person to restart OpenBot",
+            "[ui] the setup page still {} {}s after its reload; asking the person to restart FIN Bot",
             quiet.said(),
             waited.as_secs()
         ),
@@ -506,12 +506,12 @@ mod tests {
     /// OpenBot's services typically start in 9 seconds (Start's journey): past 129 seconds it is one
     /// `setup_stalled`, however long it then runs, and nothing when it finishes.
     fn services_run_long(app: &tauri::AppHandle<tauri::test::MockRuntime>, start: Instant) {
-        row_running_at(app, "services", "Starting OpenBot's services.", start);
+        row_running_at(app, "services", "Starting FIN Bot's services.", start);
         for second in (0..=129).step_by(5) {
             row_running_at(
                 app,
                 "services",
-                "Starting OpenBot's services.",
+                "Starting FIN Bot's services.",
                 at(start, second),
             );
             tick(app, at(start, second), Some(true));
@@ -666,7 +666,7 @@ mod tests {
         for second in (101..=400).step_by(5) {
             shown_at(
                 app,
-                Shown::from_page(Some("Move to OpenBot Cloud?".into()), Some(true)),
+                Shown::from_page(Some("Move to FIN Bot Cloud?".into()), Some(true)),
                 at(start, second),
             );
             assert_eq!(tick(app, at(start, second + 1), Some(true)), None);
@@ -704,7 +704,7 @@ mod tests {
         for second in (2..=10).step_by(4) {
             shown_at(
                 app,
-                Shown::from_page(Some("Move to OpenBot Cloud?".into()), Some(true)),
+                Shown::from_page(Some("Move to FIN Bot Cloud?".into()), Some(true)),
                 at(start, second),
             );
         }
@@ -726,11 +726,11 @@ mod tests {
         );
 
         let told = crate::setup_stuck_prompt();
-        assert_eq!(told.title, "OpenBot's window isn't responding");
+        assert_eq!(told.title, "FIN Bot's window isn't responding");
         assert_eq!(told.buttons, Some(("Restart", "Get logs")));
         assert_eq!(
             told.message,
-            "OpenBot tried reloading it, and it still isn't updating. Restart OpenBot to try again. Get logs saves what happened to a file you can share."
+            "FIN Bot tried reloading it, and it still isn't updating. Restart FIN Bot to try again. Get logs saves what happened to a file you can share."
         );
         // Nothing in it says the window is empty: this one still shows "Move to OpenBot Cloud?".
         for empty in ["showing anything", "nothing", "blank", "empty"] {

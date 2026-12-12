@@ -3,41 +3,41 @@
  * OpenBot serving only newer Recorders, for a security problem or not). */
 const SENTENCES: Record<string, string> = {
   "origin-not-allowed":
-    "OpenBot Desktop does not recognise this copy of the Recorder. Connect from OpenBot in your browser instead.",
+    "FIN Bot Desktop does not recognise this copy of the Recorder. Connect from FIN Bot in your browser instead.",
   "not-installed":
-    "OpenBot Desktop has not set up OpenBot on this computer yet. Finish setting it up in OpenBot Desktop, then try again.",
+    "FIN Bot Desktop has not set up FIN Bot on this computer yet. Finish setting it up in FIN Bot Desktop, then try again.",
   "not-running":
-    "OpenBot is not running in OpenBot Desktop. Open OpenBot Desktop, then try again.",
+    "FIN Bot is not running in FIN Bot Desktop. Open FIN Bot Desktop, then try again.",
   "not-signed-in":
-    "OpenBot Desktop is not signed in to your organization. Sign in again in OpenBot Desktop, then try again.",
+    "FIN Bot Desktop is not signed in to your organization. Sign in again in FIN Bot Desktop, then try again.",
   "organization-unavailable":
-    "OpenBot Desktop cannot hand over your organization sign-in right now. Try again later.",
+    "FIN Bot Desktop cannot hand over your organization sign-in right now. Try again later.",
   "handoff-failed":
-    "OpenBot did not give OpenBot Desktop a code to connect with. Try again.",
-  "timed-out": "OpenBot Desktop did not answer in time. Try again.",
-  "no-answer": "OpenBot Desktop did not answer. Open it, then try again.",
+    "FIN Bot did not give FIN Bot Desktop a code to connect with. Try again.",
+  "timed-out": "FIN Bot Desktop did not answer in time. Try again.",
+  "no-answer": "FIN Bot Desktop did not answer. Open it, then try again.",
   "host-failed":
-    "OpenBot Desktop ran into a problem while answering. Try again, or connect from OpenBot in your browser.",
+    "FIN Bot Desktop ran into a problem while answering. Try again, or connect from FIN Bot in your browser.",
   "unknown-message":
-    "This version of OpenBot Desktop does not understand the Recorder. Update OpenBot Desktop, then try again.",
+    "This version of FIN Bot Desktop does not understand the Recorder. Update FIN Bot Desktop, then try again.",
   "policy-invalid":
-    "Your organization's Recorder policy names an OpenBot address the Recorder cannot use. Ask your IT team.",
+    "Your organization's Recorder policy names a FIN Bot address the Recorder cannot use. Ask your IT team.",
   "pinned-elsewhere":
-    "Your organization connects the Recorder to a different OpenBot. Connect from that OpenBot instead.",
+    "Your organization connects the Recorder to a different FIN Bot. Connect from that FIN Bot instead.",
   "invalid-address":
-    "OpenBot Desktop answered with an address the Recorder cannot use. Connect from OpenBot in your browser instead.",
+    "FIN Bot Desktop answered with an address the Recorder cannot use. Connect from FIN Bot in your browser instead.",
   "exchange-refused":
-    "OpenBot did not accept the code OpenBot Desktop gave the Recorder. Try again.",
+    "FIN Bot did not accept the code FIN Bot Desktop gave the Recorder. Try again.",
   "client-update-required":
-    "This OpenBot needs a newer OpenBot Recorder. Update OpenBot, then try again.",
+    "This FIN Bot needs a newer FIN Bot Recorder. Update FIN Bot, then try again.",
   "client-security-update-required":
-    "This version of OpenBot has a security problem. Update to keep using it.",
+    "This version of FIN Bot has a security problem. Update to keep using it.",
   "openbot-unreachable":
-    "OpenBot did not answer. Make sure OpenBot is running in OpenBot Desktop, then try again.",
+    "FIN Bot did not answer. Make sure FIN Bot is running in FIN Bot Desktop, then try again.",
 };
 
 const UNKNOWN =
-  "OpenBot Desktop could not connect this browser. Try again, or connect from OpenBot in your browser.";
+  "FIN Bot Desktop could not connect this browser. Try again, or connect from FIN Bot in your browser.";
 
 export function desktopSentence(code: string): string {
   return Object.hasOwn(SENTENCES, code) ? (SENTENCES[code] as string) : UNKNOWN;

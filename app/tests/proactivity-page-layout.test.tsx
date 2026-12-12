@@ -350,7 +350,7 @@ describe.skipIf(!asked)("a Bot's Proactivity tab", () => {
             if (view === "tab") {
               const words = await page.locator("body").innerText();
               expect(words).toContain(
-                "Gmail, Google Drive, Google Calendar, OpenBot settings",
+                "Gmail, Google Drive, Google Calendar, FIN Bot settings",
               );
               expect(words).not.toMatch(/Composio|Openbot/);
               // Each event in plain words, never an identifier or Composio's name for it.

@@ -260,7 +260,7 @@ async function settle() {
   await act(() => new Promise((resolve) => setTimeout(resolve, 20)));
 }
 
-test("a Bot's reply while OpenBot is out of sight shows one notice, naming the Bot over the reply's first line, and a click opens the conversation", async () => {
+test("a Bot's reply while FIN Bot is out of sight shows one notice, naming the Bot over the reply's first line, and a click opens the conversation", async () => {
   const { socket, router } = await openPage({});
   const event = reply();
 
@@ -300,7 +300,7 @@ test("a tab that is visible but behind another app still shows it", async () => 
   );
 });
 
-test("no notice while the person is looking at OpenBot", async () => {
+test("no notice while the person is looking at FIN Bot", async () => {
   visibility = "visible";
   focused = true;
   const { socket } = await openPage({});
@@ -390,7 +390,7 @@ const DESKTOP_REPLY = {
   tag: "openbot-march-receipts",
 };
 
-test("in OpenBot Desktop the desktop app shows it, naming the conversation a click opens", async () => {
+test("in FIN Bot Desktop the desktop app shows it, naming the conversation a click opens", async () => {
   const desktop = launchDesktop({ plugin: true });
   refreshNotificationPermission();
   await settle();
@@ -413,7 +413,7 @@ test("in a desktop app from before its own notify, the plugin shows it, with the
   await waitFor(() => expect(desktop.shown()).toEqual([DESKTOP_REPLY]));
 });
 
-test("in OpenBot Desktop no notice while the person is looking at it", async () => {
+test("in FIN Bot Desktop no notice while the person is looking at it", async () => {
   visibility = "visible";
   focused = true;
   const desktop = launchDesktop({ plugin: true });
@@ -521,7 +521,7 @@ test("a Bot set to only when it needs the person raises no reply notice, though 
   expect(shown).toEqual([]);
 });
 
-test("no notice of either kind while the person is looking at OpenBot", async () => {
+test("no notice of either kind while the person is looking at FIN Bot", async () => {
   visibility = "visible";
   focused = true;
   const { socket } = await openPage({ badge: true });

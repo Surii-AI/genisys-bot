@@ -217,13 +217,13 @@ describe("staying signed out inside the host's page", () => {
     expect(embeddedSignedOut()).toBe(false);
   });
 
-  test("embedded, a hosted OpenBot's sign-out never sends the host's page away", async () => {
+  test("embedded, a hosted FIN Bot's sign-out never sends the host's page away", async () => {
     embed(() => undefined);
     await expect(signOut(hostedClient())).resolves.toEqual({ leaving: false });
     expect(pagesOpened).toEqual([]);
   });
 
-  test("not embedded, a hosted OpenBot's sign-out still goes on to the hosted one", async () => {
+  test("not embedded, a hosted FIN Bot's sign-out still goes on to the hosted one", async () => {
     await expect(signOut(hostedClient())).resolves.toEqual({ leaving: true });
     expect(pagesOpened).toHaveLength(1);
   });

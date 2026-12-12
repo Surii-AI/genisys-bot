@@ -245,7 +245,7 @@ test("while a recording starts the dot shows, and is not yet live", async () => 
   expect(dot.querySelector(".bg-destructive")).toBeNull();
 });
 
-test("nothing recording, or OpenBot unable to run a browser, puts nothing extra on Skills", async () => {
+test("nothing recording, or FIN Bot unable to run a browser, puts nothing extra on Skills", async () => {
   const { view, queryClient } = renderSidebar();
   const footer = await footerOf(view);
   await waitFor(() =>

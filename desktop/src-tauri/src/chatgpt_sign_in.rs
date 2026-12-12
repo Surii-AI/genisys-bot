@@ -47,19 +47,19 @@ pub const PLAN_SCOPE: &str = "chatgpt.tokens.use.direct";
 /// The first-time registration entry point. Never saved and never used for an exchange.
 pub const DYNAMIC_CLIENT: &str = "dynamic_agent_client";
 /// The app's actual name, the same on every installation. The person may rename it on consent.
-pub const AGENT_NAME: &str = "OpenBot";
+pub const AGENT_NAME: &str = "FIN Bot";
 /// This computer's host id, beside the installation, in the folder Compose mounts into the server.
 pub const HOST_ID_FILE: &str = ".openbot/chatgpt-host-id";
 const CALLBACK_PATH: &str = "/auth/callback";
 const PREFERRED_PORT: u16 = 1455;
 const PATIENCE_FOR_THE_PERSON: Duration = Duration::from_secs(900);
 
-const DONE_HEADING: &str = "OpenBot is signed in to ChatGPT";
-const DONE_LINES: &[&str] = &["You can close this tab and go back to OpenBot."];
+const DONE_HEADING: &str = "FIN Bot is signed in to ChatGPT";
+const DONE_LINES: &[&str] = &["You can close this tab and go back to FIN Bot."];
 const FAILED_HEADING: &str = "The ChatGPT sign-in didn't finish";
-const FAILED_LINES: &[&str] = &["Go back to OpenBot and sign in again."];
+const FAILED_LINES: &[&str] = &["Go back to FIN Bot and sign in again."];
 
-const NOT_ALLOWED: &str = "ChatGPT didn't allow OpenBot to use your plan. Sign in again and allow it, or use an OpenAI API key.";
+const NOT_ALLOWED: &str = "ChatGPT didn't allow FIN Bot to use your plan. Sign in again and allow it, or use an OpenAI API key.";
 const DIDNT_FINISH: &str =
     "That sign-in did not finish. Start it again and approve the request in your browser.";
 const NO_LONGER_RUNNING: &str = "That sign-in is no longer running. Start it again.";
@@ -67,7 +67,7 @@ const LOST: &str =
     "Could not reach ChatGPT to finish signing in. Check your connection and sign in again.";
 const REFUSED: &str = "ChatGPT didn't accept the sign-in. Sign in again.";
 const UNREADABLE: &str = "ChatGPT returned an unreadable sign-in response. Sign in again.";
-const INCOMPLETE: &str = "ChatGPT didn't finish registering OpenBot. Sign in again.";
+const INCOMPLETE: &str = "ChatGPT didn't finish registering FIN Bot. Sign in again.";
 const OTHER_ACCOUNT: &str =
     "That sign-in came back for a different ChatGPT registration. Sign in again.";
 
@@ -192,7 +192,7 @@ impl SignIn {
             Err(BindError::Busy) | Err(BindError::Failed(_)) => {
                 Listener::on_any_port(CALLBACK_PATH).map_err(|error| {
                     format!(
-                        "OpenBot couldn't start the sign-in on this computer. Try again. ({error})"
+                        "FIN Bot couldn't start the sign-in on this computer. Try again. ({error})"
                     )
                 })?
             }
@@ -389,7 +389,7 @@ fn http() -> Result<reqwest::blocking::Client, String> {
     reqwest::blocking::Client::builder()
         .timeout(Duration::from_secs(25))
         .redirect(reqwest::redirect::Policy::none())
-        .user_agent("OpenBot/desktop-chatgpt-sign-in")
+        .user_agent("FIN Bot/desktop-chatgpt-sign-in")
         .build()
         .map_err(|_| LOST.to_string())
 }
@@ -405,7 +405,7 @@ fn authorize_url(
     returning: Option<&Registration>,
 ) -> Result<String, String> {
     let mut url = reqwest::Url::parse(authorize)
-        .map_err(|_| "OpenBot couldn't start the sign-in with ChatGPT.".to_string())?;
+        .map_err(|_| "FIN Bot couldn't start the sign-in with ChatGPT.".to_string())?;
     {
         let mut query = url.query_pairs_mut();
         match returning {
@@ -544,7 +544,7 @@ pub fn begin(root: &std::path::Path) -> Result<String, String> {
 
 pub fn begin_with(endpoints: &Endpoints, root: &std::path::Path) -> Result<String, String> {
     let host_id = host_id(root)
-        .map_err(|error| format!("OpenBot couldn't prepare the ChatGPT sign-in. ({error})"))?;
+        .map_err(|error| format!("FIN Bot couldn't prepare the ChatGPT sign-in. ({error})"))?;
     let returning = crate::env::read_plan_store(root)
         .ok()
         .flatten()

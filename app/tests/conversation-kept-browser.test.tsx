@@ -213,7 +213,7 @@ const PLAN_BOT = {
   builtIn: true,
   runsOnOpenBotModel: true,
   endpoint: null,
-  framework: "OpenBot",
+  framework: "FIN Bot",
 };
 /** A Bot connected over AG-UI, at an address of its own. */
 const NOTES_BOT = {

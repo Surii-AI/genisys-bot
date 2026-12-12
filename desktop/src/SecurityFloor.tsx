@@ -135,7 +135,7 @@ export function SecurityFloorNotice() {
         )}
         {failure && (
           <p className="caution" role="alert">
-            OpenBot could not install the update: {failure}
+            FIN Bot could not install the update: {failure}
           </p>
         )}
       </div>

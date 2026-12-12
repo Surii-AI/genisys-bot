@@ -377,7 +377,7 @@ fn signing_out_deletes_the_windows_cookies_and_the_menu_also_ends_the_session_at
         .ask(&format!("{address}/settings"), "plugin:openbot-desktop|sign_out")
         .expect("signed out");
     assert!(jar.lock().unwrap().is_empty(), "the window's cookies are gone");
-    assert_eq!(sign_outs().len(), before, "the page signed out at OpenBot itself");
+    assert_eq!(sign_outs().len(), before, "the page signed out at FIN Bot itself");
     assert_eq!(shell.window.url().unwrap().as_str(), SETUP);
     assert_eq!(desktop_connected::window_origin(shell.handle()), None);
     let kept = choice::read(&shell.config);
@@ -423,12 +423,12 @@ fn a_code_the_page_could_not_trade_puts_setup_back_saying_why() {
         (
             "refused",
             "sign-in-failed",
-            "OpenBot couldn't sign you in at {host}. Try again, or ask whoever runs your OpenBot.",
+            "FIN Bot couldn't sign you in at {host}. Try again, or ask whoever runs your FIN Bot.",
         ),
         (
             "unreachable",
             "unreachable",
-            "OpenBot couldn't reach {host}. Check the address and your network, then try again.",
+            "FIN Bot couldn't reach {host}. Check the address and your network, then try again.",
         ),
     ] {
         let stand = WindowStand::new(true);
@@ -576,7 +576,7 @@ fn the_window_page_opens_only_its_own_origins_addresses_in_the_browser() {
         let refused = open(&page, &elsewhere).expect_err(&elsewhere);
         assert_eq!(
             refused,
-            "OpenBot can only open its own pages in your browser.",
+            "FIN Bot can only open its own pages in your browser.",
             "{elsewhere}"
         );
     }
@@ -834,7 +834,7 @@ fn a_saved_window_sign_in_no_longer_published_is_not_abandoned() {
 }
 
 /// What the relay answers a request it doesn't take to be from the OpenBot window.
-const RELAY_REFUSAL: &str = "This relay is for the OpenBot window.";
+const RELAY_REFUSAL: &str = "This relay is for the FIN Bot window.";
 
 /// Shown through the relay, with a sign-in of the app's own from before, as a launch shows it: the
 /// relay's origin, and the entry the window was sent to.

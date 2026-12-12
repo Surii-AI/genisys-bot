@@ -598,7 +598,7 @@ async function ask(away: boolean, turnRuns = 2) {
   return view;
 }
 
-test("a turn whose whole answer is an interface the Bot drew raises one notice while OpenBot is out of sight, over the interface's title", async () => {
+test("a turn whose whole answer is an interface the Bot drew raises one notice while FIN Bot is out of sight, over the interface's title", async () => {
   call = { name: "generateSandboxedUi", args: BUDGET };
   await ask(true);
 
@@ -644,7 +644,7 @@ test("a turn whose whole answer is a card raises one notice, over the card's tit
   ]);
 });
 
-test("no notice for a drawn answer while the person is looking at OpenBot, though the conversation shows it as the last thing said", async () => {
+test("no notice for a drawn answer while the person is looking at FIN Bot, though the conversation shows it as the last thing said", async () => {
   call = { name: "generateSandboxedUi", args: BUDGET };
   await ask(false);
 

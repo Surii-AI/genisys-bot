@@ -152,7 +152,7 @@ function RuleDetail({
       <PageSection
         description={
           rewrite
-            ? "This rule uses the old rule language. OpenBot couldn't move it with the same result, so it still applies as written."
+            ? "This rule uses the old rule language. FIN Bot couldn't move it with the same result, so it still applies as written."
             : rule.cedar !== null
               ? "Written in Cedar. It is checked before every action a Bot takes."
               : "It is checked before every action a Bot takes."
@@ -266,7 +266,7 @@ function ConversionLine({ rule }: { rule: BoundaryRule }) {
       <p className="flex gap-1.5 text-sm text-warning">
         <IconAlertTriangle className="mt-0.5 size-4 shrink-0" />
         <span>
-          The new version OpenBot wrote decided {count(conversion.mismatches)}{" "}
+          The new version FIN Bot wrote decided {count(conversion.mismatches)}{" "}
           of {count(conversion.checked)} test actions differently.
         </span>
       </p>
@@ -346,7 +346,7 @@ function RuleEditor({
       if (translation.effect === "allow")
         setProblem({
           message:
-            "OpenBot read these words as something Bots may do, so it couldn't rewrite the rule from them. Change the rule below yourself.",
+            "FIN Bot read these words as something Bots may do, so it couldn't rewrite the rule from them. Change the rule below yourself.",
         });
       else takeWritten({ ...translation, text: rule.english });
     } catch (thrown) {
@@ -407,7 +407,7 @@ function RuleEditor({
               <p className="text-sm">{rule.english}</p>
               {rule.englishFrom === "reading" ? (
                 <FieldDescription>
-                  OpenBot's reading of the rule.
+                  FIN Bot's reading of the rule.
                 </FieldDescription>
               ) : null}
               <ConversionLine rule={rule} />

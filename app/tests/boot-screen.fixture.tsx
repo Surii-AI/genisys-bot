@@ -8,6 +8,6 @@ const root = document.getElementById("root");
 if (root)
   createRoot(root).render(
     <main data-app="" style={{ padding: "2rem" }}>
-      OpenBot is up
+      FIN Bot is up
     </main>,
   );

@@ -196,7 +196,7 @@ function ConnectInsteadItem() {
         }
       >
         <IconArrowsExchange />
-        Connect to an OpenBot
+        Connect to a FIN Bot
       </DropdownMenuItem>
     </>
   );

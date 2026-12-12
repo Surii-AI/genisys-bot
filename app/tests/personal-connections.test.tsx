@@ -572,7 +572,7 @@ describe("when Connections can't list apps", () => {
     const { view } = draw("personal");
     expect(await view.findByText("No connections yet")).toBeTruthy();
     expect(
-      view.getByText("Open Setup to configure apps for this OpenBot."),
+      view.getByText("Open Setup to configure apps for this FIN Bot."),
     ).toBeTruthy();
     expect(
       view.getByRole("button", { name: "Open Setup" }).getAttribute("href"),

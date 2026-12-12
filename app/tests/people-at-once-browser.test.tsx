@@ -706,7 +706,7 @@ describe.skipIf(!asked)(
           try {
             refuseNext(
               `${MEMBERS_PATH}/lee`,
-              "Lee's role is set by this OpenBot's settings.",
+              "Lee's role is set by this FIN Bot's settings.",
             );
             await page
               .getByRole("button", { name: "Change role for Lee Park" })
@@ -714,7 +714,7 @@ describe.skipIf(!asked)(
             await page.getByRole("menuitem", { name: "Admin" }).click();
             await page
               .getByRole("alert")
-              .getByText("Lee's role is set by this OpenBot's settings.")
+              .getByText("Lee's role is set by this FIN Bot's settings.")
               .waitFor();
             await expectSettled(() =>
               memberLine(page, "lee@acme.test").textContent(),

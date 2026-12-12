@@ -32,8 +32,8 @@ const NAMES: [string, "bots" | "back-end", string][] = [
 
 /** Containers the table doesn't know: the card each is listed under says which side it's on. */
 const UNKNOWN: [string, "bots" | "back-end", string][] = [
-  ["something-new-1", "bots", "OpenBot service"],
-  ["k3d-local-abc123-serverlb", "back-end", "OpenBot service"],
+  ["something-new-1", "bots", "FIN Bot service"],
+  ["k3d-local-abc123-serverlb", "back-end", "FIN Bot service"],
 ];
 
 test.each([...NAMES, ...UNKNOWN])(
@@ -44,7 +44,7 @@ test.each([...NAMES, ...UNKNOWN])(
   },
 );
 
-test("every container OpenBot and its backend run has its own name", () => {
+test("every container FIN Bot and its backend run has its own name", () => {
   const fallbacks = new Set(UNKNOWN.map(([, , label]) => label));
   for (const [name, group] of NAMES) {
     expect(fallbacks.has(partLabel(name, group))).toBe(false);

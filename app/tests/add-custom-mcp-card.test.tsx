@@ -161,7 +161,7 @@ test("the approval asks to add the app by its name, and shows the server, its ad
   expect(phrase).toBe("add Sandbar as an app");
   // Never the tool's own name, nor the settings app's.
   expect(phrase).not.toContain("custom mcp");
-  expect(phrase).not.toContain("OpenBot settings");
+  expect(phrase).not.toContain("FIN Bot settings");
   expect(
     approvalPhrase({
       toolRef: "openbot-settings/add_custom_mcp",

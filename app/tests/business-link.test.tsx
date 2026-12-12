@@ -55,37 +55,37 @@ function draw(edition: "personal" | "team") {
  * It opened the website in a new tab, away from the app and its calendar. It opens the OpenBot for
  * Business dialog, with the booking calendar in it, and leaves nothing to follow out of the app.
  */
-test("the personal edition's Meet OpenBot for Business opens the dialog in the app, not the website", async () => {
+test("the personal edition's Meet FIN Bot for Business opens the dialog in the app, not the website", async () => {
   const view = draw("personal");
-  expect(view.queryByRole("link", { name: /OpenBot for Business/ })).toBeNull();
+  expect(view.queryByRole("link", { name: /FIN Bot for Business/ })).toBeNull();
   expect(view.queryByRole("dialog")).toBeNull();
 
   fireEvent.click(
-    view.getByRole("button", { name: "Meet OpenBot for Business" }),
+    view.getByRole("button", { name: "Meet FIN Bot for Business" }),
   );
 
   const dialog = await view.findByRole("dialog", {
-    name: "OpenBot for Business",
+    name: "FIN Bot for Business",
   });
   expect(dialog.querySelector('iframe[title="Booking calendar"]')).toBeTruthy();
 });
 
 test("the team edition shows nothing", () => {
   const view = draw("team");
-  expect(view.queryByText("Meet OpenBot for Business")).toBeNull();
+  expect(view.queryByText("Meet FIN Bot for Business")).toBeNull();
 });
 
 test("closing it lasts for the session", () => {
   const first = draw("personal");
   fireEvent.click(first.getByRole("button", { name: "Close" }));
-  expect(first.queryByText("Meet OpenBot for Business")).toBeNull();
+  expect(first.queryByText("Meet FIN Bot for Business")).toBeNull();
   first.unmount();
 
   // Back on the home page in the same session: still closed.
-  expect(draw("personal").queryByText("Meet OpenBot for Business")).toBeNull();
+  expect(draw("personal").queryByText("Meet FIN Bot for Business")).toBeNull();
   cleanup();
 
   // A new session: back again.
   sessionStorage.clear();
-  expect(draw("personal").getByText("Meet OpenBot for Business")).toBeTruthy();
+  expect(draw("personal").getByText("Meet FIN Bot for Business")).toBeTruthy();
 });

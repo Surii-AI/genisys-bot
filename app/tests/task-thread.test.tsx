@@ -1007,9 +1007,9 @@ test("a task that couldn't finish says why once, on the line it reports, not on 
  * a stop square, read as an empty checkbox. As a task that couldn't finish does, it says why once,
  * on the line; a stop is no failure; under its own card the card alone leads into the thread.
  */
-test("a task OpenBot stopped says why once, under its card, as no failure, with one way into its thread", async () => {
+test("a task FIN Bot stopped says why once, under its card, as no failure, with one way into its thread", async () => {
   const sentence =
-    "OpenBot stopped this run because the Bot's last steps kept turning up nothing new. Open its conversation and reply with what to try differently.";
+    "FIN Bot stopped this run because the Bot's last steps kept turning up nothing new. Open its conversation and reply with what to try differently.";
   task = {
     ...task,
     status: "stopped",
@@ -1054,20 +1054,20 @@ test("a task OpenBot stopped says why once, under its card, as no failure, with 
   }
 });
 
-test("away from its card, a task OpenBot stopped still leads into its thread from the line it reports", async () => {
+test("away from its card, a task FIN Bot stopped still leads into its thread from the line it reports", async () => {
   task = {
     ...task,
     status: "stopped",
     stopReason: "step_limit",
     next: null,
-    failure: "OpenBot stopped this run after 100 steps.",
+    failure: "FIN Bot stopped this run after 100 steps.",
     failedAt: ago(1),
     stoppedAt: null,
     workingSince: null,
   } as typeof task;
   const view = draw(
     <TaskReport kind="failed" taskId="task-1">
-      <p>OpenBot stopped this run after 100 steps.</p>
+      <p>FIN Bot stopped this run after 100 steps.</p>
     </TaskReport>,
   );
   await view.findByRole("region", { name: "A task was stopped" });
@@ -1303,7 +1303,7 @@ test("a task handed to an agent names it on its card and in its thread, and a ta
  * tasks that stayed behind, so every read of them was refused as not found. Each card asked again on
  * every mount and on every work event, and said Working for ever.
  */
-test("a task this OpenBot has no such task for is asked about once, and its cards draw nothing", async () => {
+test("a task this FIN Bot has no such task for is asked about once, and its cards draw nothing", async () => {
   // As the app is set up: a failed read is tried once more.
   const client = new QueryClient({
     defaultOptions: { queries: { retry: 1 } },

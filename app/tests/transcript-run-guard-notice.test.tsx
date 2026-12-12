@@ -29,7 +29,7 @@ afterAll(async () => {
 const ANSWER =
   "I counted shelves 1 to 100: 601 boxes. Shelves 101 to 250 are not counted.";
 const NOTE =
-  "OpenBot stopped this run after 100 steps, the most a run takes when nobody is watching. What the Bot got done is above. To finish the rest, reply here and it carries on where it stopped.";
+  "FIN Bot stopped this run after 100 steps, the most a run takes when nobody is watching. What the Bot got done is above. To finish the rest, reply here and it carries on where it stopped.";
 
 const stopped: Message[] = [
   { id: "u1", role: "user", content: "Do the stock take." },
@@ -37,10 +37,10 @@ const stopped: Message[] = [
   { id: "openbot-run-guard:run-1", role: "assistant", content: NOTE },
 ];
 
-test("OpenBot's note on a stopped turn is its own notice under the Bot's answer", () => {
+test("FIN Bot's note on a stopped turn is its own notice under the Bot's answer", () => {
   const view = render(<ChatTranscript messages={stopped} restoring={false} />);
-  const note = view.getByRole("note", { name: "Note from OpenBot" });
-  expect(note.textContent).toContain("OpenBot stopped this run");
+  const note = view.getByRole("note", { name: "Note from FIN Bot" });
+  expect(note.textContent).toContain("FIN Bot stopped this run");
   // The Bot's answer is not in the note, and the note is not part of the Bot's reply.
   expect(note.textContent).not.toContain("601 boxes");
   expect(view.getByText(ANSWER).closest('[role="note"]')).toBeNull();

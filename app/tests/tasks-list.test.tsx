@@ -580,7 +580,7 @@ test("a brief with no read of its own still says nothing needs you, once", async
   expect(lines.filter((line) => /needs you/i.test(line))).toHaveLength(1);
 });
 
-test("a brief this OpenBot doesn't have draws nothing, and is asked for once", async () => {
+test("a brief this FIN Bot doesn't have draws nothing, and is asked for once", async () => {
   const sent = serving({ brief: null });
   const view = await draw(<MorningBriefCard briefId="brief_elsewhere" />);
   await waitFor(() =>

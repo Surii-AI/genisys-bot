@@ -64,7 +64,7 @@ afterAll(async () => {
   await GlobalRegistrator.unregister();
 });
 
-const banner = { name: "Self-host OpenBot" } as const;
+const banner = { name: "Self-host FIN Bot" } as const;
 
 function setup({
   enabled = true,
@@ -110,17 +110,17 @@ function setup({
   return { client, view };
 }
 
-test("offers self-hosting, and Book a call opens the OpenBot for Business dialog in the app", async () => {
+test("offers self-hosting, and Book a call opens the FIN Bot for Business dialog in the app", async () => {
   const { view } = setup();
   expect(
-    view.getByText("Self-host OpenBot for your organization."),
+    view.getByText("Self-host FIN Bot for your organization."),
   ).toBeTruthy();
   expect(view.queryByRole("link", { name: "Book a call" })).toBeNull();
 
   fireEvent.click(view.getByRole("button", { name: "Book a call" }));
 
   const dialog = await view.findByRole("dialog", {
-    name: "OpenBot for Business",
+    name: "FIN Bot for Business",
   });
   expect(dialog.querySelector('iframe[title="Booking calendar"]')).toBeTruthy();
 });

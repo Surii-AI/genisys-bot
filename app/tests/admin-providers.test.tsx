@@ -318,9 +318,9 @@ test("Usage says how each model is known, and why one is missing, never the serv
   expect(await view.findByText("anthropic/claude-sonnet-5-5")).toBeTruthy();
   // In plain words: how many were refused, and that the model was set in OpenBot.
   expect(
-    view.getByText(/8 runs by 1 person · 3 refused\s+· set in OpenBot/),
+    view.getByText(/8 runs by 1 person · 3 refused\s+· set in FIN Bot/),
   ).toBeTruthy();
-  expect(view.queryByText(/allowlist|chosen by OpenBot/)).toBeNull();
+  expect(view.queryByText(/allowlist|chosen by FIN Bot/)).toBeNull();
   expect(view.getByText("Model not reported")).toBeTruthy();
   expect(
     view.getByText(

@@ -51,7 +51,7 @@ let originalFetch: typeof fetch;
 let runtime: string[] = [];
 
 function relayUnreachable(): Response {
-  return new NativeResponse("OpenBot could not be reached.", {
+  return new NativeResponse("FIN Bot could not be reached.", {
     status: 502,
     headers: { "content-type": "text/plain; charset=utf-8" },
   });
@@ -196,7 +196,7 @@ test("while the line shows, the conversation does not say again that it couldn't
   ).toBeNull();
 }, 15_000);
 
-test("a conversation opened while OpenBot can't be reached shows its messages when it answers, with no click", async () => {
+test("a conversation opened while FIN Bot can't be reached shows its messages when it answers, with no click", async () => {
   const view = await openedWhileAway();
 
   openbot = "answers";

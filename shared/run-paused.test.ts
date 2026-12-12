@@ -15,7 +15,7 @@ import { drawnTooEarlyAnswer, NOT_ASKED } from "./tool-steps";
  * itself, so a change on one side breaks here first.
  */
 
-test("a paused run's call is a decision call the person answers, in OpenBot's own namespace", () => {
+test("a paused run's call is a decision call the person answers, in FIN Bot's own namespace", () => {
   expect(RUN_PAUSED_TOOL).toBe("openbot_run_paused");
   expect(isDecisionTool(RUN_PAUSED_TOOL)).toBe(true);
   expect(OWN_TOOL_NAMES).toContain(RUN_PAUSED_TOOL);

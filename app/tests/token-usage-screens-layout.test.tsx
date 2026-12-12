@@ -683,7 +683,7 @@ describe.skipIf(!asked)("token usage", () => {
             await expectSettled(() => usageRows(page).count()).toBe(
               PEOPLE.length + 1,
             );
-            await usageRows(page).filter({ hasText: "OpenBot" }).waitFor();
+            await usageRows(page).filter({ hasText: "FIN Bot" }).waitFor();
             expect(world.reports.at(-1)?.get("cursor")).toBe(`p${PAGE}`);
           } finally {
             await page.context().close();

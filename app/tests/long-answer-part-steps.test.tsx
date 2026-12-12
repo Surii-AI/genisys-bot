@@ -163,7 +163,7 @@ for (const [who, tool] of [
   ["a built-in Bot", "mcp__fireflies__fireflies_get_transcript"],
   ["a Bot at an address", "fireflies__fireflies_get_transcript"],
 ] as const)
-  test(`${who}: each part shows the app's own words, never OpenBot's note to the Bot, and says which part it read`, () => {
+  test(`${who}: each part shows the app's own words, never FIN Bot's note to the Bot, and says which part it read`, () => {
     const view = drawRow(readInParts(tool));
     openSteps(view);
     const shown = view.container.textContent ?? "";

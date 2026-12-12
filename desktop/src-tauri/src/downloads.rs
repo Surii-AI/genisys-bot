@@ -122,7 +122,7 @@ impl Downloads {
 pub const GONE: &str = "That file isn't in its folder any more.";
 
 /// `show_download`'s answer when the file manager didn't open on it.
-pub const NOT_SHOWN: &str = "OpenBot couldn't open the folder. Try again.";
+pub const NOT_SHOWN: &str = "FIN Bot couldn't open the folder. Try again.";
 
 /// `path`, or the first of `name (1).ext`, `name (2).ext` … that is free, as the web view numbers
 /// a name already taken.

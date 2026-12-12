@@ -1175,9 +1175,9 @@ test("Schedule: a new schedule is saved as soon as it is picked, with when it la
  * itself) and its note went to a thread the app never shows. The server answers it as `failed` with
  * a `stopReason`: Last look says it stopped and why, never as a failure, and never "Checked".
  */
-test("Schedule: a look OpenBot stopped says it stopped and why under Last look, never as a failure", async () => {
+test("Schedule: a look FIN Bot stopped says it stopped and why under Last look, never as a failure", async () => {
   const why =
-    "OpenBot stopped this look because the Bot kept repeating itself. It looks again at its next check.";
+    "FIN Bot stopped this look because the Bot kept repeating itself. It looks again at its next check.";
   server.state = {
     chiefOfStaff: {
       ...CHIEF,
@@ -1560,13 +1560,13 @@ test("Settings: Pause sends paused, and When it looks says it won't look until i
   expect(writes[1]?.body).toEqual({ paused: false });
 });
 
-test("Settings: any of the person's own Bots can be the Chief of Staff, and OpenBot's own again", async () => {
+test("Settings: any of the person's own Bots can be the Chief of Staff, and FIN Bot's own again", async () => {
   server.state = { chiefOfStaff: SEES_MORE, off: null };
   const { view } = drawn("/chief-of-staff/settings");
   const chooser = await view.findByRole("combobox", {
     name: "Which Bot is your Chief of Staff",
   });
-  expect(chooser.textContent).toBe("OpenBot's own");
+  expect(chooser.textContent).toBe("FIN Bot's own");
   const user = userEvent.setup({ document });
   await user.click(chooser);
   // Their own Bots only: Support is shared with them, and OpenBot's own is offered once.
@@ -1592,18 +1592,18 @@ test("Settings: any of the person's own Bots can be the Chief of Staff, and Open
   await user.click(
     view.getByRole("combobox", { name: "Which Bot is your Chief of Staff" }),
   );
-  await view.findByRole("option", { name: "OpenBot's own" });
+  await view.findByRole("option", { name: "FIN Bot's own" });
   expect(
     view.getAllByRole("option").map((option) => option.textContent),
-  ).toEqual(["OpenBot's own", "Sales"]);
-  await user.click(view.getByRole("option", { name: "OpenBot's own" }));
+  ).toEqual(["FIN Bot's own", "Sales"]);
+  await user.click(view.getByRole("option", { name: "FIN Bot's own" }));
   await waitFor(() => expect(writes).toHaveLength(2));
   expect(writes[1]?.body).toEqual({ botId: null });
   await waitFor(() =>
     expect(
       view.getByRole("combobox", { name: "Which Bot is your Chief of Staff" })
         .textContent,
-    ).toBe("OpenBot's own"),
+    ).toBe("FIN Bot's own"),
   );
   // And after switching back: each Bot once.
   await user.click(
@@ -1612,10 +1612,10 @@ test("Settings: any of the person's own Bots can be the Chief of Staff, and Open
   await view.findByRole("option", { name: "Sales" });
   expect(
     view.getAllByRole("option").map((option) => option.textContent),
-  ).toEqual(["OpenBot's own", "Sales"]);
+  ).toEqual(["FIN Bot's own", "Sales"]);
 });
 
-test("Settings: a server from before it named OpenBot's own Bot still offers it once while it holds the role", async () => {
+test("Settings: a server from before it named FIN Bot's own Bot still offers it once while it holds the role", async () => {
   const { builtInBotId: _named, ...older } = SEES_MORE;
   server.state = { chiefOfStaff: older, off: null };
   const { view } = drawn("/chief-of-staff/settings");
@@ -1628,7 +1628,7 @@ test("Settings: a server from before it named OpenBot's own Bot still offers it 
   await view.findByRole("option", { name: "Sales" });
   expect(
     view.getAllByRole("option").map((option) => option.textContent),
-  ).toEqual(["OpenBot's own", "Sales"]);
+  ).toEqual(["FIN Bot's own", "Sales"]);
 });
 
 test("a server from before the Chief of Staff read apps shows no apps, Pause or Bot chooser, and asks for none", async () => {

@@ -52,7 +52,7 @@ const BOT: AgentProfile = {
   keyFromOpenBot: false,
   id: "tide-table-clerk",
   name: "Tide Table Clerk",
-  title: "Powered by OpenBot",
+  title: "Powered by FIN Bot",
   roleDescription: "You answer questions about harbours.",
   avatarSeed: "tide-table-clerk",
   visibility: "private",
@@ -86,8 +86,8 @@ function draw(screen: ReactNode) {
   );
 }
 
-test("a Bot that runs inside OpenBot has no Connection section, whichever engine runs it", async () => {
-  for (const framework of ["LangGraph (TypeScript)", "OpenBot", undefined]) {
+test("a Bot that runs inside FIN Bot has no Connection section, whichever engine runs it", async () => {
+  for (const framework of ["LangGraph (TypeScript)", "FIN Bot", undefined]) {
     const view = draw(<SetupSections agent={{ ...BOT, framework }} />);
     expect(await view.findByLabelText("Name")).toBeTruthy();
     expect(view.queryByRole("heading", { name: "Connection" })).toBeNull();

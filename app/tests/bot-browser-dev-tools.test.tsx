@@ -283,7 +283,7 @@ const dataRows = (panel: ReturnType<typeof within>) =>
     .slice(1)
     .filter((row) => row.querySelector("button[aria-expanded]"));
 
-test("an OpenBot that keeps no log offers no Developer tools, and is never asked for one", async () => {
+test("a FIN Bot that keeps no log offers no Developer tools, and is never asked for one", async () => {
   offered = false;
   const { dialog } = await openScreen();
   await waitFor(() =>

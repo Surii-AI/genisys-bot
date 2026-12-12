@@ -27,7 +27,7 @@ test("cutting off one of your connections says which kind of thing goes", () => 
     disconnect_browser: "disconnect a browser from the Recorder",
     revoke_folder: "take a folder back from a Bot",
     stop_folders: "stop every Bot reading your folders",
-    clear_my_browser: "clear your OpenBot browser",
+    clear_my_browser: "clear your FIN Bot browser",
   };
   for (const [action, words] of Object.entries(said))
     expect(asks("manage_my_connections", { action })).toBe(words);

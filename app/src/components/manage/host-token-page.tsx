@@ -79,12 +79,12 @@ export function HostTokenPage({ pluginKey }: { pluginKey: string }) {
   return (
     <PageShell
       backButton={back}
-      description="Each call carries a token the app OpenBot is part of issues for the person asking."
+      description="Each call carries a token the app FIN Bot is part of issues for the person asking."
       learnMore={
         <p>
-          OpenBot signs a short statement about the person and swaps it at the
-          token endpoint for an access token. The endpoint has to trust
-          OpenBot's key, published at {jwksAddress(publicAddress)}.
+          FIN Bot signs a short statement about the person and swaps it at the
+          token endpoint for an access token. The endpoint has to trust FIN
+          Bot's key, published at {jwksAddress(publicAddress)}.
         </p>
       }
       title={title}
@@ -117,9 +117,9 @@ export function notOffered(server: App, deploymentCan: boolean): string | null {
     return `${server.title} is reached as the person through Microsoft Entra.`;
   if (server.hostTokenEndpoint) return null;
   if (!deploymentCan)
-    return "This OpenBot can't reach apps as the person asking: it needs embedded sign-in and OPENBOT_EMBED_HOST_TOKEN_KEY.";
+    return "This FIN Bot can't reach apps as the person asking: it needs embedded sign-in and OPENBOT_EMBED_HOST_TOKEN_KEY.";
   if (server.signIn)
-    return `${server.title} signs each person in itself, so it can't also be reached through the app OpenBot is part of. Remove it and add it again with a token endpoint.`;
+    return `${server.title} signs each person in itself, so it can't also be reached through the app FIN Bot is part of. Remove it and add it again with a token endpoint.`;
   if (server.hasCredential)
     return `${server.title} has an access token of its own, so it can't also be reached as the person. Remove it, which retires its token, and add it again with a token endpoint.`;
   return null;
@@ -196,7 +196,7 @@ function HostTokenForm({ server }: { server: App }) {
                 <Field data-invalid={isInvalid}>
                   <FieldLabel htmlFor={field.name}>Token endpoint</FieldLabel>
                   <FieldDescription>
-                    The token endpoint of the app OpenBot is part of.
+                    The token endpoint of the app FIN Bot is part of.
                   </FieldDescription>
                   <Input
                     aria-invalid={isInvalid}

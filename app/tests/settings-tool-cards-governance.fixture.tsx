@@ -146,7 +146,7 @@ const WHAT_IF: WhatIfResult = {
       id: "safety",
       title: "Safety",
       verdict: "allows",
-      summary: "Nothing in OpenBot's own safety requirements applies.",
+      summary: "Nothing in FIN Bot's own safety requirements applies.",
       decides: false,
       unreached: true,
     },
@@ -158,11 +158,11 @@ const WHAT_IF: WhatIfResult = {
 function WhatIfScreen() {
   return (
     <PageShell
-      description="Ask what OpenBot would do if a Bot took an action. Every control answers in the order OpenBot checks them, and you see which one decides."
+      description="Ask what FIN Bot would do if a Bot took an action. Every control answers in the order FIN Bot checks them, and you see which one decides."
       title="What would happen"
     >
       <PageSection
-        description="Each control, in the order OpenBot checks them."
+        description="Each control, in the order FIN Bot checks them."
         title="What happens"
       >
         <WhatIfResultView result={WHAT_IF} />

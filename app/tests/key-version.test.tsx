@@ -303,9 +303,9 @@ function browse(
  * to connect, and the press was refused. ChatGPT and Claude list a connector that isn't available
  * with a label saying why and no connect action; Browse apps now does the same, last in the list.
  */
-describe("Browse apps, an app nobody can connect on this OpenBot", () => {
+describe("Browse apps, an app nobody can connect on this FIN Bot", () => {
   const said =
-    "DocuSign only allows sign-ins through apps registered with DocuSign. That's DocuSign's rule, not OpenBot's. To use DocuSign here, OpenBot has to be registered with DocuSign first.";
+    "DocuSign only allows sign-ins through apps registered with DocuSign. That's DocuSign's rule, not FIN Bot's. To use DocuSign here, FIN Bot has to be registered with DocuSign first.";
   const docusign: TodayDirectoryApp = {
     slug: "docusign",
     name: "DocuSign",

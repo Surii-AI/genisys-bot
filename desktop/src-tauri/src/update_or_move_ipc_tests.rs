@@ -132,7 +132,7 @@ mod update_or_move_ipc {
         assert_eq!(page.ask(OFFER).unwrap()["movesFirst"], false);
         assert_eq!(
             page.ask(INSTALL),
-            Err(serde_json::json!("This build of OpenBot can't update itself."))
+            Err(serde_json::json!("This build of FIN Bot can't update itself."))
         );
         assert!(page.shown().is_empty());
     }

@@ -36,13 +36,13 @@ import { Route as ChannelRoute } from "@/routes/_authed/_app/channel/$channelId"
 
 const NativeResponse = globalThis.Response;
 const originalFetch = globalThis.fetch;
-const PLACEHOLDER = "This conversation will show here when OpenBot answers.";
+const PLACEHOLDER = "This conversation will show here when FIN Bot answers.";
 
 beforeAll(() => {
   GlobalRegistrator.register({ url: "http://127.0.0.1:53117/" });
   globalThis.fetch = Object.assign(
     async () =>
-      new NativeResponse("OpenBot could not be reached.", {
+      new NativeResponse("FIN Bot could not be reached.", {
         status: 502,
         headers: { "content-type": "text/plain; charset=utf-8" },
       }),
@@ -156,7 +156,7 @@ function header(container: HTMLElement): HTMLElement {
   return found;
 }
 
-test("opened while OpenBot can't be reached, the conversation has its title and says it will show", async () => {
+test("opened while FIN Bot can't be reached, the conversation has its title and says it will show", async () => {
   listed("Release Bot");
   const view = opened("away-channel");
   await view.findByRole(

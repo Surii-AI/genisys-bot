@@ -51,7 +51,7 @@ afterAll(async () => {
  * couldn't start the turn, never that it couldn't be reached (stopped-turn.ts `RUN_NOT_STARTED`).
  */
 const SERVER_FAULT =
-  "OpenBot's backend couldn't start this turn, so your message wasn't sent. Try again, or ask an admin if it keeps happening.";
+  "FIN Bot's backend couldn't start this turn, so your message wasn't sent. Try again, or ask an admin if it keeps happening.";
 const CHOICES_FAILED = "Couldn't load the choices. Try again in a moment.";
 /** The server's sentence for a person over its limit (429). */
 const TOO_MANY = "Too many call attempts. Try again in a moment.";

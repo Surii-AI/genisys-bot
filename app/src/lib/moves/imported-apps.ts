@@ -62,7 +62,7 @@ export function connectedWhere(
   const places = new Set(apps.map((app) => app.importedFrom ?? null));
   if (places.size === 1) {
     const [only] = places;
-    return only ? `in ${only}` : "in OpenBot on your computer";
+    return only ? `in ${only}` : "in FIN Bot on your computer";
   }
   return "where you worked before";
 }

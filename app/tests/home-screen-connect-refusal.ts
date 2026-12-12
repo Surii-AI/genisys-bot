@@ -4,4 +4,4 @@
  * fixture.
  */
 export const GUSTO_REFUSAL =
-  "Gusto can't be connected on this OpenBot yet. Gusto allows a sign-in only once OpenBot is registered with Gusto, and it isn't yet.";
+  "Gusto can't be connected on this FIN Bot yet. Gusto allows a sign-in only once FIN Bot is registered with Gusto, and it isn't yet.";

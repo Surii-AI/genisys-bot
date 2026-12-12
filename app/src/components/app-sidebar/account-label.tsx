@@ -22,7 +22,7 @@ import { OpenBotVersion } from "../layout/openbot-version";
 const versionClassName = "text-xs text-muted-foreground";
 
 /** What the account row says under the name where OpenBot runs on this computer. */
-const ON_THIS_COMPUTER_LINE = "OpenBot runs on this computer";
+const ON_THIS_COMPUTER_LINE = "FIN Bot runs on this computer";
 
 /**
  * Whether OpenBot runs on this computer for one person, with nobody signed in (`localEvaluation`):

@@ -51,7 +51,7 @@ export function managePaths(edition: "team" | "personal", hosted = false) {
        * an admin reads "this deployment", the exact word Admin is allowed (see `openbot-copy`).
        * Mid-sentence; `atStart` capitalises it where it opens one.
        */
-      deploymentName: "OpenBot",
+      deploymentName: "FIN Bot",
       /** Which edition these paths are for, for the sentences that differ beyond a name. */
       edition: "personal" as const,
       /** One person's own OpenBot is never a hosted one. */
@@ -91,7 +91,7 @@ export function managePaths(edition: "team" | "personal", hosted = false) {
      * On a hosted OpenBot (`hostedSignIn`) the deployment is OpenBot by CopilotKit's, not this
      * organization's admin's, so a sentence names the product.
      */
-    deploymentName: hosted ? "OpenBot" : "this deployment",
+    deploymentName: hosted ? "FIN Bot" : "this deployment",
     edition: "team" as const,
     /**
      * Whether this is a hosted OpenBot (`hostedSignIn`): OpenBot by CopilotKit runs it and holds its

@@ -60,7 +60,7 @@ import { settleReactWork } from "./settle-react-work";
 const NativeResponse = globalThis.Response;
 const BOT = "terra-bot";
 const REFUSED = "blob.bin";
-const REFUSAL = `'${REFUSED}' isn't a file type OpenBot can read.`;
+const REFUSAL = `'${REFUSED}' isn't a file type FIN Bot can read.`;
 
 const bot: AgentProfile = {
   assignedToMe: false,
@@ -78,7 +78,7 @@ const bot: AgentProfile = {
   pinned: false,
   mine: true,
   name: "Terra Bot",
-  roleDescription: "Answers on OpenBot's model.",
+  roleDescription: "Answers on FIN Bot's model.",
   systemOwned: false,
   title: "Analyst",
   visibility: "public",

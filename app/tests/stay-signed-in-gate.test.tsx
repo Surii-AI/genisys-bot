@@ -93,7 +93,7 @@ async function answer(request: Request): Promise<Response> {
       { status: 502, headers: { "content-type": "text/html" } },
     );
   if (answering === "relay")
-    return new NativeResponse("OpenBot could not be reached.", {
+    return new NativeResponse("FIN Bot could not be reached.", {
       status: 502,
       headers: { "content-type": "text/plain; charset=utf-8" },
     });
@@ -363,7 +363,7 @@ async function neverSignedOut(view: View, ms: number) {
   }
 }
 
-test("a real 401 from OpenBot still goes to the sign-in screen", async () => {
+test("a real 401 from FIN Bot still goes to the sign-in screen", async () => {
   answering = "signed-out";
   const view = openApp();
   await waitFor(() => expect(signInScreen(view)).not.toBeNull(), {
@@ -377,7 +377,7 @@ test("load with no network: the offline line, never the sign-in or error screen,
   const view = openApp();
   await waitFor(() => expect(line(view)).not.toBeNull(), { timeout: 5000 });
   expect(line(view)?.textContent).toBe(
-    `You're offline, or ${host()} isn't answering. OpenBot will reconnect by itself.`,
+    `You're offline, or ${host()} isn't answering. FIN Bot will reconnect by itself.`,
   );
   await neverSignedOut(view, 1500);
   expect(errorScreen(view)).toBeNull();
@@ -403,7 +403,7 @@ test("signed in, the network drops: still signed in, the offline line, and back 
   });
   await waitFor(() =>
     expect(line(view)?.textContent).toBe(
-      "You're offline. OpenBot will reconnect by itself.",
+      "You're offline. FIN Bot will reconnect by itself.",
     ),
   );
   await neverSignedOut(view, 1000);
@@ -433,7 +433,7 @@ test("a captive portal's 200 page is never a sign-out: the line, then in once pa
   await waitFor(() => expect(line(view)).toBeNull());
 }, 20_000);
 
-test("a gateway's 502 page in front of OpenBot is never a sign-out: the line, then in", async () => {
+test("a gateway's 502 page in front of FIN Bot is never a sign-out: the line, then in", async () => {
   answering = "gateway";
   const view = openApp();
   await waitFor(() => expect(line(view)).not.toBeNull(), { timeout: 5000 });
@@ -443,20 +443,20 @@ test("a gateway's 502 page in front of OpenBot is never a sign-out: the line, th
   await view.findByText("Signed in as Bea Lund", {}, { timeout: 12_000 });
 }, 20_000);
 
-test("OpenBot answering 500 is never a sign-out", async () => {
+test("FIN Bot answering 500 is never a sign-out", async () => {
   answering = "broken";
   const view = openApp();
   await neverSignedOut(view, 3000);
 });
 
-test("OpenBot answering 429 is never a sign-out", async () => {
+test("FIN Bot answering 429 is never a sign-out", async () => {
   answering = "busy";
   const view = openApp();
   await neverSignedOut(view, 3000);
   expect(asked.length).toBeGreaterThan(0);
 });
 
-test("a 401 that isn't OpenBot's own answer is never a sign-out", async () => {
+test("a 401 that isn't FIN Bot's own answer is never a sign-out", async () => {
   globalThis.fetch = Object.assign(
     async () =>
       new NativeResponse("Unauthorized", {
@@ -469,13 +469,13 @@ test("a 401 that isn't OpenBot's own answer is never a sign-out", async () => {
   await neverSignedOut(view, 2000);
 });
 
-test("inside OpenBot Desktop, the relay's 502 is never a sign-out: the line names the OpenBot, then in", async () => {
+test("inside FIN Bot Desktop, the relay's 502 is never a sign-out: the line names the FIN Bot, then in", async () => {
   inDesktop(() => Promise.resolve(null));
   answering = "relay";
   const view = openApp();
   await waitFor(() => expect(line(view)).not.toBeNull(), { timeout: 5000 });
   expect(line(view)?.textContent).toBe(
-    "You're offline, or openbot.example.com isn't answering. OpenBot will reconnect by itself.",
+    "You're offline, or openbot.example.com isn't answering. FIN Bot will reconnect by itself.",
   );
   await neverSignedOut(view, 1000);
   expect(shellCalls).not.toContain("sign_in_refused");
@@ -484,7 +484,7 @@ test("inside OpenBot Desktop, the relay's 502 is never a sign-out: the line name
   await view.findByText("Signed in as Bea Lund", {}, { timeout: 12_000 });
 }, 20_000);
 
-test("inside OpenBot Desktop, a 401 asks the desktop app, and its ending the sign-in signs out", async () => {
+test("inside FIN Bot Desktop, a 401 asks the desktop app, and its ending the sign-in signs out", async () => {
   answering = "signed-out";
   inDesktop(() => Promise.resolve(null));
   const view = openApp();
@@ -496,7 +496,7 @@ test("inside OpenBot Desktop, a 401 asks the desktop app, and its ending the sig
   expect(wasSignedIn()).toBe(false);
 });
 
-test("inside OpenBot Desktop, Desktop can't reach OpenBot to renew: still signed in, the line, then asked again", async () => {
+test("inside FIN Bot Desktop, Desktop can't reach FIN Bot to renew: still signed in, the line, then asked again", async () => {
   answering = "signed-out";
   let refusals = 0;
   inDesktop(() => {
@@ -508,7 +508,7 @@ test("inside OpenBot Desktop, Desktop can't reach OpenBot to renew: still signed
   const view = openApp();
   await waitFor(() => expect(line(view)).not.toBeNull(), { timeout: 5000 });
   expect(line(view)?.textContent).toBe(
-    "You're offline, or openbot.example.com isn't answering. OpenBot will reconnect by itself.",
+    "You're offline, or openbot.example.com isn't answering. FIN Bot will reconnect by itself.",
   );
   await neverSignedOut(view, 1000);
 
@@ -518,7 +518,7 @@ test("inside OpenBot Desktop, Desktop can't reach OpenBot to renew: still signed
   expect(wasSignedIn()).toBe(true);
 }, 20_000);
 
-test("inside OpenBot Desktop, a refusal that was stale (`signed-in`) is asked again, and in", async () => {
+test("inside FIN Bot Desktop, a refusal that was stale (`signed-in`) is asked again, and in", async () => {
   answering = "signed-out";
   inDesktop(() => {
     answering = "signed-in";
@@ -533,7 +533,7 @@ test("inside OpenBot Desktop, a refusal that was stale (`signed-in`) is asked ag
 });
 
 for (const refusal of OLDER_DESKTOP_REFUSALS)
-  test(`inside an older OpenBot Desktop without the question, a 401 signs out as it always did: "${refusal.split("\n")[0]}"`, async () => {
+  test(`inside an older FIN Bot Desktop without the question, a 401 signs out as it always did: "${refusal.split("\n")[0]}"`, async () => {
     answering = "signed-out";
     inDesktop(() => Promise.reject(refusal));
     const view = openApp();
@@ -545,7 +545,7 @@ for (const refusal of OLDER_DESKTOP_REFUSALS)
     expect(wasSignedIn()).toBe(false);
   });
 
-test("inside OpenBot Desktop, OpenBot's 403 for a missing scope asks the desktop app as a 401 does", async () => {
+test("inside FIN Bot Desktop, FIN Bot's 403 for a missing scope asks the desktop app as a 401 does", async () => {
   answering = "scope";
   inDesktop(() => Promise.resolve(null));
   const view = openApp();
@@ -557,7 +557,7 @@ test("inside OpenBot Desktop, OpenBot's 403 for a missing scope asks the desktop
   expect(errorScreen(view)).toBeNull();
 });
 
-test("inside OpenBot Desktop, a missing scope Desktop can't renew yet keeps the sign-in, and in once renewed", async () => {
+test("inside FIN Bot Desktop, a missing scope Desktop can't renew yet keeps the sign-in, and in once renewed", async () => {
   answering = "scope";
   inDesktop(() => {
     answering = "signed-in";
@@ -569,7 +569,7 @@ test("inside OpenBot Desktop, a missing scope Desktop can't renew yet keeps the 
   expect(wasSignedIn()).toBe(true);
 });
 
-test("in a browser, OpenBot's 403 for a missing scope stays a refusal: never a sign-out", async () => {
+test("in a browser, FIN Bot's 403 for a missing scope stays a refusal: never a sign-out", async () => {
   answering = "scope";
   const view = openApp();
   await neverSignedOut(view, 3000);
@@ -581,7 +581,7 @@ test("a refusal from the question itself is never taken for an older Desktop", a
   for (const [said, answer] of [
     ["unreachable", "unreachable"],
     ["signed-in", "signed-in"],
-    ["unreachable: OpenBot was not found at that address", "unreachable"],
+    ["unreachable: FIN Bot was not found at that address", "unreachable"],
     ["Couldn't renew the sign-in: not allowed right now", "unreachable"],
   ] as const) {
     shellCalls = [];

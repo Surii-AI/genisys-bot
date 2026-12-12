@@ -560,7 +560,7 @@ const BOT = {
   builtIn: true,
   runsOnOpenBotModel: true,
   endpoint: null,
-  framework: "OpenBot",
+  framework: "FIN Bot",
 };
 const BOTS = [
   { ...BOT, id: "meetings-bot", name: "Meetings Bot" },

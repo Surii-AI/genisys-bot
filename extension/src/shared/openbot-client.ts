@@ -59,11 +59,11 @@ export const SSO_REQUIRED = "SSO_REQUIRED";
  * company account.
  */
 export const COMPANY_SIGN_IN_REQUIRED =
-  "Your organization requires signing in through your company. Sign in with your company in OpenBot, then try again.";
+  "Your organization requires signing in through your company. Sign in with your company in FIN Bot, then try again.";
 
 /** What the person reads when OpenBot serves only newer Recorders and its answer names no release we can use. */
 export const RECORDER_UPDATE_REQUIRED =
-  "This OpenBot needs a newer OpenBot Recorder. Update OpenBot, then try again.";
+  "This FIN Bot needs a newer FIN Bot Recorder. Update FIN Bot, then try again.";
 
 /**
  * The sentence for OpenBot refusing this Recorder as too old, or null for any other failure. It is the Recorder's own
@@ -110,7 +110,7 @@ export async function openbotRaw(
   const url = new URL(path, target.openbotUrl);
   if (url.origin !== new URL(target.openbotUrl).origin) {
     throw new Error(
-      `Refusing to send the OpenBot bearer to ${url.origin}; "${path}" leaves ${new URL(target.openbotUrl).origin}.`,
+      `Refusing to send the FIN Bot bearer to ${url.origin}; "${path}" leaves ${new URL(target.openbotUrl).origin}.`,
     );
   }
   return fetch(url, {
@@ -189,7 +189,7 @@ export async function openbotRequest<T>(
   init: OpenBotRequestInit = {},
 ): Promise<T> {
   const { target, ...request } = init;
-  if (!target) throw new Error(`Name the OpenBot to send "${url}" to.`);
+  if (!target) throw new Error(`Name the FIN Bot to send "${url}" to.`);
   const method = (request.method ?? "GET").toUpperCase();
   const headers = new Headers(request.headers);
   headers.set("Accept", "application/json");
@@ -204,7 +204,7 @@ export async function openbotRequest<T>(
     const body = await readErrorBody(response);
     throw new OpenBotError(
       response.status,
-      body?.detail ?? `OpenBot answered ${response.status}.`,
+      body?.detail ?? `FIN Bot answered ${response.status}.`,
       body,
     );
   }

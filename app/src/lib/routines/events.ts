@@ -93,7 +93,7 @@ export function neverStartsWords(subscription: { source: Source }): string {
   if (subscription.source === "connector")
     return "No connected app sends an event by this name, so this never starts the goal. In the goal's conversation, ask the Bot to choose the event from the app's own list.";
   if (subscription.source === "schedule")
-    return `OpenBot isn't sent ${label} events, so this never starts the goal. Add a webhook trigger below if the app can send one, or run the goal from a routine on a schedule.`;
+    return `FIN Bot isn't sent ${label} events, so this never starts the goal. Add a webhook trigger below if the app can send one, or run the goal from a routine on a schedule.`;
   return `${label} events start a goal through a trigger, so this never starts it. Add ${withArticle(label)} trigger below.`;
 }
 

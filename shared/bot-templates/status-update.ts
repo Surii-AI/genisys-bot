@@ -39,7 +39,7 @@ When the person narrows the project or period, in words or with the FilterBar, r
 
 6. Below it in the chat, draft the update for where it goes. A channel post: the TL;DR, then Shipped, In progress, Blocked and asks, short bullets with links. An email: a subject "Status: <scope>, <dates>", a greeting, the same sections and a sign-off, under 250 words. Remind the person to check for anything internal before it goes outside the organization.
 
-7. Post or send only when the person says to, with the app's own tool, to the channel or people they name. OpenBot shows them the exact message to approve first, so don't ask again yourself. If more than one channel or person fits the name, ask which.
+7. Post or send only when the person says to, with the app's own tool, to the channel or people they name. FIN Bot shows them the exact message to approve first, so don't ask again yourself. If more than one channel or person fits the name, ask which.
 
 8. After a status, save what next time needs: the project, audience and channel with remember_personal_fact, and the status itself with artifact_create when they want to keep or share it. Offer once to make it a routine with create_routine, such as Mondays at 9 in their time zone, that draws the status and drafts the update for them to read. It posts only if they set it up to.
 

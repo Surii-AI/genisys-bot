@@ -157,7 +157,7 @@ test("its status, what it closed and its instructions read as its pages do", asy
     status.querySelector(
       '[data-setting="Which Bot is your Chief of Staff"] [data-value]',
     )?.textContent,
-  ).toBe("OpenBot's own");
+  ).toBe("FIN Bot's own");
   // The apps it reads: each on or off, and a cut-off connection says where to reconnect.
   const apps = status.querySelector('[data-section="Apps it reads"]');
   expect(

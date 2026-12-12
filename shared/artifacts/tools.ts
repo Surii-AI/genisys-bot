@@ -126,7 +126,7 @@ const CONTENT_SHAPES = [
   'An image is "asset:<sha256>" for a file stored with the artifact, an https:// address, or a small data:image/... address.',
   'diagram: {"format": "mermaid" | "svg", "source": "..."}.',
   'page: {"files": {"<path>": "<source>"}, "entry": "<path>", "packages"?: {"<npm name>": "<exact version>"}}, an HTML or React page compiled into one file.',
-  'theme, where a kind takes one, is {"colors"?: {...}, "fontFamily"?: "...", "radius"?: "..."} over OpenBot\'s own design.',
+  'theme, where a kind takes one, is {"colors"?: {...}, "fontFamily"?: "...", "radius"?: "..."} over FIN Bot\'s own design.',
 ].join(" ");
 
 /**
@@ -459,7 +459,7 @@ export const ARTIFACT_TOOL_DESCRIPTIONS: Record<ArtifactToolName, string> = {
   [ARTIFACT_EXPORT_TOOL]:
     "Turn an artifact into a real file the person can download, such as a .pptx, .docx, .xlsx or .pdf, and put it in this conversation. Use it only when the person asks for a file; otherwise the artifact itself is the result. Answers with the file.",
   [ARTIFACT_SHARE_TOOL]:
-    "Change who can open an artifact: make it visible to the organization or to anyone with its link, or back to private, and share it with people or teams as viewers or editors, or take them off. OpenBot asks the person before anything changes, so don't ask them first. Answers with who can open it now.",
+    "Change who can open an artifact: make it visible to the organization or to anyone with its link, or back to private, and share it with people or teams as viewers or editors, or take them off. FIN Bot asks the person before anything changes, so don't ask them first. Answers with who can open it now.",
   [ARTIFACT_PIN_TOOL]:
     "Pin an artifact for the person you work for, or unpin it with pinned false. A pin is theirs alone: the artifact goes on their Pinned list on the Artifacts page, nobody else sees it pinned, and its content, versions and who can open it stay as they are. Use it only when the person asks to pin or unpin something, never on your own. Answers with the artifact and whether it is pinned now.",
 };

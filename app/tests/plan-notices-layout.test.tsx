@@ -110,7 +110,7 @@ describe.concurrent.skipIf(!asked)(
 
 // Side by side: each test opens and closes its own page (renderer-crash.ts, `test`).
 describe.concurrent.skipIf(!asked)(
-  "OpenBot Cloud's sign-in, wide and on a phone, light and dark",
+  "FIN Bot Cloud's sign-in, wide and on a phone, light and dark",
   () => {
     for (const theme of THEMES)
       for (const width of WINDOWS) {
@@ -118,7 +118,7 @@ describe.concurrent.skipIf(!asked)(
          * The heading stands alone on one line, the button has one line, and only the "or" sits
          * between the button and Self-hosted: no line about the trial.
          */
-        test(`OpenBot Cloud's sign-in keeps its heading and button to a line each, ${theme}, ${width}px`, async () => {
+        test(`FIN Bot Cloud's sign-in keeps its heading and button to a line each, ${theme}, ${width}px`, async () => {
           const page = await open("signin", STATES[5], {
             width,
             theme,
@@ -154,7 +154,7 @@ describe.concurrent.skipIf(!asked)(
             });
             expect(laid).toEqual({
               heading: 1,
-              says: "Sign in to OpenBot™",
+              says: "Sign in to FIN Bot™",
               button: "Sign in or start a free trial",
               between: "or",
               selfHostedAfterIt: true,
@@ -169,7 +169,7 @@ describe.concurrent.skipIf(!asked)(
          * The Self-hosted choice in the sign-in column: a button the size of the one above, its
          * name and the four marks on one line, the marks inside it.
          */
-        test(`OpenBot Cloud's sign-in draws Self-hosted like the button above it, ${theme}, ${width}px`, async () => {
+        test(`FIN Bot Cloud's sign-in draws Self-hosted like the button above it, ${theme}, ${width}px`, async () => {
           const page = await open("signin", STATES[5], {
             width,
             theme,
@@ -235,7 +235,7 @@ describe.concurrent.skipIf(!asked)(
          * the same row, the name at the column's left edge and the button at its right, as wide as
          * the buttons above, and well apart from the ways in above it.
          */
-        test(`OpenBot Cloud's sign-in sets OpenBot for Business and Book a demo on one row, well under the ways in, ${theme}, ${width}px`, async () => {
+        test(`FIN Bot Cloud's sign-in sets FIN Bot for Business and Book a demo on one row, well under the ways in, ${theme}, ${width}px`, async () => {
           const page = await open("signin", STATES[5], {
             width,
             theme,
@@ -252,7 +252,7 @@ describe.concurrent.skipIf(!asked)(
                 .querySelector("a[href*='hosted/sign-in']")
                 ?.getBoundingClientRect();
               const goToIt = [...document.querySelectorAll("p")]
-                .find((p) => p.textContent?.startsWith("Already have OpenBot"))
+                .find((p) => p.textContent?.startsWith("Already have FIN Bot"))
                 ?.getBoundingClientRect();
               const block = heading?.parentElement?.getBoundingClientRect();
               const name = heading?.getBoundingClientRect();
@@ -288,7 +288,7 @@ describe.concurrent.skipIf(!asked)(
             });
             expect(laid).toEqual({
               says: [
-                "OpenBot™ for Business",
+                "FIN Bot™ for Business",
                 "Our cloud or self-hosted.",
                 "Book a demo",
               ],

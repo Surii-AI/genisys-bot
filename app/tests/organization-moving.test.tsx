@@ -47,7 +47,7 @@ afterAll(async () => {
 describe.skipIf(!asked)("Routines while the organization is moved", () => {
   for (const engine of engines)
     for (const look of LOOKS)
-      test(`says OpenBot's sentence and fills in after Retry-After, in ${engine}, ${look.width}, ${look.theme}`, async () => {
+      test(`says FIN Bot's sentence and fills in after Retry-After, in ${engine}, ${look.width}, ${look.theme}`, async () => {
         const server = new FakeServer();
         const page = await open(engine, look, server, "/");
         try {

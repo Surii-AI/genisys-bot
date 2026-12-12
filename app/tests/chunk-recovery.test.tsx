@@ -517,7 +517,7 @@ describe.skipIf(!asked)("A part of the app that couldn't be fetched", () => {
       }
     }, 60_000);
 
-    test(`with the OpenBot out of reach, the error screen shows and the page stays, in ${engine}`, async () => {
+    test(`with the FIN Bot out of reach, the error screen shows and the page stays, in ${engine}`, async () => {
       const state = server();
       const page = await open(engine, "light", state);
       try {
@@ -538,7 +538,7 @@ describe.skipIf(!asked)("A part of the app that couldn't be fetched", () => {
     }, 60_000);
 
     for (const theme of THEMES)
-      test(`a file that stays missing shows OpenBot's error screen with Reload, never a loop, in ${engine}, ${theme}`, async () => {
+      test(`a file that stays missing shows FIN Bot's error screen with Reload, never a loop, in ${engine}, ${theme}`, async () => {
         const state = server();
         const part = chunkHolding(build, "The part");
         state.refuse = (file) => file === part;
@@ -554,7 +554,7 @@ describe.skipIf(!asked)("A part of the app that couldn't be fetched", () => {
           await expectSettled(() =>
             page
               .getByText(
-                "OpenBot couldn't download part of this page. Reload to try again.",
+                "FIN Bot couldn't download part of this page. Reload to try again.",
               )
               .isVisible(),
           ).toBe(true);
@@ -610,7 +610,7 @@ describe.skipIf(!asked)("A part of the app that couldn't be fetched", () => {
       }, 60_000);
 
     for (const theme of THEMES)
-      test(`in OpenBot Desktop's window the error screen offers its log folder, in ${engine}, ${theme}`, async () => {
+      test(`in FIN Bot Desktop's window the error screen offers its log folder, in ${engine}, ${theme}`, async () => {
         const state = server();
         const part = chunkHolding(build, "The part");
         state.refuse = (file) => file === part;
@@ -625,7 +625,7 @@ describe.skipIf(!asked)("A part of the app that couldn't be fetched", () => {
           await page.getByRole("button", { name: "Open log folder" }).waitFor();
           const details =
             (await page.getByLabel("Error details").textContent()) ?? "";
-          expect(details).toContain("App: OpenBot Desktop 1.4.0 (abc1234)");
+          expect(details).toContain("App: FIN Bot Desktop 1.4.0 (abc1234)");
           if (shots) {
             await style(page);
             mkdirSync(shots, { recursive: true });

@@ -71,7 +71,7 @@ const SCREENS = [
   {
     screen: "settings",
     shape: SHAPES[1],
-    names: ["You", "Every Bot", "OpenBot"],
+    names: ["You", "Every Bot", "FIN Bot"],
   },
   {
     screen: "admin",

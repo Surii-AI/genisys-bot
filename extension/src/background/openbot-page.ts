@@ -23,8 +23,8 @@ export type OpenBotPageControls = Pick<RouterHandlers, "page"> &
   Pick<LauncherSide, "current">;
 
 const SENTENCES = {
-  notConnected: "Connect this browser to OpenBot first.",
-  ownTab: "Record from OpenBot's own tab.",
+  notConnected: "Connect this browser to FIN Bot first.",
+  ownTab: "Record from FIN Bot's own tab.",
   failed: "The Recorder could not do that. Try again.",
 } as const;
 

@@ -284,13 +284,13 @@ describe.skipIf(!asked)("pressing on Admin, Computers answers at once", () => {
       try {
         state.refuse = {
           status: 409,
-          detail: "OpenBot Desktop is reading that folder right now.",
+          detail: "FIN Bot Desktop is reading that folder right now.",
         };
         await folder(page, "Invoices 2026")
           .getByRole("button", { name: "Revoke" })
           .click();
         await page
-          .getByText("OpenBot Desktop is reading that folder right now.")
+          .getByText("FIN Bot Desktop is reading that folder right now.")
           .waitFor();
         await expectSettled(() =>
           folder(page, "Invoices 2026")

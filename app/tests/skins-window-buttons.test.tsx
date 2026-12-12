@@ -96,7 +96,7 @@ const CASES: Case[] = [
     path: "/",
     width: DEFAULT_WIDTH,
     update: true,
-    corner: ['[aria-label="OpenBot update"] p'],
+    corner: ['[aria-label="FIN Bot update"] p'],
   },
   {
     name: "opendots",
@@ -153,7 +153,7 @@ const CASES: Case[] = [
     path: "/",
     width: NARROWEST_WIDTH,
     update: true,
-    corner: ['[aria-label="OpenBot update"] p'],
+    corner: ['[aria-label="FIN Bot update"] p'],
   },
 ];
 
@@ -269,7 +269,7 @@ async function open(
   await page.goto(`${ORIGIN}/?${query}`);
   await page.locator("[data-page]").waitFor();
   if (shown.update)
-    await page.locator('[aria-label="OpenBot update"]').waitFor();
+    await page.locator('[aria-label="FIN Bot update"]').waitFor();
   await shown.prepare?.(page);
   const classes = await page.evaluate(() => [
     ...new Set(
@@ -495,7 +495,7 @@ describe.skipIf(!asked)("the skins and the window's buttons", () => {
       },
       "openduet-pane": { 'button[aria-label="Menu"]': { x: 16, y: 20 } },
       "openduet-update": {
-        '[aria-label="OpenBot update"] p': { x: 16, y: 11 },
+        '[aria-label="FIN Bot update"] p': { x: 16, y: 11 },
       },
       opendots: {
         'nav[aria-label="Workspace navigation"] a': { x: 6, y: 16 },
@@ -515,7 +515,7 @@ describe.skipIf(!asked)("the skins and the window's buttons", () => {
         'button[aria-label="Open conversations and menu"]': { x: 20, y: 16 },
       },
       "openfuse-update": {
-        '[aria-label="OpenBot update"] p': { x: 16, y: 11 },
+        '[aria-label="FIN Bot update"] p': { x: 16, y: 11 },
       },
     };
     const seen: Record<string, Awaited<ReturnType<typeof corner>>> = {};

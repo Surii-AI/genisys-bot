@@ -70,11 +70,11 @@ export const SETUP: Plan = {
   },
   stages: [
     { said: "Checking this computer", until: 13 },
-    { said: "Preparing a place on this computer for OpenBot", until: 32 },
-    { said: "Downloading what OpenBot needs", until: 80 },
-    { said: "Preparing where OpenBot keeps your data", until: 127 },
+    { said: "Preparing a place on this computer for FIN Bot", until: 32 },
+    { said: "Downloading what FIN Bot needs", until: 80 },
+    { said: "Preparing where FIN Bot keeps your data", until: 127 },
     { said: "Setting up your data", until: 160 },
-    { said: "Starting OpenBot's services", until: 190 },
+    { said: "Starting FIN Bot's services", until: 190 },
   ],
   download: { from: 32, to: 80 },
 };
@@ -111,10 +111,10 @@ export const UPDATE: Plan = {
   },
   stages: [
     { said: "Getting the update ready", until: 15 },
-    { said: "Pausing OpenBot's services", until: 50 },
-    { said: "Updating where OpenBot keeps your data", until: 68 },
+    { said: "Pausing FIN Bot's services", until: 50 },
+    { said: "Updating where FIN Bot keeps your data", until: 68 },
     { said: "Updating your data", until: 92 },
-    { said: "Starting OpenBot's services", until: 120 },
+    { said: "Starting FIN Bot's services", until: 120 },
   ],
   download: { from: 6, to: 11 },
 };
@@ -126,8 +126,8 @@ export const UPDATE: Plan = {
 export const WAIT: Plan = {
   milestones: {},
   stages: [
-    { said: "Starting the software OpenBot runs on", until: 15 },
-    { said: "Starting OpenBot's services", until: 60 },
+    { said: "Starting the software FIN Bot runs on", until: 15 },
+    { said: "Starting FIN Bot's services", until: 60 },
   ],
 };
 
@@ -148,17 +148,17 @@ export const OPEN: Plan = {
     answering: 25,
   },
   stages: [
-    { said: "Checking OpenBot's settings", until: 4 },
-    { said: "Starting OpenBot's apps", until: 14 },
+    { said: "Checking FIN Bot's settings", until: 4 },
+    { said: "Starting FIN Bot's apps", until: 14 },
     { said: "Checking your data", until: 18 },
-    { said: "Waiting for OpenBot to respond", until: 25 },
+    { said: "Waiting for FIN Bot to respond", until: 25 },
   ],
 };
 
 /** Connecting OpenBot to its services: seconds. */
 export const CONNECT: Plan = {
   milestones: {},
-  stages: [{ said: "Connecting OpenBot to its services", until: 3 }],
+  stages: [{ said: "Connecting FIN Bot to its services", until: 3 }],
 };
 
 /** Where a run is, in seconds of its plan, and whether it is running longer than usual. */

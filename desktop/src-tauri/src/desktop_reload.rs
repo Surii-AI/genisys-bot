@@ -51,12 +51,12 @@ pub fn reload<R: tauri::Runtime>(app: &tauri::AppHandle<R>) -> Reloaded {
     match crate::window_page(app, &url) {
         WindowPage::OwnedApp | WindowPage::LocalApp => {
             if let Err(error) = window.eval(RELOAD) {
-                log::warn!("[window] could not reload OpenBot's page: {error}");
+                log::warn!("[window] could not reload FIN Bot's page: {error}");
             }
             Reloaded::Asked
         }
         WindowPage::Setup | WindowPage::Other => {
-            log::info!("[window] Reload left the window as it is: it isn't on OpenBot's page");
+            log::info!("[window] Reload left the window as it is: it isn't on FIN Bot's page");
             Reloaded::NotOpenBot
         }
     }

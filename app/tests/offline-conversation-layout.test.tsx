@@ -33,7 +33,7 @@ const engines = (process.env.OPENBOT_APP_ENGINES ?? "chromium")
 
 const APP = join(import.meta.dir, "..");
 const ORIGIN = "http://openbot.test";
-const PLACEHOLDER = "This conversation will show here when OpenBot answers.";
+const PLACEHOLDER = "This conversation will show here when FIN Bot answers.";
 
 /** The fixture bundled for the browser. `@/lib/marks` is Vite's `import.meta.glob`, so no marks. */
 async function bundle(): Promise<string> {
@@ -167,7 +167,7 @@ async function open(
       return route.fulfill({
         status: 502,
         contentType: "text/plain; charset=utf-8",
-        body: "OpenBot could not be reached.",
+        body: "FIN Bot could not be reached.",
       });
     return route.fulfill({
       contentType: "text/html",
@@ -185,7 +185,7 @@ async function open(
 }
 
 describe.skipIf(!asked)(
-  "a conversation opened while OpenBot can't be reached",
+  "a conversation opened while FIN Bot can't be reached",
   () => {
     for (const engine of engines)
       for (const theme of ["light", "dark"] as const)

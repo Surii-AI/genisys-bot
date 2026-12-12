@@ -342,8 +342,8 @@ export function AddServerPage({
         reconnect && title && url
           ? `Add ${title} at the address it had before, and its key if it needs one.`
           : reconnect && title
-            ? `${title} was added by its address in OpenBot on your computer. Add it here with the same address, and its key if it needs one.`
-            : "Give your Bots the tools of an MCP server OpenBot doesn't list, from its address. If it asks you to sign in, you'll go to its sign-in page next."
+            ? `${title} was added by its address in FIN Bot on your computer. Add it here with the same address, and its key if it needs one.`
+            : "Give your Bots the tools of an MCP server FIN Bot doesn't list, from its address. If it asks you to sign in, you'll go to its sign-in page next."
       }
       title="Add custom MCP"
     >
@@ -512,7 +512,7 @@ export function AddServerPage({
                       </FieldLabel>
                       <FieldDescription>
                         To reach the server as the person asking, with a token
-                        the app OpenBot is part of issues for them. Leave it
+                        the app FIN Bot is part of issues for them. Leave it
                         empty otherwise.
                       </FieldDescription>
                       <Input

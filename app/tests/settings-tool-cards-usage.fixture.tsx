@@ -186,7 +186,7 @@ const MORE_PEOPLE: Group[] = [
     input: 22_000,
     output: 1_800,
   },
-  { key: null, name: "OpenBot", input: 9_000, output: 700 },
+  { key: null, name: "FIN Bot", input: 9_000, output: 700 },
 ];
 
 const MINE = usage("mine", {

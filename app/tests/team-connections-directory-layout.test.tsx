@@ -244,7 +244,7 @@ async function search(page: Page, term: string) {
     .waitFor({ timeout: 15_000 });
 }
 
-describe.skipIf(!asked)("Connections on OpenBot Cloud", () => {
+describe.skipIf(!asked)("Connections on FIN Bot Cloud", () => {
   for (const engine of engines)
     for (const theme of ["light", "dark"] as const) {
       const name = `${engine}-${theme}`;

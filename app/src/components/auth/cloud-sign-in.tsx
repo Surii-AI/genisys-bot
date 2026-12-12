@@ -22,7 +22,7 @@ import { cn } from "@/lib/utils";
  * The sign-in screen's heading on OpenBot Cloud: OpenBot, not OpenBot Cloud, since one of its
  * choices is Self-hosted.
  */
-export const CLOUD_SIGN_IN_TITLE = "Sign in to OpenBot";
+export const CLOUD_SIGN_IN_TITLE = "Sign in to FIN Bot";
 
 /**
  * The first choice, the one primary button. The hosted sign-in makes an account for an address it
@@ -45,14 +45,14 @@ export const SELF_HOSTED_TITLE = "Self-hosted";
  * not OpenBot Cloud, since the screen names no OpenBot Cloud; short enough to stay one line beside
  * the button on a phone, in Inter too (166px of the 182px the row leaves it).
  */
-export const BUSINESS_TITLE = "OpenBot for Business";
+export const BUSINESS_TITLE = "FIN Bot for Business";
 export const BUSINESS_LINE = "Our cloud or self-hosted.";
 export const BOOK_A_DEMO = "Book a demo";
 
 /** The field for a company's own OpenBot, in words anybody can follow. */
-export const COMPANY_ADDRESS_LABEL = "Your company's OpenBot address";
+export const COMPANY_ADDRESS_LABEL = "Your company's FIN Bot address";
 export const COMPANY_ADDRESS_HELP =
-  "Ask your IT team or whoever set up OpenBot at your company for this address.";
+  "Ask your IT team or whoever set up FIN Bot at your company for this address.";
 
 /** How the page leaves for another OpenBot's address. A test replaces it to see where it was sent. */
 export const cloudSignInDeps = {
@@ -175,7 +175,7 @@ export function CloudSignIn({
         <GoToCompanyOpenBot />
       ) : (
         <p className="mt-4 text-center text-muted-foreground text-sm">
-          Already have OpenBot at work?{" "}
+          Already have FIN Bot at work?{" "}
           <button
             className="underline underline-offset-4 hover:text-foreground"
             onClick={() => setGoingElsewhere(true)}
@@ -239,12 +239,12 @@ function GoToCompanyOpenBot() {
         const url = companyOpenBotAddress(address);
         if (url === null) {
           setProblem(
-            "Enter your company's OpenBot address, such as openbot.example.com.",
+            "Enter your company's FIN Bot address, such as openbot.example.com.",
           );
           return;
         }
         if (url.origin === window.location.origin) {
-          setProblem("That's OpenBot Cloud. Sign in above.");
+          setProblem("That's FIN Bot Cloud. Sign in above.");
           return;
         }
         setProblem(null);
@@ -302,7 +302,7 @@ function GoToCompanyOpenBot() {
         {leaving ? (
           "Opening…"
         ) : (
-          <Trademarked>Go to your company's OpenBot</Trademarked>
+          <Trademarked>Go to your company's FIN Bot</Trademarked>
         )}
       </Button>
     </form>

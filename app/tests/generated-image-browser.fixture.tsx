@@ -333,7 +333,7 @@ const noModel = call(
     ok: false,
     reason: "no_image_model",
     message:
-      "None of the AI you use in OpenBot can make images. Connect an OpenAI or Gemini key in Settings, under AI providers, to make them.",
+      "None of the AI you use in FIN Bot can make images. Connect an OpenAI or Gemini key in Settings, under AI providers, to make them.",
     fixUrl: `${location.origin}/settings/ai-providers`,
   },
 );

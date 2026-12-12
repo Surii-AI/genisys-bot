@@ -187,13 +187,13 @@ export function UpdateOpenBot({ said }: { said?: string } = {}) {
       </div>
       {found?.found === "upToDate" && (
         <p role="status">
-          OpenBot {found.current} is the newest version available. Check again
+          FIN Bot {found.current} is the newest version available. Check again
           later.
         </p>
       )}
       {installFailure && (
         <p className="caution" role="alert">
-          OpenBot could not install the update: {installFailure}
+          FIN Bot could not install the update: {installFailure}
         </p>
       )}
       {failure && <InlineFailure problem={failure} />}
@@ -220,7 +220,7 @@ export function AppTooOld({
     // The calm notice the connect screen uses for a connection that didn't work, not the failure
     // card: nothing failed.
     <div className="local-alert needs app-too-old" role="alert">
-      {headed && <h2>{security ? problem.said : "Update OpenBot"}</h2>}
+      {headed && <h2>{security ? problem.said : "Update FIN Bot"}</h2>}
       {!security && <p>{problem.said}</p>}
       <UpdateOpenBot />
     </div>

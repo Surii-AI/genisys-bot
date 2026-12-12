@@ -57,8 +57,8 @@ const ROW = "/channel/channel_q4";
 
 const SURFACES = {
   "web app": [] as string[],
-  "OpenBot Desktop": desktopPageScripts({ connected: true }),
-  "OpenBot Desktop 1.2.18": [TAURI_OPENER_INIT_SCRIPT],
+  "FIN Bot Desktop": desktopPageScripts({ connected: true }),
+  "FIN Bot Desktop 1.2.18": [TAURI_OPENER_INIT_SCRIPT],
 };
 type Surface = keyof typeof SURFACES;
 

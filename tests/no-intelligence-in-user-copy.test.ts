@@ -242,7 +242,8 @@ test("no text a person reads says back end in two words", () => {
  * (`github.com/CopilotKit/OpenBot`) or a name inside one (`X-CopilotKit-Telemetry-Id`), which a
  * person follows or never sees.
  */
-const COPILOTKIT = /(?<!OpenBot\s+by\s+)(?<![\w/.-])CopilotKit(?![\w/-])/;
+const COPILOTKIT =
+  /(?<!OpenBot\s+by\s+)(?<!FIN\s+Bot\s+by\s+)(?<![\w/.-])CopilotKit(?![\w/-])/;
 
 /**
  * Text that says CopilotKit and is never shown, or says it beside OpenBot's name. Each entry must
@@ -277,11 +278,11 @@ const COPILOTKIT_ALLOWED: { file: string; text: string; why: string }[] = [
   {
     file: "desktop/src/Sections.tsx",
     text: "by CopilotKit",
-    why: "the Account step's header, beside OpenBot's name: it reads OpenBot by CopilotKit",
+    why: "the Account step's header, beside FIN Bot's name: it reads FIN Bot by CopilotKit",
   },
 ];
 
-test("no text a person reads says CopilotKit, except as OpenBot by CopilotKit", () => {
+test("no text a person reads says CopilotKit, except as FIN Bot by CopilotKit", () => {
   expect(
     shown(COPILOTKIT).filter(
       (hit) =>
@@ -305,10 +306,10 @@ test("every exception for CopilotKit still matches", () => {
   ).toEqual([]);
 });
 
-test("the CopilotKit scan catches the name alone and passes OpenBot by CopilotKit and addresses", () => {
+test("the CopilotKit scan catches the name alone and passes FIN Bot by CopilotKit and addresses", () => {
   for (const said of [
     "Sign in to CopilotKit",
-    "OpenBot sends CopilotKit usage data",
+    "FIN Bot sends CopilotKit usage data",
     "CopilotKit's dashboard",
     "Your CopilotKit🪁 account",
   ])
@@ -317,8 +318,8 @@ test("the CopilotKit scan catches the name alone and passes OpenBot by CopilotKi
       caught: true,
     });
   for (const said of [
-    "accept the OpenBot by CopilotKit license agreement",
-    "the OpenBot by\n        CopilotKit license agreement",
+    "accept the FIN Bot by CopilotKit license agreement",
+    "the FIN Bot by\n        CopilotKit license agreement",
     "https://github.com/CopilotKit/OpenBot/issues/new/choose",
     "X-CopilotKit-Telemetry-Id",
     "@copilotkit/react-core",

@@ -70,15 +70,15 @@ export function buildManifest(input: {
   };
   return {
     manifest_version: 3,
-    name: "OpenBot Recorder",
+    name: "FIN Bot Recorder",
     ...toChromeManifestVersion(input.version),
     description:
-      "Record a task in your browser so an OpenBot Bot can learn to do it.",
+      "Record a task in your browser so a FIN Bot Bot can learn to do it.",
     minimum_chrome_version: MINIMUM_CHROME_VERSION,
     incognito: "not_allowed",
     icons,
     action: {
-      default_title: "OpenBot Recorder",
+      default_title: "FIN Bot Recorder",
       default_popup: "popup.html",
       default_icon: icons,
     },

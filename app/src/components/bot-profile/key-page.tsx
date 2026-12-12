@@ -43,8 +43,8 @@ import { queryClient } from "@/query-client";
  */
 export function keySummary(agent: AgentProfile): string {
   return agent.hasAuth
-    ? "A key is set. OpenBot sends it to the agent with every request."
-    : "No key is set. OpenBot sends requests to the agent without one.";
+    ? "A key is set. FIN Bot sends it to the agent with every request."
+    : "No key is set. FIN Bot sends requests to the agent without one.";
 }
 
 /** Said when Save is pressed with nothing in the field: an empty key would set none. */
@@ -88,7 +88,7 @@ export function BotKeyPage({ agentId }: { agentId: string }) {
         </p>
       ) : !agent || !hasConnection(agent) ? (
         <p className="text-muted-foreground text-sm">
-          This Bot runs inside OpenBot, so it has no key to set.
+          This Bot runs inside FIN Bot, so it has no key to set.
         </p>
       ) : !agent.canManage ? (
         <p className="text-muted-foreground text-sm">
@@ -210,7 +210,7 @@ function RemoveKey({ agent }: { agent: AgentProfile }) {
           <ItemContent>
             <ItemTitle>Remove the key</ItemTitle>
             <ItemDescription className="line-clamp-none">
-              OpenBot stops sending it to the agent right away. If the agent
+              FIN Bot stops sending it to the agent right away. If the agent
               needs a key, this Bot stops working until you add one again.
             </ItemDescription>
           </ItemContent>

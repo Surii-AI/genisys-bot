@@ -345,18 +345,18 @@ test("a bug report waits with exactly what it sends, then says where it went; re
   );
   const call = CALLS.find((one) => one.id === "call-bug-waiting");
   expect(
-    waiting.getByText("Send a bug report to OpenBot by CopilotKit"),
+    waiting.getByText("Send a bug report to FIN Bot by CopilotKit"),
   ).toBeTruthy();
   expect(
     waiting.getByText(
-      "A bug report goes outside your organization, to OpenBot by CopilotKit, so it asks you every time.",
+      "A bug report goes outside your organization, to FIN Bot by CopilotKit, so it asks you every time.",
     ),
   ).toBeTruthy();
   expect(waiting.getByText("What is sent")).toBeTruthy();
   // Word for word what the intake receives.
   expect(waiting.getByText(String(call?.args.whatHappened))).toBeTruthy();
   expect(waiting.getByText(String(call?.args.expected))).toBeTruthy();
-  expect(waiting.getByText("OpenBot adds")).toBeTruthy();
+  expect(waiting.getByText("FIN Bot adds")).toBeTruthy();
   // Asked every time: only once, or no.
   expect(
     waiting.queryByRole("radio", { name: APPROVAL_CHOICES.allow_always.label }),
@@ -373,7 +373,7 @@ test("a bug report waits with exactly what it sends, then says where it went; re
   expect(sent?.getByText("Sent")).toBeTruthy();
   expect(
     sent?.getByText(
-      "The OpenBot team will look into it. Its reference is FOR-482.",
+      "The FIN Bot team will look into it. Its reference is FOR-482.",
     ),
   ).toBeTruthy();
   expect(routine?.getByText("Not sent")).toBeTruthy();
@@ -381,7 +381,7 @@ test("a bug report waits with exactly what it sends, then says where it went; re
     routine?.getByText(/^A bug report is only sent when you ask for it/),
   ).toBeTruthy();
   expect(
-    off?.getByText(/^Bug reporting is turned off for this OpenBot/),
+    off?.getByText(/^Bug reporting is turned off for this FIN Bot/),
   ).toBeTruthy();
 });
 
@@ -434,6 +434,6 @@ test("an approval for either tool is titled with what it does to the Bot, by its
     "make a new Bot from a template",
   );
   expect(asks("report_a_bug", { whatHappened: "It broke." })).toBe(
-    "send a bug report to OpenBot by CopilotKit",
+    "send a bug report to FIN Bot by CopilotKit",
   );
 });

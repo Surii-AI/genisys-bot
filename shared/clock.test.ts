@@ -73,7 +73,7 @@ describe("the clock's answer", () => {
     expect(clockReading(at, "Mars/Olympus_Mons")).toBe(utc);
   });
 
-  test("the tool is described as Claude's is (no clock of its own, and when to call it), named in OpenBot's namespace", () => {
+  test("the tool is described as Claude's is (no clock of its own, and when to call it), named in FIN Bot's namespace", () => {
     // Not the bare `current_time` the AG-UI Pydantic AI example agent has: that clash refused every run.
     expect(CURRENT_TIME_TOOL).toBe("openbot_current_time");
     expect(CURRENT_TIME_TOOL_DESCRIPTION).toContain("no clock of your own");

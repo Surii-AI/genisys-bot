@@ -48,7 +48,7 @@ export function BusinessLink() {
       >
         <OpenBotLogo />
         <span>
-          Meet OpenBot for Business
+          Meet FIN Bot for Business
           <Trademark />
         </span>
       </Button>

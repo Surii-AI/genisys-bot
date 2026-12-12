@@ -446,7 +446,7 @@ function RouteComponent() {
                 (!fallback || lockedBot) && "invisible",
               )}
             >
-              OpenBot picks the right Bot. Type @ to choose.
+              FIN Bot picks the right Bot. Type @ to choose.
             </p>
             {/* The starter tasks start at the box's left edge, over its first word. */}
             <div

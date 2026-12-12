@@ -113,7 +113,7 @@ describe("orbPalette", () => {
     ).toEqual(["lilac"]);
   });
 
-  test("OpenBot's own orb is no Bot's", () => {
+  test("FIN Bot's own orb is no Bot's", () => {
     expect(ORB_PALETTES).not.toContain(OPENBOT_ORB);
     expect(ORB_PALETTES.map((palette) => palette.name)).not.toContain(
       OPENBOT_ORB.name,

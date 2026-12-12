@@ -167,21 +167,21 @@ const AG_UI_RULE_BROKEN = /Cannot send '[A-Z_]+'(?: event)?:/;
  * client refused it. Its work so far stands, and Carry on asks it to go on.
  */
 export const UNREADABLE_REPLY =
-  "The Bot sent something OpenBot couldn't read, so its turn ended. Ask it to carry on.";
+  "The Bot sent something FIN Bot couldn't read, so its turn ended. Ask it to carry on.";
 
 /**
  * Said under a turn cut off part way because this browser couldn't reach OpenBot's backend for its
  * next step. Its work stands.
  */
 export const TURN_CUT_OFF =
-  "The Bot stopped before it finished because OpenBot's backend stopped answering. What it saved is shown here.";
+  "The Bot stopped before it finished because FIN Bot's backend stopped answering. What it saved is shown here.";
 
 /**
  * Said under a turn whose later run the backend answered and refused, with no sentence of its own
  * for the person. It was answering, so it is not said to have stopped. Its work stands.
  */
 export const TURN_REFUSED =
-  "OpenBot's backend couldn't carry on this turn, so the Bot stopped before it finished. What it saved is shown here.";
+  "FIN Bot's backend couldn't carry on this turn, so the Bot stopped before it finished. What it saved is shown here.";
 
 /**
  * Said when the backend answered a first run, or a join, and refused it with no sentence of its own
@@ -189,9 +189,9 @@ export const TURN_REFUSED =
  * reached, so "couldn't reach" would be false, and the raw body is nothing the person can act on.
  */
 export const RUN_NOT_STARTED =
-  "OpenBot's backend couldn't start this turn, so your message wasn't sent. Try again, or ask an admin if it keeps happening.";
+  "FIN Bot's backend couldn't start this turn, so your message wasn't sent. Try again, or ask an admin if it keeps happening.";
 export const CONNECT_NOT_OPENED =
-  "OpenBot's backend couldn't open this conversation. Try again, or ask an admin if it keeps happening.";
+  "FIN Bot's backend couldn't open this conversation. Try again, or ask an admin if it keeps happening.";
 
 /**
  * Said when the backend can't build the Bot a run names, though the Bot is still the person's: the
@@ -463,8 +463,8 @@ function backEndUnreachable(said: string): string | null {
   if (!match) return null;
   console.warn("OpenBot couldn't reach its backend.", said);
   return match[1] === "run"
-    ? "OpenBot couldn't reach its backend, so your message wasn't sent. Try again, or quit and reopen OpenBot."
-    : "OpenBot couldn't reach its backend. Try again, or quit and reopen OpenBot.";
+    ? "FIN Bot couldn't reach its backend, so your message wasn't sent. Try again, or quit and reopen FIN Bot."
+    : "FIN Bot couldn't reach its backend. Try again, or quit and reopen FIN Bot.";
 }
 
 /**

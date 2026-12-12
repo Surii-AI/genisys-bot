@@ -231,7 +231,7 @@ async function send(view: ReturnType<typeof renderApp>, text: string) {
   await user.keyboard("{Enter}");
 }
 
-test("+ then type and send with nobody in To: starts the conversation with the Bot OpenBot picks", async () => {
+test("+ then type and send with nobody in To: starts the conversation with the Bot FIN Bot picks", async () => {
   routeAnswer = routesTo(RESEARCH);
   const view = renderApp();
   await userEvent
@@ -243,7 +243,7 @@ test("+ then type and send with nobody in To: starts the conversation with the B
   await waitFor(() => expect(document.activeElement).toBe(editor));
   const to = view.getByRole("combobox") as HTMLInputElement;
   expect(to.getAttribute("aria-expanded")).toBe("false");
-  expect(to.placeholder).toBe("OpenBot picks the right Bot, or choose one…");
+  expect(to.placeholder).toBe("FIN Bot picks the right Bot, or choose one…");
 
   await send(view, "Find three papers on tidal energy.");
 

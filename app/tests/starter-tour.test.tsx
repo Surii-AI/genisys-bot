@@ -143,7 +143,7 @@ function draw(
   };
 }
 
-test("the Bots OpenBot starts with are recognised by what they were made from, never by their own id", () => {
+test("the Bots FIN Bot starts with are recognised by what they were made from, never by their own id", () => {
   for (const bot of ROSTER)
     expect(isStarterTourAgent(bot.packageBotId)).toBe(
       bot.packageBotId !== null,

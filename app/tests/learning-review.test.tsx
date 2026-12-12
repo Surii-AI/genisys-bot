@@ -385,7 +385,7 @@ test("a failed run says why, not only that it failed", async () => {
   review = body(true);
   const first = review.spaces[0];
   const why =
-    "Learning couldn't reach OpenBot to use your model plan. Quit OpenBot and open it again, then choose Learn now.";
+    "Learning couldn't reach FIN Bot to use your model plan. Quit FIN Bot and open it again, then choose Learn now.";
   if (first)
     first.latestRun = {
       ...run("run-1", "2026-11-01T00:00:00Z", "failed"),
@@ -561,7 +561,7 @@ test("the titles of 120 recordings are read fifty at a time, with the ids in the
   expect(titleReads.every((read) => !read.url.includes("ids="))).toBe(true);
 });
 
-test("an OpenBot from before the read in a body is asked for titles in the address, as before", async () => {
+test("a FIN Bot from before the read in a body is asked for titles in the address, as before", async () => {
   titlesInBody = false;
   insights = [
     {
@@ -848,7 +848,7 @@ test("a busy backend keeps the last review on screen and says the backend is bus
     .catch(() => {});
   expect(
     await view.findByText(
-      "The backend is busy, so this may be out of date. OpenBot checks again in a minute.",
+      "The backend is busy, so this may be out of date. FIN Bot checks again in a minute.",
     ),
   ).toBeTruthy();
   expect(view.getByText("Latest run finished.")).toBeTruthy();

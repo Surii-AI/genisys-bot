@@ -55,7 +55,7 @@ pub fn kept_for_start(root: &Path, kept: &mut BTreeMap<String, String>) -> bool 
 pub fn mark_kept_out_of_addresses(root: &Path) -> std::io::Result<()> {
     std::fs::write(
         root.join(MARK),
-        "The install token OpenBot Desktop holds for this installation has never been put in an address.\n",
+        "The install token FIN Bot Desktop holds for this installation has never been put in an address.\n",
     )
 }
 
@@ -248,7 +248,7 @@ fn entry_for(destination: &reqwest::Url, token: &str, asked: Asked) -> reqwest::
         // The page itself: a window that has the cookie already goes on as it was, and the token is
         // never put in an address in place of a code that did not come.
         Asked::Failed(why) => {
-            log::warn!("[install-token] no code to enter OpenBot with: {why}");
+            log::warn!("[install-token] no code to enter FIN Bot with: {why}");
             return destination.clone();
         }
     };

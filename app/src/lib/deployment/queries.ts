@@ -401,7 +401,7 @@ export function deploymentCompatibilityQueryOptions(
       compatibility(
         await readDeployment({
           signal,
-          fallback: "Couldn't load which apps OpenBot serves.",
+          fallback: "Couldn't load which apps FIN Bot serves.",
         }),
         app,
       ),
@@ -490,7 +490,7 @@ export function desktopSignInsQueryOptions() {
     queryFn: async ({ signal }): Promise<readonly string[]> => {
       const body = await readDeployment({
         signal,
-        fallback: "Couldn't load which sign-ins OpenBot serves.",
+        fallback: "Couldn't load which sign-ins FIN Bot serves.",
       });
       return body.desktopSignIns ?? [];
     },
@@ -575,7 +575,7 @@ export function deploymentCapabilitiesQueryOptions() {
     queryFn: async ({ signal }): Promise<DeploymentCapabilities> => {
       const body = await readDeployment({
         signal,
-        fallback: "Couldn't load what OpenBot can do.",
+        fallback: "Couldn't load what FIN Bot can do.",
       });
       const dataChanged = Array.isArray(body.dataChanged)
         ? body.dataChanged.filter(
@@ -640,7 +640,7 @@ export function deploymentCapabilitiesQueryOptions() {
  */
 export async function askWhetherOpenBotAnswers(): Promise<void> {
   // Where the deployment is answered for this person, so the question is never refused as "not found".
-  await readDeployment({ fallback: "Couldn't reach OpenBot." }).catch(
+  await readDeployment({ fallback: "Couldn't reach FIN Bot." }).catch(
     () => undefined,
   );
 }

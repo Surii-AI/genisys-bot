@@ -197,7 +197,7 @@ function useBookDemoStep(): OnboardingStep {
   const book = React.useCallback(() => setBooked(true), []);
   const value: OnboardingStep = {
     id: "selfhost",
-    title: "OpenBot for Business",
+    title: "FIN Bot for Business",
     intro: () => (
       <StepIntro>
         <p>

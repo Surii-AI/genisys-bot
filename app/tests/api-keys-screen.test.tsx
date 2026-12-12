@@ -335,19 +335,19 @@ test("revoking asks first, then deletes the key and its row goes", async () => {
   await view.findByText("No API keys yet");
 });
 
-test("an OpenBot with no sign-in says it has no API keys, in a sentence and not as an error", async () => {
+test("a FIN Bot with no sign-in says it has no API keys, in a sentence and not as an error", async () => {
   server.use(
     http.get(`*${KEYS}`, () =>
       problem(
         503,
         "SIGN_IN_UNAVAILABLE",
-        "This OpenBot signs nobody in, so it has no API keys.",
+        "This FIN Bot signs nobody in, so it has no API keys.",
       ),
     ),
   );
   const view = draw();
 
-  await view.findByText("API keys aren't available on this OpenBot");
+  await view.findByText("API keys aren't available on this FIN Bot");
   expect(view.queryByRole("alert")).toBeNull();
   expect(view.queryByRole("button", { name: "Create key" })).toBeNull();
 });
@@ -372,19 +372,19 @@ test("refused for not being signed in on the web, in a browser it says where to 
       problem(
         403,
         "PERMISSION_DENIED",
-        "An API key or an app can't manage API keys or sessions. Sign in to OpenBot to do this.",
+        "An API key or an app can't manage API keys or sessions. Sign in to FIN Bot to do this.",
       ),
     ),
   );
   const view = draw();
 
-  await view.findByText("Create API keys from OpenBot in your browser.");
+  await view.findByText("Create API keys from FIN Bot in your browser.");
   expect(view.queryByRole("alert")).toBeNull();
   expect(view.queryByRole("button", { name: "Create key" })).toBeNull();
   expect(view.queryByRole("button", { name: "Open in browser" })).toBeNull();
 });
 
-test("refused in OpenBot Desktop, a link opens this page at the OpenBot it is connected to, in the person's browser", async () => {
+test("refused in FIN Bot Desktop, a link opens this page at the FIN Bot it is connected to, in the person's browser", async () => {
   (window as { __TAURI_INTERNALS__?: unknown }).__TAURI_INTERNALS__ = {
     transformCallback: () => 0,
     invoke: async (command: string) => {
@@ -401,13 +401,13 @@ test("refused in OpenBot Desktop, a link opens this page at the OpenBot it is co
       problem(
         403,
         "PERMISSION_DENIED",
-        "An API key or an app can't manage API keys or sessions. Sign in to OpenBot to do this.",
+        "An API key or an app can't manage API keys or sessions. Sign in to FIN Bot to do this.",
       ),
     ),
   );
   const view = draw();
 
-  await view.findByText("Create API keys from OpenBot in your browser.");
+  await view.findByText("Create API keys from FIN Bot in your browser.");
   // A link for a new tab, which the desktop window hands to the person's own browser. Its address
   // is the OpenBot's own, never the window's, which only the desktop app can use.
   const link = await view.findByRole("button", { name: "Open in browser" });

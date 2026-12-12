@@ -56,7 +56,7 @@ afterEach(() => {
 });
 
 const STOPPED_WHY =
-  "OpenBot stopped this run at the step limit. Reply in its conversation to carry it on.";
+  "FIN Bot stopped this run at the step limit. Reply in its conversation to carry it on.";
 
 const ROUTINE: RoutineRecord = {
   id: "routine-1",
@@ -99,7 +99,7 @@ const RUNS = [
     stopReason: "repeating",
     startedAt: new Date(Date.now() - 26 * 3_600_000).toISOString(),
     finishedAt: new Date(Date.now() - 26 * 3_600_000).toISOString(),
-    error: "OpenBot stopped this run because the Bot kept repeating itself.",
+    error: "FIN Bot stopped this run because the Bot kept repeating itself.",
     source: "schedule",
   },
   {
@@ -357,10 +357,10 @@ const task = (status: string, rest: Partial<BotTask> = {}): BotTask => ({
 
 const STOPPED_TASK = task("stopped", {
   stopReason: "step_limit",
-  failure: "OpenBot stopped it at the step limit. Reply to carry it on",
+  failure: "FIN Bot stopped it at the step limit. Reply to carry it on",
 });
 
-test("a task OpenBot stopped waits on the person: listed with what to act on, never Done, never Failed", async () => {
+test("a task FIN Bot stopped waits on the person: listed with what to act on, never Done, never Failed", async () => {
   expect(waitsOnYou("stopped")).toBe(true);
   const listed = orderTasks(
     [task("working"), STOPPED_TASK, task("resolved")],
@@ -397,7 +397,7 @@ test("a task OpenBot stopped waits on the person: listed with what to act on, ne
   expect(row.textContent).not.toContain("Couldn't finish");
   expect(row.textContent).not.toContain("Done");
   expect(row.textContent).toContain(
-    "OpenBot stopped it at the step limit. Reply to carry it on.",
+    "FIN Bot stopped it at the step limit. Reply to carry it on.",
   );
   // Open leads: a reply in its conversation carries it on. Never Try again, which starts over.
   const open = within(row).getByRole("button", { name: "Open" });
@@ -424,9 +424,9 @@ test("a task OpenBot stopped waits on the person: listed with what to act on, ne
  * different ways on, as the server writes them.
  */
 const NOTE =
-  "OpenBot stopped this run because the Bot's last steps kept turning up nothing new. What it found is above. To carry on, reply here with what to try differently, or ask it to carry on.";
+  "FIN Bot stopped this run because the Bot's last steps kept turning up nothing new. What it found is above. To carry on, reply here with what to try differently, or ask it to carry on.";
 const STOP_ERROR =
-  "OpenBot stopped this run because the Bot's last steps kept turning up nothing new. Open its conversation and reply with what to try differently.";
+  "FIN Bot stopped this run because the Bot's last steps kept turning up nothing new. Open its conversation and reply with what to try differently.";
 const FOUND = "Door report: the door read closed every time I checked.";
 
 test("a goal's stopped run says its stop once, above its reply, and its last result doesn't end with the stop", async () => {
@@ -500,7 +500,7 @@ test("a goal's stopped run says its stop once, above its reply, and its last res
   expect(
     stopped.querySelector('[data-slot="run-reply"]')?.textContent?.trim(),
   ).toBe(FOUND);
-  expect(stopped.textContent?.split("OpenBot stopped this run")).toHaveLength(
+  expect(stopped.textContent?.split("FIN Bot stopped this run")).toHaveLength(
     2,
   );
   // A run that wasn't stopped keeps every line of its reply.
@@ -514,7 +514,7 @@ test("a goal's stopped run says its stop once, above its reply, and its last res
     await view.findByRole("heading", { name: "Where it stands" })
   ).closest("section") as HTMLElement;
   await waitFor(() =>
-    expect(standing.textContent).not.toContain("OpenBot stopped this run"),
+    expect(standing.textContent).not.toContain("FIN Bot stopped this run"),
   );
   expect(standing.textContent).toContain(FOUND);
 });
@@ -527,7 +527,7 @@ test("a stop for each reason says its own reason, so the words agree with the se
   for (const label of labels) expect(label).toMatch(/^Stopped/);
 });
 
-test("a Bot's Activity lists a run or a task OpenBot stopped under Stopped, never under Done", () => {
+test("a Bot's Activity lists a run or a task FIN Bot stopped under Stopped, never under Done", () => {
   const groups = groupActivity({
     activity: {
       inProgress: [],

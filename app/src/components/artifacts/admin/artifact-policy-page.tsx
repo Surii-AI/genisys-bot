@@ -131,7 +131,7 @@ function PolicySections({ policy }: { policy: ArtifactPolicy }) {
               <ItemTitle>Public links</ItemTitle>
               <ItemDescription className="line-clamp-none">
                 {!policy.publicLinksAvailable
-                  ? "This OpenBot has no public address, so artifacts can't be opened to anyone with the link."
+                  ? "This FIN Bot has no public address, so artifacts can't be opened to anyone with the link."
                   : publicOn
                     ? "An artifact's owner can let anyone with its link view it, without signing in."
                     : "Off. Artifacts open only to people in the organization and the people invited."}

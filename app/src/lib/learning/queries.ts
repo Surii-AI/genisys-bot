@@ -127,7 +127,7 @@ export function learningOfferedQueryOptions() {
       (
         await readDeployment({
           signal,
-          fallback: "Couldn't load what OpenBot can do.",
+          fallback: "Couldn't load what FIN Bot can do.",
         })
       ).learning !== false,
   });

@@ -843,7 +843,7 @@ describe.concurrent.skipIf(!asked)("sheet", () => {
 });
 
 describe.concurrent.skipIf(!asked)("diagrams and documents", () => {
-  test("Mermaid draws in OpenBot's colours and draws again in dark", async () => {
+  test("Mermaid draws in FIN Bot's colours and draws again in dark", async () => {
     const colours: string[] = [];
     for (const theme of THEMES) {
       const { page } = await open(

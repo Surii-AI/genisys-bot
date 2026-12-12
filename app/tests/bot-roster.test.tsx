@@ -392,7 +392,7 @@ test("what each Bot waits on is read to the last page, so a Bot on the second st
   expect(requests.filter((line) => line.includes("/api/bots"))).toEqual([]);
 });
 
-test("personal edition labels starter Bots as included with OpenBot", async () => {
+test("personal edition labels starter Bots as included with FIN Bot", async () => {
   queryClient.setQueryData(deploymentKeys.capabilities(), {
     edition: "personal",
   });
@@ -403,7 +403,7 @@ test("personal edition labels starter Bots as included with OpenBot", async () =
   const view = draw();
   await view.findByText("Starter");
   expect(
-    view.getByRole("heading", { name: "Included with OpenBot" }),
+    view.getByRole("heading", { name: "Included with FIN Bot" }),
   ).toBeTruthy();
   expect(view.queryByText("Shared with you")).toBeNull();
 });
@@ -452,7 +452,7 @@ test("personal, with only the included assistant: the assistant comes first and 
   );
   const view = draw();
   const assistant = await view.findByText("Personal Assistant");
-  expect(headings(view)).toEqual(["Included with OpenBot"]);
+  expect(headings(view)).toEqual(["Included with FIN Bot"]);
   expect(view.queryByText("No Bots yet")).toBeNull();
   // The way to make one comes after the Bot that is already there.
   const prompt = view.getByText(/^Create a Bot for a specific job\./);
@@ -465,7 +465,7 @@ test("personal, with only the included assistant: the assistant comes first and 
   );
 });
 
-test("owned and included Bots: Yours, then Included with OpenBot, and no creation prompt", async () => {
+test("owned and included Bots: Yours, then Included with FIN Bot, and no creation prompt", async () => {
   queryClient.setQueryData(deploymentKeys.capabilities(), {
     edition: "personal",
   });
@@ -483,7 +483,7 @@ test("owned and included Bots: Yours, then Included with OpenBot, and no creatio
   );
   const view = draw();
   await view.findByText("Assistant");
-  expect(headings(view)).toEqual(["Yours", "Included with OpenBot"]);
+  expect(headings(view)).toEqual(["Yours", "Included with FIN Bot"]);
   expect(view.queryByText(/^Create a Bot for a specific job\./)).toBeNull();
 });
 

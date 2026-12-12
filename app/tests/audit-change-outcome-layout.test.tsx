@@ -215,7 +215,7 @@ describe.skipIf(!asked)(
               ["Did not happen", "The computer did not answer."],
               [
                 "Outcome unknown",
-                "OpenBot started this change and could not record how it ended.",
+                "FIN Bot started this change and could not record how it ended.",
               ],
               ["A person pressed stop"],
             ]);

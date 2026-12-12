@@ -18,7 +18,7 @@ const SAID = "Too many call attempts. Try again in a moment.";
 /** The server's 429, in problem details, as the API answers it. */
 const PROBLEM = `{"type":"https://open.bot/errors/rate-limited","title":"Too many requests.","status":429,"detail":"${SAID}","code":"RATE_LIMITED","category":"rate_limit","retryable":true,"requestId":"req_1","traceId":"t1"}`;
 
-test("a 429 is said calmly in the server's words, or OpenBot's when it sent none", () => {
+test("a 429 is said calmly in the server's words, or FIN Bot's when it sent none", () => {
   expect(
     unavailableSaid(
       new ClientError(SAID, 429, "RATE_LIMITED", { detail: SAID }, 2_000),

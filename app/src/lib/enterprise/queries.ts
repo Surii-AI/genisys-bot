@@ -428,7 +428,7 @@ export function myCapabilitiesQueryOptions() {
     queryFn: ({ signal }): Promise<MyCapabilities> =>
       getPersonCapabilities(organizationId(), "me", {
         signal,
-        fallback: "Couldn't load what OpenBot allows.",
+        fallback: "Couldn't load what FIN Bot allows.",
       }),
   });
 }

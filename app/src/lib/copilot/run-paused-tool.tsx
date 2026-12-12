@@ -80,7 +80,7 @@ export function RunPausedTool() {
   useFrontendTool({
     name: RUN_PAUSED_TOOL,
     description:
-      "OpenBot paused this run at its limit and is asking the person whether to keep going.",
+      "FIN Bot paused this run at its limit and is asking the person whether to keep going.",
     parameters: RunPausedSchema,
     available: false,
     type: "human-in-the-loop",

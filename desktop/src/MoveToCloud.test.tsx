@@ -166,7 +166,7 @@ const MOVED = {
   diskGainedBytes: GB - 200_000_000,
   apps: APPS,
   notes: [
-    "Research runs on an ordinary computer here, because OpenBot Cloud has no isolated computers.",
+    "Research runs on an ordinary computer here, because FIN Bot Cloud has no isolated computers.",
   ],
   leftBehind: [],
 };
@@ -195,12 +195,12 @@ async function atConfirm() {
   selfContainedRunning({ due: false, fromSettings: true });
   answers.move_preview = PREVIEW;
   const view = await launch();
-  await view.findByRole("button", { name: "Move to OpenBot Cloud" });
+  await view.findByRole("button", { name: "Move to FIN Bot Cloud" });
   await waitFor(() =>
     expect(
       (
         view.getByRole("button", {
-          name: "Move to OpenBot Cloud",
+          name: "Move to FIN Bot Cloud",
         }) as HTMLButtonElement
       ).disabled,
     ).toBe(false),
@@ -208,30 +208,30 @@ async function atConfirm() {
   return view;
 }
 
-test("after the update, OpenBot (Self-Contained) asks once, before showing OpenBot, with what the move removes", async () => {
+test("after the update, FIN Bot (Self-Contained) asks once, before showing FIN Bot, with what the move removes", async () => {
   selfContainedRunning({ due: true });
   const view = await launch();
-  await view.findByRole("heading", { name: "Move to OpenBot Cloud?" });
+  await view.findByRole("heading", { name: "Move to FIN Bot Cloud?" });
   // The shell is told this build offers OpenBot Cloud, and OpenBot is not shown yet.
   expect(called("move_offer").map((call) => call.args)).toEqual([
     { cloud: true },
   ]);
   expect(called("show_openbot")).toEqual([]);
   const cloud = view.getByRole("radio", {
-    name: /^OpenBot Cloud/,
+    name: /^FIN Bot Cloud/,
   }) as HTMLInputElement;
   expect(cloud.checked).toBe(true);
   expect(cloud.closest("label")?.textContent).toContain("Recommended");
   expect(cloud.closest("label")?.textContent).toContain(
-    "Your Bots, conversations, memory, skills, routines and files move to your OpenBot Cloud account. This removes about 18.4 GB of OpenBot files from this computer.",
+    "Your Bots, conversations, memory, skills, routines and files move to your FIN Bot Cloud account. This removes about 18.4 GB of FIN Bot files from this computer.",
   );
   expect(
-    view.getByRole("radio", { name: /^OpenBot \(Self-Contained\)/ }),
+    view.getByRole("radio", { name: /^FIN Bot \(Self-Contained\)/ }),
   ).toBeTruthy();
   // Continue goes on to what moves, read from the OpenBot running here.
   answers.move_preview = PREVIEW;
   await userEvent.click(view.getByRole("button", { name: "Continue" }));
-  await view.findByRole("heading", { name: "Move to OpenBot Cloud" });
+  await view.findByRole("heading", { name: "Move to FIN Bot Cloud" });
   expect(called("move_preview")).toHaveLength(1);
 });
 
@@ -248,20 +248,20 @@ test("the question shows at once without the size, and the size joins it once me
     measured = resolve;
   });
   const view = await launch();
-  await view.findByRole("heading", { name: "Move to OpenBot Cloud?" });
+  await view.findByRole("heading", { name: "Move to FIN Bot Cloud?" });
   const cloud = view.getByRole("radio", {
-    name: /^OpenBot Cloud/,
+    name: /^FIN Bot Cloud/,
   }) as HTMLInputElement;
   const said = () => cloud.closest("label")?.textContent ?? "";
   expect(said()).toContain(
-    "Your Bots, conversations, memory, skills, routines and files move to your OpenBot Cloud account.",
+    "Your Bots, conversations, memory, skills, routines and files move to your FIN Bot Cloud account.",
   );
   expect(said()).not.toContain("This removes about");
   expect(called("move_footprint")).toHaveLength(1);
   await act(async () => measured(GB));
   await waitFor(() =>
     expect(said()).toContain(
-      "This removes about 18.4 GB of OpenBot files from this computer.",
+      "This removes about 18.4 GB of FIN Bot files from this computer.",
     ),
   );
 });
@@ -271,20 +271,20 @@ test("the question shows at once without the size, and the size joins it once me
  * move removes. Offered over the OpenBot running here, nothing starts or updates between them, so
  * the next screen says the figure the choice said, however its own measure rounds.
  */
-test("offered over OpenBot running, the next screen says the size the choice said", async () => {
+test("offered over FIN Bot running, the next screen says the size the choice said", async () => {
   selfContainedRunning({ due: true });
   answers.move_preview = { ...PREVIEW, footprintBytes: GB + 120_000_000 };
   const view = await launch();
-  await view.findByRole("heading", { name: "Move to OpenBot Cloud?" });
-  const cloud = view.getByRole("radio", { name: /^OpenBot Cloud/ });
+  await view.findByRole("heading", { name: "Move to FIN Bot Cloud?" });
+  const cloud = view.getByRole("radio", { name: /^FIN Bot Cloud/ });
   expect(cloud.closest("label")?.textContent).toContain(
-    "This removes about 18.4 GB of OpenBot files from this computer.",
+    "This removes about 18.4 GB of FIN Bot files from this computer.",
   );
   await userEvent.click(view.getByRole("button", { name: "Continue" }));
   await view.findByText("3 Bots");
   expect(
     view.getByText(
-      /Removes about 18\.4 GB of OpenBot files\. Nothing is removed/,
+      /Removes about 18\.4 GB of FIN Bot files\. Nothing is removed/,
     ),
   ).toBeTruthy();
   expect(document.body.textContent).not.toContain("18.5 GB");
@@ -295,10 +295,10 @@ test("offered over OpenBot running, the next screen says the size the choice sai
  * Business, between OpenBot Cloud and OpenBot (Self-Contained), as the first screen draws it. It
  * books a demo and moves nothing. Before, the move screen offered only the other two.
  */
-test("the move screen offers OpenBot for Business between Cloud and Self-Contained, which books a demo and moves nothing", async () => {
+test("the move screen offers FIN Bot for Business between Cloud and Self-Contained, which books a demo and moves nothing", async () => {
   selfContainedRunning({ due: true });
   const view = await launch();
-  await view.findByRole("heading", { name: "Move to OpenBot Cloud?" });
+  await view.findByRole("heading", { name: "Move to FIN Bot Cloud?" });
   // Three choices, in this order on screen, for the keyboard and for a screen reader.
   const names = view
     .getAllByRole("radio")
@@ -307,15 +307,15 @@ test("the move screen offers OpenBot for Business between Cloud and Self-Contain
         radio.closest("label")?.querySelector(".tile-name")?.textContent,
     );
   expect(names).toEqual([
-    "OpenBot Cloud Recommended",
-    "OpenBot for Business",
-    "OpenBot (Self-Contained)",
+    "FIN Bot Cloud Recommended",
+    "FIN Bot for Business",
+    "FIN Bot (Self-Contained)",
   ]);
   const cloud = view.getByRole("radio", {
-    name: /^OpenBot Cloud/,
+    name: /^FIN Bot Cloud/,
   }) as HTMLInputElement;
   const business = view.getByRole("radio", {
-    name: /^OpenBot for Business/,
+    name: /^FIN Bot for Business/,
   }) as HTMLInputElement;
   expect(cloud.checked).toBe(true);
   expect(business.checked).toBe(false);
@@ -334,7 +334,7 @@ test("the move screen offers OpenBot for Business between Cloud and Self-Contain
   expect(business.checked).toBe(true);
   expect(
     view.getByText(
-      "Deploy in your own VPC on AWS, Azure or GCP, on-prem, or on OpenBot Cloud",
+      "Deploy in your own VPC on AWS, Azure or GCP, on-prem, or on FIN Bot Cloud",
     ),
   ).toBeTruthy();
   expect(view.getByRole("heading", { name: "Book a demo" })).toBeTruthy();
@@ -369,11 +369,11 @@ test("the move screen offers OpenBot for Business between Cloud and Self-Contain
   ]);
   expect(view.queryByRole("button", { name: "Continue" })).toBeNull();
   expect(
-    view.queryByRole("button", { name: "Keep OpenBot on this computer" }),
+    view.queryByRole("button", { name: "Keep FIN Bot on this computer" }),
   ).toBeNull();
   expect(view.queryByText(/Nothing is removed/)).toBeNull();
   expect(
-    view.queryByText("You can still move to OpenBot Cloud later in Settings."),
+    view.queryByText("You can still move to FIN Bot Cloud later in Settings."),
   ).toBeNull();
 
   // OpenBot Cloud again: Continue and the promise, exactly as before, and no calendar.
@@ -381,17 +381,17 @@ test("the move screen offers OpenBot for Business between Cloud and Self-Contain
   expect(view.queryByTitle("Booking calendar")).toBeNull();
   expect(view.getByRole("button", { name: "Continue" })).toBeTruthy();
   view.getByText(
-    "Nothing is removed from this computer until everything has arrived in OpenBot Cloud and been checked.",
+    "Nothing is removed from this computer until everything has arrived in FIN Bot Cloud and been checked.",
   );
   // OpenBot (Self-Contained): Keep and its note, as before.
   await userEvent.click(
-    view.getByRole("radio", { name: /^OpenBot \(Self-Contained\)/ }),
+    view.getByRole("radio", { name: /^FIN Bot \(Self-Contained\)/ }),
   );
   expect(view.queryByTitle("Booking calendar")).toBeNull();
   expect(
-    view.getByRole("button", { name: "Keep OpenBot on this computer" }),
+    view.getByRole("button", { name: "Keep FIN Bot on this computer" }),
   ).toBeTruthy();
-  view.getByText("You can still move to OpenBot Cloud later in Settings.");
+  view.getByText("You can still move to FIN Bot Cloud later in Settings.");
   // Looking at OpenBot for Business moved, kept and started nothing.
   expect(called("move_preview")).toEqual([]);
   expect(called("move_to_cloud")).toEqual([]);
@@ -405,18 +405,18 @@ test("the move screen offers OpenBot for Business between Cloud and Self-Contain
  * large heading of that sort. The screen keeps a short heading. Governance and the audit trail lead
  * "In control", and custom agents and harnesses are listed for the whole organization.
  */
-test("OpenBot for Business lists where it runs first, governance and the audit trail first in control, and custom agents", async () => {
+test("FIN Bot for Business lists where it runs first, governance and the audit trail first in control, and custom agents", async () => {
   selfContainedRunning({ due: true });
   const view = await launch();
-  await view.findByRole("heading", { name: "Move to OpenBot Cloud?" });
+  await view.findByRole("heading", { name: "Move to FIN Bot Cloud?" });
   await userEvent.click(
-    view.getByRole("radio", { name: /^OpenBot for Business/ }),
+    view.getByRole("radio", { name: /^FIN Bot for Business/ }),
   );
   const booker = document.querySelector(".business-booker") as HTMLElement;
   expect(booker).toBeTruthy();
   // A short heading, and the booker is named by it.
   const heading = booker.querySelector<HTMLElement>(".business-deploy");
-  expect(heading?.textContent).toBe("OpenBot for Business");
+  expect(heading?.textContent).toBe("FIN Bot for Business");
   expect(
     document.getElementById(booker.getAttribute("aria-labelledby") ?? ""),
   ).toBe(heading);
@@ -431,7 +431,7 @@ test("OpenBot for Business lists where it runs first, governance and the audit t
     [
       "For your whole organization",
       [
-        "Deploy in your own VPC on AWS, Azure or GCP, on-prem, or on OpenBot Cloud",
+        "Deploy in your own VPC on AWS, Azure or GCP, on-prem, or on FIN Bot Cloud",
         "Sign-in with Google, Microsoft or custom SSO",
         "People, roles and admins",
         "Bots shared with your whole organization",
@@ -461,11 +461,11 @@ test("OpenBot for Business lists where it runs first, governance and the audit t
   expect(view.queryByText("Governance for everyone")).toBeNull();
 });
 
-test("a launch that isn't due shows OpenBot straight away, and a connected app is never asked", async () => {
+test("a launch that isn't due shows FIN Bot straight away, and a connected app is never asked", async () => {
   selfContainedRunning({ due: false });
   let view = await launch();
   await waitFor(() => expect(called("show_openbot")).toHaveLength(1));
-  expect(view.queryByRole("heading", { name: "Move to OpenBot Cloud?" })).toBe(
+  expect(view.queryByRole("heading", { name: "Move to FIN Bot Cloud?" })).toBe(
     null,
   );
   cleanup();
@@ -482,23 +482,23 @@ test("a launch that isn't due shows OpenBot straight away, and a connected app i
   view = await launch();
   await waitFor(() => expect(called("show_connected")).toHaveLength(1));
   expect(called("move_offer")).toEqual([]);
-  expect(view.queryByRole("heading", { name: "Move to OpenBot Cloud?" })).toBe(
+  expect(view.queryByRole("heading", { name: "Move to FIN Bot Cloud?" })).toBe(
     null,
   );
 });
 
-test("Keep records the answer and shows OpenBot, and the next launch never asks again", async () => {
+test("Keep records the answer and shows FIN Bot, and the next launch never asks again", async () => {
   selfContainedRunning({ due: true });
   const view = await launch();
-  await view.findByRole("heading", { name: "Move to OpenBot Cloud?" });
+  await view.findByRole("heading", { name: "Move to FIN Bot Cloud?" });
   await userEvent.click(
-    view.getByRole("radio", { name: /^OpenBot \(Self-Contained\)/ }),
+    view.getByRole("radio", { name: /^FIN Bot \(Self-Contained\)/ }),
   );
   // Keep picked: the note is about moving later, not about what a move removes (box B).
   expect(view.queryByText(/Nothing is removed/)).toBe(null);
-  view.getByText("You can still move to OpenBot Cloud later in Settings.");
+  view.getByText("You can still move to FIN Bot Cloud later in Settings.");
   await userEvent.click(
-    view.getByRole("button", { name: "Keep OpenBot on this computer" }),
+    view.getByRole("button", { name: "Keep FIN Bot on this computer" }),
   );
   await waitFor(() => expect(called("show_openbot")).toHaveLength(1));
   const order = calls.map((call) => call.command);
@@ -514,7 +514,7 @@ test("Keep records the answer and shows OpenBot, and the next launch never asks 
   selfContainedRunning({ due: false });
   const next = await launch();
   await waitFor(() => expect(called("show_openbot")).toHaveLength(1));
-  expect(next.queryByRole("heading", { name: "Move to OpenBot Cloud?" })).toBe(
+  expect(next.queryByRole("heading", { name: "Move to FIN Bot Cloud?" })).toBe(
     null,
   );
 });
@@ -543,7 +543,7 @@ test("before the move, the apps that must be reconnected are listed by name, abo
   ).toBeTruthy();
   // An older shell names no apps that move connected: none is said.
   expect(view.queryByText("These apps come across connected")).toBe(null);
-  const move = view.getByRole("button", { name: "Move to OpenBot Cloud" });
+  const move = view.getByRole("button", { name: "Move to FIN Bot Cloud" });
   // The notice comes before the button a person presses.
   expect(
     apps.compareDocumentPosition(move) & Node.DOCUMENT_POSITION_FOLLOWING,
@@ -551,13 +551,13 @@ test("before the move, the apps that must be reconnected are listed by name, abo
   expect(
     (
       view.getByRole("checkbox", {
-        name: /Bring my AI key to OpenBot Cloud/,
+        name: /Bring my AI key to FIN Bot Cloud/,
       }) as HTMLInputElement
     ).checked,
   ).toBe(true);
   expect(
     view.getByText(
-      /Removes about 18\.4 GB of OpenBot files\. Nothing is removed/,
+      /Removes about 18\.4 GB of FIN Bot files\. Nothing is removed/,
     ),
   ).toBeTruthy();
 });
@@ -592,7 +592,7 @@ test("before the move, the apps that come across connected are said apart from t
   ).toBeTruthy();
   expect(
     view.getByText(
-      "Their keys are sealed so only your OpenBot Cloud account can read them.",
+      "Their keys are sealed so only your FIN Bot Cloud account can read them.",
     ),
   ).toBeTruthy();
   const reconnect = view.getByRole("list", { name: "Apps to reconnect" });
@@ -603,7 +603,7 @@ test("before the move, the apps that come across connected are said apart from t
   ).toEqual(["Gmail, sam@example.com", "Slack", "Google Drive"]);
   expect(
     view.getByRole("heading", {
-      name: "You'll reconnect these apps in OpenBot Cloud",
+      name: "You'll reconnect these apps in FIN Bot Cloud",
     }),
   ).toBeTruthy();
   // What the person acts on first: the apps to sign in to again, then the AI key, then the apps
@@ -613,17 +613,17 @@ test("before the move, the apps that come across connected are said apart from t
       first.compareDocumentPosition(then) & Node.DOCUMENT_POSITION_FOLLOWING,
     );
   const key = view.getByRole("checkbox", {
-    name: /Bring my AI key to OpenBot Cloud/,
+    name: /Bring my AI key to FIN Bot Cloud/,
   });
   expect(follows(reconnect, key)).toBe(true);
   expect(follows(key, carried)).toBe(true);
   // Without the AI key, the apps still come across connected: the move is asked as before.
   await userEvent.click(
-    view.getByRole("checkbox", { name: /Bring my AI key to OpenBot Cloud/ }),
+    view.getByRole("checkbox", { name: /Bring my AI key to FIN Bot Cloud/ }),
   );
   answers.move_to_cloud = () => new Promise(() => {});
   await userEvent.click(
-    view.getByRole("button", { name: "Move to OpenBot Cloud" }),
+    view.getByRole("button", { name: "Move to FIN Bot Cloud" }),
   );
   expect(called("move_to_cloud")[0]?.args).toEqual({
     address: "https://api.open.bot",
@@ -643,9 +643,9 @@ test("a finished move says which apps came across connected, and one it couldn't
     ],
   };
   await userEvent.click(
-    view.getByRole("button", { name: "Move to OpenBot Cloud" }),
+    view.getByRole("button", { name: "Move to FIN Bot Cloud" }),
   );
-  await view.findByRole("heading", { name: "You're on OpenBot Cloud" });
+  await view.findByRole("heading", { name: "You're on FIN Bot Cloud" });
   const carried = view.getByRole("list", {
     name: "Apps that came across connected",
   });
@@ -656,7 +656,7 @@ test("a finished move says which apps came across connected, and one it couldn't
     view.getByRole("heading", { name: "These apps came across connected" }),
   ).toBeTruthy();
   expect(
-    view.getByText("Your Bots can use them in OpenBot Cloud as before."),
+    view.getByText("Your Bots can use them in FIN Bot Cloud as before."),
   ).toBeTruthy();
   // Nothing to press on an app that came across connected.
   expect(carried.querySelectorAll("button")).toHaveLength(0);
@@ -702,8 +702,8 @@ test("a move that fails removes nothing, and Try again moves again", async () =>
     const view = await atConfirm();
     const said =
       kind === "move-failed"
-        ? "OpenBot couldn't send your Bots to OpenBot Cloud. Check your internet connection and try again."
-        : "OpenBot Cloud didn't get all of your conversations.";
+        ? "FIN Bot couldn't send your Bots to FIN Bot Cloud. Check your internet connection and try again."
+        : "FIN Bot Cloud didn't get all of your conversations.";
     let attempts = 0;
     answers.move_to_cloud = () => {
       attempts += 1;
@@ -711,7 +711,7 @@ test("a move that fails removes nothing, and Try again moves again", async () =>
       return new Promise(() => {});
     };
     await userEvent.click(
-      view.getByRole("button", { name: "Move to OpenBot Cloud" }),
+      view.getByRole("button", { name: "Move to FIN Bot Cloud" }),
     );
     await view.findByText("Nothing was removed from this computer.");
     expect(view.getByText(said)).toBeTruthy();
@@ -724,14 +724,14 @@ test("a move that fails removes nothing, and Try again moves again", async () =>
       }),
     ).toBeTruthy();
     expect(
-      view.getByRole("button", { name: "Keep OpenBot on this computer" }),
+      view.getByRole("button", { name: "Keep FIN Bot on this computer" }),
     ).toBeTruthy();
     expect(called("move_to_cloud")[0]?.args).toEqual({
       address: "https://api.open.bot",
       includeModelKeys: true,
     });
     await userEvent.click(view.getByRole("button", { name: "Try again" }));
-    await view.findByRole("heading", { name: "Moving to OpenBot Cloud" });
+    await view.findByRole("heading", { name: "Moving to FIN Bot Cloud" });
     expect(called("move_to_cloud")).toHaveLength(2);
     cleanup();
     calls = [];
@@ -739,16 +739,16 @@ test("a move that fails removes nothing, and Try again moves again", async () =>
   }
 });
 
-test("a move OpenBot Cloud stopped for a reason says that reason, with no try again of its own", async () => {
+test("a move FIN Bot Cloud stopped for a reason says that reason, with no try again of its own", async () => {
   const view = await atConfirm();
   // As `move_to_cloud` answers when the import says why it stopped (`Failure::Stopped`).
   const said =
-    "\"Field Researcher\" has new messages on your computer, and was also carried on in OpenBot Cloud. OpenBot won't overwrite what was said in OpenBot Cloud, so the new messages can't move.";
+    "\"Field Researcher\" has new messages on your computer, and was also carried on in FIN Bot Cloud. FIN Bot won't overwrite what was said in FIN Bot Cloud, so the new messages can't move.";
   answers.move_to_cloud = () => {
     throw { said, detail: null, kind: "move-stopped" };
   };
   await userEvent.click(
-    view.getByRole("button", { name: "Move to OpenBot Cloud" }),
+    view.getByRole("button", { name: "Move to FIN Bot Cloud" }),
   );
   await view.findByText("Nothing was removed from this computer.");
   expect(view.getByText(said)).toBeTruthy();
@@ -756,7 +756,7 @@ test("a move OpenBot Cloud stopped for a reason says that reason, with no try ag
   expect(view.queryByText(/You can try again/)).toBe(null);
   expect(
     view.getByText(
-      "Your Bots and their work are on this computer, just as they were. You can keep using OpenBot here.",
+      "Your Bots and their work are on this computer, just as they were. You can keep using FIN Bot here.",
     ),
   ).toBeTruthy();
   expect(view.queryByText("Technical details")).toBe(null);
@@ -773,9 +773,9 @@ test("the move shows each stage, and Cancel while signing in goes back with noth
       reject = fail;
     });
   await userEvent.click(
-    view.getByRole("button", { name: "Move to OpenBot Cloud" }),
+    view.getByRole("button", { name: "Move to FIN Bot Cloud" }),
   );
-  await view.findByRole("heading", { name: "Moving to OpenBot Cloud" });
+  await view.findByRole("heading", { name: "Moving to FIN Bot Cloud" });
   await emit({ stage: "sign-in", state: "running" });
   expect(view.getByText("Finish signing in in your browser.")).toBeTruthy();
   await userEvent.click(view.getByRole("button", { name: "Cancel" }));
@@ -783,38 +783,38 @@ test("the move shows each stage, and Cancel while signing in goes back with noth
   await act(async () =>
     reject({ said: "Signing in didn't finish.", kind: "sign-in" }),
   );
-  await view.findByRole("button", { name: "Move to OpenBot Cloud" });
+  await view.findByRole("button", { name: "Move to FIN Bot Cloud" });
   expect(view.queryByText("Nothing was removed from this computer.")).toBe(
     null,
   );
   // Again, signed in: the stages done tick, and the one running says how far it got.
   answers.move_to_cloud = () => new Promise(() => {});
   await userEvent.click(
-    view.getByRole("button", { name: "Move to OpenBot Cloud" }),
+    view.getByRole("button", { name: "Move to FIN Bot Cloud" }),
   );
-  await view.findByRole("heading", { name: "Moving to OpenBot Cloud" });
+  await view.findByRole("heading", { name: "Moving to FIN Bot Cloud" });
   await emit({ stage: "upload", state: "running", progress: 0.42 });
   const rows = view.getByRole("list", { name: "Move progress" });
   expect([...rows.querySelectorAll("li")].map((li) => li.textContent)).toEqual([
-    "✓Signing in to OpenBot CloudComplete",
+    "✓Signing in to FIN Bot CloudComplete",
     "✓Packing up your Bots and their workComplete",
-    expect.stringMatching(/^Sending to OpenBot CloudIn progress.*42% sent\.$/),
-    "Adding them to OpenBot Cloud",
+    expect.stringMatching(/^Sending to FIN Bot CloudIn progress.*42% sent\.$/),
+    "Adding them to FIN Bot Cloud",
     "Checking everything arrived",
-    "Removing OpenBot from this computer",
+    "Removing FIN Bot from this computer",
   ]);
   expect(view.queryByRole("button", { name: "Cancel" })).toBe(null);
 });
 
-test("a finished move says what it removed and one Reconnect per app, each opening that app in OpenBot Cloud's connections", async () => {
+test("a finished move says what it removed and one Reconnect per app, each opening that app in FIN Bot Cloud's connections", async () => {
   const view = await atConfirm();
   answers.move_to_cloud = { ...MOVED, connectAi: false };
   await userEvent.click(
-    view.getByRole("button", { name: "Move to OpenBot Cloud" }),
+    view.getByRole("button", { name: "Move to FIN Bot Cloud" }),
   );
-  await view.findByRole("heading", { name: "You're on OpenBot Cloud" });
+  await view.findByRole("heading", { name: "You're on FIN Bot Cloud" });
   // The figure the move screen promised, said the same way.
-  expect(view.getByText("18.4 GB of OpenBot files removed")).toBeTruthy();
+  expect(view.getByText("18.4 GB of FIN Bot files removed")).toBeTruthy();
   // The disk showed nearly all of it free: nothing more to say.
   expect(view.queryByText(/of that is free space on your disk/)).toBe(null);
   expect(view.getByText(MOVED.notes[0] as string)).toBeTruthy();
@@ -829,7 +829,7 @@ test("a finished move says what it removed and one Reconnect per app, each openi
   expect(called("open_moved_cloud").map((call) => call.args)).toEqual([
     { path: "/reconnect/slack" },
   ]);
-  await userEvent.click(view.getByRole("button", { name: "Open OpenBot" }));
+  await userEvent.click(view.getByRole("button", { name: "Open FIN Bot" }));
   // Opening already: the window is on its way to OpenBot Cloud.
   expect(called("open_moved_cloud")).toHaveLength(1);
 });
@@ -840,7 +840,7 @@ test("a finished move says what it removed and one Reconnect per app, each openi
  * empty OpenBot. The result names the account and organization the move went into, says where
  * OpenBot Cloud is in a browser, and opens it there.
  */
-test("a finished move names the account and organization it went into, and opens OpenBot Cloud in the browser", async () => {
+test("a finished move names the account and organization it went into, and opens FIN Bot Cloud in the browser", async () => {
   const view = await atConfirm();
   answers.move_to_cloud = {
     ...MOVED,
@@ -848,9 +848,9 @@ test("a finished move names the account and organization it went into, and opens
     account: { email: "sam@example.com", organization: "Sam's organization" },
   };
   await userEvent.click(
-    view.getByRole("button", { name: "Move to OpenBot Cloud" }),
+    view.getByRole("button", { name: "Move to FIN Bot Cloud" }),
   );
-  await view.findByRole("heading", { name: "You're on OpenBot Cloud" });
+  await view.findByRole("heading", { name: "You're on FIN Bot Cloud" });
   expect(
     view.getByText(
       /You're signed in as sam@example\.com, in Sam's organization\./,
@@ -858,7 +858,7 @@ test("a finished move names the account and organization it went into, and opens
   ).toBeTruthy();
   expect(
     view.getByText(
-      "In a browser, OpenBot Cloud is at my.open.bot. Sign in there as sam@example.com.",
+      "In a browser, FIN Bot Cloud is at my.open.bot. Sign in there as sam@example.com.",
     ),
   ).toBeTruthy();
   const browser = view.getByRole("link", { name: "Open in browser" });
@@ -869,31 +869,31 @@ test("a finished move names the account and organization it went into, and opens
   ]);
   // The window's own way on is still there, and the browser didn't take it.
   expect(called("open_moved_cloud")).toHaveLength(0);
-  expect(view.getByRole("button", { name: "Open OpenBot" })).toBeTruthy();
+  expect(view.getByRole("button", { name: "Open FIN Bot" })).toBeTruthy();
 });
 
-test("a finished move an older shell answered without the account still says where OpenBot Cloud is", async () => {
+test("a finished move an older shell answered without the account still says where FIN Bot Cloud is", async () => {
   const view = await atConfirm();
   answers.move_to_cloud = { ...MOVED, connectAi: false };
   await userEvent.click(
-    view.getByRole("button", { name: "Move to OpenBot Cloud" }),
+    view.getByRole("button", { name: "Move to FIN Bot Cloud" }),
   );
-  await view.findByRole("heading", { name: "You're on OpenBot Cloud" });
+  await view.findByRole("heading", { name: "You're on FIN Bot Cloud" });
   expect(view.queryByText(/You're signed in as/)).toBe(null);
   expect(
-    view.getByText("In a browser, OpenBot Cloud is at my.open.bot."),
+    view.getByText("In a browser, FIN Bot Cloud is at my.open.bot."),
   ).toBeTruthy();
 });
 
-test("Open OpenBot after a move that left apps to reconnect opens the list of them", async () => {
+test("Open FIN Bot after a move that left apps to reconnect opens the list of them", async () => {
   const view = await atConfirm();
   answers.move_to_cloud = { ...MOVED, connectAi: null };
   await userEvent.click(
-    view.getByRole("button", { name: "Move to OpenBot Cloud" }),
+    view.getByRole("button", { name: "Move to FIN Bot Cloud" }),
   );
-  await view.findByRole("heading", { name: "You're on OpenBot Cloud" });
+  await view.findByRole("heading", { name: "You're on FIN Bot Cloud" });
   expect(view.getAllByRole("button", { name: /^Reconnect / })).toHaveLength(3);
-  await userEvent.click(view.getByRole("button", { name: "Open OpenBot" }));
+  await userEvent.click(view.getByRole("button", { name: "Open FIN Bot" }));
   expect(called("open_moved_cloud").map((call) => call.args)).toEqual([
     { path: "/reconnect" },
   ]);
@@ -930,10 +930,10 @@ test("a finished move that still needs the person's AI leads with Connect your A
   const view = await atConfirm();
   answers.move_to_cloud = { ...MOVED, connectAi: true };
   await userEvent.click(
-    view.getByRole("button", { name: "Move to OpenBot Cloud" }),
+    view.getByRole("button", { name: "Move to FIN Bot Cloud" }),
   );
-  await view.findByRole("heading", { name: "You're on OpenBot Cloud" });
-  expect(view.getByText("18.4 GB of OpenBot files removed")).toBeTruthy();
+  await view.findByRole("heading", { name: "You're on FIN Bot Cloud" });
+  expect(view.getByText("18.4 GB of FIN Bot files removed")).toBeTruthy();
   const first = view.getByRole("heading", { name: "Connect your AI first" });
   const then = view.getByRole("heading", { name: "Then reconnect your apps" });
   expect(
@@ -948,12 +948,12 @@ test("a finished move that still needs the person's AI leads with Connect your A
   ]);
   expect(
     view.getByText(
-      "Sign-ins can't move. Once your AI is connected, you'll reconnect each one from a list in OpenBot Cloud.",
+      "Sign-ins can't move. Once your AI is connected, you'll reconnect each one from a list in FIN Bot Cloud.",
     ),
   ).toBeTruthy();
   expect(view.queryByRole("button", { name: /^Reconnect/ })).toBe(null);
   // No way past the step: Connect your AI is the one button.
-  expect(view.queryByRole("button", { name: "Open OpenBot" })).toBe(null);
+  expect(view.queryByRole("button", { name: "Open FIN Bot" })).toBe(null);
   expect(
     view.getAllByRole("button").map((button) => button.textContent),
   ).toEqual(["Connect your AI"]);
@@ -964,7 +964,7 @@ test("a finished move that still needs the person's AI leads with Connect your A
   ]);
 });
 
-test("Open OpenBot opens OpenBot Cloud's home, and what couldn't be removed is said calmly", async () => {
+test("Open FIN Bot opens FIN Bot Cloud's home, and what couldn't be removed is said calmly", async () => {
   const view = await atConfirm();
   answers.move_to_cloud = {
     removedBytes: 640_000_000,
@@ -972,19 +972,19 @@ test("Open OpenBot opens OpenBot Cloud's home, and what couldn't be removed is s
     apps: [],
     notes: [],
     leftBehind: [
-      "Some of OpenBot's software is still on this computer. You can remove it from Settings.",
+      "Some of FIN Bot's software is still on this computer. You can remove it from Settings.",
     ],
   };
   await userEvent.click(
-    view.getByRole("button", { name: "Move to OpenBot Cloud" }),
+    view.getByRole("button", { name: "Move to FIN Bot Cloud" }),
   );
-  await view.findByRole("heading", { name: "You're on OpenBot Cloud" });
-  expect(view.getByText("640 MB of OpenBot files removed")).toBeTruthy();
+  await view.findByRole("heading", { name: "You're on FIN Bot Cloud" });
+  expect(view.getByText("640 MB of FIN Bot files removed")).toBeTruthy();
   expect(view.getByRole("status").textContent).toContain(
-    "Some of OpenBot's software is still on this computer.",
+    "Some of FIN Bot's software is still on this computer.",
   );
   expect(view.queryByRole("button", { name: /^Reconnect / })).toBe(null);
-  await userEvent.click(view.getByRole("button", { name: "Open OpenBot" }));
+  await userEvent.click(view.getByRole("button", { name: "Open FIN Bot" }));
   expect(called("open_moved_cloud").map((call) => call.args)).toEqual([
     { path: "/" },
   ]);
@@ -1000,7 +1000,7 @@ test("the result says what the move screen said it removes, and what the disk sh
   answers.move_preview = { ...PREVIEW, footprintBytes: 20_200_000_000 };
   const view = await launch();
   await view.findByText(
-    /Removes about 20\.2 GB of OpenBot files\. Nothing is removed/,
+    /Removes about 20\.2 GB of FIN Bot files\. Nothing is removed/,
   );
   answers.move_to_cloud = {
     ...MOVED,
@@ -1011,16 +1011,16 @@ test("the result says what the move screen said it removes, and what the disk sh
     expect(
       (
         view.getByRole("button", {
-          name: "Move to OpenBot Cloud",
+          name: "Move to FIN Bot Cloud",
         }) as HTMLButtonElement
       ).disabled,
     ).toBe(false),
   );
   await userEvent.click(
-    view.getByRole("button", { name: "Move to OpenBot Cloud" }),
+    view.getByRole("button", { name: "Move to FIN Bot Cloud" }),
   );
-  await view.findByRole("heading", { name: "You're on OpenBot Cloud" });
-  expect(view.getByText("20.2 GB of OpenBot files removed")).toBeTruthy();
+  await view.findByRole("heading", { name: "You're on FIN Bot Cloud" });
+  expect(view.getByText("20.2 GB of FIN Bot files removed")).toBeTruthy();
   expect(
     view.getByText(/So far, 4\.5 GB of that is free space on your disk\./),
   ).toBeTruthy();
@@ -1060,7 +1060,7 @@ test("a person in two organizations chooses where their Bots go, and they move t
     account: { email: "sam@example.com", organization: "Acme" },
   };
   await userEvent.click(
-    view.getByRole("button", { name: "Move to OpenBot Cloud" }),
+    view.getByRole("button", { name: "Move to FIN Bot Cloud" }),
   );
   await view.findByRole("heading", { name: "Where should your Bots go?" });
   expect(called("move_destinations").map((call) => call.args)).toEqual([
@@ -1077,13 +1077,13 @@ test("a person in two organizations chooses where their Bots go, and they move t
   expect(acme.disabled).toBe(false);
   expect(
     view.getByText(
-      "Nothing is removed from this computer until everything has arrived in OpenBot Cloud and been checked.",
+      "Nothing is removed from this computer until everything has arrived in FIN Bot Cloud and been checked.",
     ),
   ).toBeTruthy();
   await userEvent.click(acme);
   expect(acme.checked).toBe(true);
   await userEvent.click(view.getByRole("button", { name: "Continue" }));
-  await view.findByRole("heading", { name: "You're on OpenBot Cloud" });
+  await view.findByRole("heading", { name: "You're on FIN Bot Cloud" });
   expect(called("move_to_cloud").map((call) => call.args)).toEqual([
     {
       address: "https://api.open.bot",
@@ -1102,7 +1102,7 @@ test("a person in one organization isn't asked: the move goes straight on into i
   answers.move_destinations = [ACME];
   answers.move_to_cloud = () => new Promise(() => {});
   await userEvent.click(
-    view.getByRole("button", { name: "Move to OpenBot Cloud" }),
+    view.getByRole("button", { name: "Move to FIN Bot Cloud" }),
   );
   await waitFor(() => expect(called("move_to_cloud")).toHaveLength(1));
   expect(called("move_to_cloud")[0]?.args).toEqual({
@@ -1111,7 +1111,7 @@ test("a person in one organization isn't asked: the move goes straight on into i
     organization: "org_acme",
   });
   expect(
-    view.getByRole("heading", { name: "Moving to OpenBot Cloud" }),
+    view.getByRole("heading", { name: "Moving to FIN Bot Cloud" }),
   ).toBeTruthy();
   expect(
     view.queryByRole("heading", { name: "Where should your Bots go?" }),
@@ -1136,7 +1136,7 @@ test("an organization that doesn't let the person use Bots is shown but can't be
     },
   ];
   await userEvent.click(
-    view.getByRole("button", { name: "Move to OpenBot Cloud" }),
+    view.getByRole("button", { name: "Move to FIN Bot Cloud" }),
   );
   await view.findByRole("heading", { name: "Where should your Bots go?" });
   expect(radioNames(view)).toEqual([

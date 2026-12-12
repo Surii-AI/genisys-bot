@@ -50,7 +50,7 @@ const CLOUDFLARE_PORTS: [u16; 3] = [47823, 47824, 47825];
  */
 const CLOUDFLARE_CLIENT_ID: &str = "3c01c6ce4175c6d14165de77a18fc1d0";
 const CLOUDFLARE_UNREGISTERED: &str =
-    "Cloudflare sign-in isn't set up in this version of OpenBot. Choose another provider.";
+    "Cloudflare sign-in isn't set up in this version of FIN Bot. Choose another provider.";
 /// A provider that stops a sign-in on its own side: said in OpenBot's words, with the one press that
 /// carries on from where the person is (the sign-in button, which starts a new one). Never the
 /// provider's own text or a status number. The server says the same for its own sign-ins.
@@ -138,7 +138,7 @@ fn http() -> Result<reqwest::blocking::Client, String> {
     reqwest::blocking::Client::builder()
         .timeout(Duration::from_secs(25))
         .redirect(reqwest::redirect::Policy::none())
-        .user_agent("OpenBot/desktop-provider-oauth")
+        .user_agent("FIN Bot/desktop-provider-oauth")
         .build()
         .map_err(|e| e.to_string())
 }
@@ -389,7 +389,7 @@ fn cloudflare_tokens(
     {
         // The build's OAuth client lacks the Refresh Token grant (desktop/PROVIDER_OAUTH.md).
         return Err(
-            "Cloudflare sign-in isn't set up correctly in this version of OpenBot. Choose another provider."
+            "Cloudflare sign-in isn't set up correctly in this version of FIN Bot. Choose another provider."
                 .into(),
         );
     }
@@ -422,7 +422,7 @@ fn cloudflare_account(api: &str, access_token: &str) -> Result<String, String> {
         .map_err(|_| "Cloudflare returned an unreadable account list. Sign in again.")?;
     if !status.is_success() {
         return Err(format!(
-            "Cloudflare would not list the account for this sign-in ({}). Sign in again and approve every permission OpenBot asks for.",
+            "Cloudflare would not list the account for this sign-in ({}). Sign in again and approve every permission FIN Bot asks for.",
             status.as_u16()
         ));
     }
@@ -438,13 +438,13 @@ fn cloudflare_account(api: &str, access_token: &str) -> Result<String, String> {
         .unwrap_or_default();
     match accounts.as_slice() {
         [] => Err(
-            "The Cloudflare sign-in didn't include an account. Sign in again and choose the account whose AI Gateway credits OpenBot should use. If it isn't listed, an admin of that Cloudflare account has turned off sign-in for other apps."
+            "The Cloudflare sign-in didn't include an account. Sign in again and choose the account whose AI Gateway credits FIN Bot should use. If it isn't listed, an admin of that Cloudflare account has turned off sign-in for other apps."
                 .into(),
         ),
         [id] if is_cloudflare_account_id(id) => Ok((*id).into()),
-        [_] => Err("Cloudflare returned an account OpenBot cannot use. Sign in again.".into()),
+        [_] => Err("Cloudflare returned an account FIN Bot cannot use. Sign in again.".into()),
         _ => Err(
-            "OpenBot uses one Cloudflare account. Sign in again and choose only the account whose AI Gateway credits OpenBot should use."
+            "FIN Bot uses one Cloudflare account. Sign in again and choose only the account whose AI Gateway credits FIN Bot should use."
                 .into(),
         ),
     }
@@ -567,7 +567,7 @@ fn receive_callback(
         return Ok(None);
     }
     if let Some(error) = query.get("error") {
-        let _ = stream.write_all(b"HTTP/1.1 400 Bad Request\r\nConnection: close\r\n\r\nSign-in was not approved. Return to OpenBot.");
+        let _ = stream.write_all(b"HTTP/1.1 400 Bad Request\r\nConnection: close\r\n\r\nSign-in was not approved. Return to FIN Bot.");
         return Err(declined(provider, error));
     }
     let code = query
@@ -576,7 +576,7 @@ fn receive_callback(
         .cloned()
         .ok_or_else(|| format!("{provider} did not return an authorization code."))?;
     // The code is in hand: a tab that closed before reading this does not fail the sign-in.
-    let _ = stream.write_all(b"HTTP/1.1 200 OK\r\nContent-Type: text/plain\r\nConnection: close\r\n\r\nReturn to OpenBot to finish signing in.");
+    let _ = stream.write_all(b"HTTP/1.1 200 OK\r\nContent-Type: text/plain\r\nConnection: close\r\n\r\nReturn to FIN Bot to finish signing in.");
     Ok(Some(code))
 }
 
@@ -846,7 +846,7 @@ fn write(
             .map_err(|e| e.to_string())?;
         if !output.status.success() {
             return Err(format!(
-                "OpenBot could not make the provider sign-in private to your Windows account. {}",
+                "FIN Bot could not make the provider sign-in private to your Windows account. {}",
                 crate::quiet::said(&output.stderr)
             ));
         }
@@ -1551,7 +1551,7 @@ mod tests {
     }
 
     #[test]
-    #[ignore = "the other writer is the server's own lock, which runs in the OpenBot server image"]
+    #[ignore = "the other writer is the server's own lock, which runs in the FIN Bot server image"]
     fn credential_lock_excludes_bun_in_both_directions_and_recovers_after_kill() {
         use std::process::Stdio;
         let root = crate::test_support::temp_root("provider-oauth-cross-writer");
@@ -1599,7 +1599,7 @@ mod tests {
     /// PowerShell starts 20 seconds late and Bun still takes the lock and gives it back.
     #[cfg(windows)]
     #[test]
-    #[ignore = "the other writer is the server's own lock, which runs in the OpenBot server image"]
+    #[ignore = "the other writer is the server's own lock, which runs in the FIN Bot server image"]
     fn credential_lock_waits_for_a_windows_powershell_that_starts_slowly() {
         use std::process::Stdio;
         let root = crate::test_support::temp_root("provider-oauth-slow-powershell");

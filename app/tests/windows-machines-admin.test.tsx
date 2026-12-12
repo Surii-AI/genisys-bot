@@ -150,7 +150,7 @@ function serving() {
       if (creation === "available")
         return problem(
           409,
-          "OpenBot can delete this Windows computer's VM. Remove it instead.",
+          "FIN Bot can delete this Windows computer's VM. Remove it instead.",
           "WINDOWS_COMPUTER_REMOVABLE",
         );
       return new Response(null, { status: 204 });
@@ -163,7 +163,7 @@ function serving() {
       if (method === "DELETE" && creation === "unavailable")
         return problem(
           503,
-          "OpenBot can't delete this Windows computer's VM here. Forget it instead.",
+          "FIN Bot can't delete this Windows computer's VM here. Forget it instead.",
           "WINDOWS_COMPUTER_REMOVAL_UNAVAILABLE",
         );
       return Response.json(
@@ -206,7 +206,7 @@ async function draw() {
   );
 }
 
-test("hidden where OpenBot can't make Windows computers and made none", async () => {
+test("hidden where FIN Bot can't make Windows computers and made none", async () => {
   creation = "unavailable";
   pages = [[]];
   const view = await draw();
@@ -259,7 +259,7 @@ test("says what the section does", async () => {
   expect(await view.findByRole("heading", { name: HEADING })).toBeTruthy();
   expect(
     view.getByText(
-      "OpenBot creates each person's Windows computer on your Azure. Removing one deletes the VM and its disk.",
+      "FIN Bot creates each person's Windows computer on your Azure. Removing one deletes the VM and its disk.",
     ),
   ).toBeTruthy();
 });
@@ -316,7 +316,7 @@ test("a sleeping row says why its wake failed once, and a ready row why its last
   expect(asleep.textContent).not.toContain("Couldn't wake it. It didn't wake.");
   expect(
     view.getByText(
-      `Ready. ${refused} OpenBot tries to put it to sleep again when it's next idle.`,
+      `Ready. ${refused} FIN Bot tries to put it to sleep again when it's next idle.`,
     ),
   ).toBeTruthy();
 });
@@ -361,14 +361,14 @@ test("each row is named by the list itself, with no request per person", async (
   expect(calls.filter((call) => call.startsWith("GET person"))).toEqual([]);
 });
 
-test("an OpenBot whose list doesn't name the person is asked per row", async () => {
+test("a FIN Bot whose list doesn't name the person is asked per row", async () => {
   pages = [[machine("ada", "ready")]];
   const view = await draw();
   expect(await view.findByText("Ada Lovelace")).toBeTruthy();
   expect(calls).toContain("GET person ada");
 });
 
-test("Retry asks OpenBot to make it again", async () => {
+test("Retry asks FIN Bot to make it again", async () => {
   pages = [[machine("ada", "failed", "Quota exceeded")]];
   const view = await draw();
   await userEvent.click(await view.findByRole("button", { name: /^Retry/ }));
@@ -405,7 +405,7 @@ test("a removal that failed says why and can be removed again", async () => {
   await waitFor(() => expect(calls).toContain("DELETE ada"));
 });
 
-test("where OpenBot can't make them anymore, the ones it made are listed, and Forget says the VM stays", async () => {
+test("where FIN Bot can't make them anymore, the ones it made are listed, and Forget says the VM stays", async () => {
   creation = "unavailable";
   pages = [
     [
@@ -413,7 +413,7 @@ test("where OpenBot can't make them anymore, the ones it made are listed, and Fo
       machine(
         "bob",
         "removing",
-        "This OpenBot isn't set up to manage Windows computers, so the VM wasn't deleted.",
+        "This FIN Bot isn't set up to manage Windows computers, so the VM wasn't deleted.",
       ),
     ],
   ];
@@ -448,7 +448,7 @@ test("where OpenBot can't make them anymore, the ones it made are listed, and Fo
   expect(view.queryByRole("alert")).toBeNull();
 });
 
-test("a page from before Azure was set up again can't forget a computer OpenBot can now delete", async () => {
+test("a page from before Azure was set up again can't forget a computer FIN Bot can now delete", async () => {
   creation = "unavailable";
   const view = await draw();
   await userEvent.click(
@@ -500,13 +500,13 @@ test("a refusal is said under the row it was made on", async () => {
   ];
   refusal = {
     status: 409,
-    detail: "OpenBot can't make another one now.",
+    detail: "FIN Bot can't make another one now.",
     code: "WINDOWS_COMPUTER_LIMIT",
   };
   const view = await draw();
   await userEvent.click(await view.findByRole("button", { name: /^Retry/ }));
   const alert = await view.findByRole("alert");
-  expect(alert.textContent).toContain("OpenBot can't make another one now.");
+  expect(alert.textContent).toContain("FIN Bot can't make another one now.");
   expect(alert.closest("[data-person]")?.getAttribute("data-person")).toBe(
     "ada",
   );

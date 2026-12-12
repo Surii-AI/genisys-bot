@@ -21,11 +21,11 @@ describe("settings sidebar", () => {
     expect(titles).not.toContain("This computer");
   });
 
-  test("groups the entries as You, Every Bot and OpenBot, in that order", () => {
+  test("groups the entries as You, Every Bot and FIN Bot, in that order", () => {
     expect(SETTINGS_GROUPS.map((group) => group.label)).toEqual([
       "You",
       "Every Bot",
-      "OpenBot",
+      "FIN Bot",
     ]);
     const order = SETTINGS_GROUPS.map((group) => group.id);
     const groups = SETTINGS_SIDEBAR_ITEMS.map((item) =>

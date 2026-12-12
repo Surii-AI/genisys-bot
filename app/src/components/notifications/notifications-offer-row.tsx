@@ -29,7 +29,7 @@ export function NotificationsOfferRow() {
       : offer === "newer-ios-first"
         ? NEWER_IOS_FIRST
         : webPushSupport() === "supported"
-          ? "Off in this browser. Turn them on to hear when a Bot needs you, even when OpenBot is closed."
+          ? "Off in this browser. Turn them on to hear when a Bot needs you, even when FIN Bot is closed."
           : "Off in this browser. Turn them on to hear when a Bot needs you.";
   return (
     <>

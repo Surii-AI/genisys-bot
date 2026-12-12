@@ -205,8 +205,8 @@ export function GetLearnedSkillsCard({
           {
             title: "Automatic learning",
             description: enabled
-              ? "OpenBot learns from finished conversations and proposes skills."
-              : "OpenBot doesn't learn from conversations.",
+              ? "FIN Bot learns from finished conversations and proposes skills."
+              : "FIN Bot doesn't learn from conversations.",
             on: enabled,
           },
         ]),

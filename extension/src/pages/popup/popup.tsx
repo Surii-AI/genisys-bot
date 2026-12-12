@@ -217,7 +217,7 @@ export function Popup({ deps }: { deps?: Partial<PopupDeps> }) {
 
   if (!view) {
     return (
-      <Page title="OpenBot Recorder" width="popup">
+      <Page title="FIN Bot Recorder" width="popup">
         {error ? <ErrorLine message={error} /> : null}
       </Page>
     );
@@ -229,8 +229,8 @@ export function Popup({ deps }: { deps?: Partial<PopupDeps> }) {
     const openAddress = !policy.invalid ? policy.openbotUrl : null;
     return (
       <Page
-        title="Connect the Recorder to OpenBot"
-        description="Open OpenBot, go to Settings, Browsers, and choose Connect this browser."
+        title="Connect the Recorder to FIN Bot"
+        description="Open FIN Bot, go to Settings, Browsers, and choose Connect this browser."
         width="popup"
       >
         <Notices notice={view.notice} kept={state.kept} onDismiss={dismiss} />
@@ -238,7 +238,7 @@ export function Popup({ deps }: { deps?: Partial<PopupDeps> }) {
         <AfterStop state={state} connected={false} onDiscard={discardKept} />
         {policy.invalid ? (
           <p className="mt-4 text-muted-foreground text-sm">
-            Your organization's Recorder policy names an OpenBot address the
+            Your organization's Recorder policy names a FIN Bot address the
             Recorder cannot use. Ask your IT team.
           </p>
         ) : null}
@@ -271,7 +271,7 @@ export function Popup({ deps }: { deps?: Partial<PopupDeps> }) {
                 await refresh();
               }}
             >
-              Connect with OpenBot Desktop
+              Connect with FIN Bot Desktop
             </Button>
           ) : null}
         </div>

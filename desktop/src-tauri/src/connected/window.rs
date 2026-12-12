@@ -196,7 +196,7 @@ pub fn valid_next(next: Option<&str>) -> Result<String, String> {
     if stays {
         Ok(next.to_owned())
     } else {
-        Err("next is not a path on OpenBot's own address".to_owned())
+        Err("next is not a path on FIN Bot's own address".to_owned())
     }
 }
 
@@ -350,7 +350,7 @@ impl Credentials for WindowCredentials {
 
     fn after_refused(&self, _used: &str) -> Result<(&'static str, String), CredentialFailure> {
         Err(CredentialFailure::NoCredential(
-            "OpenBot refused the window's session".to_owned(),
+            "FIN Bot refused the window's session".to_owned(),
         ))
     }
 

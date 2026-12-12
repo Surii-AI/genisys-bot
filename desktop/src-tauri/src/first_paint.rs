@@ -45,7 +45,7 @@ a native alert with Restart and Get logs. The cover here is left as it was.
 */
 
 /// The cover's heading: the words the setup page uses while OpenBot gets ready.
-pub const HEADING: &str = "Getting OpenBot ready";
+pub const HEADING: &str = "Getting FIN Bot ready";
 /// The cover's second line.
 #[cfg_attr(not(windows), allow(dead_code))]
 pub const LINE: &str = "This can take a minute.";
@@ -694,7 +694,7 @@ mod native {
                 let window = CreateWindowExW(
                     Default::default(),
                     w!("OpenBotFirstPaintTest"),
-                    w!("OpenBot"),
+                    w!("FIN Bot"),
                     WS_OVERLAPPEDWINDOW,
                     100,
                     100,

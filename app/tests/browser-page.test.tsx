@@ -649,7 +649,7 @@ const narrationSwitch = (
   user: ReturnType<typeof userEvent.setup>,
 ) => behindRecord(view, user, "switch", "Narration");
 
-test("your recordings show even when OpenBot can't run a browser", async () => {
+test("your recordings show even when FIN Bot can't run a browser", async () => {
   state = { available: false, note: "No browser here." } as BrowserApiState;
   recordingRows = [recording("Refund an order")];
   const view = draw(<BrowserPage />);
@@ -896,7 +896,7 @@ test("a stopped recording the Recorder held lands later, and the list under the 
   expect(await view.findByText(recordedAt.toLocaleString())).toBeTruthy();
 });
 
-test("on OpenBot Desktop arriving opens nothing: the page offers the task's name and narration", async () => {
+test("on FIN Bot Desktop arriving opens nothing: the page offers the task's name and narration", async () => {
   state = { ...nativeState(), open: false, recorder: undefined };
   delete state.browser;
   const view = draw(<BrowserPage />);
@@ -915,7 +915,7 @@ test("on OpenBot Desktop arriving opens nothing: the page offers the task's name
   expect(QuietSocket.urls).toEqual([]);
 });
 
-test("on OpenBot Desktop Open browser and record opens the browser, then starts a recording named for the task, which shows its time and actions until Stop", async () => {
+test("on FIN Bot Desktop Open browser and record opens the browser, then starts a recording named for the task, which shows its time and actions until Stop", async () => {
   state = { ...nativeState(), open: false };
   const view = draw(<BrowserPage />);
   const user = userEvent.setup({ document });
@@ -975,7 +975,7 @@ test("on OpenBot Desktop Open browser and record opens the browser, then starts 
   expect((again as HTMLInputElement).value).toBe("");
 });
 
-test("on OpenBot Desktop the introduction shows until a recording is saved, Continue leaves it, and Back returns to it", async () => {
+test("on FIN Bot Desktop the introduction shows until a recording is saved, Continue leaves it, and Back returns to it", async () => {
   localStorage.removeItem(INTRODUCED_KEY);
   state = { ...nativeState(), open: false };
   const view = draw(<BrowserPage />);
@@ -1039,7 +1039,7 @@ function linkNamed(view: ReturnType<typeof draw>, name: string) {
 
 // A teammate on OpenBot Desktop 0.3.3, after Stop: "I'm not sure what to do next. It doesn't tell me to go back."
 // The page said only "Saved to your Learning space: 6 actions and 6 narrated phrases."
-test("on OpenBot Desktop a saved recording says what happens next, Learn now starts Learning on the person's recordings, and See your skills opens Skills", async () => {
+test("on FIN Bot Desktop a saved recording says what happens next, Learn now starts Learning on the person's recordings, and See your skills opens Skills", async () => {
   state = savedMeeting();
   const view = draw(<BrowserPage />);
   const user = userEvent.setup({ document });
@@ -1048,7 +1048,7 @@ test("on OpenBot Desktop a saved recording says what happens next, Learn now sta
   ).toBeTruthy();
   expect(
     view.getByText(
-      "OpenBot learns a skill from it, and you'll find it on the Skills page. Once it's learned, ask any Bot to do it.",
+      "FIN Bot learns a skill from it, and you'll find it on the Skills page. Once it's learned, ask any Bot to do it.",
     ),
   ).toBeTruthy();
   expect(await view.findByText("Learning runs on its own")).toBeTruthy();
@@ -1075,7 +1075,7 @@ test("on OpenBot Desktop a saved recording says what happens next, Learn now sta
   );
 });
 
-test("on OpenBot Desktop a skill learned from the saved recording says so, with Try it opening a new conversation with the task", async () => {
+test("on FIN Bot Desktop a skill learned from the saved recording says so, with Try it opening a new conversation with the task", async () => {
   state = savedMeeting();
   review.spaces[0] = {
     ...(review.spaces[0] as PersonalReview["spaces"][number]),
@@ -1113,9 +1113,9 @@ test("on OpenBot Desktop a skill learned from the saved recording says so, with 
   );
 });
 
-test("on OpenBot Desktop a saved recording says why Learning can't run, didn't finish, or didn't start", async () => {
+test("on FIN Bot Desktop a saved recording says why Learning can't run, didn't finish, or didn't start", async () => {
   const noModel =
-    "Learning can't run on the model you signed in with. To use it, sign OpenBot in with an OpenAI or Anthropic API key, or a Claude or ChatGPT plan.";
+    "Learning can't run on the model you signed in with. To use it, sign FIN Bot in with an OpenAI or Anthropic API key, or a Claude or ChatGPT plan.";
   state = savedMeeting();
   review.modelProblem = noModel;
   let view = draw(<BrowserPage />);
@@ -1124,7 +1124,7 @@ test("on OpenBot Desktop a saved recording says why Learning can't run, didn't f
   expect(view.queryByRole("button", { name: "Learn now" })).toBeNull();
   expect(
     view.getByText(
-      "Your recording is kept. OpenBot learns a skill from it once Learning can run.",
+      "Your recording is kept. FIN Bot learns a skill from it once Learning can run.",
     ),
   ).toBeTruthy();
 
@@ -1173,7 +1173,7 @@ test("with the browser in the page, a saved recording says what happens next und
   );
   expect(
     await view.findByText(
-      "OpenBot learns a skill from it, and you'll find it on the Skills page. Once it's learned, ask any Bot to do it.",
+      "FIN Bot learns a skill from it, and you'll find it on the Skills page. Once it's learned, ask any Bot to do it.",
     ),
   ).toBeTruthy();
   expect(await view.findByText("Learning runs on its own")).toBeTruthy();
@@ -1233,7 +1233,7 @@ test("with the browser in the page, a recording still on its way has no next ste
   expect(view.queryByText("Learning runs on its own")).toBeNull();
 });
 
-test("on OpenBot Desktop a recording discarded from the Recorder's mark in the browser is said to be discarded, never saved", async () => {
+test("on FIN Bot Desktop a recording discarded from the Recorder's mark in the browser is said to be discarded, never saved", async () => {
   state = {
     ...nativeState(),
     recorder: {
@@ -1392,8 +1392,8 @@ test("a recording Intelligence refused, or one still on its way, is never said t
       [
         { kept: "signed-out" },
         shape === "native"
-          ? "Check example.com headingNot saved to your Learning space. It's kept in this browser until you connect it to OpenBot again."
-          : "“Check example.com heading” wasn't saved to your Learning space. It's kept in this browser until you connect it to OpenBot again.",
+          ? "Check example.com headingNot saved to your Learning space. It's kept in this browser until you connect it to FIN Bot again."
+          : "“Check example.com heading” wasn't saved to your Learning space. It's kept in this browser until you connect it to FIN Bot again.",
       ],
       [
         { sending: true },
@@ -1407,11 +1407,11 @@ test("a recording Intelligence refused, or one still on its way, is never said t
         {
           sending: true,
           retrying:
-            "OpenBot's backend is busy or unreachable. Retrying; nothing is lost.",
+            "FIN Bot's backend is busy or unreachable. Retrying; nothing is lost.",
         },
         shape === "native"
-          ? "Check example.com headingNot saved to your Learning space yet. OpenBot's backend is busy or unreachable. Retrying; nothing is lost."
-          : "“Check example.com heading” wasn't saved to your Learning space yet. OpenBot's backend is busy or unreachable. Retrying; nothing is lost.",
+          ? "Check example.com headingNot saved to your Learning space yet. FIN Bot's backend is busy or unreachable. Retrying; nothing is lost."
+          : "“Check example.com heading” wasn't saved to your Learning space yet. FIN Bot's backend is busy or unreachable. Retrying; nothing is lost.",
       ],
     ] as const) {
       cleanup();
@@ -1507,7 +1507,7 @@ test("while the browser opens, the page's description names the button the page 
   expect(await view.findByRole("button", { name: "Record" })).toBeTruthy();
 });
 
-test("on hosted OpenBot Record's (i) beside Narration says what narration is for, and pressing it records nothing", async () => {
+test("on hosted FIN Bot Record's (i) beside Narration says what narration is for, and pressing it records nothing", async () => {
   state = screenState();
   openAnswer = answerFor("screen");
   installChrome();
@@ -1529,7 +1529,7 @@ test("on hosted OpenBot Record's (i) beside Narration says what narration is for
   expect(view.getByRole("textbox", { name: "Task name" })).toBeTruthy();
 });
 
-test("on hosted OpenBot the toolbar holds one Record button, which asks for the task's name in a popover", async () => {
+test("on hosted FIN Bot the toolbar holds one Record button, which asks for the task's name in a popover", async () => {
   state = screenState();
   openAnswer = answerFor("screen");
   installChrome();
@@ -1566,7 +1566,7 @@ test("on hosted OpenBot the toolbar holds one Record button, which asks for the 
   expect(await view.findByRole("button", { name: "Stop" })).toBeTruthy();
 });
 
-test("on hosted OpenBot the page is the browser: its tabs, its address and its live screen, driven at once", async () => {
+test("on hosted FIN Bot the page is the browser: its tabs, its address and its live screen, driven at once", async () => {
   state = screenState();
   openAnswer = answerFor("screen");
   const view = draw(<BrowserPage />);
@@ -1645,7 +1645,7 @@ test("on hosted OpenBot the page is the browser: its tabs, its address and its l
   );
 });
 
-test("on hosted OpenBot the page narrates a recording, and Stop sends the phrase being said before the recording ends", async () => {
+test("on hosted FIN Bot the page narrates a recording, and Stop sends the phrase being said before the recording ends", async () => {
   state = screenState();
   openAnswer = answerFor("screen");
   const recognitions = installChrome();
@@ -1720,7 +1720,7 @@ test("on hosted OpenBot the page narrates a recording, and Stop sends the phrase
   ).toBeTruthy();
 });
 
-test("in the OpenBot Desktop window the page narrates through the desktop app's on-device recognition, where the web view has none", async () => {
+test("in the FIN Bot Desktop window the page narrates through the desktop app's on-device recognition, where the web view has none", async () => {
   // Seen on the Mac: narration said it was on, then "Narration is off." a few seconds into the recording, because the
   // window's web view has no speech recognition that stays on the computer.
   state = screenState();
@@ -1807,7 +1807,7 @@ test("in the OpenBot Desktop window the page narrates through the desktop app's 
   expect(view.queryByText("Narration is off.")).toBeNull();
 });
 
-test("in the OpenBot Desktop window on a computer with no microphone, narration that failed stays off after Stop until the person turns it on", async () => {
+test("in the FIN Bot Desktop window on a computer with no microphone, narration that failed stays off after Stop until the person turns it on", async () => {
   // Windows with no microphone: the desktop answered the start with audio-capture, then its end. Narration read off
   // while recording, then after Stop its switch turned itself back on and the page said "We're capturing your voice"
   // with nothing recording and no microphone to capture with.
@@ -1906,7 +1906,7 @@ function installDevices(kinds: MediaDeviceKind[]) {
   return devices;
 }
 
-test("in the OpenBot Desktop window on a computer with no microphone, narration says so and reads off after a relaunch, and the choice is kept", async () => {
+test("in the FIN Bot Desktop window on a computer with no microphone, narration says so and reads off after a relaunch, and the choice is kept", async () => {
   // Windows with no microphone, OpenBot relaunched after a recording fell back to off: the page read "Narration is on."
   // with its switch on, and nothing said there was no microphone.
   state = screenState();
@@ -1945,7 +1945,7 @@ test("in the OpenBot Desktop window on a computer with no microphone, narration 
   }
 });
 
-test("on hosted OpenBot a narration the Recorder refused says why, beside the narration switch", async () => {
+test("on hosted FIN Bot a narration the Recorder refused says why, beside the narration switch", async () => {
   state = screenState();
   openAnswer = answerFor("screen");
   refusals = {
@@ -1962,7 +1962,7 @@ test("on hosted OpenBot a narration the Recorder refused says why, beside the na
   ).toBeTruthy();
 });
 
-test("on hosted OpenBot narration that cannot hear the person shows its switch off, and turning it on tries again", async () => {
+test("on hosted FIN Bot narration that cannot hear the person shows its switch off, and turning it on tries again", async () => {
   // The fourth end-to-end run: in a browser with no microphone the page said narration was off while its switch read on.
   for (const [error, sentence] of [
     ["not-allowed", "Narration is off."],
@@ -2005,7 +2005,7 @@ test("on hosted OpenBot narration that cannot hear the person shows its switch o
   }
 });
 
-test("on hosted OpenBot narration whose speech service cannot be reached stays on: it tries again by itself", async () => {
+test("on hosted FIN Bot narration whose speech service cannot be reached stays on: it tries again by itself", async () => {
   state = screenState();
   openAnswer = answerFor("screen");
   const chrome = installRefusingChrome();
@@ -2031,14 +2031,14 @@ test("Record and Stop the server refused say the server's sentence where the per
     openAnswer = answerFor(shape);
     refusals = {
       [browserApiPaths.recording]:
-        "This browser is no longer connected to OpenBot. Open it from OpenBot again.",
+        "This browser is no longer connected to FIN Bot. Open it from FIN Bot again.",
     };
     const view = draw(<BrowserPage />);
     const user = userEvent.setup({ document });
     await user.type(await taskField(view, user), "Refund an order");
     await pressRecord(view, user);
     expect((await view.findByRole("alert")).textContent).toBe(
-      "This browser is no longer connected to OpenBot. Open it from OpenBot again.",
+      "This browser is no longer connected to FIN Bot. Open it from FIN Bot again.",
     );
 
     // A recording the Recorder will not stop.
@@ -2066,7 +2066,7 @@ test("Record and Stop the server refused say the server's sentence where the per
   }
 });
 
-test("on hosted OpenBot a refused Record is shown even after a tab that would not close", async () => {
+test("on hosted FIN Bot a refused Record is shown even after a tab that would not close", async () => {
   state = screenState();
   openAnswer = answerFor("screen");
   refusals = { [browserApiPaths.tabs]: "There is no such tab." };
@@ -2090,7 +2090,7 @@ test("on hosted OpenBot a refused Record is shown even after a tab that would no
   );
 });
 
-test("on OpenBot Desktop the narration row says what the Recorder hears, as it reports it", async () => {
+test("on FIN Bot Desktop the narration row says what the Recorder hears, as it reports it", async () => {
   const recorder = (voice: NonNullable<BrowserApiState["recorder"]>["voice"]) =>
     ({
       connected: true,
@@ -2121,7 +2121,7 @@ test("on OpenBot Desktop the narration row says what the Recorder hears, as it r
   }
 });
 
-test("on hosted OpenBot in a browser with no speech recognition, the page says narration is unavailable and Record still works", async () => {
+test("on hosted FIN Bot in a browser with no speech recognition, the page says narration is unavailable and Record still works", async () => {
   state = screenState();
   openAnswer = answerFor("screen");
   const view = draw(<BrowserPage />);
@@ -2154,7 +2154,7 @@ const starts = () =>
       (write.body as { action?: string }).action === "start",
   );
 
-test("Record asks whether to narrate before the first recording, keeps the answer, and tells the Recorder, on OpenBot Desktop", async () => {
+test("Record asks whether to narrate before the first recording, keeps the answer, and tells the Recorder, on FIN Bot Desktop", async () => {
   narrationChoice = null;
   const view = draw(<BrowserPage />);
   const user = userEvent.setup({ document });
@@ -2184,7 +2184,7 @@ test("Record asks whether to narrate before the first recording, keeps the answe
   expect(view.queryByRole("dialog")).toBeNull();
 });
 
-test("in the OpenBot Desktop window on a computer with no microphone, Record asks nothing about narration and records without it; with a microphone it still asks", async () => {
+test("in the FIN Bot Desktop window on a computer with no microphone, Record asks nothing about narration and records without it; with a microphone it still asks", async () => {
   // Windows with no microphone: the page said "No microphone found. Narration is off." with its switch off, yet Start
   // recording still asked "Narrate while you record?", offering Record with narration first.
   narrationChoice = null;
@@ -2272,7 +2272,7 @@ test("a choice that cannot be read records without narration and asks nothing", 
   expect(preferenceWrites()).toEqual([]);
 });
 
-test("on hosted OpenBot a yes to the narration question listens, on the person's computer, and the bar says it is listening", async () => {
+test("on hosted FIN Bot a yes to the narration question listens, on the person's computer, and the bar says it is listening", async () => {
   narrationChoice = null;
   state = screenState();
   openAnswer = answerFor("screen");
@@ -2303,7 +2303,7 @@ test("on hosted OpenBot a yes to the narration question listens, on the person's
   );
 });
 
-test("on hosted OpenBot a person who chose not to narrate is never listened to, and turning the switch on keeps the new choice", async () => {
+test("on hosted FIN Bot a person who chose not to narrate is never listened to, and turning the switch on keeps the new choice", async () => {
   narrationChoice = "off";
   state = screenState();
   openAnswer = answerFor("screen");
@@ -2327,7 +2327,7 @@ test("on hosted OpenBot a person who chose not to narrate is never listened to, 
   ]);
 });
 
-test("on hosted OpenBot a language still to be downloaded is asked for on the switch's click, and narration waits for it", async () => {
+test("on hosted FIN Bot a language still to be downloaded is asked for on the switch's click, and narration waits for it", async () => {
   state = screenState();
   openAnswer = answerFor("screen");
   // Chrome answers downloadable for a language this page has not asked for yet, and downloads only on a click.
@@ -2358,7 +2358,7 @@ test("on hosted OpenBot a language still to be downloaded is asked for on the sw
   });
 }, 15_000);
 
-test("on hosted OpenBot a browser that cannot keep speech on the computer never listens, and says why", async () => {
+test("on hosted FIN Bot a browser that cannot keep speech on the computer never listens, and says why", async () => {
   state = screenState();
   openAnswer = answerFor("screen");
   const recognitions = installChrome(null);
@@ -2633,7 +2633,7 @@ test("arriving while the browser is not answering, the page says so rather than 
 
 /** The organization's computer limit, as the server says it: a refusal asking again can't change. */
 const AT_LIMIT =
-  "This organization already has 1 computer, the most OpenBot allows it. Ask an admin to make room.";
+  "This organization already has 1 computer, the most FIN Bot allows it. Ask an admin to make room.";
 const refused = (
   status: number,
   code: string,
@@ -2697,7 +2697,7 @@ test("a browser that couldn't open for now still offers Try again, which asks ag
   await waitFor(() => expect(opens()).toBe(2));
 });
 
-test("on OpenBot Desktop, Open browser and record refused at the computer limit says so calmly in place of the error", async () => {
+test("on FIN Bot Desktop, Open browser and record refused at the computer limit says so calmly in place of the error", async () => {
   state = { ...nativeState(), open: false };
   openRefusal = () => refused(429, "COMPUTER_LIMIT_REACHED", AT_LIMIT, false);
   const view = draw(<BrowserPage />);
@@ -2718,7 +2718,7 @@ test("on OpenBot Desktop, Open browser and record refused at the computer limit 
   expect(writes.map((write) => write.path)).toEqual([browserApiPaths.open]);
 });
 
-test("on OpenBot Desktop a window that is not answering says so", async () => {
+test("on FIN Bot Desktop a window that is not answering says so", async () => {
   state = { ...nativeState(), problem: NOT_ANSWERING };
   const view = draw(<BrowserPage />);
   expect((await view.findByRole("alert")).textContent).toBe(NOT_ANSWERING);
@@ -2768,18 +2768,18 @@ test("while the browser's state is first read, the page draws nothing, so a brow
   expect(opens()).toBe(0);
 });
 
-test("where OpenBot cannot run a browser for the person, the page says so and opens nothing", async () => {
+test("where FIN Bot cannot run a browser for the person, the page says so and opens nothing", async () => {
   state = { ...nativeState(), available: false, open: false };
   const view = draw(<BrowserPage />);
   expect(
     await view.findByText(
-      "OpenBot isn't set up to run a browser for you. Ask an admin.",
+      "FIN Bot isn't set up to run a browser for you. Ask an admin.",
     ),
   ).toBeTruthy();
   expect(opens()).toBe(0);
 });
 
-test("on hosted OpenBot a new tab takes the focus into its address bar, as Chrome does", async () => {
+test("on hosted FIN Bot a new tab takes the focus into its address bar, as Chrome does", async () => {
   state = screenState();
   openAnswer = answerFor("screen");
   tabsOpen = true;
@@ -2798,7 +2798,7 @@ test("on hosted OpenBot a new tab takes the focus into its address bar, as Chrom
   );
 });
 
-test("on hosted OpenBot narration the person turned off stays off after a reload, kept on their account", async () => {
+test("on hosted FIN Bot narration the person turned off stays off after a reload, kept on their account", async () => {
   state = screenState();
   openAnswer = answerFor("screen");
   installChrome();
@@ -2841,7 +2841,7 @@ test("where the server says why there is no browser of the person's own, the pag
   // Every Bot shares one computer here, which is no place for a person's browser: a Bot's shell there could read the
   // cookies in its profile (the server).
   const why =
-    "This OpenBot can't open a browser of your own, because its Bots share one computer.";
+    "This FIN Bot can't open a browser of your own, because its Bots share one computer.";
   state = { ...screenState(), available: false, open: false, note: why };
   const view = draw(<BrowserPage />);
   expect(await view.findByText(why)).toBeTruthy();
@@ -2895,7 +2895,7 @@ function installRefusingChrome(onDevice: OnDeviceModel = everyLanguage()) {
   return chrome;
 }
 
-test("on hosted OpenBot Clear browser data asks first in one sentence, Cancel does nothing, and Clear shows the browser fresh", async () => {
+test("on hosted FIN Bot Clear browser data asks first in one sentence, Cancel does nothing, and Clear shows the browser fresh", async () => {
   state = screenState();
   openAnswer = answerFor("screen");
   const view = draw(<BrowserPage />);

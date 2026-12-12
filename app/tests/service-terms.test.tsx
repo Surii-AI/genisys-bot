@@ -502,7 +502,7 @@ describe.concurrent("where agreeing to the terms goes on to", () => {
   });
 });
 
-describe.concurrent.skipIf(!asked)("The terms on OpenBot Cloud", () => {
+describe.concurrent.skipIf(!asked)("The terms on FIN Bot Cloud", () => {
   for (const engine of engines)
     test(`a new person agrees before anything else, then onboarding follows, in ${engine}`, async () => {
       const server = new FakeServer("toAgree");
@@ -542,12 +542,12 @@ describe.concurrent.skipIf(!asked)("The terms on OpenBot Cloud", () => {
         await expectSettled(() => agree(page).isChecked()).toBe(true);
         await expectSettled(() => primary(page).isDisabled()).toBe(false);
         await primary(page).click();
-        await heading(page, "Welcome to OpenBot");
+        await heading(page, "Welcome to FIN Bot");
         expect(at(page)).toBe("/onboarding");
         expect(server.accepts).toEqual([{ version: "2026-11-21" }]);
         // Agreed: the terms screen sends them on.
         await page.goto(`${ORIGIN}/terms`);
-        await heading(page, "Welcome to OpenBot");
+        await heading(page, "Welcome to FIN Bot");
       } finally {
         await page.close();
       }
@@ -670,15 +670,15 @@ describe.concurrent.skipIf(!asked)("The terms on OpenBot Cloud", () => {
  */
 const THAI: Record<string, string> = {
   "Agree to the terms": "ยอมรับข้อกำหนด",
-  "Read the terms for using OpenBot, then agree to them to continue.":
-    "อ่านข้อกำหนดการใช้ OpenBot แล้วยอมรับเพื่อดำเนินการต่อ",
+  "Read the terms for using FIN Bot, then agree to them to continue.":
+    "อ่านข้อกำหนดการใช้ FIN Bot แล้วยอมรับเพื่อดำเนินการต่อ",
   "I agree to the": "ฉันยอมรับ",
   "Terms of Service": "ข้อกำหนดในการให้บริการ",
   and: "และ",
   "Acceptable Use Policy": "นโยบายการใช้งานที่ยอมรับได้",
   Continue: "ดำเนินการต่อ",
   "Sign out": "ออกจากระบบ",
-  "Welcome to OpenBot": "ยินดีต้อนรับสู่ OpenBot",
+  "Welcome to FIN Bot": "ยินดีต้อนรับสู่ FIN Bot",
   "Get started": "เริ่มต้นใช้งาน",
 };
 
@@ -799,7 +799,7 @@ describe.concurrent.skipIf(!asked)("A page the browser translated", () => {
             ).toBe("true");
             await primary(page).click();
             await page
-              .getByText(THAI["Welcome to OpenBot"] ?? "")
+              .getByText(THAI["Welcome to FIN Bot"] ?? "")
               .or(page.getByText(ERROR_SCREEN))
               .first()
               .waitFor();
@@ -883,7 +883,7 @@ describe.concurrent.skipIf(!asked)("On a phone", () => {
         PHONE,
       );
       try {
-        await heading(welcome, "Welcome to OpenBot");
+        await heading(welcome, "Welcome to FIN Bot");
         found.welcome = await underTheFade(welcome);
       } finally {
         await welcome.close();
@@ -900,7 +900,7 @@ describe.concurrent.skipIf(!asked)("On a phone", () => {
         found.terms = await underTheFade(page);
         await tick(page);
         await primary(page).click();
-        await heading(page, "Welcome to OpenBot");
+        await heading(page, "Welcome to FIN Bot");
         found.welcomeAfterTerms = await underTheFade(page);
       } finally {
         await page.close();
@@ -911,7 +911,7 @@ describe.concurrent.skipIf(!asked)("On a phone", () => {
 
 describe.concurrent.skipIf(!asked)("No terms to agree to", () => {
   for (const engine of engines)
-    test(`a self-hosted OpenBot never shows the terms, in ${engine}`, async () => {
+    test(`a self-hosted FIN Bot never shows the terms, in ${engine}`, async () => {
       const server = new FakeServer("none", true);
       const page = await open("/settings", server, engine, "light", WIDE);
       try {
@@ -928,11 +928,11 @@ describe.concurrent.skipIf(!asked)("No terms to agree to", () => {
     }, 60_000);
 
   for (const engine of engines)
-    test(`a new person on a self-hosted OpenBot goes to onboarding as before, in ${engine}`, async () => {
+    test(`a new person on a self-hosted FIN Bot goes to onboarding as before, in ${engine}`, async () => {
       const server = new FakeServer("none");
       const page = await open("/", server, engine, "light", WIDE);
       try {
-        await heading(page, "Welcome to OpenBot");
+        await heading(page, "Welcome to FIN Bot");
         expect(at(page)).toBe("/onboarding");
       } finally {
         await page.close();
@@ -940,7 +940,7 @@ describe.concurrent.skipIf(!asked)("No terms to agree to", () => {
     }, 60_000);
 
   for (const engine of engines)
-    test(`an OpenBot older than the terms never shows them, in ${engine}`, async () => {
+    test(`a FIN Bot older than the terms never shows them, in ${engine}`, async () => {
       const server = new FakeServer("toAgree", true);
       // A route it doesn't have: a 404 that isn't about the person.
       server.termsAnswer = { status: 404, json: { detail: "Not found." } };
@@ -971,7 +971,7 @@ test.skipIf(!asked || !shots)(
             window,
           );
           try {
-            await heading(before, "Welcome to OpenBot");
+            await heading(before, "Welcome to FIN Bot");
             await shoot(before, "compare-welcome", engine, theme, window);
             await shootEnd(before, "compare-welcome", engine, theme, window);
           } finally {
@@ -993,7 +993,7 @@ test.skipIf(!asked || !shots)(
             await tick(page);
             await shoot(page, "screen-ticked", engine, theme, window);
             await primary(page).click();
-            await heading(page, "Welcome to OpenBot");
+            await heading(page, "Welcome to FIN Bot");
             await shoot(page, "after-welcome", engine, theme, window);
             await shootEnd(page, "after-welcome", engine, theme, window);
           } finally {

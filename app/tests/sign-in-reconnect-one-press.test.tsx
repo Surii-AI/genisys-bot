@@ -308,7 +308,7 @@ function drawAdminPage(key: string, startConnect = false) {
 }
 
 test.each([
-  ["notion", "Notion", "OpenBot's own sign-in"],
+  ["notion", "Notion", "FIN Bot's own sign-in"],
   ["sanity", "Sanity", "an MCP server that signs people in"],
 ])(
   "the app's own page: Reconnect on %s, a sign-in the vendor withdrew, starts the sign-in in one press",
@@ -328,7 +328,7 @@ test.each([
 );
 
 test.each([
-  ["notion", "OpenBot's own sign-in"],
+  ["notion", "FIN Bot's own sign-in"],
   ["sanity", "an MCP server that signs people in"],
 ])(
   "arriving to reconnect %s (the reconnect list's Reconnect) starts its withdrawn sign-in with no second press",

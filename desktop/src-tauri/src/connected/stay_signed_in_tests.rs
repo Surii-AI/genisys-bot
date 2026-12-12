@@ -137,7 +137,7 @@ fn the_network_dropping_mid_refresh_keeps_the_sign_in_and_the_next_use_works() {
     rig.openbot.drop_token_answers(2);
     let status = window.ask();
     eprintln!("the page, while the refresh's answer was lost: {status}");
-    assert_eq!(status, 502, "the page is told OpenBot can't be reached");
+    assert_eq!(status, 502, "the page is told FIN Bot can't be reached");
     assert!(!rig.ended(), "the sign-in ended on a lost answer");
 
     past_the_window();
@@ -148,7 +148,7 @@ fn the_network_dropping_mid_refresh_keeps_the_sign_in_and_the_next_use_works() {
     assert_eq!(
         rig.openbot.families_ended(),
         0,
-        "OpenBot saw the old token reused"
+        "FIN Bot saw the old token reused"
     );
     let stored = rig.stored();
     assert_ne!(
@@ -292,7 +292,7 @@ answers again the next use works.
 #[test]
 fn only_openbot_refusing_the_grant_ends_the_sign_in_and_it_says_why() {
     for (status, what) in [
-        (500, "OpenBot failing"),
+        (500, "FIN Bot failing"),
         (502, "a gateway's page"),
         (503, "a proxy's error page"),
         (504, "a gateway timing out"),
@@ -307,7 +307,7 @@ fn only_openbot_refusing_the_grant_ends_the_sign_in_and_it_says_why() {
         assert_eq!(window.ask(), 502, "{what}");
         assert!(!rig.ended(), "{what} ended the sign-in");
         rig.openbot.token_endpoint_answers(None);
-        assert_eq!(window.ask(), 200, "{what}: once OpenBot answers again");
+        assert_eq!(window.ask(), 200, "{what}: once FIN Bot answers again");
         assert!(rig.openbot.refresh_works(&rig.stored()), "{what}");
     }
 
@@ -326,7 +326,7 @@ fn only_openbot_refusing_the_grant_ends_the_sign_in_and_it_says_why() {
     assert_eq!(
         said,
         format!(
-            "The OpenBot at {host} ended your sign-in. You may have signed out somewhere else, \
+            "The FIN Bot at {host} ended your sign-in. You may have signed out somewhere else, \
              or an admin changed your access. Sign in again to keep going."
         )
     );

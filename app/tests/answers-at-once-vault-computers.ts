@@ -239,7 +239,7 @@ function frameAnswer(path: string, edition: "team" | "personal") {
         type: "https://open.bot/errors/management-unavailable",
         title: "Managed updates aren't available here.",
         status: 404,
-        detail: "Managed updates aren't available for this OpenBot.",
+        detail: "Managed updates aren't available for this FIN Bot.",
         code: "MANAGEMENT_UNAVAILABLE",
         category: "not_found",
         retryable: false,

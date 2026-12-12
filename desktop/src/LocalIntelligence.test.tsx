@@ -226,16 +226,16 @@ function expectJourneyOnly(screen: ReturnType<typeof view>, name: string) {
   expect(screen.queryByRole("listitem", { name })).toBeNull();
   expect(journeyOf(screen).querySelector(".step-spinner")).not.toBeNull();
   const local = screen.getByRole("region", {
-    name: "OpenBot on this computer",
+    name: "FIN Bot on this computer",
   });
   expect(local.querySelectorAll(".step-spinner")).toHaveLength(1);
   expect(local.querySelectorAll(".step-current")).toHaveLength(0);
 }
 
-const SETUP = "Setting up OpenBot";
-const CONNECT = "Connecting OpenBot";
-const WAIT = "Getting OpenBot ready";
-const START = "Opening OpenBot";
+const SETUP = "Setting up FIN Bot";
+const CONNECT = "Connecting FIN Bot";
+const WAIT = "Getting FIN Bot ready";
+const START = "Opening FIN Bot";
 
 test("the whole sequence runs by itself: set up, connect, wait for ready and valid, start", async () => {
   invokeHandler = answers({
@@ -331,7 +331,7 @@ test("release reassurance stays below completed milestones when the update begin
   };
   const screen = view(props);
   await screen.findByText(
-    "You can't cancel this last step. Stopping it partway could leave OpenBot half started.",
+    "You can't cancel this last step. Stopping it partway could leave FIN Bot half started.",
   );
   expectJourneyOnly(screen, START);
   const milestones = row(screen, SETUP).parentElement;
@@ -344,13 +344,13 @@ test("release reassurance stays below completed milestones when the update begin
           step: "release",
           ok: true,
           running: true,
-          detail: "Updating OpenBot.",
+          detail: "Updating FIN Bot.",
         },
       ]}
     />,
   );
   const reassurance = screen.getByText(
-    "Updating OpenBot. Your Bots, sign-ins and data stay as they are.",
+    "Updating FIN Bot. Your Bots, sign-ins and data stay as they are.",
   );
   expect(row(screen, SETUP).parentElement).toBe(milestones);
   expect(milestones?.previousElementSibling === above).toBe(true);
@@ -390,13 +390,13 @@ test("a first setup shows its download on the journey and on the screen in front
     { timeout: 3_000 },
   );
   const journey = within(journeyOf(screen));
-  expect(journey.getByText("Downloading the rest of OpenBot")).toBeTruthy();
+  expect(journey.getByText("Downloading the rest of FIN Bot")).toBeTruthy();
   // One bar on Start; the screen in front keeps its separate download below.
   expectJourneyOnly(screen, SETUP);
   // The screen in front (Install, or Connect your AI) shows the same download while it runs.
-  const behind = within(screen.getByRole("list", { name: "OpenBot download" }));
+  const behind = within(screen.getByRole("list", { name: "FIN Bot download" }));
   expect(
-    behind.getByRole("listitem", { name: "Downloading the rest of OpenBot" })
+    behind.getByRole("listitem", { name: "Downloading the rest of FIN Bot" })
       .textContent,
   ).toContain("245.0 MB of 690.0 MB");
   expect(
@@ -424,7 +424,7 @@ test("a first setup shows its download on the journey and on the screen in front
   expect(
     screen.queryByRole("progressbar", { name: "Download progress" }),
   ).toBeNull();
-  expect(screen.queryByRole("list", { name: "OpenBot download" })).toBeNull();
+  expect(screen.queryByRole("list", { name: "FIN Bot download" })).toBeNull();
 });
 
 test("a recorded, connected stack skips straight to waiting", async () => {
@@ -449,7 +449,7 @@ function onRelease(installedRelease: string, updateTo: string | null) {
   return { ...base, stack: base.stack && { ...base.stack, installedRelease } };
 }
 
-test("a backend an older app installed is updated to this app's release before OpenBot starts on it", async () => {
+test("a backend an older app installed is updated to this app's release before FIN Bot starts on it", async () => {
   const updating = deferred<LocalReport>();
   let calls = 0;
   invokeHandler = async (command, args) => {
@@ -486,7 +486,7 @@ test("a backend an older app installed is updated to this app's release before O
     )?.args,
   ).toMatchObject({ stack: "local-abc123" });
   expect(
-    screen.queryByRole("listitem", { name: "Updating OpenBot's services" }),
+    screen.queryByRole("listitem", { name: "Updating FIN Bot's services" }),
   ).toBeNull();
 });
 
@@ -548,7 +548,7 @@ test("a backend already on this app's release is not updated", async () => {
   expect(commands()).toEqual(["run_local_eval:status"]);
 });
 
-test("an update that fails says so and starts OpenBot on the release the backend still has", async () => {
+test("an update that fails says so and starts FIN Bot on the release the backend still has", async () => {
   for (const failed of [
     report({
       outcome: "failed",
@@ -585,8 +585,8 @@ test("an update that fails says so and starts OpenBot on the release the backend
       "run_local_eval:update",
       "run_local_eval:status",
     ]);
-    expect(row(screen, "Updating OpenBot's services").textContent).toContain(
-      "OpenBot's services couldn't update, so they run the version they had. Your data is kept, and OpenBot tries again the next time it starts.",
+    expect(row(screen, "Updating FIN Bot's services").textContent).toContain(
+      "FIN Bot's services couldn't update, so they run the version they had. Your data is kept, and FIN Bot tries again the next time it starts.",
     );
     expect(calls).toBe(2);
     cleanup();
@@ -621,14 +621,14 @@ test("a services update the CLI refuses is a note on their own row while the Sta
     onStart: () => opening.promise,
   });
   const services = await screen.findByRole("listitem", {
-    name: "Updating OpenBot's services",
+    name: "Updating FIN Bot's services",
   });
   // OpenBot's own start, its update included, is still running: the journey on its row.
   expectJourneyOnly(screen, START);
   const said =
-    "OpenBot's services couldn't update, so they run the version they had. Your data is kept, and OpenBot tries again the next time it starts.";
+    "FIN Bot's services couldn't update, so they run the version they had. Your data is kept, and FIN Bot tries again the next time it starts.";
   const isNote = () => {
-    const now = row(screen, "Updating OpenBot's services");
+    const now = row(screen, "Updating FIN Bot's services");
     expect(now.querySelector(".step-status")?.textContent).toBe("Not updated");
     expect(now.querySelector(".mark.bad, .step-status.bad")).toBeNull();
     expect(now.querySelector(".detail")?.textContent).toBe(said);
@@ -638,7 +638,7 @@ test("a services update the CLI refuses is a note on their own row while the Sta
   expect(services.closest(".setup-progress-focus")).not.toBeNull();
   expect(services.textContent).not.toContain("Failed");
   expect(
-    screen.queryByRole("listitem", { name: "Updating OpenBot" }),
+    screen.queryByRole("listitem", { name: "Updating FIN Bot" }),
   ).toBeNull();
   expect(screen.container.textContent).not.toContain("Failed");
   // And once OpenBot has started on the version the services had.
@@ -690,8 +690,8 @@ test("an update that fails says the step it stopped at and that the data is kept
   };
   const screen = view({ stack: "local-abc123", connected: true });
   await waitFor(() =>
-    expect(row(screen, "Updating OpenBot's services").textContent).toContain(
-      "OpenBot's services couldn't finish updating. The update stopped while pausing OpenBot's services. Your data is kept. Retry to try the update again.",
+    expect(row(screen, "Updating FIN Bot's services").textContent).toContain(
+      "FIN Bot's services couldn't finish updating. The update stopped while pausing FIN Bot's services. Your data is kept. Retry to try the update again.",
     ),
   );
 });
@@ -756,7 +756,7 @@ async function servicesRowAfterFailedUpdate(after: LocalReport) {
     "run_local_eval:update",
     "run_local_eval:status",
   ]);
-  return row(screen, "Updating OpenBot's services");
+  return row(screen, "Updating FIN Bot's services");
 }
 
 /**
@@ -770,7 +770,7 @@ test("an update that stops after its data is updated says it didn't finish start
       afterFailedUpdate("migrated", failedStep),
     );
     expect(services.querySelector(".detail")?.textContent).toBe(
-      "The update of OpenBot's services didn't finish starting. Your data is kept, and OpenBot finishes the update the next time it starts.",
+      "The update of FIN Bot's services didn't finish starting. Your data is kept, and FIN Bot finishes the update the next time it starts.",
     );
     expect(services.querySelector(".step-status")?.textContent).toBe(
       "Not finished",
@@ -788,7 +788,7 @@ test("an update that stops while updating the data says it stopped part-way, not
     afterFailedUpdate("migrating"),
   );
   expect(services.querySelector(".detail")?.textContent).toBe(
-    "The update of OpenBot's services stopped while updating your data. Your data is kept, and OpenBot picks up the update the next time it starts.",
+    "The update of FIN Bot's services stopped while updating your data. Your data is kept, and FIN Bot picks up the update the next time it starts.",
   );
   expect(services.querySelector(".step-status")?.textContent).toBe(
     "Not finished",
@@ -805,7 +805,7 @@ test("an update that fails before updating the data still says the services run 
     "Not updated",
   );
   expect(services.querySelector(".detail")?.textContent).toBe(
-    "OpenBot's services couldn't finish updating, so they run the version they had. The update stopped while preparing the update. Your data is kept, and OpenBot tries again the next time it starts.",
+    "FIN Bot's services couldn't finish updating, so they run the version they had. The update stopped while preparing the update. Your data is kept, and FIN Bot tries again the next time it starts.",
   );
 });
 
@@ -816,7 +816,7 @@ test("an update that fails before updating the data still says the services run 
  * CLI has finished, and how long is left; the row keeps what this part is, and a part that failed
  * is said on it at once, not ten minutes later.
  */
-const UPDATING_SAID = "Updating OpenBot. Your Bots and data stay as they are.";
+const UPDATING_SAID = "Updating FIN Bot. Your Bots and data stay as they are.";
 
 test("a running update says what it is doing on the journey, and a failed part at once below it", async () => {
   const updating = deferred<LocalReport>();
@@ -861,7 +861,7 @@ test("a running update says what it is doing on the journey, and a failed part a
   await waitFor(
     () =>
       expect(journeyOf(screen).textContent).toContain(
-        "Updating where OpenBot keeps your data",
+        "Updating where FIN Bot keeps your data",
       ),
     { timeout: 3_000 },
   );
@@ -879,7 +879,7 @@ test("a running update says what it is doing on the journey, and a failed part a
     () =>
       expect(
         screen.getByText(
-          `${UPDATING_SAID} Part of the update didn't work, so it will stop. OpenBot waits up to 10 minutes for it first. Your data is kept.`,
+          `${UPDATING_SAID} Part of the update didn't work, so it will stop. FIN Bot waits up to 10 minutes for it first. Your data is kept.`,
         ),
       ).toBeTruthy(),
     { timeout: 3_000 },
@@ -944,7 +944,7 @@ test("after Quit, the unfinished update starts the stack, and the release it had
         apiUrl: "http://localhost:18082",
         gatewayWsUrl: "ws://localhost:14401",
         notice:
-          "The OpenBot update didn't finish downloading, so OpenBot is running the version it had. It tries again the next time it starts.",
+          "The FIN Bot update didn't finish downloading, so FIN Bot is running the version it had. It tries again the next time it starts.",
       },
     ]),
   );
@@ -1031,7 +1031,7 @@ test("a backend an update left not working runs the update again, and opens once
     "run_local_eval:status",
   ]);
   expect(
-    screen.queryByRole("listitem", { name: "Updating OpenBot's services" }),
+    screen.queryByRole("listitem", { name: "Updating FIN Bot's services" }),
   ).toBeNull();
 });
 
@@ -1062,14 +1062,14 @@ test("an update that stops again is tried once per Start, and Retry tries it onc
   });
   const retry = await screen.findByRole("button", { name: "Retry" });
   // The failed update's row, and the wait stopped at once: no second update, no start.
-  expect(row(screen, "Updating OpenBot's services").textContent).toContain(
-    "OpenBot's services couldn't finish updating. The update stopped while updating where OpenBot keeps your data. Your data is kept. Retry to try the update again.",
+  expect(row(screen, "Updating FIN Bot's services").textContent).toContain(
+    "FIN Bot's services couldn't finish updating. The update stopped while updating where FIN Bot keeps your data. Your data is kept. Retry to try the update again.",
   );
-  expect(row(screen, "Updating OpenBot's services").textContent).not.toContain(
+  expect(row(screen, "Updating FIN Bot's services").textContent).not.toContain(
     "runs the version it had",
   );
   expect(row(screen, WAIT).textContent).toContain(
-    "OpenBot is running but not working properly. Retry to start it again.",
+    "FIN Bot is running but not working properly. Retry to start it again.",
   );
   expect(commands()).toEqual([
     "run_local_eval:status",
@@ -1135,14 +1135,14 @@ test("an update that fails again says Retry once the back end settles not workin
     "run_local_eval:status",
     "run_local_eval:status",
   ]);
-  expect(row(screen, "Updating OpenBot's services").textContent).toContain(
-    "OpenBot's services couldn't finish updating. Your data is kept. Retry to try the update again.",
+  expect(row(screen, "Updating FIN Bot's services").textContent).toContain(
+    "FIN Bot's services couldn't finish updating. Your data is kept. Retry to try the update again.",
   );
-  expect(row(screen, "Updating OpenBot's services").textContent).not.toContain(
+  expect(row(screen, "Updating FIN Bot's services").textContent).not.toContain(
     "runs the version it had",
   );
   expect(row(screen, WAIT).textContent).toContain(
-    "OpenBot is running but not working properly.",
+    "FIN Bot is running but not working properly.",
   );
 });
 
@@ -1166,7 +1166,7 @@ test("a back end that starts and then is not working, with no update on record, 
     "run_local_eval:status",
   ]);
   expect(
-    screen.queryByRole("listitem", { name: "Updating OpenBot's services" }),
+    screen.queryByRole("listitem", { name: "Updating FIN Bot's services" }),
   ).toBeNull();
   expect(screen.queryByText(/couldn't finish updating/)).toBeNull();
 });
@@ -1264,7 +1264,7 @@ test("a retried update shows its download, and a stall keeps the line that it di
         apiUrl: "http://localhost:18082",
         gatewayWsUrl: "ws://localhost:14401",
         notice:
-          "The OpenBot update didn't finish downloading, so OpenBot is running the version it had. It tries again the next time it starts.",
+          "The FIN Bot update didn't finish downloading, so FIN Bot is running the version it had. It tries again the next time it starts.",
       },
     ]),
   );
@@ -1356,8 +1356,8 @@ test("an update whose download stopped says so, and that the next start continue
     },
   });
   await waitFor(() => expect(started).toEqual([startableUrls]));
-  expect(row(screen, "Updating OpenBot's services").textContent).toContain(
-    "The update of OpenBot's services stopped downloading, so they run the version they had. OpenBot picks up the download the next time it starts.",
+  expect(row(screen, "Updating FIN Bot's services").textContent).toContain(
+    "The update of FIN Bot's services stopped downloading, so they run the version they had. FIN Bot picks up the download the next time it starts.",
   );
   expect(calls).toBe(2);
 });
@@ -1383,7 +1383,7 @@ test("a setup whose download stopped offers Retry, which continues where it left
     },
   });
   await waitFor(() =>
-    expect(row(screen, "Setting up OpenBot").textContent).toContain(
+    expect(row(screen, "Setting up FIN Bot").textContent).toContain(
       "The download stopped. Retry continues where it left off.",
     ),
   );
@@ -1400,7 +1400,7 @@ test("a setup whose download stopped offers Retry, which continues where it left
  * words, offers Start fresh in place of Retry, and Start fresh sets OpenBot up again, connects it,
  * waits for it and opens it.
  */
-test("a lost backend offers Start fresh, which sets OpenBot up again and opens it", async () => {
+test("a lost backend offers Start fresh, which sets FIN Bot up again and opens it", async () => {
   const lost = report({ outcome: "failed", stack: null, reason: "stack-lost" });
   invokeHandler = answers({
     run_local_eval: [lost, ready],
@@ -1421,7 +1421,7 @@ test("a lost backend offers Start fresh, which sets OpenBot up again and opens i
     },
   });
   await screen.findByText(
-    "OpenBot's saved data on this computer is gone, with your Bots and conversations. Start fresh to set OpenBot up again. Your sign-in and AI connection stay.",
+    "FIN Bot's saved data on this computer is gone, with your Bots and conversations. Start fresh to set FIN Bot up again. Your sign-in and AI connection stay.",
   );
   // Retry would only ask again about what is gone.
   expect(screen.queryByRole("button", { name: "Retry" })).toBeNull();
@@ -1445,7 +1445,7 @@ test("a lost backend offers Start fresh, which sets OpenBot up again and opens i
  * OpenBot's own database is not). The card says what went and what stays, offers Set up again in
  * place of Retry, and Set up again sets the backend up, connects it, waits for it and opens OpenBot.
  */
-test("a backend whose node was removed offers Set up again, which sets it up and opens OpenBot", async () => {
+test("a backend whose node was removed offers Set up again, which sets it up and opens FIN Bot", async () => {
   const gone = report({
     outcome: "failed",
     stack: null,
@@ -1504,7 +1504,7 @@ test("a lost backend is said on the status card too, with Start fresh", async ()
   const card = await screen.findByRole("alert", { name: "Setup" });
   await waitFor(() =>
     expect(card.textContent).toContain(
-      "OpenBot's saved data on this computer is gone, with your Bots and conversations.",
+      "FIN Bot's saved data on this computer is gone, with your Bots and conversations.",
     ),
   );
   expect(within(card).getByRole("heading").textContent).toBe("Setup needs you");
@@ -1572,7 +1572,7 @@ test("setup that needs a sign-in offers it in the window, then carries on by its
   });
   const screen = view();
   await userEvent.click(
-    await screen.findByRole("button", { name: "Sign in to OpenBot" }),
+    await screen.findByRole("button", { name: "Sign in to FIN Bot" }),
   );
   await waitFor(() =>
     expect(row(screen, START).textContent).toContain("Complete"),
@@ -1616,7 +1616,7 @@ test("a setup refused for a full Docker disk says so, with Retry", async () => {
   await screen.findByRole("button", { name: "Retry" });
   const setup = row(screen, SETUP).textContent;
   expect(setup).toContain(
-    "Docker Desktop has 0 GB of free disk space. OpenBot needs 40 GB. Raise the disk limit in Docker Desktop > Settings > Resources, or free space in Docker, then Retry.",
+    "Docker Desktop has 0 GB of free disk space. FIN Bot needs 40 GB. Raise the disk limit in Docker Desktop > Settings > Resources, or free space in Docker, then Retry.",
   );
   expect(setup).not.toContain("partway through");
 });
@@ -1671,10 +1671,10 @@ test("a 2-CPU Podman machine says so, and Resize makes it bigger and sets up aga
     },
   });
   const offer = await screen.findByRole("region", {
-    name: "OpenBot can fix this for you",
+    name: "FIN Bot can fix this for you",
   });
   expect(row(screen, SETUP).textContent).toContain(
-    "Your Podman machine has 2 CPUs. OpenBot needs 4.",
+    "Your Podman machine has 2 CPUs. FIN Bot needs 4.",
   );
   // The command is not crammed into the sentence any more.
   expect(row(screen, SETUP).textContent).not.toContain("podman machine set");
@@ -1704,7 +1704,7 @@ test("a 2-CPU Podman machine says so, and Resize makes it bigger and sets up aga
   ]);
 });
 
-test("when OpenBot can't resize the Podman machine, the fix is numbered steps, each command in its own block with Copy", async () => {
+test("when FIN Bot can't resize the Podman machine, the fix is numbered steps, each command in its own block with Copy", async () => {
   const withDisk = report({
     ...cpuShortOnPodman,
     shortfall: {
@@ -1724,7 +1724,7 @@ test("when OpenBot can't resize the Podman machine, the fix is numbered steps, e
     name: "Make your Podman machine bigger",
   });
   expect(row(screen, SETUP).textContent).toContain(
-    "Your Podman machine doesn't have enough CPUs and free disk space for OpenBot.",
+    "Your Podman machine doesn't have enough CPUs and free disk space for FIN Bot.",
   );
   const items = within(steps).getAllByRole("listitem");
   expect(items.map((item) => item.querySelector("code")?.textContent)).toEqual([
@@ -1750,7 +1750,7 @@ test("a resize Podman refused says so and gives the steps instead", async () => 
     podman_machine_plan: [resizeToSix],
     resize_podman_machine: [
       {
-        said: "OpenBot couldn't resize your Podman machine. Use the steps below instead.",
+        said: "FIN Bot couldn't resize your Podman machine. Use the steps below instead.",
         resized: false,
       },
     ],
@@ -1766,7 +1766,7 @@ test("a resize Podman refused says so and gives the steps instead", async () => 
   };
   const screen = view();
   const offer = await screen.findByRole("region", {
-    name: "OpenBot can fix this for you",
+    name: "FIN Bot can fix this for you",
   });
   await userEvent.click(
     within(offer).getByRole("button", { name: "Resize my Podman" }),
@@ -1775,7 +1775,7 @@ test("a resize Podman refused says so and gives the steps instead", async () => 
     name: "Make your Podman machine bigger",
   });
   expect(steps.textContent).toContain(
-    "OpenBot couldn't resize your Podman machine. Use the steps below instead.",
+    "FIN Bot couldn't resize your Podman machine. Use the steps below instead.",
   );
   expect(steps.textContent).toContain(
     "podman machine set --cpus 6 podman-machine-default",
@@ -1812,7 +1812,7 @@ test("a machine resized but not ready to download in time says so, with Retry al
     },
   });
   const offer = await screen.findByRole("region", {
-    name: "OpenBot can fix this for you",
+    name: "FIN Bot can fix this for you",
   });
   await userEvent.click(
     within(offer).getByRole("button", { name: "Resize my Podman" }),
@@ -1849,7 +1849,7 @@ const notStartedOnC = report({
 });
 const shortOnC = notStartedOnC.shortfall;
 const ACCOUNT_STEP_SAYS =
-  "This computer has 13.9 GB of free space on drive C:, and OpenBot needs 40 GB. Free up some space, then Try again.";
+  "This computer has 13.9 GB of free space on drive C:, and FIN Bot needs 40 GB. Free up some space, then Try again.";
 
 /**
  * On Windows G that setup was a red "Setup stopped" card with Retry and the troubleshooting logs,
@@ -1910,7 +1910,7 @@ test("a setup paused for room beside Docker Desktop's hand-off shows one spinner
   });
   // As `docker_desktop::HAND_OFF` says it.
   const handOff =
-    "Docker Desktop is starting in its own window. If it asks you to accept its terms or sign in, do that there. OpenBot comes back when Docker is ready.";
+    "Docker Desktop is starting in its own window. If it asks you to accept its terms or sign in, do that there. FIN Bot comes back when Docker is ready.";
   const screen = view({ roomEveryMs: 60_000, handOff });
   const setup = await screen.findByRole("listitem", { name: SETUP });
   await waitFor(() =>
@@ -1955,11 +1955,11 @@ test("a sign-in that does not finish says so and can be tried again", async () =
   });
   const screen = view();
   await userEvent.click(
-    await screen.findByRole("button", { name: "Sign in to OpenBot" }),
+    await screen.findByRole("button", { name: "Sign in to FIN Bot" }),
   );
   await screen.findByText("Sign-in did not finish. Try again.");
   expect(
-    screen.getByRole("button", { name: "Sign in to OpenBot" }),
+    screen.getByRole("button", { name: "Sign in to FIN Bot" }),
   ).toBeTruthy();
   expect(commands().filter((c) => c === "set_up_local_eval")).toHaveLength(1);
 });
@@ -1978,11 +1978,11 @@ test("a sign-in waiting on the browser shows its code and page, and Cancel stops
   });
   const screen = view();
   await userEvent.click(
-    await screen.findByRole("button", { name: "Sign in to OpenBot" }),
+    await screen.findByRole("button", { name: "Sign in to FIN Bot" }),
   );
   await screen.findByText("WXYZ-2345");
   expect(
-    screen.getByText("Finish signing in to OpenBot in your browser…"),
+    screen.getByText("Finish signing in to FIN Bot in your browser…"),
   ).toBeTruthy();
   expect(
     screen
@@ -2002,7 +2002,7 @@ test("a sign-in waiting on the browser shows its code and page, and Cancel stops
     },
   });
   expect(
-    await screen.findByRole("button", { name: "Sign in to OpenBot" }),
+    await screen.findByRole("button", { name: "Sign in to FIN Bot" }),
   ).toBeTruthy();
   expect(screen.queryByText("WXYZ-2345")).toBeNull();
 });
@@ -2011,7 +2011,7 @@ test("a sign-in waiting on the browser shows its code and page, and Cancel stops
  * The sign-in setup stops for leads with OpenBot by CopilotKit, before and while it waits on the
  * browser, as the Account step does. It showed none, then CopilotKit's logotype alone.
  */
-test("a sign-in setup stops for leads with OpenBot by CopilotKit, before and while it waits", async () => {
+test("a sign-in setup stops for leads with FIN Bot by CopilotKit, before and while it waits", async () => {
   invokeHandler = answers({
     set_up_local_eval: [blockedOnSignIn],
     sign_in_to_copilotkit: [new Promise(() => {})],
@@ -2025,20 +2025,20 @@ test("a sign-in setup stops for leads with OpenBot by CopilotKit, before and whi
   });
   const screen = view();
   const leads = () => {
-    const card = screen.getByText("Sign in to finish setting up OpenBot.")
+    const card = screen.getByText("Sign in to finish setting up FIN Bot.")
       .parentElement as HTMLElement;
     expect(card.querySelector(".lockup")?.textContent).toBe(
-      "OpenBot™by CopilotKit",
+      "FIN Bot™by CopilotKit",
     );
     expect(screen.queryByRole("img", { name: "CopilotKit" })).toBeNull();
   };
   await userEvent.click(
-    await screen.findByRole("button", { name: "Sign in to OpenBot" }),
+    await screen.findByRole("button", { name: "Sign in to FIN Bot" }),
   );
   await screen.findByText("WXYZ-2345");
   leads();
   await userEvent.click(screen.getByRole("button", { name: "Cancel" }));
-  await screen.findByRole("button", { name: "Sign in to OpenBot" });
+  await screen.findByRole("button", { name: "Sign in to FIN Bot" });
   leads();
 });
 
@@ -2052,7 +2052,7 @@ test("setup that needs the agreement shows it, and only Accept sets up again wit
   });
   const screen = view();
   await screen.findByText(
-    "To run OpenBot on this computer, accept the OpenBot by CopilotKit license agreement.",
+    "To run FIN Bot on this computer, accept the FIN Bot by CopilotKit license agreement.",
   );
   expect(
     screen.getByRole("link", { name: "Read the license agreement" }),
@@ -2092,7 +2092,7 @@ test("an acceptance setup does not take is said once, not offered again", async 
   });
   const screen = view();
   await userEvent.click(await screen.findByRole("button", { name: "Accept" }));
-  await screen.findByText(/OpenBot couldn't record your acceptance/);
+  await screen.findByText(/FIN Bot couldn't record your acceptance/);
   expect(screen.queryByRole("button", { name: "Accept" })).toBeNull();
   expect(
     invokeCalls.filter((call) => call.command === "set_up_local_eval"),
@@ -2111,7 +2111,7 @@ test("no build sends the person to a terminal", async () => {
     });
     const screen = view();
     await screen.findByRole("button", {
-      name: blocked === blockedOnTerms ? "Accept" : "Sign in to OpenBot",
+      name: blocked === blockedOnTerms ? "Accept" : "Sign in to FIN Bot",
     });
     expect(screen.queryByText(/copilotkit |Terminal/)).toBeNull();
     cleanup();
@@ -2123,11 +2123,11 @@ test("a blocked or conflicted connection stops at its row, and Retry resumes at 
   for (const [answer, said] of [
     [
       connection({ outcome: "blocked", reason: "confirmation-required" }),
-      "Setup stopped to ask something OpenBot can't answer. Copy the logs below and ask for help.",
+      "Setup stopped to ask something FIN Bot can't answer. Copy the logs below and ask for help.",
     ],
     [
       connection({ outcome: "blocked", conflicted: true }),
-      "Settings OpenBot saved were changed since, so it didn't connect. Retry, or repair the installation.",
+      "Settings FIN Bot saved were changed since, so it didn't connect. Retry, or repair the installation.",
     ],
   ] as const) {
     invokeHandler = answers({
@@ -2159,14 +2159,14 @@ test("a blocked or conflicted connection stops at its row, and Retry resumes at 
 
 test("readiness or a licence that is not exactly ready and valid never starts", async () => {
   for (const [answer, said] of [
-    [report(), "OpenBot started, and hasn't said yet whether it's ready."],
+    [report(), "FIN Bot started, and hasn't said yet whether it's ready."],
     [
       report({ readiness: "ready", licence: "expired" }),
       "The evaluation licence has expired.",
     ],
     [
       report({ readiness: "degraded", licence: "valid" }),
-      "OpenBot is running but not working properly. Retry to start it again.",
+      "FIN Bot is running but not working properly. Retry to start it again.",
     ],
   ] as const) {
     invokeHandler = answers({ run_local_eval: [answer] });
@@ -2204,7 +2204,7 @@ test("polling is bounded, and says so when Intelligence never became ready", asy
     pollDelays: [0, 0],
   });
   await screen.findByText(
-    "OpenBot didn't get ready in time. Retry to check again.",
+    "FIN Bot didn't get ready in time. Retry to check again.",
   );
   expect(statusCalls()).toHaveLength(3);
   expect(screen.getByRole("button", { name: "Retry" })).toBeTruthy();
@@ -2215,7 +2215,7 @@ test("polling is bounded, and says so when Intelligence never became ready", asy
   ).toEqual([
     {
       command: "back_end_wait_ended",
-      args: { why: "OpenBot didn't get ready in time. Retry to check again." },
+      args: { why: "FIN Bot didn't get ready in time. Retry to check again." },
     },
   ]);
 });
@@ -2227,7 +2227,7 @@ test("polling is bounded, and says so when Intelligence never became ready", asy
  * to set up", the sentence for a setup that ran 30 minutes. Retry, once the engine was back,
  * answered at once. A status call that runs out of time is asked again on the wait's schedule.
  */
-test("a status call that runs out of time is asked again, and the backend that answers next starts OpenBot", async () => {
+test("a status call that runs out of time is asked again, and the backend that answers next starts FIN Bot", async () => {
   const answers = ["timeout", "timeout", ready];
   invokeHandler = async (command) => {
     if (command !== "run_local_eval") throw new Error(`unexpected ${command}`);
@@ -2248,7 +2248,7 @@ test("a status call that runs out of time is asked again, and the backend that a
   await waitFor(() => expect(started).toEqual([startableUrls]));
   expect(statusCalls()).toHaveLength(3);
   expect(document.body.textContent).not.toContain(
-    "OpenBot took too long to set up",
+    "FIN Bot took too long to set up",
   );
 });
 
@@ -2258,7 +2258,7 @@ test("a status call that runs out of time is asked again, and the backend that a
  * wait ended at once with "OpenBot is running but not working properly". Coming back from a slow
  * spell, degraded is waited on like a backend still starting.
  */
-test("a degraded answer after a status call ran out of time is waited on, and the ready one after it starts OpenBot", async () => {
+test("a degraded answer after a status call ran out of time is waited on, and the ready one after it starts FIN Bot", async () => {
   const answers: unknown[] = [
     "timeout",
     report({ readiness: "degraded", licence: "valid", checksPassed: false }),
@@ -2283,7 +2283,7 @@ test("a degraded answer after a status call ran out of time is waited on, and th
   await waitFor(() => expect(started).toEqual([startableUrls]));
   expect(statusCalls()).toHaveLength(3);
   expect(document.body.textContent).not.toContain(
-    "OpenBot is running but not working properly",
+    "FIN Bot is running but not working properly",
   );
 });
 
@@ -2299,11 +2299,11 @@ test("a backend that never answers a status call says so, and Retry checks again
     pollDelays: [0, 0],
   });
   await screen.findByText(
-    "OpenBot's services didn't answer in time. Retry to check again.",
+    "FIN Bot's services didn't answer in time. Retry to check again.",
   );
   expect(statusCalls()).toHaveLength(3);
   expect(document.body.textContent).not.toContain(
-    "OpenBot took too long to set up",
+    "FIN Bot took too long to set up",
   );
   expect(screen.getByRole("button", { name: "Retry" })).toBeTruthy();
 });
@@ -2315,7 +2315,7 @@ test("a backend that never answers a status call says so, and Retry checks again
  * answer ("after 0.0s and 1 checks"), though the services were on their way up.
  */
 const NOT_WORKING =
-  "OpenBot is running but not working properly. Retry to start it again.";
+  "FIN Bot is running but not working properly. Retry to start it again.";
 function servicesComingUp(): LocalReport {
   const base = report({
     readiness: "degraded",
@@ -2343,7 +2343,7 @@ function servicesComingUp(): LocalReport {
   };
 }
 
-test("Retry waits for a back end whose services are still coming up, and opens OpenBot once it is ready", async () => {
+test("Retry waits for a back end whose services are still coming up, and opens FIN Bot once it is ready", async () => {
   invokeHandler = answers({
     run_local_eval: [servicesComingUp(), servicesComingUp(), ready],
   });
@@ -2410,7 +2410,7 @@ test("services coming up behind a short disk or an update on record still stop a
   for (const [answer, said] of [
     [
       shortDisk,
-      "OpenBot is recovering from low disk space. Wait a few minutes, then Retry.",
+      "FIN Bot is recovering from low disk space. Wait a few minutes, then Retry.",
     ],
     [onRecord, NOT_WORKING],
   ] as const) {
@@ -2563,7 +2563,7 @@ test("a relaunch whose start fails on a nearly full disk names the disk on its r
   await screen.findByRole("button", { name: "Retry" });
   const waiting = row(screen, WAIT).textContent;
   expect(waiting).toContain(
-    "OpenBot is nearly out of disk space. It has 30.5 GB free of 1006.8 GB. It needs 40 GB. Free up space on drive C:, then Retry.",
+    "FIN Bot is nearly out of disk space. It has 30.5 GB free of 1006.8 GB. It needs 40 GB. Free up space on drive C:, then Retry.",
   );
   expect(waiting).not.toContain("partway through");
   expect(commands()).toEqual(["run_local_eval:status", "run_local_eval:start"]);
@@ -2601,7 +2601,7 @@ test("a backend running but not healthy after low disk says it is recovering, an
   const retry = await screen.findByRole("button", { name: "Retry" });
   const waiting = row(screen, WAIT).textContent;
   expect(waiting).toContain(
-    "OpenBot is recovering from low disk space. Wait a few minutes, then Retry.",
+    "FIN Bot is recovering from low disk space. Wait a few minutes, then Retry.",
   );
   expect(waiting).not.toContain("running but not healthy");
   await userEvent.click(retry);
@@ -2621,7 +2621,7 @@ test("a start that fails stops at its row, and Retry starts again without asking
     onStart: async () => (++starts > 1 ? "started" : "failed"),
   });
   await waitFor(() =>
-    expect(row(screen, START).textContent).toContain("OpenBot did not start."),
+    expect(row(screen, START).textContent).toContain("FIN Bot did not start."),
   );
   await userEvent.click(screen.getByRole("button", { name: "Retry" }));
   await waitFor(() => expect(starts).toBe(2));
@@ -2632,7 +2632,7 @@ test("a start that fails stops at its row, and Retry starts again without asking
  * OpenBot itself failing to start is not Intelligence stopping. After a refused Start the AI screen
  * said "Intelligence stopped" over a stack the CLI reported ready and licensed.
  */
-test("a start that fails says OpenBot did not start, not that Intelligence stopped", async () => {
+test("a start that fails says FIN Bot did not start, not that Intelligence stopped", async () => {
   invokeHandler = answers({ run_local_eval: [ready] });
   const screen = view({
     stack: "local-abc123",
@@ -2640,8 +2640,8 @@ test("a start that fails says OpenBot did not start, not that Intelligence stopp
     status: true,
     onStart: async () => "failed",
   });
-  const card = await screen.findByRole("alert", { name: "OpenBot" });
-  expect(card.textContent).toContain("OpenBot did not start");
+  const card = await screen.findByRole("alert", { name: "FIN Bot" });
+  expect(card.textContent).toContain("FIN Bot did not start");
   expect(card.textContent).toContain("Everything else is ready");
   expect(card.textContent).not.toContain("Setup stopped");
   expect(within(card).getByRole("button", { name: "Retry" })).toBeTruthy();
@@ -2682,7 +2682,7 @@ test("a start that is put off says nothing, and starts on the next go-ahead", as
   expect(screen.queryByRole("alert")).toBeNull();
 });
 
-test("without auto, nothing runs until Start OpenBot is chosen", async () => {
+test("without auto, nothing runs until Start FIN Bot is chosen", async () => {
   invokeHandler = answers({ run_local_eval: [ready] });
   const started: Startable[] = [];
   const screen = view({
@@ -2696,7 +2696,7 @@ test("without auto, nothing runs until Start OpenBot is chosen", async () => {
   });
   await new Promise((resolve) => setTimeout(resolve, 10));
   expect(invokeCalls).toEqual([]);
-  await userEvent.click(screen.getByRole("button", { name: "Start OpenBot" }));
+  await userEvent.click(screen.getByRole("button", { name: "Start FIN Bot" }));
   await waitFor(() => expect(started).toEqual([startableUrls]));
 });
 
@@ -2751,7 +2751,7 @@ test("the screen in front hears nothing while Intelligence works, and a stop int
   const stopped = await failed.findByRole("alert", { name: "Setup" });
   expect(stopped.textContent).toContain("Setup stopped");
   expect(stopped.textContent).toContain(
-    "Another app is using a network port OpenBot needs. Quit that app, then Retry.",
+    "Another app is using a network port FIN Bot needs. Quit that app, then Retry.",
   );
   expect(within(stopped).getByRole("button", { name: "Retry" })).toBeTruthy();
   // The logs to paste into an AI assistant, beside the card that says it stopped.
@@ -2791,22 +2791,22 @@ test("failures arrive as categories, and a stack that could not be recorded as a
   const screen = view();
   await waitFor(() =>
     expect(row(screen, SETUP).textContent).toContain(
-      "OpenBot took too long to set up",
+      "FIN Bot took too long to set up",
     ),
   );
   invokeHandler = async () => {
     throw {
-      said: "OpenBot could not save its local evaluation progress.",
+      said: "FIN Bot could not save its local evaluation progress.",
       detail: "synthetic",
     };
   };
   await userEvent.click(screen.getByRole("button", { name: "Retry" }));
   expect((await screen.findByRole("alert")).textContent).toContain(
-    "OpenBot could not save its local evaluation progress.",
+    "FIN Bot could not save its local evaluation progress.",
   );
 });
 
-test("an answer OpenBot does not recognise is never echoed", async () => {
+test("an answer FIN Bot does not recognise is never echoed", async () => {
   invokeHandler = async () => {
     throw "synthetic-secret-marker";
   };

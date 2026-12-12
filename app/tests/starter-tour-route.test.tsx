@@ -239,8 +239,8 @@ beforeAll(() => {
           agents: [
             {
               id: "bag_openbot",
-              name: "OpenBot",
-              description: "OpenBot's own agent.",
+              name: "FIN Bot",
+              description: "FIN Bot's own agent.",
               kind: "openbot",
               available: true,
             },

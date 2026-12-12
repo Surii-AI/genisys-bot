@@ -114,7 +114,7 @@ const record = () =>
   fake.sendFromPage({ type: "page.record", title: "Close a deal", tabId: 7 });
 const floorAnswer = () => fake.sendFromPage({ type: "page.floor" });
 
-test("below the floor on OpenBot Cloud, Record is refused and nothing of a recording starts", async () => {
+test("below the floor on FIN Bot Cloud, Record is refused and nothing of a recording starts", async () => {
   const { floor } = await start({ connectedTo: CLOUD, held: doc("current") });
   expect(await floorAnswer()).toEqual({
     ok: true,
@@ -127,7 +127,7 @@ test("below the floor on OpenBot Cloud, Record is refused and nothing of a recor
   // OpenBot's own page and the launcher start a recording the same way, through the controller.
   expect(
     await floor.recording.page(
-      { type: "page.record", title: "From OpenBot", tabId: 7 },
+      { type: "page.record", title: "From FIN Bot", tabId: 7 },
       {},
     ),
   ).toEqual({ ok: false, error: SECURITY_FLOOR_SENTENCE });
@@ -188,7 +188,7 @@ test("a recording under way stops, and everything in it is kept to send after th
   expect(fake.calls).not.toContain("offscreen.createDocument");
 });
 
-test("connected to a company's own OpenBot, the floor is ignored", async () => {
+test("connected to a company's own FIN Bot, the floor is ignored", async () => {
   const { floor } = await start({
     connectedTo: COMPANY,
     held: doc("current"),
@@ -207,7 +207,7 @@ test("connected to a company's own OpenBot, the floor is ignored", async () => {
   expect(recovered).toBe(true);
 });
 
-test("OpenBot Desktop's own OpenBot on this computer follows the floor, a loopback address it doesn't confirm doesn't", async () => {
+test("FIN Bot Desktop's own FIN Bot on this computer follows the floor, a loopback address it doesn't confirm doesn't", async () => {
   await start({ connectedTo: DESKTOP, held: doc("current"), desktop: DESKTOP });
   expect(await floorAnswer()).toEqual({
     ok: true,

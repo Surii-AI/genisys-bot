@@ -95,55 +95,55 @@ impl Kind {
     /// The sentence for the person. `host` is the OpenBot's, as they typed it.
     pub fn said(self, host: &str) -> String {
         match self {
-            Kind::AddressInvalid => "That isn't an address OpenBot can connect to. Use one that \
+            Kind::AddressInvalid => "That isn't an address FIN Bot can connect to. Use one that \
                                      starts with https://, such as https://openbot.example.com."
                 .into(),
             Kind::Unreachable => format!(
-                "OpenBot couldn't reach {host}. Check the address and your network, then try again."
+                "FIN Bot couldn't reach {host}. Check the address and your network, then try again."
             ),
             Kind::Busy => format!(
-                "The OpenBot at {host} is getting a lot of requests right now. Try again in a \
+                "The FIN Bot at {host} is getting a lot of requests right now. Try again in a \
                  moment."
             ),
             Kind::NotOpenBot => format!(
-                "There's no OpenBot at {host}. Check the address with whoever runs your OpenBot."
+                "There's no FIN Bot at {host}. Check the address with whoever runs your FIN Bot."
             ),
             Kind::SinglePerson => format!(
-                "The OpenBot at {host} is set up for one person on its own computer, so the app \
+                "The FIN Bot at {host} is set up for one person on its own computer, so the app \
                  can't connect to it."
             ),
             Kind::TooOld => format!(
-                "The OpenBot at {host} is on a release this app can't connect to yet. Ask whoever \
-                 runs it to update OpenBot, or open it in your browser."
+                "The FIN Bot at {host} is on a release this app can't connect to yet. Ask whoever \
+                 runs it to update FIN Bot, or open it in your browser."
             ),
             Kind::AppTooOld => format!(
-                "The OpenBot at {host} needs a newer version of this app. Update OpenBot, then \
+                "The FIN Bot at {host} needs a newer version of this app. Update FIN Bot, then \
                  connect again."
             ),
             Kind::AppTooOldSecurity => crate::client_version::SECURITY_UPDATE.into(),
             Kind::SignInCancelled => "Sign-in didn't finish. Try again when you're ready.".into(),
             Kind::SignInFailed => format!(
-                "OpenBot couldn't sign you in at {host}. Try again, or ask whoever runs your OpenBot."
+                "FIN Bot couldn't sign you in at {host}. Try again, or ask whoever runs your FIN Bot."
             ),
             Kind::SignInExpired => {
                 format!("Your sign-in at {host} didn't go through. Sign in again to keep going.")
             }
             Kind::AccessRefused => format!(
-                "You signed in, but the OpenBot at {host} didn't let this app in. Ask whoever runs \
+                "You signed in, but the FIN Bot at {host} didn't let this app in. Ask whoever runs \
                  it to give you access, then sign in again."
             ),
             // Said only when that OpenBot refused the sign-in itself: never for a network that
             // dropped, which keeps it. Why it refused is that OpenBot's to know, so the usual
             // reasons are named.
             Kind::SessionEnded => format!(
-                "The OpenBot at {host} ended your sign-in. You may have signed out somewhere \
+                "The FIN Bot at {host} ended your sign-in. You may have signed out somewhere \
                  else, or an admin changed your access. Sign in again to keep going."
             ),
             Kind::CredentialStore => if cfg!(windows) {
-                "OpenBot couldn't save your sign-in on this computer. Check Windows Credential \
+                "FIN Bot couldn't save your sign-in on this computer. Check Windows Credential \
                  Manager, then try again."
             } else {
-                "OpenBot couldn't save your sign-in on this computer. Unlock your keychain, then \
+                "FIN Bot couldn't save your sign-in on this computer. Unlock your keychain, then \
                  try again."
             }
             .into(),
@@ -215,7 +215,7 @@ pub(crate) fn http() -> Result<reqwest::blocking::Client, String> {
                 attempt.stop()
             }
         }))
-        .user_agent("OpenBot/desktop")
+        .user_agent("FIN Bot/desktop")
         .default_headers(crate::client_version::headers())
         .build()
         .map_err(|error| error.to_string())
@@ -246,29 +246,29 @@ mod tests {
         assert_eq!(sent["kind"], "unreachable");
         assert_eq!(
             sent["said"],
-            "OpenBot couldn't reach openbot.example.com. Check the address and your network, then try again."
+            "FIN Bot couldn't reach openbot.example.com. Check the address and your network, then try again."
         );
         assert_eq!(sent["detail"], "connection refused");
         assert_eq!(kind_of(&problem), Some(Kind::Unreachable));
         // A problem from anywhere else carries none, and reads as it always did.
-        let plain = serde_json::to_value(Problem::plain("OpenBot has stopped.")).unwrap();
+        let plain = serde_json::to_value(Problem::plain("FIN Bot has stopped.")).unwrap();
         assert!(plain.get("kind").is_none());
         assert_eq!(
             Kind::SessionEnded.said("openbot.example.com"),
-            "The OpenBot at openbot.example.com ended your sign-in. You may have signed out somewhere else, or an admin changed your access. Sign in again to keep going."
+            "The FIN Bot at openbot.example.com ended your sign-in. You may have signed out somewhere else, or an admin changed your access. Sign in again to keep going."
         );
         assert_eq!(
             Kind::TooOld.said("127.0.0.1:4000"),
-            "The OpenBot at 127.0.0.1:4000 is on a release this app can't connect to yet. Ask whoever runs it to update OpenBot, or open it in your browser."
+            "The FIN Bot at 127.0.0.1:4000 is on a release this app can't connect to yet. Ask whoever runs it to update FIN Bot, or open it in your browser."
         );
         // This app too old for that OpenBot, as every OpenBot app says it (`shared/client-version.ts`).
         assert_eq!(
             Kind::AppTooOld.said("openbot.example.com"),
-            "The OpenBot at openbot.example.com needs a newer version of this app. Update OpenBot, then connect again."
+            "The FIN Bot at openbot.example.com needs a newer version of this app. Update FIN Bot, then connect again."
         );
         assert_eq!(
             Kind::AppTooOldSecurity.said("openbot.example.com"),
-            "This version of OpenBot has a security problem. Update to keep using it."
+            "This version of FIN Bot has a security problem. Update to keep using it."
         );
         let insecure = Kind::AppTooOldSecurity.problem("openbot.example.com", "security");
         assert_eq!(kind_of(&insecure), Some(Kind::AppTooOldSecurity));
@@ -290,7 +290,7 @@ mod tests {
         );
         assert_eq!(
             refused.said,
-            "You signed in, but the OpenBot at openbot.example.com didn't let this app in. Ask whoever runs it to give you access, then sign in again."
+            "You signed in, but the FIN Bot at openbot.example.com didn't let this app in. Ask whoever runs it to give you access, then sign in again."
         );
     }
 

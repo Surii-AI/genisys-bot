@@ -269,7 +269,7 @@ fn window_e2e_the_real_app_stays_signed_in_through_a_quit_and_a_relaunch() {
     std::thread::sleep(Duration::from_secs(3));
     stop(&mut third);
     eprintln!(
-        "sign-out: OpenBot was asked {} time(s)",
+        "sign-out: FIN Bot was asked {} time(s)",
         openbot.signed_out().len()
     );
     assert_eq!(ours(openbot.signed_out()), 1);

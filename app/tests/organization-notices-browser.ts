@@ -78,7 +78,7 @@ export const OWN = {
 
 /** What a person reads while their organization is moved (organizations/holds.ts in the backend). */
 export const MOVING =
-  "OpenBot is moving this organization. Try again in a moment.";
+  "FIN Bot is moving this organization. Try again in a moment.";
 /** What a person reads while their organization's database can't be reached (db/shard-health.ts). */
 export const UNAVAILABLE =
   "This organization is unavailable right now. Try again in a moment.";

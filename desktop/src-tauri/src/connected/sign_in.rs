@@ -82,17 +82,17 @@ pub const SIGNED_IN_HEADING: &str = "You're signed in";
 /// And its sentence. Windows may keep the browser in front of the app (`come_forward` in the
 /// app), so it says where to go next.
 pub const SIGNED_IN_PAGE: &str =
-    "Go back to the OpenBot app to keep going. You can close this tab.";
+    "Go back to the FIN Bot app to keep going. You can close this tab.";
 /// The heading when the sign-in was refused or was not this app's.
 pub const NOT_SIGNED_IN_HEADING: &str = "Sign-in didn't finish";
 /// And its sentence.
 pub const NOT_SIGNED_IN_PAGE: &str =
-    "Go back to the OpenBot app to try again. You can close this tab.";
+    "Go back to the FIN Bot app to try again. You can close this tab.";
 /// The heading when the person signed in and that OpenBot then refused the app (`access-refused`).
-pub const NOT_LET_IN_HEADING: &str = "You signed in, but OpenBot didn't let the app in";
+pub const NOT_LET_IN_HEADING: &str = "You signed in, but FIN Bot didn't let the app in";
 /// And its sentence: the app says the same, with the address.
 pub const NOT_LET_IN_PAGE: &str =
-    "Ask whoever runs your OpenBot to give you access, then sign in again. You can close this tab.";
+    "Ask whoever runs your FIN Bot to give you access, then sign in again. You can close this tab.";
 
 /// How the browser tab's page ends the sign-in.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -1505,9 +1505,9 @@ pub fn end_page(heading: &str, sentence: &str) -> String {
     format!(
         "<!doctype html><html lang=\"en\"><head><meta charset=\"utf-8\">\
          <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\
-         <meta name=\"color-scheme\" content=\"light dark\"><title>OpenBot</title>\
+         <meta name=\"color-scheme\" content=\"light dark\"><title>FIN Bot</title>\
          <style>{END_PAGE_STYLE}</style></head><body>\
-         <div class=\"brand\"><div class=\"orb\" aria-hidden=\"true\"></div>OpenBot</div><main>\
+         <div class=\"brand\"><div class=\"orb\" aria-hidden=\"true\"></div>FIN Bot</div><main>\
          <div class=\"orb\" aria-hidden=\"true\"></div>\
          <h1>{heading}</h1><p>{sentence}</p></main></body></html>"
     )
@@ -1677,12 +1677,12 @@ mod tests {
             assert!(html.contains(&format!("<p>{sentence}</p>")), "{html}");
             if ending != Ending::NotLetIn {
                 assert!(
-                    sentence.contains("Go back to the OpenBot app"),
+                    sentence.contains("Go back to the FIN Bot app"),
                     "{sentence}"
                 );
             }
             assert!(!heading.contains('\u{2014}') && !sentence.contains('\u{2014}'));
-            assert!(html.contains("<title>OpenBot</title>"), "{html}");
+            assert!(html.contains("<title>FIN Bot</title>"), "{html}");
             assert!(html.contains("class=\"orb\""), "{html}");
             assert!(
                 html.contains("@media (prefers-color-scheme: dark)"),
@@ -2114,7 +2114,7 @@ mod tests {
         assert_eq!(
             problem.said,
             format!(
-                "The OpenBot at {} ended your sign-in. You may have signed out somewhere else, \
+                "The FIN Bot at {} ended your sign-in. You may have signed out somewhere else, \
                  or an admin changed your access. Sign in again to keep going.",
                 session.host()
             )
@@ -2168,7 +2168,7 @@ mod tests {
             openbot.token_endpoint_answers(None);
             // A 429 is asked again only once its Retry-After is over: here, as if it were.
             session.live.lock().unwrap().busy_until = None;
-            let access = session.access().expect("the OpenBot answers again");
+            let access = session.access().expect("the FIN Bot answers again");
             assert!(openbot.honours(&access));
             assert_ne!(store.get(&address).unwrap(), kept);
         }
@@ -2286,9 +2286,9 @@ mod tests {
 
         // OpenBot takes a new token: the page's refusal was not the sign-in's.
         let before = store.get(&address).unwrap();
-        session.check_refused().expect("OpenBot takes a new token");
+        session.check_refused().expect("FIN Bot takes a new token");
         assert_ne!(store.get(&address).unwrap(), before, "it refreshed first");
-        kept("a token OpenBot takes");
+        kept("a token FIN Bot takes");
 
         // The refresh not answered by OpenBot itself.
         for status in [500, 502, 503, 429, 200, 302] {

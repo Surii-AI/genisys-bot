@@ -105,7 +105,7 @@ export const MODE_NAMES: Record<PickerMode, string> = {
 };
 
 /** What Auto does, under its switch while it is on. */
-export const AUTO_SAYS = "OpenBot picks the model.";
+export const AUTO_SAYS = "FIN Bot picks the model.";
 
 /**
  * Auto, at the top of either popup: a switch. On, the popup is this row alone, with what Auto does

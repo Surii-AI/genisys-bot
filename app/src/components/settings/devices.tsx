@@ -111,7 +111,7 @@ export function NativeDevices() {
   const error = (saidAbove ? null : devices.error) ?? remove.error;
   return (
     <PageSection
-      description="Sign in to the OpenBot app on your phone and turn on notifications to add it here."
+      description="Sign in to the FIN Bot app on your phone and turn on notifications to add it here."
       title="Your devices"
     >
       {error ? (

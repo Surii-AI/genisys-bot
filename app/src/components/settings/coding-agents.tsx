@@ -75,16 +75,16 @@ export function CodingAgentsSections() {
   const nowOnce = useOnePress();
   if (desktopShell() === null)
     return (
-      <PageEmpty title="Only in OpenBot Desktop">
-        Open OpenBot Desktop on the computer you code on to bring your coding
+      <PageEmpty title="Only in FIN Bot Desktop">
+        Open FIN Bot Desktop on the computer you code on to bring your coding
         agents over.
       </PageEmpty>
     );
   if (sync.isError)
     return (
-      <PageEmpty title="Update OpenBot Desktop">
+      <PageEmpty title="Update FIN Bot Desktop">
         {desktopLacksCommand(sync.error)
-          ? "This version of OpenBot Desktop can't do this. Update it to bring your coding agents over."
+          ? "This version of FIN Bot Desktop can't do this. Update it to bring your coding agents over."
           : loadFailure(
               sync.error,
               "Couldn't read your coding agents. Try again in a moment.",
@@ -167,8 +167,8 @@ function SourceSection({
             <ItemTitle>Keep in step</ItemTitle>
             <ItemDescription className="line-clamp-none">
               {source.on
-                ? `OpenBot brings what's new from ${source.name} every hour.`
-                : "Off. OpenBot reads nothing from it until you turn this on."}
+                ? `FIN Bot brings what's new from ${source.name} every hour.`
+                : "Off. FIN Bot reads nothing from it until you turn this on."}
             </ItemDescription>
           </ItemContent>
           <ItemActions>

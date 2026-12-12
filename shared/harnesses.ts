@@ -183,7 +183,7 @@ export function withCurrentFrameworkNames(title: string): string {
  * What a Bot that runs inside OpenBot is powered by: its subtitle's "Powered by OpenBot", and the
  * framework it is told it runs on.
  */
-export const OPENBOT_HARNESS_NAME = "OpenBot";
+export const OPENBOT_HARNESS_NAME = "FIN Bot";
 
 /**
  * The engine a new Bot that runs inside OpenBot is made on, by harness id: OpenBot's own LangGraph

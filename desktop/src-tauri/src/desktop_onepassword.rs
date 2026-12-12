@@ -290,7 +290,7 @@ fn is_invisible(ch: char) -> bool {
 /// server's host, or "this computer" on Self-Contained, so the person sees which OpenBot asks.
 fn confirmation_message(title: &str, site: &str, requested_by: &str) -> String {
     format!(
-        "Fill “{}” for {}?\n\nRequested by the OpenBot at {}.\nOpenBot Desktop types it into the Bot's browser once and keeps nothing.",
+        "Fill “{}” for {}?\n\nRequested by the FIN Bot at {}.\nOpenBot Desktop types it into the Bot's browser once and keeps nothing.",
         shown_title(title),
         shown_address(site),
         shown_address(requested_by)
@@ -303,7 +303,7 @@ fn lapsed_notice(title: &str, site: &str) -> (&'static str, String) {
     (
         "Nothing was filled",
         format!(
-            "OpenBot Desktop stopped waiting for your answer, so “{}” wasn't filled for {}. Start the sign-in again to fill it.",
+            "FIN Bot Desktop stopped waiting for your answer, so “{}” wasn't filled for {}. Start the sign-in again to fill it.",
             shown_title(title),
             shown_address(site)
         ),
@@ -1298,14 +1298,14 @@ impl OpenBot {
         match self {
             Self::Here => crate::desktop_move::local_api(app).map_err(|problem| {
                 log::warn!(
-                    "[1password] couldn't reach the OpenBot on this computer: {}",
+                    "[1password] couldn't reach the FIN Bot on this computer: {}",
                     problem.detail.as_deref().unwrap_or(&problem.said)
                 );
                 Refusal::Server(None)
             }),
             Self::SignedOut => {
                 log::warn!(
-                    "[1password] the app is connected to an OpenBot it isn't signed in to, so nothing was asked of it"
+                    "[1password] the app is connected to an FIN Bot it isn't signed in to, so nothing was asked of it"
                 );
                 Err(Refusal::NotSignedIn)
             }
@@ -1489,7 +1489,7 @@ pub(crate) async fn fill_now<R: tauri::Runtime>(
 /// origin cannot reach an app command at all, and no other window of this app may answer a fill.
 fn from_picker<R: tauri::Runtime>(window: &tauri::WebviewWindow<R>) -> Result<(), String> {
     if window.label() != PICKER {
-        return Err("Only OpenBot Desktop's 1Password window may ask this.".into());
+        return Err("Only FIN Bot Desktop's 1Password window may ask this.".into());
     }
     if !enabled(window.app_handle()) {
         return Err(Refusal::Unavailable.said());
@@ -1559,7 +1559,7 @@ pub(crate) async fn onepassword_forget<R: tauri::Runtime>(
         let remembered = picker.forgetting(fill, &site)?;
         if let Err(error) = remembered.forget(&site) {
             log::warn!("[1password] couldn't forget a remembered login: {error}");
-            return Err("OpenBot Desktop couldn't forget the login. Try again.".to_owned());
+            return Err("FIN Bot Desktop couldn't forget the login. Try again.".to_owned());
         }
         Ok(picker.forgotten(fill, &site))
     })
@@ -2051,11 +2051,11 @@ mod tests {
         let message = confirmation_message("GitHub", "https://github.com", "openbot.example.com");
         assert_eq!(
             message,
-            "Fill “GitHub” for https://github.com?\n\nRequested by the OpenBot at openbot.example.com.\nOpenBot Desktop types it into the Bot's browser once and keeps nothing."
+            "Fill “GitHub” for https://github.com?\n\nRequested by the FIN Bot at openbot.example.com.\nOpenBot Desktop types it into the Bot's browser once and keeps nothing."
         );
         let local = confirmation_message("GitHub", "https://github.com", "this computer");
         assert!(
-            local.contains("Requested by the OpenBot at this computer."),
+            local.contains("Requested by the FIN Bot at this computer."),
             "{local}"
         );
     }
@@ -2097,7 +2097,7 @@ mod tests {
         );
         assert!(
             message.contains(&format!(
-                "the OpenBot at …{}.attacker.example.\n",
+                "the FIN Bot at …{}.attacker.example.\n",
                 "b".repeat(102)
             )),
             "{message}"
@@ -2131,7 +2131,7 @@ mod tests {
                 "{message}"
             );
             assert!(
-                message.contains("Requested by the OpenBot at openbot .example.com."),
+                message.contains("Requested by the FIN Bot at openbot .example.com."),
                 "{message}"
             );
         }

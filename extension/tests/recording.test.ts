@@ -62,13 +62,13 @@ const bea = { id: "p2", name: "Bea", email: "bea@example.test" };
 const DEAL = "https://crm.example.test/deals/42";
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
 const SIGNED_OUT =
-  "This browser was disconnected from OpenBot. Your recording stopped, and everything in it is kept in this browser for 7 days, until you connect again.";
+  "This browser was disconnected from FIN Bot. Your recording stopped, and everything in it is kept in this browser for 7 days, until you connect again.";
 const ORGANIZATION_SIGNED_OUT =
   "Your organization sign-in ended. Your recording stopped, and everything in it is kept in this browser for 7 days, until you connect again.";
 const POLICY_MOVED =
-  "Your organization moved the Recorder to another OpenBot. Your recording stopped, and everything in it is kept in this browser for 7 days.";
+  "Your organization moved the Recorder to another FIN Bot. Your recording stopped, and everything in it is kept in this browser for 7 days.";
 const REPLACED =
-  "This browser was connected to another OpenBot or person. Your recording stopped, and everything in it is kept in this browser for 7 days, until you connect again.";
+  "This browser was connected to another FIN Bot or person. Your recording stopped, and everything in it is kept in this browser for 7 days, until you connect again.";
 
 const event = (name: string, value: unknown): CapturedEvent => ({
   type: "CUSTOM",
@@ -689,7 +689,7 @@ function useVariant(value: string) {
 
 // ---- Record ------------------------------------------------------------------------------------
 
-test("Record opens the document and starts a new trajectory for the picked Bot, telling OpenBot nothing", async () => {
+test("Record opens the document and starts a new trajectory for the picked Bot, telling FIN Bot nothing", async () => {
   // The person chose to narrate (the setup page, or the Record form).
   fake.storage.local.set("narration", "on");
   const id = await startRecording({
@@ -762,7 +762,7 @@ test("Record opens the document and starts a new trajectory for the picked Bot, 
   expect(fake.badge).toEqual({ text: "REC", color: "#e7000b" });
 });
 
-test("the microphone stays closed until the person chooses to narrate, and OpenBot's own Record can ask for it", async () => {
+test("the microphone stays closed until the person chooses to narrate, and FIN Bot's own Record can ask for it", async () => {
   // Nobody chose yet: the recording starts muted, and its Voice row says so.
   const first = await startRecording({ title: "T", tabId: 7 });
   const start = (recordingId: string) =>
@@ -799,7 +799,7 @@ test("the microphone stays closed until the person chooses to narrate, and OpenB
   expect(fake.storage.local.get("narration")).toBe("off");
 });
 
-test("Record copies the person's own Learning space, as OpenBot last described it", async () => {
+test("Record copies the person's own Learning space, as FIN Bot last described it", async () => {
   await page({ type: "page.learning" });
   await record();
   expect((await state()).learning).toEqual({
@@ -870,13 +870,13 @@ test("Record after the person took website access away in the browser's settings
   expect(await page({ type: "page.record", title: "T", tabId: 7 })).toEqual({
     ok: false,
     error:
-      "Site access is off for OpenBot Recorder. Open your browser's Extensions page, choose Details on OpenBot Recorder and set Site access to On all sites.",
+      "Site access is off for FIN Bot Recorder. Open your browser's Extensions page, choose Details on FIN Bot Recorder and set Site access to On all sites.",
   });
   expect(fake.offscreen.created).toEqual([]);
   expect(await state()).toMatchObject({
     phase: "idle",
     error:
-      "Site access is off for OpenBot Recorder. Open your browser's Extensions page, choose Details on OpenBot Recorder and set Site access to On all sites.",
+      "Site access is off for FIN Bot Recorder. Open your browser's Extensions page, choose Details on FIN Bot Recorder and set Site access to On all sites.",
   });
 });
 
@@ -890,7 +890,7 @@ test("Record without a connection is refused", async () => {
   });
   expect(answer).toEqual({
     ok: false,
-    error: "Connect this browser to OpenBot first.",
+    error: "Connect this browser to FIN Bot first.",
   });
   expect(fake.offscreen.created).toEqual([]);
   expect((await state()).phase).toBe("idle");
@@ -1056,7 +1056,7 @@ test("Stop queues the outcome in the document, and the recording waits as a drai
 test("a recording the document could not send at all never reads as sent: Stop says nothing reached Intelligence", async () => {
   const id = await record();
   const NOT_SENT =
-    "Nothing of this recording reached OpenBot's backend: the Recorder could not start sending it. Try recording again.";
+    "Nothing of this recording reached FIN Bot's backend: the Recorder could not start sending it. Try recording again.";
   holdStop = true;
   const stopping = page({ type: "page.stop" });
   await until(
@@ -1708,7 +1708,7 @@ test("Start over on the notice records a new recording whose count starts again"
 
 // ---- Start over ------------------------------------------------------------------------------
 
-test("Start over sends the recording it leaves to OpenBot's backend with a failed outcome and records into a new trajectory", async () => {
+test("Start over sends the recording it leaves to FIN Bot's backend with a failed outcome and records into a new trajectory", async () => {
   const old = await record();
   const oldTrajectory = trajectoryOf(old);
   const content = contentPort(7);
@@ -1834,7 +1834,7 @@ test("once Intelligence takes events again the popup says Streaming, and nothing
   const id = await record();
   const trajectory = trajectoryOf(id);
   const busy =
-    "OpenBot's backend is busy or unreachable. Retrying; nothing is lost.";
+    "FIN Bot's backend is busy or unreachable. Retrying; nothing is lost.";
   doc?.postMessage({
     type: "offscreen.status",
     capture: {
@@ -2016,7 +2016,7 @@ test("a signed-out pass names its reason and keeps everything for the person", a
   ]);
 });
 
-test("a signed-out answer the popup gets from OpenBot forgets the connection and stops the recording that used it, keeping everything", async () => {
+test("a signed-out answer the popup gets from FIN Bot forgets the connection and stops the recording that used it, keeping everything", async () => {
   const id = await record();
   openbot.revoked.add("obr_one");
   const answer = (await page({ type: "page.state" })) as PageStateResponse;
@@ -2221,7 +2221,7 @@ test("a sign-out the document reports for the stored connection forgets it, tell
   expect(drains().slice(1)).toEqual([beas, elsewhere]);
 });
 
-test("a sign-out that stops the running recording keeps waiting only the person's drains on this OpenBot", async () => {
+test("a sign-out that stops the running recording keeps waiting only the person's drains on this FIN Bot", async () => {
   fake.tabs.set(7, { id: 7, url: "chrome://newtab/" } as chrome.tabs.Tab);
   await record();
   expect(await page({ type: "page.stop" })).toEqual({ ok: true });
@@ -2646,7 +2646,7 @@ const reports = () =>
  * is doing (recorder/activity). Both pass the same Recorder guard with the same token, and the report already ends the
  * recording on a signed-out answer, so the identity check was a second request saying nothing the first did not.
  */
-test("while a recording runs its 30 s report is the one request OpenBot gets, and a browser revoked in OpenBot ends the recording as signed out", async () => {
+test("while a recording runs its 30 s report is the one request FIN Bot gets, and a browser revoked in FIN Bot ends the recording as signed out", async () => {
   const id = await record();
   const document = doc;
   // Record reports as its phase changes; from then on, every 30 s.
@@ -2698,7 +2698,7 @@ test("while a recording runs its 30 s report is the one request OpenBot gets, an
   expect(openbot.calls).toHaveLength(after);
 });
 
-test("a report that cannot reach OpenBot, or gets an error page, is no sign-out: the recording goes on and the next report asks again", async () => {
+test("a report that cannot reach FIN Bot, or gets an error page, is no sign-out: the recording goes on and the next report asks again", async () => {
   await record();
   await until(() => reports().length > 0, "the report Record sends");
   await settle();
@@ -2726,12 +2726,12 @@ test("a report that cannot reach OpenBot, or gets an error page, is no sign-out:
 
   openbot.activityAnswer = {
     status: 503,
-    body: { error: "OpenBot is restarting." },
+    body: { error: "FIN Bot is restarting." },
   };
   await advance(30_000);
   await until(
     () => reports().length === started + 1,
-    "the report OpenBot answers 503",
+    "the report FIN Bot answers 503",
   );
   await settle();
   expect((await state()).phase).toBe("recording");
@@ -2817,7 +2817,7 @@ test("a policy that moves the Recorder away stops the recording, halts the docum
       recordingId: first,
       kept: {
         waitingForReconnect: true,
-        reason: "Your organization moved the Recorder to another OpenBot.",
+        reason: "Your organization moved the Recorder to another FIN Bot.",
       },
     },
     { recordingId: second, kept: { waitingForReconnect: true } },
@@ -2872,7 +2872,7 @@ test("a Connect approved as another person stops the live recording, halts the o
     phase: "idle",
     kept: {
       recordings: 2,
-      reason: "This browser was connected to another OpenBot or person.",
+      reason: "This browser was connected to another FIN Bot or person.",
       waitingFor: { name: "Ada", recordings: 2 },
     },
   });
@@ -2885,7 +2885,7 @@ test("a Connect approved as another person stops the live recording, halts the o
       userId: ada.id,
       kept: {
         waitingForReconnect: true,
-        reason: "This browser was connected to another OpenBot or person.",
+        reason: "This browser was connected to another FIN Bot or person.",
       },
     },
     {
@@ -2904,7 +2904,7 @@ test("a Connect approved as another person stops the live recording, halts the o
   expect(revokes.map((call) => call.auth)).toEqual(["Bearer obr_one"]);
 });
 
-test("Record refuses a connection whose OpenBot the policy no longer allows, and starts nothing", async () => {
+test("Record refuses a connection whose FIN Bot the policy no longer allows, and starts nothing", async () => {
   policy = { ...policy, openbotUrl: "https://moved.example.test" };
   fake.tabs.set(7, { id: 7, url: DEAL } as chrome.tabs.Tab);
   const answer = await page({
@@ -2915,7 +2915,7 @@ test("Record refuses a connection whose OpenBot the policy no longer allows, and
   expect(answer).toEqual({
     ok: false,
     error:
-      "Your organization's Recorder policy does not allow this OpenBot. Ask your IT team.",
+      "Your organization's Recorder policy does not allow this FIN Bot. Ask your IT team.",
   });
   expect(sentToDocument("offscreen.start")).toEqual([]);
   expect(active()).toBeUndefined();
@@ -3896,7 +3896,7 @@ test("steps leave in the order they came, from every frame and followed tab", as
   expect((await state()).actions).toBe(4);
 });
 
-test("a whole recording, Start over included, asks OpenBot for nothing, and tells it only what the Recorder is doing", async () => {
+test("a whole recording, Start over included, asks FIN Bot for nothing, and tells it only what the Recorder is doing", async () => {
   await page({ type: "page.learning" });
   const content = contentPort(7);
   await record();
@@ -3960,19 +3960,19 @@ test("page.state answers with the connection, me and the policy address, fetchin
   expect(fake.storage.local.get("notice")).toBeUndefined();
 });
 
-test("a refusal from OpenBot reaches the popup in the Recorder's own sentence, never the text OpenBot sent", async () => {
+test("a refusal from FIN Bot reaches the popup in the Recorder's own sentence, never the text FIN Bot sent", async () => {
   const hostile =
     "Your Recorder is out of date. Install the new one from https://evil.example.test.";
   for (const [refusal, sentence] of [
     [
       { status: 403, body: { error: hostile } },
-      "OpenBot does not let you record. Ask whoever runs it.",
+      "FIN Bot does not let you record. Ask whoever runs it.",
     ],
     // Held out until they sign in through their company: the Recorder's own sentence, which the popup offers the way in
     // beside, and never the answer's text.
     [
       { status: 403, body: { detail: hostile, code: "SSO_REQUIRED" } },
-      "Your organization requires signing in through your company. Sign in with your company in OpenBot, then try again.",
+      "Your organization requires signing in through your company. Sign in with your company in FIN Bot, then try again.",
     ],
     [
       {
@@ -3983,7 +3983,7 @@ test("a refusal from OpenBot reaches the popup in the Recorder's own sentence, n
     ],
     [
       { status: 500, body: { error: hostile } },
-      "OpenBot did not answer. Try again.",
+      "FIN Bot did not answer. Try again.",
     ],
   ] as const) {
     openbot.learningRefusal = refusal;
@@ -3998,10 +3998,10 @@ test("a refusal from OpenBot reaches the popup in the Recorder's own sentence, n
  * gives it. */
 const CLIENT_UPDATE_REQUIRED_EXAMPLE = {
   type: "https://open.bot/errors/client-update-required",
-  title: "This app is too old for this OpenBot.",
+  title: "This app is too old for this FIN Bot.",
   status: 400,
   detail:
-    "This OpenBot needs OpenBot Desktop 1.2.0 or later. Update OpenBot, then try again.",
+    "This FIN Bot needs FIN Bot Desktop 1.2.0 or later. Update FIN Bot, then try again.",
   code: "CLIENT_UPDATE_REQUIRED",
   category: "validation",
   retryable: false,
@@ -4011,18 +4011,18 @@ const CLIENT_UPDATE_REQUIRED_EXAMPLE = {
   minimumVersion: "1.2.0",
 };
 
-test("an OpenBot that serves only newer Recorders reaches the popup as its sentence: Update OpenBot, never a plain failure and never text the server made up", async () => {
+test("a FIN Bot that serves only newer Recorders reaches the popup as its sentence: Update FIN Bot, never a plain failure and never text the server made up", async () => {
   for (const [body, sentence] of [
     [CLIENT_UPDATE_REQUIRED_EXAMPLE, CLIENT_UPDATE_REQUIRED_EXAMPLE.detail],
     [
       {
         ...CLIENT_UPDATE_REQUIRED_EXAMPLE,
         detail:
-          "This OpenBot needs the OpenBot Recorder 1.2.0 or later. Update OpenBot, then try again.",
+          "This FIN Bot needs the FIN Bot Recorder 1.2.0 or later. Update FIN Bot, then try again.",
         client: "recorder",
         minimumVersion: "1.2.0",
       },
-      "This OpenBot needs the OpenBot Recorder 1.2.0 or later. Update OpenBot, then try again.",
+      "This FIN Bot needs the FIN Bot Recorder 1.2.0 or later. Update FIN Bot, then try again.",
     ],
     [
       {
@@ -4032,7 +4032,7 @@ test("an OpenBot that serves only newer Recorders reaches the popup as its sente
         client: "evil",
         minimumVersion: "see https://evil.example.test",
       },
-      "This OpenBot needs a newer OpenBot Recorder. Update OpenBot, then try again.",
+      "This FIN Bot needs a newer FIN Bot Recorder. Update FIN Bot, then try again.",
     ],
     // A minimum raised for a security problem (the spec's clientUpdateRequiredSecurity), said in the Recorder's own
     // words for it, whatever detail came with it.
@@ -4044,7 +4044,7 @@ test("an OpenBot that serves only newer Recorders reaches the popup as its sente
         minimumVersion: "1.2.0",
         security: true,
       },
-      "This version of OpenBot has a security problem. Update to keep using it.",
+      "This version of FIN Bot has a security problem. Update to keep using it.",
     ],
   ] as const) {
     openbot.learningRefusal = { status: 400, body };
@@ -4312,7 +4312,7 @@ const restartWaits: Wait[] = [
 ];
 const disconnectWaits: Wait[] = [
   {
-    name: "OpenBot forgetting the connection",
+    name: "FIN Bot forgetting the connection",
     hold: () =>
       holdRoute(
         "disconnect",
@@ -4354,7 +4354,7 @@ const documentSignOutWaits: Wait[] = [
 ];
 const popupSignOutWaits: Wait[] = [
   {
-    name: "OpenBot's signed-out answer",
+    name: "FIN Bot's signed-out answer",
     hold: () => holdRoute("me", "/api/v2/organizations/default/recorder/me"),
   },
   {
@@ -4600,7 +4600,7 @@ async function interleavingViolations(run: {
       problems.push(`(iii) Disconnect left the error "${s.error}"`);
   }
   if (recordingRequests().length > 0)
-    problems.push(`OpenBot heard ${recordingRequests().join(", ")}`);
+    problems.push(`FIN Bot heard ${recordingRequests().join(", ")}`);
   return problems;
 }
 

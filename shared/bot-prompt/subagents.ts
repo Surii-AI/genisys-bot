@@ -95,7 +95,7 @@ const ORCHESTRATION_GUIDANCE_LINES = [
   "",
   "Never hand the person's work to an agent, assistant or model that runs in another app, such as an",
   "app tool that runs an agent task or a chat completion, to get another model or another worker,",
-  "unless the person asked for that app by name. It sends their work outside OpenBot.",
+  "unless the person asked for that app by name. It sends their work outside FIN Bot.",
 ];
 
 export const ORCHESTRATION_GUIDANCE = asParagraphs(

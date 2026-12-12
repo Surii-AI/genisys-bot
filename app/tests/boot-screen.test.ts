@@ -47,7 +47,7 @@ const WIDTHS = {
   desktop: { width: 1280, height: 800 },
 };
 
-const FAILED = "OpenBot couldn't load";
+const FAILED = "FIN Bot couldn't load";
 
 /** The boot screen's stylesheet, as written in `index.html`. */
 function bootStyles(): string {
@@ -78,7 +78,7 @@ describe("the screen before the app, as index.html writes it", () => {
     expect(read).toBeGreaterThan(10);
   });
 
-  test("it says what failed and offers one thing to do, in OpenBot's words", () => {
+  test("it says what failed and offers one thing to do, in FIN Bot's words", () => {
     expect(HTML).toContain(`<h1>${FAILED}</h1>`);
     expect(HTML).toContain("<p>Check your connection.</p>");
     expect(HTML).toContain(">Try again</button>");
@@ -403,7 +403,7 @@ describe.skipIf(!asked)("The screen before the app", () => {
         if (!held) throw new Error("the app's code was never asked for");
         await held.fulfill({ contentType: "text/javascript", body: appScript });
         state.held = [];
-        await tab.getByText("OpenBot is up").waitFor();
+        await tab.getByText("FIN Bot is up").waitFor();
         await tab.locator("#openbot-boot").waitFor({ state: "detached" });
       } finally {
         for (const route of state.held) await route.abort().catch(() => {});
@@ -420,7 +420,7 @@ describe.skipIf(!asked)("The screen before the app", () => {
         // The connection is back.
         state.script = "downloads";
         await tab.getByRole("button", { name: "Try again" }).click();
-        await tab.getByText("OpenBot is up").waitFor();
+        await tab.getByText("FIN Bot is up").waitFor();
         expect(state.loads).toBe(2);
         await tab.locator("#openbot-boot").waitFor({ state: "detached" });
       } finally {
@@ -432,12 +432,12 @@ describe.skipIf(!asked)("The screen before the app", () => {
       const state = connection();
       const tab = await open(engine, state, { clock: true });
       try {
-        await tab.getByText("OpenBot is up").waitFor();
+        await tab.getByText("FIN Bot is up").waitFor();
         await tab.locator("#openbot-boot").waitFor({ state: "detached" });
         await tab.clock.runFor(11_000);
         await expectSettled(() => failure(tab).count()).toBe(0);
         await expectSettled(() =>
-          tab.getByText("OpenBot is up").isVisible(),
+          tab.getByText("FIN Bot is up").isVisible(),
         ).toBe(true);
       } finally {
         await tab.close();

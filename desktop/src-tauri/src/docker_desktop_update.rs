@@ -50,7 +50,7 @@ pub const TEAM_ID: &str = "9BNSXJN65R";
 /// Why Docker Desktop is updating, said first on every line while it does: it is the person's own
 /// app, and they see it close and come back.
 pub const UPDATING_WHY: &str =
-    "The Docker Desktop on this computer is too old for OpenBot, so OpenBot is updating it.";
+    "The Docker Desktop on this computer is too old for FIN Bot, so FIN Bot is updating it.";
 
 /// What a person reads while Docker updates. `minutes` is the estimate, when there is one.
 pub fn updating_line(minutes: Option<u64>) -> StepLine {
@@ -345,33 +345,33 @@ fn this_os_version(os: &str) -> Option<String> {
 pub fn plan(cache: &Path, os: &str, arch: &str) -> Result<Plan, Problem> {
     let feed = appcast_url(os, arch).ok_or_else(|| {
         Problem::with(
-            "Docker on this computer is too old to run OpenBot. Update Docker Desktop, then start \
-             OpenBot again.",
+            "Docker on this computer is too old to run FIN Bot. Update Docker Desktop, then start \
+             FIN Bot again.",
             format!("no Docker Desktop update feed for {os} on {arch}"),
         )
     })?;
     let body = crate::deployment::get(&feed).map_err(|error| {
         Problem::with(
-            "OpenBot couldn't check for a Docker update. Check the internet connection and try \
+            "FIN Bot couldn't check for a Docker update. Check the internet connection and try \
              again.",
             format!("{feed}: {error}"),
         )
     })?;
     let release = latest(&String::from_utf8_lossy(&body)).ok_or_else(|| {
         Problem::with(
-            "OpenBot couldn't check for a Docker update. Try again.",
-            format!("{feed} names no release OpenBot can read"),
+            "FIN Bot couldn't check for a Docker update. Try again.",
+            format!("{feed} names no release FIN Bot can read"),
         )
     })?;
     let this = this_os_version(os);
     if !os_supports(os, release.minimum_os.as_deref(), this.as_deref()) {
         return Err(Problem::with(
             if os == "macos" {
-                "Docker on this Mac is too old to run OpenBot, and the newest Docker needs a newer \
-                 macOS. Update macOS, then start OpenBot again."
+                "Docker on this Mac is too old to run FIN Bot, and the newest Docker needs a newer \
+                 macOS. Update macOS, then start FIN Bot again."
             } else {
-                "Docker on this computer is too old to run OpenBot, and the newest Docker needs a \
-                 newer Windows. Update Windows, then start OpenBot again."
+                "Docker on this computer is too old to run FIN Bot, and the newest Docker needs a \
+                 newer Windows. Update Windows, then start FIN Bot again."
             },
             format!(
                 "Docker Desktop {} needs {} and this computer has {}",
@@ -396,7 +396,7 @@ pub fn download(plan: &Plan, progress: &mut dyn FnMut(StepLine)) -> Result<(), P
     let checksums_url = plan.release.checksums_url();
     let checksums = crate::deployment::get(&checksums_url).map_err(|error| {
         Problem::with(
-            "OpenBot couldn't download the Docker update. Check the internet connection and try \
+            "FIN Bot couldn't download the Docker update. Check the internet connection and try \
              again.",
             format!("{checksums_url}: {error}"),
         )
@@ -404,7 +404,7 @@ pub fn download(plan: &Plan, progress: &mut dyn FnMut(StepLine)) -> Result<(), P
     let file = plan.release.file();
     let expected = checksum_for(&String::from_utf8_lossy(&checksums), &file).ok_or_else(|| {
         Problem::with(
-            "OpenBot couldn't download the Docker update. Try again.",
+            "FIN Bot couldn't download the Docker update. Try again.",
             format!("{checksums_url} has no checksum for {file}"),
         )
     })?;
@@ -439,7 +439,7 @@ pub fn download(plan: &Plan, progress: &mut dyn FnMut(StepLine)) -> Result<(), P
             }
             Err(error) => {
                 return Err(Problem::with(
-                    "OpenBot couldn't download the Docker update. Check the internet connection \
+                    "FIN Bot couldn't download the Docker update. Check the internet connection \
                      and try again.",
                     format!("{url}: {error} ({attempts} attempts)"),
                 ))
@@ -450,7 +450,7 @@ pub fn download(plan: &Plan, progress: &mut dyn FnMut(StepLine)) -> Result<(), P
     if got != expected {
         let _ = std::fs::remove_file(&plan.installer);
         return Err(Problem::with(
-            "The Docker update OpenBot downloaded is not what Docker published, so it has not \
+            "The Docker update FIN Bot downloaded is not what Docker published, so it has not \
              been run. Try again.",
             format!("{file} from {url}: expected sha256 {expected}, got {got}"),
         ));
@@ -471,7 +471,7 @@ pub fn minutes_left(received: u64, total: Option<u64>, elapsed: Duration) -> Opt
 
 fn unwritable(path: &Path, error: &std::io::Error) -> Problem {
     Problem::with(
-        "OpenBot couldn't save the Docker update. Check there is free disk space and try again.",
+        "FIN Bot couldn't save the Docker update. Check there is free disk space and try again.",
         format!("{}: {error}", path.display()),
     )
 }
@@ -647,7 +647,7 @@ pub fn verify_windows(installer: &Path) -> Result<(), Problem> {
 
 fn not_verified(detail: String) -> Problem {
     Problem::with(
-        "The Docker update OpenBot downloaded could not be checked, so it has not been run. Try \
+        "The Docker update FIN Bot downloaded could not be checked, so it has not been run. Try \
          again.",
         detail,
     )
@@ -676,7 +676,7 @@ fn docker_desktop_running() -> bool {
 
 /// Said when Docker Desktop has to be quit by the person.
 pub const QUIT_IT: &str =
-    "Quit Docker Desktop from its icon in the menu bar. OpenBot updates it once it has closed.";
+    "Quit Docker Desktop from its icon in the menu bar. FIN Bot updates it once it has closed.";
 
 /// Quit Docker Desktop the way it quits itself, and wait until it has.
 ///
@@ -689,7 +689,7 @@ fn quit(progress: &mut dyn FnMut(StepLine), cancelled: &dyn Fn() -> bool) -> Res
         return Ok(());
     }
     progress(
-        StepLine::here("Closing Docker so OpenBot can update it.")
+        StepLine::here("Closing Docker so FIN Bot can update it.")
             .logged("Quitting Docker Desktop before installing the update."),
     );
     if has_desktop_cli() {
@@ -716,7 +716,7 @@ fn quit(progress: &mut dyn FnMut(StepLine), cancelled: &dyn Fn() -> bool) -> Res
         return Ok(());
     }
     Err(Problem::with(
-        "Docker is still running, so OpenBot couldn't update it. Quit Docker Desktop, then try \
+        "Docker is still running, so FIN Bot couldn't update it. Quit Docker Desktop, then try \
          again.",
         "Docker Desktop was still running 12 minutes after it was asked to quit",
     ))
@@ -736,7 +736,7 @@ fn wait_until(
         }
         if cancelled() {
             return Err(Problem::with(
-                "OpenBot stopped before Docker was updated. Start again when you're ready.",
+                "FIN Bot stopped before Docker was updated. Start again when you're ready.",
                 "stopped while updating Docker Desktop",
             ));
         }
@@ -769,7 +769,7 @@ enum Installed {
 }
 
 /// The password prompt's words, under OpenBot's name.
-pub const PASSWORD_PROMPT: &str = "OpenBot needs your password to update Docker.";
+pub const PASSWORD_PROMPT: &str = "FIN Bot needs your password to update Docker.";
 
 #[cfg(target_os = "macos")]
 fn run_installer(mounted: &Mounted) -> Installed {
@@ -1151,7 +1151,7 @@ fn apply(
     _cancelled: &dyn Fn() -> bool,
 ) -> Result<(), Problem> {
     Err(Problem::plain(
-        "Docker on this computer is too old to run OpenBot. Update Docker, then start OpenBot \
+        "Docker on this computer is too old to run FIN Bot. Update Docker, then start FIN Bot \
          again.",
     ))
 }
@@ -1159,7 +1159,7 @@ fn apply(
 #[cfg_attr(not(any(target_os = "macos", target_os = "windows")), allow(dead_code))]
 fn declined_line() -> StepLine {
     StepLine::asks(
-        "OpenBot needs your approval to update Docker. Choose Try again when you're ready.",
+        "FIN Bot needs your approval to update Docker. Choose Try again when you're ready.",
     )
     .logged(
         "The system prompt was closed, so Docker isn't updated yet; Docker Desktop is started \
@@ -1176,7 +1176,7 @@ fn started(progress: &mut dyn FnMut(StepLine), back: &dyn Fn()) -> Result<(), Pr
 
 /// Said when the unattended update could not finish and the installer is opened for the person.
 pub const FINISH_BY_HAND: &str = "Docker couldn't update by itself. Finish the update in Docker's \
-                                  window, then open Docker Desktop. OpenBot carries on when Docker \
+                                  window, then open Docker Desktop. FIN Bot carries on when Docker \
                                   is ready.";
 
 /// The one plain step: open the verified installer for the person, and carry on by itself once
@@ -1442,12 +1442,12 @@ Internal requirements count=1 size=180
         assert_eq!(minutes_left(10, None, Duration::from_secs(60)), None);
         assert_eq!(
             updating_line(Some(5)).said,
-            "The Docker Desktop on this computer is too old for OpenBot, so OpenBot is updating \
+            "The Docker Desktop on this computer is too old for FIN Bot, so FIN Bot is updating \
              it. About 5 minutes left."
         );
         assert_eq!(
             updating_line(Some(1)).said,
-            "The Docker Desktop on this computer is too old for OpenBot, so OpenBot is updating \
+            "The Docker Desktop on this computer is too old for FIN Bot, so FIN Bot is updating \
              it. About a minute left."
         );
     }
@@ -1699,7 +1699,7 @@ Internal requirements count=1 size=180
                 "Docker Desktop quit",
                 "prompt",
                 "Docker Desktop started again",
-                "asks: OpenBot needs your approval to update Docker. Choose Try again when you're \
+                "asks: FIN Bot needs your approval to update Docker. Choose Try again when you're \
                  ready.",
             ]
         );

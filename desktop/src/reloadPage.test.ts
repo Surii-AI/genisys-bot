@@ -55,7 +55,7 @@ function type(into: HTMLInputElement | HTMLTextAreaElement, text: string) {
   into.dispatchEvent(new Event("input", { bubbles: true }));
 }
 
-test("Reload loads OpenBot's page again when nothing typed would be lost", () => {
+test("Reload loads FIN Bot's page again when nothing typed would be lost", () => {
   // A field the page filled itself, never typed into, holds nothing of the person's.
   const name = field(document.createElement("input"));
   name.value = "Research Bot";

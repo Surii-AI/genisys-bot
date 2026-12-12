@@ -41,7 +41,7 @@ const REPLY = [
   "",
   "| Item | Link |",
   "|---|---|",
-  `| Release | [OpenBot release notes](${RELEASE}) |`,
+  `| Release | [FIN Bot release notes](${RELEASE}) |`,
   `| Guide | See [the guide](<${DOCS}>) first |`,
   `| Plan | [Q3 plan](${PLAN}) |`,
   "| Plain | no link here |",
@@ -102,7 +102,7 @@ async function drawnReply() {
   });
   // The links are drawn as links: the export must not change how the table looks.
   const link = await within(document.body).findByRole("link", {
-    name: "OpenBot release notes",
+    name: "FIN Bot release notes",
   });
   expect(link.getAttribute("href")).toBe(RELEASE);
   return view;
@@ -124,7 +124,7 @@ test("Download as Markdown keeps every link as [words](address)", async () => {
     [
       "| Item | Link |",
       "| --- | --- |",
-      `| Release | [OpenBot release notes](${RELEASE}) |`,
+      `| Release | [FIN Bot release notes](${RELEASE}) |`,
       `| Guide | See [the guide](<${DOCS}>) first |`,
       `| Plan | [Q3 plan](${PLAN}) |`,
       "| Plain | no link here |",
@@ -135,7 +135,7 @@ test("Download as Markdown keeps every link as [words](address)", async () => {
 test("Download as CSV keeps each link's address beside its words", async () => {
   await drawnReply();
   const csv = await download("CSV");
-  expect(csv).toContain(`Release,OpenBot release notes (${RELEASE})`);
+  expect(csv).toContain(`Release,FIN Bot release notes (${RELEASE})`);
   expect(csv).toContain(`Guide,See the guide (${DOCS}) first`);
   expect(csv).toContain(`Plan,Q3 plan (${PLAN})`);
   expect(csv).toContain("Plain,no link here");
@@ -150,7 +150,7 @@ test("Copy as Markdown keeps the links too", async () => {
   await waitFor(() => expect(copied).toHaveLength(1));
   const item = copied[0] as Record<string, Blob>;
   const text = await (item["text/plain"] as Blob).text();
-  expect(text).toContain(`| Release | [OpenBot release notes](${RELEASE}) |`);
+  expect(text).toContain(`| Release | [FIN Bot release notes](${RELEASE}) |`);
   // The rich copy is the table itself, links and all.
   const html = await (item["text/html"] as Blob).text();
   expect(html).toContain(`href="${RELEASE}"`);

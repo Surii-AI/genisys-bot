@@ -360,7 +360,7 @@ test("Auto puts the conversation back on the default model and collapses the pic
   expect(trigger.textContent).toBe("Auto");
   // The popup is the switch and what it does: no tabs, no providers, no slider.
   await waitFor(() => expect(within(popup).queryByRole("tablist")).toBeNull());
-  expect(within(popup).getByText("OpenBot picks the model.")).toBeTruthy();
+  expect(within(popup).getByText("FIN Bot picks the model.")).toBeTruthy();
   expect(popup.querySelector('input[type="range"]')).toBeNull();
   expect(window.localStorage.getItem(PICKER_MODE_STORAGE_KEY)).toBe("auto");
 

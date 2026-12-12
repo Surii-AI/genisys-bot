@@ -403,8 +403,8 @@ async function answer(request: Request, path: string): Promise<Response> {
         agents: [
           {
             id: "bag_openbot",
-            name: "OpenBot",
-            description: "OpenBot's own agent.",
+            name: "FIN Bot",
+            description: "FIN Bot's own agent.",
             kind: "openbot",
             available: true,
           },
@@ -675,7 +675,7 @@ describe.skipIf(!asked)(
   "a model picked in a new conversation with nobody in To:",
   () => {
     for (const engine of engines) {
-      test(`is saved with the conversation of the Bot OpenBot picks, before it runs (${engine})`, async () => {
+      test(`is saved with the conversation of the Bot FIN Bot picks, before it runs (${engine})`, async () => {
         const page = await open(engine, "/channel/new");
         try {
           await still(page);

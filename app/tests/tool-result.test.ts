@@ -155,7 +155,7 @@ describe("telling a failed tool from a successful one", () => {
         "Error: That host operation could not be completed: The local sandbox could not complete the operation. Trying the same command again will fail the same way.",
       ),
     ).toBe(true);
-    expect(toolResultFailed("Refused. Declined in OpenBot Desktop.")).toBe(
+    expect(toolResultFailed("Refused. Declined in FIN Bot Desktop.")).toBe(
       false,
     );
   });

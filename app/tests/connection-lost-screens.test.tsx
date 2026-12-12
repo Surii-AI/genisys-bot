@@ -47,7 +47,7 @@ let openbot: "answers" | "unreachable";
 const originalFetch = globalThis.fetch;
 
 function relayUnreachable(): Response {
-  return new Response("OpenBot could not be reached.", {
+  return new Response("FIN Bot could not be reached.", {
     status: 502,
     headers: { "content-type": "text/plain; charset=utf-8" },
   });
@@ -118,7 +118,7 @@ function Edition() {
     retry: false,
   });
   if (deployment.error)
-    return <p role="alert">Couldn't load what OpenBot can do.</p>;
+    return <p role="alert">Couldn't load what FIN Bot can do.</p>;
   return deployment.data ? <p>Edition: {deployment.data.edition}</p> : null;
 }
 
@@ -202,7 +202,7 @@ test("while the line shows, no screen says its own read failed", async () => {
   ).toBeNull();
 }, 15_000);
 
-test("when OpenBot answers again, every screen fills in by itself", async () => {
+test("when FIN Bot answers again, every screen fills in by itself", async () => {
   const view = await openbotGoesAway();
 
   openbot = "answers";
@@ -238,7 +238,7 @@ test("a browser that loses the network draws the same line, its screens wait, an
     { timeout: 5_000 },
   );
   expect(line.textContent).toBe(
-    "You're offline, or 127.0.0.1:53112 isn't answering. OpenBot will reconnect by itself.",
+    "You're offline, or 127.0.0.1:53112 isn't answering. FIN Bot will reconnect by itself.",
   );
   await act(() => new Promise((resolve) => setTimeout(resolve, 2_500)));
   expect(view.queryAllByRole("alert")).toEqual([]);

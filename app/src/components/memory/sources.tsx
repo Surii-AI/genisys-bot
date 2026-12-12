@@ -227,7 +227,7 @@ export function MemorySources({ agentId: fixedBot }: { agentId?: string }) {
             <DialogDescription>
               A source keeps {fixedBot === undefined ? "a" : "this"} Bot up to
               date with records from one of its apps, such as your GitHub issues
-              or a Slack channel. OpenBot reads it now, then every 15 minutes
+              or a Slack channel. FIN Bot reads it now, then every 15 minutes
               while it's on.
             </DialogDescription>
           </DialogHeader>
@@ -260,7 +260,7 @@ export function MemorySources({ agentId: fixedBot }: { agentId?: string }) {
                         .filter(Boolean);
                     else if (setting.schema.type === "object")
                       throw new Error(
-                        "This one has settings OpenBot can't show. Choose another.",
+                        "This one has settings FIN Bot can't show. Choose another.",
                       );
                     else values[setting.name] = value;
                   }
@@ -329,7 +329,7 @@ export function MemorySources({ agentId: fixedBot }: { agentId?: string }) {
                     icon={IconPlugConnected}
                     title="No apps to read from"
                   >
-                    This Bot has no app OpenBot can read records from. Give it
+                    This Bot has no app FIN Bot can read records from. Give it
                     one on its Apps page, such as Gmail, GitHub or Slack.
                   </PageEmpty>
                 ) : (

@@ -199,11 +199,11 @@ async function chooseAndSave(view: ReturnType<typeof draw>, option: RegExp) {
   await settleReactWork();
 }
 
-test("a Bot's default model is set on Setup, read back, and put back on OpenBot's default", async () => {
+test("a Bot's default model is set on Setup, read back, and put back on FIN Bot's default", async () => {
   const view = draw(BOT);
   expect(
     await (await modelSection(view)).findByText(
-      "OpenBot's default · GPT-5.5 · Medium",
+      "FIN Bot's default · GPT-5.5 · Medium",
     ),
   ).toBeTruthy();
 
@@ -219,12 +219,12 @@ test("a Bot's default model is set on Setup, read back, and put back on OpenBot'
     await (await modelSection(view)).findByText("GPT-5.5 · Medium"),
   ).toBeTruthy();
 
-  await chooseAndSave(view, /^Use OpenBot's default/);
+  await chooseAndSave(view, /^Use FIN Bot's default/);
   expect(patches).toHaveLength(2);
   expect(patches[1]?.defaultModel).toBeNull();
   expect(
     await (await modelSection(view)).findByText(
-      "OpenBot's default · GPT-5.5 · Medium",
+      "FIN Bot's default · GPT-5.5 · Medium",
     ),
   ).toBeTruthy();
 });
@@ -264,14 +264,14 @@ test("choosing a Bot's default offers no Auto, even with Auto on in the composer
   expect(window.localStorage.getItem(PICKER_MODE_STORAGE_KEY)).toBe("auto");
 });
 
-test("a saved default the catalogue no longer offers says new conversations use OpenBot's default", async () => {
+test("a saved default the catalogue no longer offers says new conversations use FIN Bot's default", async () => {
   const view = draw({
     ...BOT,
     defaultModel: { model: "gpt-4-retired", effort: null, source: "openai" },
   });
   expect(
     await (await modelSection(view)).findByText(
-      "The chosen model isn't available. New conversations use OpenBot's default.",
+      "The chosen model isn't available. New conversations use FIN Bot's default.",
     ),
   ).toBeTruthy();
 });
@@ -420,7 +420,7 @@ const RETIRED: CatalogueConnection = {
   problem: {
     code: "provider-retired",
     detail:
-      "OpenBot no longer offers this AI provider. Remove it and connect another AI.",
+      "FIN Bot no longer offers this AI provider. Remove it and connect another AI.",
   },
   default: "",
   models: [],
@@ -445,7 +445,7 @@ test("a Bot default on a retired provider isn't offered, and the picker leaves t
   });
   expect(
     await (await modelSection(view)).findByText(
-      "The chosen model isn't available. New conversations use OpenBot's default.",
+      "The chosen model isn't available. New conversations use FIN Bot's default.",
     ),
   ).toBeTruthy();
   const dialog = await openPicker(view);

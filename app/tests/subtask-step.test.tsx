@@ -453,7 +453,7 @@ test("each way a subtask can end has its own word, and only a real failure says 
         status: "error",
         reason: "missing_terminal_event",
         message:
-          "The Bot stopped part way because OpenBot restarted. Ask the Bot to carry on.",
+          "The Bot stopped part way because FIN Bot restarted. Ask the Bot to carry on.",
       }),
       word: "Interrupted",
       tone: "muted",

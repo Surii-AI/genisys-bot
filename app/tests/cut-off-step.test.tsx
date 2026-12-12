@@ -103,7 +103,7 @@ test("a computer step cut off inside the server's run reads as not run, in the p
     expect(outcome?.ok).toBe(false);
     expect(outcome?.refused).toBeUndefined();
     expect(outcome ? outputOf(outcome) : "").toBe(
-      "It started, but OpenBot can't tell whether it finished. It wasn't run again.",
+      "It started, but FIN Bot can't tell whether it finished. It wasn't run again.",
     );
   }
 });

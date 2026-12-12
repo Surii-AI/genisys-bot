@@ -501,7 +501,7 @@ describe.skipIf(!asked || !engines.includes("chromium"))(
       await context.close();
     }, 60_000);
 
-    test("OpenBot saves it again each time it starts, under the same id", async () => {
+    test("FIN Bot saves it again each time it starts, under the same id", async () => {
       seen.length = 0;
       pushServer.saved.clear();
       const browser = await launch("chromium");
@@ -521,7 +521,7 @@ describe.skipIf(!asked || !engines.includes("chromium"))(
       await context.close();
     }, 60_000);
 
-    test("a push shows as its notification, and a click opens its conversation in the open OpenBot", async () => {
+    test("a push shows as its notification, and a click opens its conversation in the open FIN Bot", async () => {
       seen.length = 0;
       pushServer.saved.clear();
       const browser = await launch("chromium");
@@ -676,7 +676,7 @@ describe.skipIf(!asked || !engines.includes("chromium"))(
         permission: "denied",
       });
       await page
-        .getByText("Your browser blocks notifications from OpenBot.", {
+        .getByText("Your browser blocks notifications from FIN Bot.", {
           exact: false,
         })
         .waitFor();
@@ -752,7 +752,7 @@ describe.skipIf(!asked || !engines.includes("chromium"))(
       await context.close();
     }, 60_000);
 
-    test("on an iPhone in Safari, each offer says to add OpenBot to the Home Screen, with no button that can't work", async () => {
+    test("on an iPhone in Safari, each offer says to add FIN Bot to the Home Screen, with no button that can't work", async () => {
       const browser = await launch("chromium");
       for (const [path, shows, button] of [
         ["/conversation-offer", OFFER, "Enable notifications"],
@@ -767,7 +767,7 @@ describe.skipIf(!asked || !engines.includes("chromium"))(
           .getByText(shows, { exact: true })
           .locator("xpath=ancestor::*[@data-slot='item'][1]");
         await expectSettled(() => row.innerText()).toContain(
-          "add OpenBot to your Home Screen first",
+          "add FIN Bot to your Home Screen first",
         );
         await expectSettled(() => row.innerText()).toContain(
           "iOS 16.4 or later",

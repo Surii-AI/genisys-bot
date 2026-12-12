@@ -124,7 +124,7 @@ function UploadNotice({
       <AlertDescription>
         <ul className="flex flex-col gap-1">
           {result.skills.length === 0 ? (
-            <li>OpenBot found no skill in it.</li>
+            <li>FIN Bot found no skill in it.</li>
           ) : null}
           {result.skills.map((skill) => (
             // A refused skill has no slug, and two may share a name; never both and the same reason.

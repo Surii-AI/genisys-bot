@@ -62,31 +62,31 @@ withSetupWindow();
  */
 const LONGEST_ROW_LINES: [string, boolean][] = [
   [
-    "The Docker Desktop on this computer is too old for OpenBot, so OpenBot is updating it. Windows will ask for your approval.",
+    "The Docker Desktop on this computer is too old for FIN Bot, so FIN Bot is updating it. Windows will ask for your approval.",
     true,
   ],
   [
-    "The Docker Desktop on this computer is too old for OpenBot, so OpenBot is updating it. Your Mac will ask for your password.",
+    "The Docker Desktop on this computer is too old for FIN Bot, so FIN Bot is updating it. Your Mac will ask for your password.",
     true,
   ],
   [
-    "The Docker Desktop on this computer is too old for OpenBot, so OpenBot is updating it. About 25 minutes left.",
+    "The Docker Desktop on this computer is too old for FIN Bot, so FIN Bot is updating it. About 25 minutes left.",
     false,
   ],
   [
-    "The Podman on this computer is too old for OpenBot, so OpenBot is updating it. Your Mac will ask for your password.",
+    "The Podman on this computer is too old for FIN Bot, so FIN Bot is updating it. Your Mac will ask for your password.",
     true,
   ],
   [
-    "Docker Desktop is starting in its own window. If it asks you to accept its terms or sign in, do that there. OpenBot comes back when Docker is ready.",
+    "Docker Desktop is starting in its own window. If it asks you to accept its terms or sign in, do that there. FIN Bot comes back when Docker is ready.",
     true,
   ],
   [
-    "Docker Desktop hasn't started yet. It may be waiting for you in its own window. Accept its terms or sign in there, and OpenBot carries on by itself.",
+    "Docker Desktop hasn't started yet. It may be waiting for you in its own window. Accept its terms or sign in there, and FIN Bot carries on by itself.",
     true,
   ],
   [
-    "Preparing this computer to run OpenBot. If a window asks to install a Windows feature OpenBot needs, allow it. Windows then asks for your approval and a restart.",
+    "Preparing this computer to run FIN Bot. If a window asks to install a Windows feature FIN Bot needs, allow it. Windows then asks for your approval and a restart.",
     true,
   ],
 ];
@@ -133,7 +133,7 @@ describe.concurrent.skipIf(!asked)("the window through a first run", () => {
             ),
           ).toBe(true);
         };
-        await page.getByRole("heading", { name: "Set up OpenBot" }).waitFor();
+        await page.getByRole("heading", { name: "Set up FIN Bot" }).waitFor();
         await check();
         await page
           .getByRole("button", { name: "Install", exact: true })
@@ -187,7 +187,7 @@ describe.concurrent.skipIf(!asked)("a setup step's foot", () => {
           page,
           await page
             .getByRole("listitem", {
-              name: "Preparing OpenBot",
+              name: "Preparing FIN Bot",
             })
             .boundingBox(),
           "the background row",
@@ -373,10 +373,10 @@ describe.concurrent.skipIf(!asked)(
             step: "images",
             ok: true,
             running: true,
-            detail: "Checking what OpenBot needs to download.",
+            detail: "Checking what FIN Bot needs to download.",
           });
           await licence
-            .getByText("Checking what OpenBot needs to download.")
+            .getByText("Checking what FIN Bot needs to download.")
             .waitFor();
           accept.push(await top(licence, "Accept"));
           held.push(["plain", await row(licence)]);
@@ -385,7 +385,7 @@ describe.concurrent.skipIf(!asked)(
             step: "images",
             ok: true,
             running: true,
-            detail: "Downloading OpenBot.",
+            detail: "Downloading FIN Bot.",
             downloads: {
               done: 1,
               total: 5,
@@ -404,7 +404,7 @@ describe.concurrent.skipIf(!asked)(
             step: "images",
             ok: true,
             running: true,
-            detail: "Downloading OpenBot.",
+            detail: "Downloading FIN Bot.",
             downloads: {
               done: 3,
               total: 5,
@@ -412,7 +412,7 @@ describe.concurrent.skipIf(!asked)(
               size: 1_100_000_000,
             },
           });
-          await licence.getByText(/Unpacking OpenBot/).waitFor();
+          await licence.getByText(/Unpacking FIN Bot/).waitFor();
           accept.push(await top(licence, "Accept"));
           held.push(["unpacking", await row(licence)]);
           // Installed, and the rest waiting for the person.
@@ -459,7 +459,7 @@ describe.concurrent.skipIf(!asked)(
               (await row(page)).name,
             ]);
           // A plain line: setting up, with nothing downloading.
-          await page.getByText(/Setting up OpenBot on this computer/).waitFor();
+          await page.getByText(/Setting up FIN Bot on this computer/).waitFor();
           await look("plain");
           // Downloading the rest, with its bar and bytes.
           await page.evaluate(() => {
@@ -475,7 +475,7 @@ describe.concurrent.skipIf(!asked)(
               globalThis as unknown as { __fake: { finishSetUp: () => void } }
             ).__fake.finishSetUp(),
           );
-          await page.getByText("OpenBot is installed").waitFor();
+          await page.getByText("FIN Bot is installed").waitFor();
           await look("installed");
           const [, continueAt, nameAt] = seen[0] ?? [];
           expect(continueAt).toBeGreaterThan(0);
@@ -507,7 +507,7 @@ describe.concurrent.skipIf(!asked)("the background row on every step", () => {
         page.evaluate(() => {
           const named = (root: Element | null) =>
             [...(root?.querySelectorAll(".step") ?? [])].filter(
-              (step) => step.getAttribute("aria-label") === "Preparing OpenBot",
+              (step) => step.getAttribute("aria-label") === "Preparing FIN Bot",
             );
           const rail = document.querySelector("main > .rail");
           const sheet = document.querySelector("main > .rail + .sheet");
@@ -572,7 +572,7 @@ describe.concurrent.skipIf(!asked)(
     // Windows: once the first screen listed where OpenBot runs and what this computer needs, the card
     // showed a scrollbar for a few pixels at that size. Everything on it has to show without one.
     for (const theme of ["light", "dark"] as const) {
-      test(`at 1000x760 (${theme}), everything on it shows without a scroll, OpenBot for Business's two ways stacked`, async () => {
+      test(`at 1000x760 (${theme}), everything on it shows without a scroll, FIN Bot for Business's two ways stacked`, async () => {
         const page = await browser.newPage({
           viewport: { width: 1000, height: 760 },
           colorScheme: theme,
@@ -580,11 +580,11 @@ describe.concurrent.skipIf(!asked)(
         const shots = process.env.OPENBOT_APP_SHOTS;
         try {
           await open(page);
-          await page.getByRole("heading", { name: "Set up OpenBot" }).waitFor();
+          await page.getByRole("heading", { name: "Set up FIN Bot" }).waitFor();
           await page.waitForTimeout(400);
           // A build without OpenBot Cloud (VITE_OPENBOT_CLOUD_ENABLED unset) offers no Cloud row.
           await expectSettled(() =>
-            page.getByText("OpenBot Cloud").count(),
+            page.getByText("FIN Bot Cloud").count(),
           ).toBe(0);
           if (shots)
             await page.screenshot({
@@ -656,7 +656,7 @@ describe.concurrent.skipIf(!asked)(
           // And connecting to a company's own OpenBot, by the link under the rows: the address and Connect.
           await page.getByRole("button", { name: "Connect to it" }).click();
           await page
-            .getByLabel("Your company's OpenBot address", { exact: true })
+            .getByLabel("Your company's FIN Bot address", { exact: true })
             .waitFor();
           await page.waitForTimeout(400);
           expect(
@@ -681,7 +681,7 @@ describe.concurrent.skipIf(!asked)(
        * sidebar's foot. All of it fits, and so does Self-Contained opened, with Install, and the
        * address.
        */
-      test(`at 1000x760 (${theme}), a build with OpenBot Cloud on offers all three hosting choices and keeps the selected page in view`, async () => {
+      test(`at 1000x760 (${theme}), a build with FIN Bot Cloud on offers all three hosting choices and keeps the selected page in view`, async () => {
         const page = await browser.newPage({
           viewport: { width: 1000, height: 760 },
           colorScheme: theme,
@@ -690,9 +690,9 @@ describe.concurrent.skipIf(!asked)(
         try {
           await routeCalendar(page);
           await open(page, "", cloudBuilt);
-          await page.getByRole("heading", { name: "Set up OpenBot" }).waitFor();
+          await page.getByRole("heading", { name: "Set up FIN Bot" }).waitFor();
           await page
-            .getByRole("button", { name: "Sign in to OpenBot Cloud" })
+            .getByRole("button", { name: "Sign in to FIN Bot Cloud" })
             .waitFor();
           // Measured in the window's own face, at rest: a line set in the fallback, before Inter
           // has loaded, can wrap where Inter's doesn't, and the card's entrance moves every box.
@@ -744,7 +744,7 @@ describe.concurrent.skipIf(!asked)(
               // Cloud's sign-in is the page, under its own name.
               page: sheet.querySelector(".choice-head h2")?.textContent,
               signIn: [...sheet.querySelectorAll("button")].some(
-                (button) => button.textContent === "Sign in to OpenBot Cloud",
+                (button) => button.textContent === "Sign in to FIN Bot Cloud",
               ),
               localChoice:
                 rows[2]?.querySelector<HTMLInputElement>("input")?.value ===
@@ -777,13 +777,13 @@ describe.concurrent.skipIf(!asked)(
               ["kubernetes", true],
             ],
             rows: [
-              "OpenBot Cloud",
-              "OpenBot for Business",
-              "OpenBot (Self-Contained)",
+              "FIN Bot Cloud",
+              "FIN Bot for Business",
+              "FIN Bot (Self-Contained)",
             ],
             stacked: true,
-            picked: "OpenBot Cloud",
-            page: "OpenBot Cloud",
+            picked: "FIN Bot Cloud",
+            page: "FIN Bot Cloud",
             signIn: true,
             localChoice: true,
             marks: true,
@@ -897,7 +897,7 @@ describe.concurrent.skipIf(!asked)(
           // Self-Contained opened at the foot: what this computer needs and Install, still without a
           // scrollbar.
           await page
-            .getByRole("radio", { name: /^OpenBot \(Self-Contained\)/ })
+            .getByRole("radio", { name: /^FIN Bot \(Self-Contained\)/ })
             .click();
           await page
             .getByRole("button", { name: "Install", exact: true })
@@ -918,7 +918,7 @@ describe.concurrent.skipIf(!asked)(
           // Connect to it: the address and Connect, still without a scrollbar.
           await page.getByRole("button", { name: "Connect to it" }).click();
           await page
-            .getByLabel("Your company's OpenBot address", { exact: true })
+            .getByLabel("Your company's FIN Bot address", { exact: true })
             .waitFor();
           // The pointer off the card, as a person's is once they type: nothing shows hovered.
           await page.mouse.move(2, 2);
@@ -956,13 +956,13 @@ describe.concurrent.skipIf(!asked)(
       [1000, 760],
       [720, 560],
     ] as const) {
-      test(`at ${width}x${height}, OpenBot for Business shows each way's page and books a demo as its own step, and no address field`, async () => {
+      test(`at ${width}x${height}, FIN Bot for Business shows each way's page and books a demo as its own step, and no address field`, async () => {
         const page = await browser.newPage({ viewport: { width, height } });
         const roomy = width === 1000;
         try {
           await routeCalendar(page);
           await open(page);
-          await page.getByRole("heading", { name: "Set up OpenBot" }).waitFor();
+          await page.getByRole("heading", { name: "Set up FIN Bot" }).waitFor();
           const pick = async (way: "own-cloud" | "cloud") => {
             await page
               .locator(`label:has(input[value="business-${way}"])`)
@@ -1019,7 +1019,7 @@ describe.concurrent.skipIf(!asked)(
               "Run it in your own VPC on AWS, Azure or GCP, or on-prem.",
               4,
             ],
-            [cloud, "We run OpenBot for you on OpenBot Cloud.", 0],
+            [cloud, "We run FIN Bot for you on FIN Bot Cloud.", 0],
           ] as const) {
             expect(seen.page).toBe(true);
             if (!roomy) expect(seen.cardScrolls).toBe(true);
@@ -1052,7 +1052,7 @@ describe.concurrent.skipIf(!asked)(
           ).toBe(true);
           await expectSettled(() =>
             page
-              .getByLabel("Your company's OpenBot address", { exact: true })
+              .getByLabel("Your company's FIN Bot address", { exact: true })
               .count(),
           ).toBe(0);
           await expectSettled(() =>
@@ -1099,7 +1099,7 @@ describe.concurrent.skipIf(!asked)(
           await page.locator(".business-features").waitFor();
           await page.getByRole("button", { name: "Connect to it" }).click();
           await page
-            .getByLabel("Your company's OpenBot address", { exact: true })
+            .getByLabel("Your company's FIN Bot address", { exact: true })
             .waitFor();
           await expectSettled(() =>
             page.locator('iframe[title="Booking calendar"]').count(),
@@ -1178,9 +1178,9 @@ describe.concurrent.skipIf(!asked)(
             }),
           );
           await page
-            .getByRole("heading", { name: "Set up OpenBot", exact: true })
+            .getByRole("heading", { name: "Set up FIN Bot", exact: true })
             .waitFor();
-          await page.getByRole("radio", { name: /^OpenBot Cloud/ }).waitFor();
+          await page.getByRole("radio", { name: /^FIN Bot Cloud/ }).waitFor();
           await settled(page);
           expect(
             await page.evaluate(() =>
@@ -1193,17 +1193,17 @@ describe.concurrent.skipIf(!asked)(
           ).toEqual(["cloud", "business", "this-computer"]);
           await check(".cloud-sign-in button");
           await page
-            .getByRole("radio", { name: /^OpenBot \(Self-Contained\)/ })
+            .getByRole("radio", { name: /^FIN Bot \(Self-Contained\)/ })
             .click();
           await check(".welcome .row button");
           await page.getByRole("button", { name: "Connect to it" }).click();
           await page
-            .getByLabel("Your company's OpenBot address", { exact: true })
+            .getByLabel("Your company's FIN Bot address", { exact: true })
             .waitFor();
           await check(".connect-to-openbot input");
           await page.getByRole("button", { name: "Back", exact: true }).click();
           await page
-            .getByRole("radio", { name: /^OpenBot for Business/ })
+            .getByRole("radio", { name: /^FIN Bot for Business/ })
             .click();
           await page
             .getByRole("button", { name: "Book a demo", exact: true })
@@ -1260,7 +1260,7 @@ describe.concurrent.skipIf(!asked)(
           try {
             await open(page);
             await page
-              .getByRole("heading", { name: "Set up OpenBot" })
+              .getByRole("heading", { name: "Set up FIN Bot" })
               .waitFor();
             await page.waitForTimeout(400);
             // The card's bottom edge: nothing under the line moves, and the card does not shrink.
@@ -1361,13 +1361,13 @@ describe.concurrent.skipIf(!asked)(
               expect(current.pageHeight).toBeLessThanOrEqual(height);
             }
             const move = page.getByRole("button", {
-              name: "Move OpenBot's storage to F:",
+              name: "Move FIN Bot's storage to F:",
             });
             await page.evaluate(() => {
               const button = [
                 ...document.querySelectorAll(".rail-foot button"),
               ].find((button) =>
-                button.textContent?.includes("Move OpenBot's storage"),
+                button.textContent?.includes("Move FIN Bot's storage"),
               );
               button?.scrollIntoView({ block: "center" });
             });
@@ -1389,7 +1389,7 @@ describe.concurrent.skipIf(!asked)(
             await move.click();
             await page
               .getByText(
-                "OpenBot's storage is on F: now. OpenBot checks the free space again.",
+                "FIN Bot's storage is on F: now. FIN Bot checks the free space again.",
               )
               .waitFor();
           } finally {
@@ -1401,7 +1401,7 @@ describe.concurrent.skipIf(!asked)(
 );
 
 describe.concurrent.skipIf(!asked)(
-  "the AI step while OpenBot installs behind it",
+  "the AI step while FIN Bot installs behind it",
   () => {
     for (const [width, height] of [
       [1000, 800],
@@ -1450,7 +1450,7 @@ describe.concurrent.skipIf(!asked)(
               globalThis as unknown as { __fake: { finishSetUp: () => void } }
             ).__fake.finishSetUp(),
           );
-          await page.getByText("OpenBot is installed").waitFor();
+          await page.getByText("FIN Bot is installed").waitFor();
           expect(await measure(page)).toEqual(before);
         } finally {
           await page.close();
@@ -1464,10 +1464,10 @@ describe.concurrent.skipIf(!asked)(
 async function anchors(page: Page) {
   const heading = await page
     // Only the Start that updates OpenBot (`#start`) asks.
-    .getByRole("heading", { name: "Updating OpenBot" })
+    .getByRole("heading", { name: "Updating FIN Bot" })
     .boundingBox();
   const first = await page
-    .getByRole("listitem", { name: "Setting up OpenBot" })
+    .getByRole("listitem", { name: "Setting up FIN Bot" })
     .boundingBox();
   const journey = await page.locator(".journey").boundingBox();
   const bar = await page.locator(".journey progress").boundingBox();
@@ -1493,7 +1493,7 @@ async function anchors(page: Page) {
  * heading nor the rows move as it comes and goes.
  */
 describe.concurrent.skipIf(!asked)(
-  "the Start screen while OpenBot updates",
+  "the Start screen while FIN Bot updates",
   () => {
     for (const [width, height] of [
       [1000, 800],
@@ -1601,14 +1601,14 @@ describe.concurrent.skipIf(!asked)(
             .getByRole("heading", { name: "Setting up this computer" })
             .waitFor();
           const card = page.getByRole("region", {
-            name: "OpenBot needs its own Podman",
+            name: "FIN Bot needs its own Podman",
           });
           await card.waitFor();
           await page.waitForTimeout(400);
           const button = page.getByRole("button", { name: "Pause my Podman" });
           const box = await button.boundingBox();
           const behind = page.getByRole("listitem", {
-            name: "Preparing OpenBot",
+            name: "Preparing FIN Bot",
           });
           const foot = await page
             .locator(".account-layout .setup-body")
@@ -2215,12 +2215,12 @@ describe.concurrent.skipIf(!asked)(
     const engine = process.env.OPENBOT_APP_ENGINE ?? "chromium";
     const KEY = `sk-ant-api03-${"x".repeat(96)}`;
     const FAILED =
-      "OpenBot could not finish signing in. Check your connection and try again.";
+      "FIN Bot could not finish signing in. Check your connection and try again.";
 
     /** Anthropic chosen, on its plan tab with the plan's caution under it, its sign-in held open. */
     async function toAnthropic(page: Page) {
       await open(page);
-      await page.getByRole("heading", { name: "Set up OpenBot" }).waitFor();
+      await page.getByRole("heading", { name: "Set up FIN Bot" }).waitFor();
       await page.evaluate(async () => {
         const catalogue = (await globalThis.__workbench!.call("providers")) as {
           id: string;
@@ -2529,11 +2529,11 @@ describe.concurrent.skipIf(!asked)(
               };
             });
           // Setting up, then downloading the rest with its bar and bytes, then installed.
-          await page.getByText(/Setting up OpenBot on this computer/).waitFor();
+          await page.getByText(/Setting up FIN Bot on this computer/).waitFor();
           await page.waitForTimeout(1100);
           const plain = await read();
           expect(plain).toEqual({
-            name: "Preparing OpenBot",
+            name: "Preparing FIN Bot",
             cut: false,
             badge: expect.stringMatching(/^Step 3 of 4 · 4m \d+s elapsed$/),
             fits: true,
@@ -2751,14 +2751,14 @@ describe.concurrent.skipIf(!asked)(
  * view at both window sizes, light and dark. `OPENBOT_APP_SHOTS=<folder>` keeps a screenshot of it.
  */
 describe.concurrent.skipIf(!asked)(
-  "Finishing setup once OpenBot is ready",
+  "Finishing setup once FIN Bot is ready",
   () => {
     for (const [width, height] of [
       [1000, 800],
       [720, 560],
     ] as const)
       for (const colorScheme of ["light", "dark"] as const)
-        test(`at ${width}x${height} (${colorScheme}), waits for Open OpenBot under the choice, which an untick before it keeps`, async () => {
+        test(`at ${width}x${height} (${colorScheme}), waits for Open FIN Bot under the choice, which an untick before it keeps`, async () => {
           const page = await browser.newPage({
             viewport: { width, height },
             colorScheme,
@@ -2786,7 +2786,7 @@ describe.concurrent.skipIf(!asked)(
             await page.locator(".cannot-cancel").waitFor();
             const working = await page.locator(".lede").textContent();
             expect(working).toBe(
-              "OpenBot is setting up on this computer. This can take a few minutes.",
+              "FIN Bot is setting up on this computer. This can take a few minutes.",
             );
             await settled(page);
             const before = await page.getByRole("checkbox").boundingBox();
@@ -2797,7 +2797,7 @@ describe.concurrent.skipIf(!asked)(
               ).__fake.finishStart(),
             );
             const open = page.getByRole("button", {
-              name: "Open OpenBot",
+              name: "Open FIN Bot",
               exact: true,
             });
             await open.waitFor();
@@ -2816,7 +2816,7 @@ describe.concurrent.skipIf(!asked)(
               );
             expect(await calls()).not.toContain("show_openbot");
             await expectSettled(() => page.locator(".lede").textContent()).toBe(
-              "OpenBot is ready on this computer.",
+              "FIN Bot is ready on this computer.",
             );
             await expectSettled(() =>
               page.locator(".cannot-cancel").count(),
@@ -2896,7 +2896,7 @@ describe.concurrent.skipIf(!asked)("Finishing setup when a step stops", () => {
           path: `${shots}/finishing-setup-stopped-${process.env.OPENBOT_APP_ENGINE ?? "chromium"}.png`,
         });
       const connect = await page
-        .getByRole("listitem", { name: "Connecting OpenBot" })
+        .getByRole("listitem", { name: "Connecting FIN Bot" })
         .textContent();
       expect(connect).toContain("copy the logs below");
       const copy = page.getByRole("button", { name: "Copy logs", exact: true });
@@ -2909,7 +2909,7 @@ describe.concurrent.skipIf(!asked)("Finishing setup when a step stops", () => {
       // In the window as it opens, under the row that names it: nothing to scroll to.
       const [row, button] = await Promise.all([
         page
-          .getByRole("listitem", { name: "Connecting OpenBot" })
+          .getByRole("listitem", { name: "Connecting FIN Bot" })
           .boundingBox(),
         copy.boundingBox(),
       ]);
@@ -2936,11 +2936,11 @@ describe.concurrent.skipIf(!asked)(
     const cases = [
       {
         hash: "#update-short",
-        said: "This computer has 7.4 GB of free space on drive C:, and OpenBot needs about 13 GB to update. Free up some space, then Retry.",
+        said: "This computer has 7.4 GB of free space on drive C:, and FIN Bot needs about 13 GB to update. Free up some space, then Retry.",
       },
       {
         hash: "#backend-short",
-        said: "This Mac has 8.2 GB of free space, and OpenBot needs about 13 GB to update. Free up some space, then Retry.",
+        said: "This Mac has 8.2 GB of free space, and FIN Bot needs about 13 GB to update. Free up some space, then Retry.",
       },
     ];
     for (const { hash, said } of cases)
@@ -3004,7 +3004,7 @@ describe.concurrent.skipIf(!asked)(
               };
             });
             expect(seen).toEqual({
-              heading: "OpenBot needs more free space to update",
+              heading: "FIN Bot needs more free space to update",
               lede: said,
               retries: 1,
               retryUnderSentence: true,
@@ -3063,7 +3063,7 @@ describe.concurrent.skipIf(!asked)("a Start whose image list is gone", () => {
             heading: document.querySelector("main h1")?.textContent,
             failedRows: failed.length,
             failedDownload: failed.some((row) =>
-              row.textContent?.includes("Downloading OpenBot"),
+              row.textContent?.includes("Downloading FIN Bot"),
             ),
             blamesTheBot: text.includes("does not include"),
             saysDidNotStart: text.includes("did not start"),
@@ -3073,7 +3073,7 @@ describe.concurrent.skipIf(!asked)("a Start whose image list is gone", () => {
           };
         });
         expect(seen).toEqual({
-          heading: "Installing OpenBot",
+          heading: "Installing FIN Bot",
           failedRows: 1,
           failedDownload: true,
           blamesTheBot: false,
@@ -3113,8 +3113,8 @@ describe.concurrent.skipIf(!asked)("the Start screen's words and card", () => {
         card: document.querySelector(".journey-time")?.textContent ?? "",
       }));
       // This Start updates OpenBot, and its heading says so.
-      expect(said.heading).toBe("Updating OpenBot");
-      expect(said.lede).toBe("OpenBot opens by itself when it's ready.");
+      expect(said.heading).toBe("Updating FIN Bot");
+      expect(said.lede).toBe("FIN Bot opens by itself when it's ready.");
       expect(said.lede).not.toMatch(/minute|second|hour/i);
       expect(said.card).toMatch(/left/);
     } finally {
@@ -3150,7 +3150,7 @@ describe.concurrent.skipIf(!asked)("the Start screen's words and card", () => {
           return {
             card: card?.height ?? 0,
             row: document
-              .querySelector('[aria-label="Setting up OpenBot"]')
+              .querySelector('[aria-label="Setting up FIN Bot"]')
               ?.getBoundingClientRect().top,
             // The padding above what it says, and under the bar.
             above: (words?.top ?? 0) - (card?.top ?? 0),
@@ -3259,7 +3259,7 @@ describe.concurrent.skipIf(!asked)("the Start screen's words and card", () => {
                 .querySelector(".journey progress")!
                 .getBoundingClientRect().top,
               rows: document
-                .querySelector('[aria-label="Setting up OpenBot"]')!
+                .querySelector('[aria-label="Setting up FIN Bot"]')!
                 .getBoundingClientRect().top,
             };
           });
@@ -3279,7 +3279,7 @@ describe.concurrent.skipIf(!asked)("the Start screen's words and card", () => {
           return measure();
         };
         const starting = await handOff(
-          "Docker Desktop is starting in its own window. If it asks you to accept its terms or sign in, do that there. OpenBot comes back when Docker is ready.",
+          "Docker Desktop is starting in its own window. If it asks you to accept its terms or sign in, do that there. FIN Bot comes back when Docker is ready.",
         );
         const waiting = await handOff(
           "Docker Desktop hasn't started yet. It may be waiting for you. Accept its terms there.",
@@ -3387,7 +3387,7 @@ describe.concurrent.skipIf(!asked)(
             );
             await page
               .getByRole("heading", {
-                name: "Shutting down OpenBot",
+                name: "Shutting down FIN Bot",
                 exact: true,
               })
               .waitFor();
@@ -3476,13 +3476,13 @@ describe.concurrent.skipIf(!asked)(
             expect(seen.buttons).toBe(0);
             expect(seen.activeDetailVisible).toBe(false);
             expect(seen.explanation).toBe(
-              "OpenBot is stopping everything it runs on this computer. Then it closes.",
+              "FIN Bot is stopping everything it runs on this computer. Then it closes.",
             );
           };
           try {
             await open(page);
             await page
-              .getByRole("heading", { name: "Set up OpenBot", exact: true })
+              .getByRole("heading", { name: "Set up FIN Bot", exact: true })
               .waitFor();
             await emit([current("finish-update")]);
             await check("Finishing the update so nothing is left half done", 1);
@@ -3493,26 +3493,26 @@ describe.concurrent.skipIf(!asked)(
             ).toBe(0);
             await expectSettled(() =>
               page
-                .getByText("Stopping the software OpenBot runs on", {
+                .getByText("Stopping the software FIN Bot runs on", {
                   exact: true,
                 })
                 .count(),
             ).toBe(0);
             await emit([done("finish-update"), current("stop-openbot")]);
-            await check("Closing OpenBot's apps", 2);
+            await check("Closing FIN Bot's apps", 2);
             await emit([
               done("finish-update"),
               done("stop-openbot"),
               current("stop-intelligence"),
             ]);
-            await check("Closing OpenBot's services", 3);
+            await check("Closing FIN Bot's services", 3);
             await emit([
               done("finish-update"),
               done("stop-openbot"),
               done("stop-intelligence"),
               current("stop-engine"),
             ]);
-            await check("Stopping the software OpenBot runs on", 4);
+            await check("Stopping the software FIN Bot runs on", 4);
             await emit([
               done("finish-update"),
               done("stop-openbot"),
@@ -3555,7 +3555,7 @@ describe.concurrent.skipIf(!asked)(
             await expectSettled(() =>
               page
                 .getByText(
-                  "Part of it couldn't be stopped. OpenBot will tell you what happened the next time it opens.",
+                  "Part of it couldn't be stopped. FIN Bot will tell you what happened the next time it opens.",
                   { exact: true },
                 )
                 .count(),
@@ -3674,7 +3674,7 @@ describe.concurrent.skipIf(!asked)(
               .locator(".journey-said", { hasText: "Downloading the update" })
               .waitFor();
             const seen = await updateScreen(page);
-            expect(seen.heading).toBe("Updating OpenBot");
+            expect(seen.heading).toBe("Updating FIN Bot");
             expect(seen.insetPanel).toBe(true);
             expect(seen.sidebars).toBe(1);
             expect(seen.pageHeadings).toBe(1);
@@ -3691,10 +3691,10 @@ describe.concurrent.skipIf(!asked)(
             );
             expect(seen.safety).toContain("You can't cancel this last step");
             expect(seen.stages.map((row) => row.name)).toEqual([
-              "Setting up OpenBot",
-              "Connecting OpenBot",
-              "Getting OpenBot ready",
-              "Opening OpenBot",
+              "Setting up FIN Bot",
+              "Connecting FIN Bot",
+              "Getting FIN Bot ready",
+              "Opening FIN Bot",
             ]);
             const stages = seen.stages.map((row) => row.box!);
             expect(
@@ -3776,13 +3776,13 @@ describe.concurrent.skipIf(!asked)(
           .getByRole("button", { name: "Install", exact: true })
           .click();
         await page
-          .getByRole("heading", { name: "Your OpenBot account" })
+          .getByRole("heading", { name: "Your FIN Bot account" })
           .waitFor();
         const text = await page.evaluate(
           () =>
             (document.querySelector("main > .sheet") as HTMLElement).innerText,
         );
-        expect(text).toContain("Checking your OpenBot account");
+        expect(text).toContain("Checking your FIN Bot account");
         expect(text).not.toMatch(
           /license key|traffic data|Self-contained|sign in/i,
         );
@@ -3811,7 +3811,7 @@ describe.concurrent.skipIf(!asked)(
           .getByRole("heading", { name: "Accept the license agreement" })
           .waitFor();
         const row = page.getByRole("listitem", {
-          name: "Preparing OpenBot",
+          name: "Preparing FIN Bot",
         });
         await page.getByText(/The rest of the install starts/).waitFor();
         const said = (await row.textContent()) ?? "";
@@ -3873,7 +3873,7 @@ describe.concurrent.skipIf(!asked)("the Status window after Stop", () => {
                 className: buttons[0]?.className,
               };
             };
-            return { app: part("App"), services: part("OpenBot's services") };
+            return { app: part("App"), services: part("FIN Bot's services") };
           });
           expect(seen.app.said).toEqual(["Start"]);
           expect(seen.services.said).toEqual(["Start"]);
@@ -3921,7 +3921,7 @@ describe.concurrent.skipIf(!asked)(
     const servicesRow = (page: Page) =>
       page.evaluate(() => {
         const section = document.querySelector(
-          `section[aria-label="OpenBot's services"]`,
+          `section[aria-label="FIN Bot's services"]`,
         );
         return {
           state: section?.querySelector(".status-state")?.textContent ?? null,
@@ -3932,7 +3932,7 @@ describe.concurrent.skipIf(!asked)(
       });
 
     for (const colorScheme of ["light", "dark"] as const) {
-      test(`while OpenBot updates, the App row says Updating and nothing offers Start (${colorScheme})`, async () => {
+      test(`while FIN Bot updates, the App row says Updating and nothing offers Start (${colorScheme})`, async () => {
         const page = await browser.newPage({
           viewport: { width: 640, height: 720 },
           colorScheme,
@@ -4021,7 +4021,7 @@ describe.concurrent.skipIf(!asked)(
  */
 describe.concurrent.skipIf(!asked)("a screen that fails to draw", () => {
   for (const colorScheme of ["light", "dark"] as const)
-    test(`shows OpenBot hit a problem, never the bare ground (${colorScheme})`, async () => {
+    test(`shows FIN Bot hit a problem, never the bare ground (${colorScheme})`, async () => {
       const page = await browser.newPage({
         viewport: { width: 1000, height: 800 },
         colorScheme,
@@ -4029,7 +4029,7 @@ describe.concurrent.skipIf(!asked)("a screen that fails to draw", () => {
       try {
         await open(page, "?throws");
         await page
-          .getByRole("heading", { name: "OpenBot hit a problem" })
+          .getByRole("heading", { name: "FIN Bot hit a problem" })
           .waitFor();
         await page.waitForTimeout(300);
         const shots = process.env.OPENBOT_APP_SHOTS;
@@ -4063,7 +4063,7 @@ describe.concurrent.skipIf(!asked)("a screen that fails to draw", () => {
             buttons,
           };
         });
-        expect(seen.text).toContain("OpenBot hit a problem");
+        expect(seen.text).toContain("FIN Bot hit a problem");
         expect(seen.text).toContain(
           "This window stopped working. Reload it to carry on.",
         );
@@ -4212,7 +4212,7 @@ describe.concurrent.skipIf(!asked)(
         () => (globalThis as { __violations?: string[] }).__violations ?? [],
       );
 
-    test("the first screen and OpenBot for Business's booking calendar draw with nothing refused", async () => {
+    test("the first screen and FIN Bot for Business's booking calendar draw with nothing refused", async () => {
       const { text } = bundledPolicy();
       const page = await browser.newPage({
         viewport: { width: 1000, height: 800 },
@@ -4228,7 +4228,7 @@ describe.concurrent.skipIf(!asked)(
           }),
         );
         await open(page, "", built, { "Content-Security-Policy": text });
-        await page.getByRole("heading", { name: "Set up OpenBot" }).waitFor();
+        await page.getByRole("heading", { name: "Set up FIN Bot" }).waitFor();
         await page
           .locator('label:has(input[value="business-own-cloud"])')
           .click();
@@ -4266,7 +4266,7 @@ describe.concurrent.skipIf(!asked)(
       try {
         await page.addInitScript(RECORD_VIOLATIONS);
         await open(page, "", built, { "Content-Security-Policy": text });
-        await page.getByRole("heading", { name: "Set up OpenBot" }).waitFor();
+        await page.getByRole("heading", { name: "Set up FIN Bot" }).waitFor();
         const ran = await page.evaluate(() => {
           const script = document.createElement("script");
           script.textContent = "globalThis.__injected = true;";
@@ -4349,7 +4349,7 @@ describe.concurrent.skipIf(!asked)("Cloud startup panel", () => {
               },
             }),
           );
-          await page.getByText("Opening OpenBot…", { exact: true }).waitFor();
+          await page.getByText("Opening FIN Bot…", { exact: true }).waitFor();
           await settled(page);
           expect(await geometry()).toEqual(checking);
           if (process.env.OPENBOT_APP_SHOTS)

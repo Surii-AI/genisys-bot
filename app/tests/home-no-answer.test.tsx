@@ -236,7 +236,7 @@ async function send(page: Page, text: string) {
 describe.skipIf(!asked)("A message sent from home that gets no answer", () => {
   for (const engine of engines)
     for (const theme of THEMES)
-      test(`says so in OpenBot's words, never the browser's, in ${engine}, ${theme}`, async () => {
+      test(`says so in FIN Bot's words, never the browser's, in ${engine}, ${theme}`, async () => {
         const trail: Trail = { routed: 0, unanswered: 0 };
         const page = await open(engine, theme, trail);
         try {
@@ -260,7 +260,7 @@ describe.skipIf(!asked)("A message sent from home that gets no answer", () => {
           expect(said).not.toContain("Load failed");
           expect(said).not.toContain("Failed to fetch");
           expect(said).toBe(
-            "Couldn't reach OpenBot. Check your connection and try again.",
+            "Couldn't reach FIN Bot. Check your connection and try again.",
           );
         } finally {
           await page.close();

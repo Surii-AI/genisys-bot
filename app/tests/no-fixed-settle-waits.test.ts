@@ -44,7 +44,7 @@ const ALLOWED: Record<string, { most: number; why: string }> = {
   },
   "back-navigation.test.tsx": {
     most: 1,
-    why: "proves Back on the window's first page stays in OpenBot and does not go to the page before it",
+    why: "proves Back on the window's first page stays in FIN Bot and does not go to the page before it",
   },
   "bots-panel-start-conversation.test.tsx": {
     most: 1,
@@ -88,7 +88,7 @@ const ALLOWED: Record<string, { most: number; why: string }> = {
   },
   "desktop-window-sign-in.test.tsx": {
     most: 2,
-    why: "polls the fake OpenBot for the installation report the page sends without waiting, then proves no second one follows",
+    why: "polls the fake FIN Bot for the installation report the page sends without waiting, then proves no second one follows",
   },
   "first-message-thinking.test.tsx": {
     most: 2,

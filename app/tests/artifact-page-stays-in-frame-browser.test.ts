@@ -355,7 +355,7 @@ for (const engine of engines) {
               type: "error",
               kind: "navigated",
               message:
-                "The artifact's page left itself, so OpenBot stopped it.",
+                "The artifact's page left itself, so FIN Bot stopped it.",
             },
           ]);
         } finally {
@@ -364,7 +364,7 @@ for (const engine of engines) {
       }, 60_000);
     }
 
-    test("a link OpenBot's own page opens still takes the window out, to the browser", async () => {
+    test("a link FIN Bot's own page opens still takes the window out, to the browser", async () => {
       const opened = await visit(engine, "app-link");
       try {
         // The page holds the frames' policy, and it governs frames only, never the window.

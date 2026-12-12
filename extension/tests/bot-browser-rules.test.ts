@@ -56,7 +56,7 @@ describe("the pages a Bot may open in the person's browser", () => {
     expect(onSite("chrome://settings", "settings")).toBe(false);
   });
 
-  test("the connected OpenBot itself is never used, so a Bot can't answer its own approvals", () => {
+  test("the connected FIN Bot itself is never used, so a Bot can't answer its own approvals", () => {
     expect(isOpenBotItself("https://bot.copilotkit.ai/chat/123", OPENBOT)).toBe(
       true,
     );
@@ -75,7 +75,7 @@ describe("a task refused before anything is touched", () => {
     ).toBe(REFUSED.update);
   });
 
-  test("open: a page off the approved site, an address that isn't a web page, and OpenBot itself", () => {
+  test("open: a page off the approved site, an address that isn't a web page, and FIN Bot itself", () => {
     expect(
       refuseTask(
         {

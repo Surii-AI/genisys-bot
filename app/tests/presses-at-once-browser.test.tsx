@@ -546,7 +546,7 @@ const SCREENS = {
   routine: { path: "/routines/schedules/routine-1", ready: "Morning leads" },
   skills: { path: "/skills", ready: "Approve new skills automatically" },
   admin: { path: "/admin/learning", ready: "Refund steps" },
-  computer: { path: "/settings/computer", ready: "OpenBot's services" },
+  computer: { path: "/settings/computer", ready: "FIN Bot's services" },
   access: { path: "/bots/expenses/access", ready: "Your apps" },
   skill: { path: "/skills/tide-report", ready: "Bots you pick here" },
 } as const;
@@ -1083,7 +1083,7 @@ describe.skipIf(!asked)("a press answers at once", () => {
         server.writes.release();
         expect(
           await shows(page, {
-            text: "OpenBot 1.2.12 is up to date.",
+            text: "FIN Bot 1.2.12 is up to date.",
             present: true,
           }),
         ).toBe(true);
@@ -1392,7 +1392,7 @@ describe.skipIf(!asked)("a press answers at once", () => {
             "Check for updates: found",
             "computer",
             { button: "Check for updates" },
-            { text: "OpenBot 1.2.12 is up to date.", present: true },
+            { text: "FIN Bot 1.2.12 is up to date.", present: true },
           ],
         ];
         for (const [name, screen, press, shown] of cases) {

@@ -143,7 +143,7 @@ export function PauseRow({
 
 /** The Bot chooser's label, and its first choice: the Bot OpenBot makes for the role. */
 export const WHICH_BOT_LABEL = "Which Bot is your Chief of Staff";
-export const OPENBOT_OWN = "OpenBot's own";
+export const OPENBOT_OWN = "FIN Bot's own";
 const BUILT_IN = "openbot";
 
 /**

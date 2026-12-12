@@ -238,7 +238,7 @@ async function show(page: Page, offer: Offer, says: string) {
   await page.waitForFunction(
     (words) =>
       document
-        .querySelector('[aria-label="OpenBot update"]')
+        .querySelector('[aria-label="FIN Bot update"]')
         ?.textContent?.includes(words) ?? false,
     says,
   );
@@ -252,7 +252,7 @@ async function measured(page: Page) {
     ),
     banner: Math.round(
       document
-        .querySelector('[aria-label="OpenBot update"]')
+        .querySelector('[aria-label="FIN Bot update"]')
         ?.getBoundingClientRect().height ?? -1,
     ),
   }));
@@ -293,7 +293,7 @@ describe.skipIf(!asked)("the update banner's height", () => {
         await show(page, state.offer, state.says);
         const cut = await page.evaluate(() => {
           const said = document.querySelector(
-            '[aria-label="OpenBot update"] p',
+            '[aria-label="FIN Bot update"] p',
           ) as HTMLElement | null;
           return said ? said.scrollWidth > said.clientWidth : true;
         });

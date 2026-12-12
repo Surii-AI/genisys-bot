@@ -99,7 +99,7 @@ export function AiModelSection({
             description: `${
               organizationWide
                 ? "Choose an AI for everyone in your organization. Bots use it for anyone who hasn't connected their own."
-                : "Choose the AI provider your Bots use and how OpenBot signs in to it."
+                : "Choose the AI provider your Bots use and how FIN Bot signs in to it."
             }${several ? ` ${organizationWide ? SEVERAL_FOR_THE_ORGANIZATION : SEVERAL}` : ""}`,
             title: organizationWide ? "Organization's AI" : "AI providers",
           })}
@@ -300,11 +300,11 @@ function AiConnectionDialog({
         </DialogTitle>
         <DialogDescription>
           {described?.shared
-            ? `Bots use ${described.shared.words} for anyone in your organization who hasn't connected their own AI. OpenBot keeps the sign-in and never shows it.`
+            ? `Bots use ${described.shared.words} for anyone in your organization who hasn't connected their own AI. FIN Bot keeps the sign-in and never shows it.`
             : described
               ? organizationWide
-                ? `Bots use ${described.provider} for anyone in your organization who hasn't connected their own AI. OpenBot keeps the key and never shows it.`
-                : `Your Bots use ${described.provider}. OpenBot keeps the key or sign-in and never shows it.`
+                ? `Bots use ${described.provider} for anyone in your organization who hasn't connected their own AI. FIN Bot keeps the key and never shows it.`
+                : `Your Bots use ${described.provider}. FIN Bot keeps the key or sign-in and never shows it.`
               : "Your Bots don't have an AI provider yet."}
         </DialogDescription>
       </DialogHeader>
@@ -318,7 +318,7 @@ function AiConnectionDialog({
         <p className="text-muted-foreground">
           {organizationWide
             ? "You can switch to another provider or key at any time. Runs that start after that use it."
-            : "You can switch to another provider or key while OpenBot keeps running. Your next message uses the new connection."}
+            : "You can switch to another provider or key while FIN Bot keeps running. Your next message uses the new connection."}
         </p>
         {canDisconnect ? (
           <p className="text-muted-foreground">
@@ -376,7 +376,7 @@ function DesktopAiModelSection({ alone }: { alone: boolean }) {
         ? {}
         : {
             description:
-              "Choose the AI provider your Bots use and how OpenBot signs in to it.",
+              "Choose the AI provider your Bots use and how FIN Bot signs in to it.",
             title: "AI providers",
           })}
     >
@@ -426,7 +426,7 @@ function DesktopAiConnectionRow({
           <DialogBody className="mt-4 flex flex-col gap-3 text-sm">
             {described && <Details details={described.details} />}
             <p className="text-muted-foreground">
-              To change it, OpenBot stops and the setup window opens. OpenBot
+              To change it, FIN Bot stops and the setup window opens. FIN Bot
               starts again with the connection you choose there.
             </p>
             {change.error ? (
@@ -447,7 +447,7 @@ function DesktopAiConnectionRow({
               onClick={() => change.mutate()}
               size="sm"
             >
-              {stopping ? "Stopping OpenBot…" : "Change AI connection"}
+              {stopping ? "Stopping FIN Bot…" : "Change AI connection"}
             </Button>
           </DialogFooter>
         </DialogContent>

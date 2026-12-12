@@ -102,7 +102,7 @@ function ConnectedBrowserRow({
   const which = here
     ? "this browser"
     : connection.via === "openbot-browser"
-      ? "your OpenBot browser"
+      ? "your FIN Bot browser"
       : connection.label;
   return (
     <>
@@ -111,13 +111,13 @@ function ConnectedBrowserRow({
           <ItemTitle>{name}</ItemTitle>
           <ItemDescription>
             {connection.via === "openbot-browser"
-              ? "Your OpenBot browser, connected "
+              ? "Your FIN Bot browser, connected "
               : "Connected "}
             {connectedAt.format(new Date(connection.createdAt))}
             {connection.via === "desktop"
-              ? " from OpenBot Desktop"
+              ? " from FIN Bot Desktop"
               : connection.via === "web"
-                ? " from OpenBot"
+                ? " from FIN Bot"
                 : ""}
             ,{" "}
             {/* A recording streams to the gateway, not to OpenBot, so its last use lags: it says so instead. */}
@@ -150,7 +150,7 @@ function ConnectedBrowserRow({
           </DialogHeader>
           <DialogBody className="mt-4 text-sm">
             <p>
-              OpenBot signs the Recorder in {which} out. It records nothing for
+              FIN Bot signs the Recorder in {which} out. It records nothing for
               you until you connect it again, and a recording running there
               stops.
             </p>

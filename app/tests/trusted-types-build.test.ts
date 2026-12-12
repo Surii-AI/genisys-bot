@@ -212,7 +212,7 @@ async function open(path: string, theme: "light" | "dark"): Promise<Opened> {
     if (
       text.startsWith("TT-VIOLATION") ||
       text.includes("Trusted") ||
-      text.includes("OpenBot's Trusted Types policy refused")
+      text.includes("FIN Bot's Trusted Types policy refused")
     )
       problems.push(text);
   });

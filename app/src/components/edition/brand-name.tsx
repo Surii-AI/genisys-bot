@@ -4,7 +4,7 @@ import { Fragment } from "react";
  * The names that carry the trademark sign where they stand as a brand: beside the logo, as a
  * heading, as a menu entry. Prose that mentions OpenBot ("OpenBot is ready") stays plain.
  */
-const TRADEMARKED = new Set(["OpenBot", "OpenBot for Business"]);
+const TRADEMARKED = new Set(["FIN Bot", "FIN Bot for Business"]);
 
 /**
  * The trademark sign as open.bot sets it: a small superscript in the word's own colour, at 45% of
@@ -47,7 +47,7 @@ export function BrandName({ children }: { children: string }) {
  * as BrandName's, and words without OpenBot are drawn as they are.
  */
 export function Trademarked({ children }: { children: string }) {
-  const parts = children.split(/\b(OpenBot)\b/);
+  const parts = children.split(/\b(FIN Bot)\b/);
   if (parts.length === 1) return children;
   return (
     <span>

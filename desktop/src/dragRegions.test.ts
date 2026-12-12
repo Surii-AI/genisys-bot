@@ -16,8 +16,8 @@ const DRAG = "data-tauri-drag-region";
 const STEP = `
   <main>
     <aside class="rail" aria-label="Setup">
-      <div class="lockup" aria-hidden="true"><div class="orb"></div><span>OpenBot</span></div>
-      <h1 class="rail-title">Set up OpenBot</h1>
+      <div class="lockup" aria-hidden="true"><div class="orb"></div><span>FIN Bot</span></div>
+      <h1 class="rail-title">Set up FIN Bot</h1>
       <ol class="sections"><li>Start</li></ol>
       <fieldset class="picker hosting">
         <label class="tile"><input type="radio" name="hosting" /><span class="tile-name">Cloud</span></label>
@@ -73,7 +73,7 @@ test("a screen that comes later has its handles too", async () => {
   await new Promise((resolve) => setTimeout(resolve, 0));
   expect(marks().length).toBe(4);
   // A card screen with no sidebar: its ground.
-  document.body.innerHTML = `<main><div class="sheet"><h1>Starting OpenBot</h1></div></main>`;
+  document.body.innerHTML = `<main><div class="sheet"><h1>Starting FIN Bot</h1></div></main>`;
   await new Promise((resolve) => setTimeout(resolve, 0));
   expect(marks()).toEqual([["main", ""]]);
   stop();

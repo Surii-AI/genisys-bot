@@ -250,11 +250,11 @@ export function useConnectToOpenBot({
 }
 
 /** The address field's label, in the person's words: where their company's OpenBot is. */
-export const ADDRESS_LABEL = "Your company's OpenBot address";
+export const ADDRESS_LABEL = "Your company's FIN Bot address";
 
 /** Who has the address. */
 export const ADDRESS_HELP =
-  "Ask your IT team or whoever set up OpenBot at your company for this address.";
+  "Ask your IT team or whoever set up FIN Bot at your company for this address.";
 
 /** What Connect does next: the browser, then straight back to this app. */
 export const CONNECT_HAND_OFF =
@@ -338,7 +338,7 @@ export function ConnectToOpenBot({
           </div>
         </>
       ) : phase === "opening" ? (
-        <StatusLine>Opening OpenBot…</StatusLine>
+        <StatusLine>Opening FIN Bot…</StatusLine>
       ) : (
         <>
           <p id={`${id}-next`} className="footnote">

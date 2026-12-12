@@ -41,7 +41,7 @@ function stateFor(shape: Shape): BrowserApiState {
   if (shape === "none")
     return {
       available: false,
-      note: "OpenBot isn't set up to run a browser for you. Ask an admin.",
+      note: "FIN Bot isn't set up to run a browser for you. Ask an admin.",
     } as BrowserApiState;
   if (shape === "native")
     return {

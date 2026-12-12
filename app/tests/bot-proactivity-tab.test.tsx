@@ -238,7 +238,7 @@ function serving() {
       if (body.source === "webhook")
         return Response.json({
           events: [],
-          note: "A webhook has no past events OpenBot can read. Save it, send one event to the address it gives you, and Test again.",
+          note: "A webhook has no past events FIN Bot can read. Save it, send one event to the address it gives you, and Test again.",
           readFrom: null,
         });
       // None has reached OpenBot yet, so the server reads the person's latest mail from Gmail and
@@ -370,9 +370,9 @@ test("a Bot with no proactive check is made proactive from its tab with one swit
  * the old panel; the new tab's focus row said only "Its last look failed". A stop and a failure each
  * say what happened and why on the row, with `data-last-check` saying which.
  */
-test("a focus whose last look OpenBot stopped says stopped, with why, on its row", async () => {
+test("a focus whose last look FIN Bot stopped says stopped, with why, on its row", async () => {
   const why =
-    "It kept reading the same Confluence pages without getting further, so OpenBot stopped it.";
+    "It kept reading the same Confluence pages without getting further, so FIN Bot stopped it.";
   checks = [
     {
       id: "check-1",

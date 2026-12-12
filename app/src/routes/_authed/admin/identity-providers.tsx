@@ -105,12 +105,12 @@ function IdentityProvidersPage() {
   if (providers.data?.managedHere === false)
     return (
       <PageShell
-        description="People sign in to OpenBot as a whole, before they pick an organization."
+        description="People sign in to FIN Bot as a whole, before they pick an organization."
         title="Identity providers"
       >
-        <PageEmpty icon={IconBuildingBank} title="Set up for all of OpenBot">
+        <PageEmpty icon={IconBuildingBank} title="Set up for all of FIN Bot">
           Identity providers and SSO apply to everyone who signs in here, not to
-          one organization. Ask whoever runs OpenBot to add or change one.
+          one organization. Ask whoever runs FIN Bot to add or change one.
         </PageEmpty>
       </PageShell>
     );
@@ -230,13 +230,13 @@ function IdentityProvidersPage() {
              */
             registered.length > 0
               ? hosted
-                ? "Set up for everyone who signs in to OpenBot. This organization has its own, so only those count for its Require SSO."
-                : "Set up for everyone who signs in to OpenBot. This organization has its own, so only those count for its Require SSO. Ask whoever runs OpenBot to change one of these."
+                ? "Set up for everyone who signs in to FIN Bot. This organization has its own, so only those count for its Require SSO."
+                : "Set up for everyone who signs in to FIN Bot. This organization has its own, so only those count for its Require SSO. Ask whoever runs FIN Bot to change one of these."
               : hosted
-                ? "Set up for everyone who signs in to OpenBot. They count for this organization too."
-                : "Set up for everyone who signs in to OpenBot. They count for this organization too. Ask whoever runs OpenBot to change one."
+                ? "Set up for everyone who signs in to FIN Bot. They count for this organization too."
+                : "Set up for everyone who signs in to FIN Bot. They count for this organization too. Ask whoever runs FIN Bot to change one."
           }
-          title="For all of OpenBot"
+          title="For all of FIN Bot"
         >
           <PageRows>
             {deploymentWide.map((provider, index) => (

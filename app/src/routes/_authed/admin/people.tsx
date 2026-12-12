@@ -451,7 +451,7 @@ function CreateWindowsComputerDialog({
             Create a Windows computer for {nameOf(person)}?
           </DialogTitle>
           <DialogDescription>
-            OpenBot makes a Windows VM for them in your Azure subscription,
+            FIN Bot makes a Windows VM for them in your Azure subscription,
             which is billed from now until it's removed. It connects by itself
             in a few minutes. Remove deletes it.
           </DialogDescription>
@@ -507,7 +507,7 @@ function RemovePersonDialog({
       <DialogContent>
         <DialogHeader>
           <DialogTitle>
-            Remove {nameOf(person)} from {organization ?? "OpenBot"}?
+            Remove {nameOf(person)} from {organization ?? "FIN Bot"}?
           </DialogTitle>
           {organization ? (
             <DialogDescription>

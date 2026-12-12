@@ -155,7 +155,7 @@ export const ADMIN_SECTIONS: readonly AdminSection[] = [
         /* Which of the two above, or Permissions, decides an action: they are what it asks about. */
         title: "What would happen",
         description:
-          "Ask what OpenBot would do if a Bot took an action, and see which control decides.",
+          "Ask what FIN Bot would do if a Bot took an action, and see which control decides.",
         icon: IconZoomQuestion,
         linkOptions: { to: "/admin/what-if" },
       },
@@ -167,7 +167,7 @@ export const ADMIN_SECTIONS: readonly AdminSection[] = [
       {
         title: team.auditLabel,
         description:
-          "Review actions taken in OpenBot and who took them, and record Bots' commands.",
+          "Review actions taken in FIN Bot and who took them, and record Bots' commands.",
         icon: primitive("activity").icon,
         linkOptions: team.audit(),
       },

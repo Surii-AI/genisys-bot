@@ -70,7 +70,7 @@ async function answer(request: Request): Promise<Response> {
     );
   if (!signedIn)
     return NativeResponse.json(
-      { status: 401, code: "UNAUTHENTICATED", detail: "Sign in to OpenBot." },
+      { status: 401, code: "UNAUTHENTICATED", detail: "Sign in to FIN Bot." },
       { status: 401, headers: { "content-type": "application/problem+json" } },
     );
   if (path === "/api/v2/people/me/organizations")
@@ -111,7 +111,7 @@ async function answer(request: Request): Promise<Response> {
         {
           status: 503,
           code: "ORGANIZATION_UNAVAILABLE",
-          detail: "OpenBot is moving. Back in a moment.",
+          detail: "FIN Bot is moving. Back in a moment.",
         },
         {
           status: 503,
@@ -311,7 +311,7 @@ test("a hold on a gate's question leaves the flag alone", async () => {
   held = true;
   const { view } = openApp();
   await view.findByText(
-    "OpenBot is moving. Back in a moment.",
+    "FIN Bot is moving. Back in a moment.",
     {},
     { timeout: 5000 },
   );

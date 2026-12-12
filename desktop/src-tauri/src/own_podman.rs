@@ -35,7 +35,7 @@ pub const USERMODE: &str = "podman-net-usermode";
 /// What the person reads when Podman stays behind. "Podman" is named here, unlike in setup: it is
 /// the name they look for in Installed apps.
 pub const LEFT_BEHIND: &str =
-    "Couldn't remove Podman, the software OpenBot ran on. You can remove \
+    "Couldn't remove Podman, the software FIN Bot ran on. You can remove \
      it in Windows Settings under Installed apps.";
 
 /// A product Windows Installer has registered, as Installed apps lists it.
@@ -110,7 +110,7 @@ pub fn judge(
     };
     if !downloads.iter().any(|dir| same_folder(source, dir)) {
         return kept(format!(
-            "{} was installed from {source}, not by OpenBot",
+            "{} was installed from {source}, not by FIN Bot",
             registration.name
         ));
     }
@@ -231,7 +231,7 @@ pub fn remove(computer: &mut dyn Computer, downloads: &[PathBuf]) -> Vec<String>
             return Vec::new();
         }
     };
-    log::info!("[move] removing Podman {product}, which OpenBot installed and nothing else uses");
+    log::info!("[move] removing Podman {product}, which FIN Bot installed and nothing else uses");
     let mut left = Vec::new();
     if computer.distribution(USERMODE).is_some() {
         if let Err(error) = computer.unregister(USERMODE) {

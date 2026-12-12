@@ -295,7 +295,7 @@ test("a description fills the rule, shows its reading and compile result, replay
     SOCIAL.rule,
   );
   expect(
-    view.getByText("Compiles. OpenBot can check it on every action."),
+    view.getByText("Compiles. FIN Bot can check it on every action."),
   ).toBeTruthy();
   // Replayed as soon as it rests in the field, on its own.
   expect(
@@ -412,7 +412,7 @@ test("a rule that never compiled is shown with the error and can't be added as w
   );
 
   expect(
-    await view.findByText(/Doesn't compile, so OpenBot won't save it/),
+    await view.findByText(/Doesn't compile, so FIN Bot won't save it/),
   ).toBeTruthy();
   expect(view.queryByText("What this rule does")).toBeNull();
   expect(
@@ -449,7 +449,7 @@ test("with no model set up, the server's sentence is shown and nothing is filled
   translation = {
     status: 503,
     error:
-      "OpenBot needs a model key to write a rule from a description. Add one in the Vault, or write the rule yourself.",
+      "FIN Bot needs a model key to write a rule from a description. Add one in the Vault, or write the rule yourself.",
   };
   const { view } = open("/admin/boundaries/new");
 
@@ -458,7 +458,7 @@ test("with no model set up, the server's sentence is shown and nothing is filled
 
   expect(
     await view.findByText(
-      "OpenBot needs a model key to write a rule from a description. Add one in the Vault, or write the rule yourself.",
+      "FIN Bot needs a model key to write a rule from a description. Add one in the Vault, or write the rule yourself.",
     ),
   ).toBeTruthy();
   expect((view.getByLabelText("Rule") as HTMLTextAreaElement).value).toBe("");
@@ -540,7 +540,7 @@ test("on a rule's own page, a description rewrites it in place, keeps its name, 
 const PAYROLL_CEL =
   'intent == "navigate" && matches(page.host, "^pay(roll)?[0-9]+[.]northwind[.]example$")';
 
-test("a rule OpenBot couldn't move is rewritten from its own English with one press, and saved in Cedar in its place", async () => {
+test("a rule FIN Bot couldn't move is rewritten from its own English with one press, and saved in Cedar in its place", async () => {
   serving(
     boundaries([
       rule("rule_payroll", {
@@ -569,7 +569,7 @@ test("a rule OpenBot couldn't move is rewritten from its own English with one pr
   expect(view.getByText("Bots may not open the payroll site")).toBeTruthy();
   expect(
     view.getByText(
-      "The new version OpenBot wrote decided 3 of 860 test actions differently.",
+      "The new version FIN Bot wrote decided 3 of 860 test actions differently.",
     ),
   ).toBeTruthy();
   expect((view.getByLabelText("Rule") as HTMLTextAreaElement).value).toBe(

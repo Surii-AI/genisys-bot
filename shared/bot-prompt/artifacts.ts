@@ -103,8 +103,8 @@ const ARTIFACT_LINES = [
   "has moved on, read it again and make your change on the current version. To give it a new name, use",
   "artifact_rename. When a page's answer lists build warnings, fix them with another change.",
   "",
-  "Artifacts look like OpenBot by default: the typed kinds use its colours, type and components for you,",
-  "and a page is built with shadcn components on Tailwind, the Inter font and OpenBot's own icons",
+  "Artifacts look like FIN Bot by default: the typed kinds use its colours, type and components for you,",
+  "and a page is built with shadcn components on Tailwind, the Inter font and FIN Bot's own icons",
   "(IconCheck, IconPlus and the rest, imported from @openbot/ui like the components). When the person",
   "asks for another look, a brand, a library or a framework, use theirs instead: a theme on a typed",
   "kind, or a page built with what they named.",
@@ -137,7 +137,7 @@ const SEND_FILE_LINES = [
  * from a path there.
  */
 const SEND_CONTENTS_LINES = [
-  "The person cannot open any path on your machine. When you make a file for them anywhere OpenBot",
+  "The person cannot open any path on your machine. When you make a file for them anywhere FIN Bot",
   "can't reach, or write one out yourself, call send_file with its name and contents so it arrives in",
   "the conversation. Never tell them to pick a file up from a path.",
 ];

@@ -324,7 +324,7 @@ async function openHelp(
   return { menu, help };
 }
 
-test("the account menu starts with the person's name and email, and the running OpenBot version, from /api/me, is under Help", async () => {
+test("the account menu starts with the person's name and email, and the running FIN Bot version, from /api/me, is under Help", async () => {
   const { view, user } = renderSidebar("user", "team", { version: "v0.3.1" });
   await user.click(await view.findByRole("button", { name: /Maya Chen/ }));
   const account = await view.findByRole("menu");
@@ -338,7 +338,7 @@ test("the account menu starts with the person's name and email, and the running 
   const again = renderSidebar("user", "team", { version: "v0.3.1" });
   const { help } = await openHelp(again.view, again.user);
   expect(help.querySelector('[data-slot="help-version"]')?.textContent).toBe(
-    "OpenBotv0.3.1",
+    "FIN Botv0.3.1",
   );
 });
 
@@ -486,7 +486,7 @@ test("the personal edition has Admin, and the feature list beside it", () => {
   expect(navigationFor("admin").map((item) => item.id)).toContain("admin");
 });
 
-test("in the personal edition the menu opens Settings, which holds Admin, and OpenBot for Business beside it", async () => {
+test("in the personal edition the menu opens Settings, which holds Admin, and FIN Bot for Business beside it", async () => {
   const { view, user } = renderSidebar("admin", "personal");
   await user.click(await view.findByRole("button", { name: /Maya Chen/ }));
   const menu = await view.findByRole("menu");
@@ -497,7 +497,7 @@ test("in the personal edition the menu opens Settings, which holds Admin, and Op
   ).toBe("/settings");
   expect(within(menu).queryByRole("menuitem", { name: "Admin" })).toBeNull();
   const entry = within(menu).getByRole("menuitem", {
-    name: "OpenBot for Business",
+    name: "FIN Bot for Business",
   });
   // As wide as the links beside it, and marked with OpenBot's own logo.
   expect(entry.className).toContain("w-full");
@@ -507,7 +507,7 @@ test("in the personal edition the menu opens Settings, which holds Admin, and Op
   expect(
     within(dialog).getByRole("heading", {
       level: 2,
-      name: "OpenBot for Business",
+      name: "FIN Bot for Business",
     }),
   ).toBeTruthy();
 });
@@ -519,7 +519,7 @@ test("in the personal edition the menu opens Settings, which holds Admin, and Op
  * so it never offers it.
  */
 test.each(["user", "admin"] as const)(
-  "on OpenBot Cloud the account menu offers OpenBot for Business before Settings, for a %s, and opens its dialog",
+  "on FIN Bot Cloud the account menu offers FIN Bot for Business before Settings, for a %s, and opens its dialog",
   async (role) => {
     const ids: string[] = navigationFor(role, "team", true).map(
       (item) => item.id,
@@ -534,7 +534,7 @@ test.each(["user", "admin"] as const)(
     await user.click(await view.findByRole("button", { name: /Maya Chen/ }));
     const menu = await view.findByRole("menu");
     const entry = within(menu).getByRole("menuitem", {
-      name: "OpenBot for Business",
+      name: "FIN Bot for Business",
     });
     // Right before Settings, as in the personal edition.
     expect(entry.nextElementSibling).toBe(
@@ -546,7 +546,7 @@ test.each(["user", "admin"] as const)(
     expect(
       within(dialog).getByRole("heading", {
         level: 2,
-        name: "OpenBot for Business",
+        name: "FIN Bot for Business",
       }),
     ).toBeTruthy();
     expect(
@@ -556,7 +556,7 @@ test.each(["user", "admin"] as const)(
 );
 
 test.each(["user", "admin"] as const)(
-  "an OpenBot a company runs itself never offers OpenBot for Business, for a %s",
+  "a FIN Bot a company runs itself never offers FIN Bot for Business, for a %s",
   async (role) => {
     expect(
       navigationFor(role, "team", false).map((item) => item.id),
@@ -565,7 +565,7 @@ test.each(["user", "admin"] as const)(
     await user.click(await view.findByRole("button", { name: /Maya Chen/ }));
     const menu = await view.findByRole("menu");
     expect(
-      within(menu).queryByRole("menuitem", { name: "OpenBot for Business" }),
+      within(menu).queryByRole("menuitem", { name: "FIN Bot for Business" }),
     ).toBeNull();
     expect(
       within(menu).getByRole("menuitem", { name: "Settings" }),
@@ -579,7 +579,7 @@ test.each(["user", "admin"] as const)(
  * doesn't offer it, and neither does OpenBot Desktop's own window, which already is the app.
  */
 test.each(["user", "admin"] as const)(
-  "on OpenBot Cloud the account menu offers the desktop app, for a %s, in a new tab",
+  "on FIN Bot Cloud the account menu offers the desktop app, for a %s, in a new tab",
   async (role) => {
     const { view, user } = renderSidebar(role, "team", undefined, true);
     const { help: menu } = await openHelp(view, user);
@@ -597,7 +597,7 @@ test.each(["user", "admin"] as const)(
   },
 );
 
-test("an OpenBot a company runs itself doesn't offer the desktop app", async () => {
+test("a FIN Bot a company runs itself doesn't offer the desktop app", async () => {
   const { view, user } = renderSidebar("admin", "team");
   const { menu, help } = await openHelp(view, user);
   expect(within(menu).getByRole("menuitem", { name: "Settings" })).toBeTruthy();
@@ -606,7 +606,7 @@ test("an OpenBot a company runs itself doesn't offer the desktop app", async () 
   ).toBeNull();
 });
 
-test("OpenBot Desktop signed in to OpenBot Cloud doesn't offer the desktop app", async () => {
+test("FIN Bot Desktop signed in to FIN Bot Cloud doesn't offer the desktop app", async () => {
   const shell = window as { __TAURI_INTERNALS__?: unknown };
   shell.__TAURI_INTERNALS__ = {
     invoke: async () => undefined,
@@ -616,7 +616,7 @@ test("OpenBot Desktop signed in to OpenBot Cloud doesn't offer the desktop app",
     const { view, user } = renderSidebar("user", "team", undefined, true);
     const { menu, help } = await openHelp(view, user);
     expect(
-      within(menu).getByRole("menuitem", { name: "OpenBot for Business" }),
+      within(menu).getByRole("menuitem", { name: "FIN Bot for Business" }),
     ).toBeTruthy();
     expect(
       within(help).queryByRole("menuitem", { name: "Get the desktop app" }),
@@ -667,7 +667,7 @@ function insideDesktop(connection: Record<string, unknown>) {
   };
 }
 
-test("with OpenBot on this computer, the account menu says so in place of the stand-in email, and offers Connect to an OpenBot", async () => {
+test("with FIN Bot on this computer, the account menu says so in place of the stand-in email, and offers Connect to a FIN Bot", async () => {
   const leave = insideDesktop({ mode: "local", address: null });
   try {
     const { view, user } = renderSidebar(
@@ -684,10 +684,10 @@ test("with OpenBot on this computer, the account menu says so in place of the st
     const menu = await view.findByRole("menu");
     const row = menu.querySelector('[data-slot="account-row"]');
     expect(row?.textContent).toContain("Sofía");
-    expect(row?.textContent).toContain("OpenBot runs on this computer");
+    expect(row?.textContent).toContain("FIN Bot runs on this computer");
     expect(menu.textContent).not.toContain(STAND_IN);
     const connect = await within(menu).findByRole("menuitem", {
-      name: "Connect to an OpenBot",
+      name: "Connect to a FIN Bot",
     });
     expect(connect.getAttribute("href")).toBe("/settings/computer#connection");
     // Last, where Sign out is when there is a sign-in, and there is none here.
@@ -701,7 +701,7 @@ test("with OpenBot on this computer, the account menu says so in place of the st
   }
 });
 
-test("with OpenBot on this computer and no name given yet, the menu never names the person by the stand-in email", async () => {
+test("with FIN Bot on this computer and no name given yet, the menu never names the person by the stand-in email", async () => {
   // Until a name is given, the server's name for the person is the stand-in email too.
   const { view, user } = renderSidebar("admin", "personal", undefined, false, {
     name: STAND_IN,
@@ -715,21 +715,21 @@ test("with OpenBot on this computer and no name given yet, the menu never names 
   const menu = await view.findByRole("menu");
   const row = menu.querySelector('[data-slot="account-row"]');
   expect(row?.textContent).toContain("You");
-  expect(row?.textContent).toContain("OpenBot runs on this computer");
+  expect(row?.textContent).toContain("FIN Bot runs on this computer");
   expect(menu.textContent).not.toContain(STAND_IN);
 });
 
-test("OpenBot on this computer in a plain browser, or a desktop app that can't connect, offers no Connect to an OpenBot", async () => {
+test("FIN Bot on this computer in a plain browser, or a desktop app that can't connect, offers no Connect to a FIN Bot", async () => {
   const { view, user } = renderSidebar("admin", "personal");
   await user.click(await view.findByRole("button", { name: /Maya Chen/ }));
   const menu = await view.findByRole("menu");
-  expect(menu.textContent).toContain("OpenBot runs on this computer");
+  expect(menu.textContent).toContain("FIN Bot runs on this computer");
   expect(
-    within(menu).queryByRole("menuitem", { name: "Connect to an OpenBot" }),
+    within(menu).queryByRole("menuitem", { name: "Connect to a FIN Bot" }),
   ).toBeNull();
 });
 
-test("OpenBot Desktop connected to an OpenBot elsewhere keeps the email and Sign out, with no Connect to an OpenBot", async () => {
+test("FIN Bot Desktop connected to a FIN Bot elsewhere keeps the email and Sign out, with no Connect to a FIN Bot", async () => {
   const leave = insideDesktop({
     mode: "connected",
     address: "https://openbot.example.com",
@@ -740,12 +740,12 @@ test("OpenBot Desktop connected to an OpenBot elsewhere keeps the email and Sign
     const menu = await view.findByRole("menu");
     const row = menu.querySelector('[data-slot="account-row"]');
     expect(row?.textContent).toContain("maya@example.com");
-    expect(row?.textContent).not.toContain("OpenBot runs on this computer");
+    expect(row?.textContent).not.toContain("FIN Bot runs on this computer");
     expect(
       within(menu).getByRole("menuitem", { name: "Sign out" }),
     ).toBeTruthy();
     expect(
-      within(menu).queryByRole("menuitem", { name: "Connect to an OpenBot" }),
+      within(menu).queryByRole("menuitem", { name: "Connect to a FIN Bot" }),
     ).toBeNull();
   } finally {
     leave();

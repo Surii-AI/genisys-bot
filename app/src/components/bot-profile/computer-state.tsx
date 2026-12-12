@@ -40,7 +40,7 @@ const SAID: Record<
   },
   unreachable: {
     title: "Not answering",
-    description: "OpenBot can't reach this computer right now.",
+    description: "FIN Bot can't reach this computer right now.",
     dot: "bg-destructive",
   },
   // The description is the server's reason when it gives one (`BotComputerState`).

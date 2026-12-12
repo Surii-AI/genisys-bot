@@ -302,7 +302,7 @@ export const emitProgress = (page: Page, payload: Record<string, unknown>) =>
   );
 
 export const DOCKER_STARTING =
-  "Docker Desktop is starting in its own window. If it asks you to accept its terms or sign in, do that there. OpenBot comes back when Docker is ready.";
+  "Docker Desktop is starting in its own window. If it asks you to accept its terms or sign in, do that there. FIN Bot comes back when Docker is ready.";
 
 /** The native commands the window has asked for, in order. */
 export const calls = (page: Page) =>

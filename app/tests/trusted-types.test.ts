@@ -275,7 +275,7 @@ async function open(
     if (ZOD_PROBE_VIOLATION.test(text)) return;
     if (
       text.startsWith("TT-VIOLATION") ||
-      text.includes("OpenBot's Trusted Types policy refused")
+      text.includes("FIN Bot's Trusted Types policy refused")
     )
       problems.push(text);
   });

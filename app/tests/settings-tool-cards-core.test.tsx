@@ -267,7 +267,7 @@ describe.skipIf(!asked)("the settings read cards", () => {
               "Proactivity from all your Bots": "On",
               Progress: "Every way you can be reached",
               Decisions: "Push, Slack",
-              "Something needs you": "Only in OpenBot",
+              "Something needs you": "Only in FIN Bot",
               "Extra vigilant": "On",
               "Auto-review": "Off",
               "Commands on your computer": "Ask every time",

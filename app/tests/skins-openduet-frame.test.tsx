@@ -373,8 +373,8 @@ async function openMenu(view: ReturnType<typeof render>) {
   return menu;
 }
 
-describe("the frame reaches every OpenBot surface", () => {
-  test("Chat, each conversation, and every page OpenBot's sidebar reached are one menu away", async () => {
+describe("the frame reaches every FIN Bot surface", () => {
+  test("Chat, each conversation, and every page FIN Bot's sidebar reached are one menu away", async () => {
     api("admin");
     const view = renderApp("/");
     await openMenu(view);
@@ -397,7 +397,7 @@ describe("the frame reaches every OpenBot surface", () => {
    * Found in review: the menu kept its own list of destinations beside OpenBot's sidebar. It draws
    * OpenBot's one navigation list now, so a destination added there reaches this menu too.
    */
-  test("the menu's destinations are exactly OpenBot's navigation list, for admins and for everyone else", async () => {
+  test("the menu's destinations are exactly FIN Bot's navigation list, for admins and for everyone else", async () => {
     for (const role of ["admin", "user"] as const) {
       api(role);
       const view = renderApp("/");
@@ -460,7 +460,7 @@ describe("the frame reaches every OpenBot surface", () => {
     await view.findByRole("heading", { name: "Start a conversation" });
   });
 
-  test("Chat and Tasks are phone-shaped, other pages keep OpenBot's width, and an open computer gets OpenBot's pane", async () => {
+  test("Chat and Tasks are phone-shaped, other pages keep FIN Bot's width, and an open computer gets FIN Bot's pane", async () => {
     api("user");
     const column = () =>
       document
@@ -490,7 +490,7 @@ describe("the frame reaches every OpenBot surface", () => {
    * The tab counted the approval inbox its own way, so a task that couldn't finish, or one waiting
    * on its own question, was in OpenBot's Bots badge and not in the tab. It shows OpenBot's count.
    */
-  test("the Tasks tab says the same number as OpenBot's Bots badge, tasks included", async () => {
+  test("the Tasks tab says the same number as FIN Bot's Bots badge, tasks included", async () => {
     api("user", {
       attention: [
         attentionOf("b-1", "Inbox Bot", {
@@ -516,8 +516,8 @@ describe("the frame reaches every OpenBot surface", () => {
  * Found in review: Tasks re-implemented OpenBot's approvals, suggestions and routines, and the copies
  * had drifted. It now draws OpenBot's own lists, so these drive those lists through Tasks.
  */
-describe("Tasks is OpenBot's own lists under OpenDuet's headings", () => {
-  test("Active shows OpenBot's waiting list, responsibilities and routines, and every region has its own name", async () => {
+describe("Tasks is FIN Bot's own lists under OpenDuet's headings", () => {
+  test("Active shows FIN Bot's waiting list, responsibilities and routines, and every region has its own name", async () => {
     api("user");
     const view = renderApp("/s/tasks");
     fireEvent.click(await view.findByRole("tab", { name: "Active" }));
@@ -543,7 +543,7 @@ describe("Tasks is OpenBot's own lists under OpenDuet's headings", () => {
     expect(new Set(names).size).toBe(names.length);
   });
 
-  test("an approval is decided in OpenBot's own row", async () => {
+  test("an approval is decided in FIN Bot's own row", async () => {
     const sent = api("user");
     const view = renderApp("/s/tasks");
     fireEvent.click(await view.findByRole("tab", { name: "Active" }));
@@ -560,7 +560,7 @@ describe("Tasks is OpenBot's own lists under OpenDuet's headings", () => {
     );
   });
 
-  test("a Bot's question is answered in OpenBot's own row", async () => {
+  test("a Bot's question is answered in FIN Bot's own row", async () => {
     const sent = api("user");
     const view = renderApp("/s/tasks");
     fireEvent.click(await view.findByRole("tab", { name: "Active" }));
@@ -580,7 +580,7 @@ describe("Tasks is OpenBot's own lists under OpenDuet's headings", () => {
     );
   });
 
-  test("Up next starts or hides a suggestion with OpenBot's own suggestion list", async () => {
+  test("Up next starts or hides a suggestion with FIN Bot's own suggestion list", async () => {
     const sent = api("user");
     const view = renderApp("/s/tasks");
     fireEvent.click(await view.findByRole("tab", { name: "Up next" }));

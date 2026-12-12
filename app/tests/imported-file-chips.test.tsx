@@ -110,7 +110,7 @@ test("a file from an imported conversation is a card, and no raw line is shown",
   expect(shown).toContain("Here is the chart.");
 });
 
-test("the same line typed later in OpenBot is the person's own words, drawn as typed", () => {
+test("the same line typed later in FIN Bot is the person's own words, drawn as typed", () => {
   const typed = `${notInExportLine("garden.png", "Claude")}\nWhat was that file?`;
   const view = render(
     <ChatTranscript

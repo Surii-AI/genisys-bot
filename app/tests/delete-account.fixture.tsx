@@ -230,7 +230,7 @@ window.fetch = (async (input: RequestInfo | URL, init?: RequestInit) => {
         systems: [
           {
             system: "account",
-            name: "Your OpenBot account",
+            name: "Your FIN Bot account",
             outcome: "deleted",
             detail: "Your account, sign-ins and API keys are deleted.",
           },

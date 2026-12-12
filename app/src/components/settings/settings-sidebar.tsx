@@ -47,7 +47,7 @@ export const SETTINGS_GROUPS: readonly { id: SettingsGroup; label: string }[] =
   [
     { id: "you", label: "You" },
     { id: "every-bot", label: "Every Bot" },
-    { id: "openbot", label: "OpenBot" },
+    { id: "openbot", label: "FIN Bot" },
   ];
 
 type SettingsSidebarItem = {

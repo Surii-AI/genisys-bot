@@ -44,10 +44,10 @@ export function identityProviderWords(
   return {
     ...words,
     ssoOff: organizationOnly
-      ? "Members can also sign in with their OpenBot by CopilotKit account."
-      : "People can also sign in with their OpenBot by CopilotKit account.",
+      ? "Members can also sign in with their FIN Bot by CopilotKit account."
+      : "People can also sign in with their FIN Bot by CopilotKit account.",
     registeredDescription:
-      "Signing in with an OpenBot by CopilotKit account is built in, so it doesn't show here.",
+      "Signing in with a FIN Bot by CopilotKit account is built in, so it doesn't show here.",
     signInDescription:
       "While Require SSO is on, admins sign in through an identity provider too.",
     scimOff: "Off. Directory provisioning isn't available here.",

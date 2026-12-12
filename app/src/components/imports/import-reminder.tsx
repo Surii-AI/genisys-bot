@@ -51,8 +51,8 @@ export function ImportReminderSection() {
                     "Couldn't load your reminder. Try again in a moment.",
                   )
                 : reminder.data.enabled
-                  ? `OpenBot reminds you ${every(reminder.data.everyDays)} after an import, to bring your newest conversations over.`
-                  : "OpenBot doesn't remind you."}
+                  ? `FIN Bot reminds you ${every(reminder.data.everyDays)} after an import, to bring your newest conversations over.`
+                  : "FIN Bot doesn't remind you."}
             </ItemDescription>
             {change.error ? (
               <p className="text-destructive text-sm" role="alert">

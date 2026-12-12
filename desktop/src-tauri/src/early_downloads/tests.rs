@@ -300,7 +300,7 @@ fn a_partial_download_that_is_not_the_file_is_refused_then_downloaded_whole() {
 
     let refused = fetch_waiting(&pin, &cache, &(), &NO_WAIT).expect_err("a wrong file");
     assert!(
-        refused.contains("is not what OpenBot expected"),
+        refused.contains("is not what FIN Bot expected"),
         "{refused}"
     );
     assert!(!cache.join("f").exists());
@@ -1283,7 +1283,7 @@ fn live_openbots_own_compose_names_the_images_with_no_engine() {
         &root,
         Some(&harness),
     )
-    .expect("the images, from OpenBot's own Compose");
+    .expect("the images, from FIN Bot's own Compose");
     let docker = default_bot_images(&Address::new(Engine::Docker, None), &root).expect("Docker's");
     assert_eq!(own, docker);
     assert_eq!(own.len(), 5, "{own:#?}");
@@ -1350,7 +1350,7 @@ fn the_image_list_waits_for_openbots_own_compose_and_asks_it() {
         std::fs::set_permissions(&compose, std::fs::Permissions::from_mode(0o755)).unwrap();
         Ok(compose.clone())
     })
-    .expect("the images, named by OpenBot's own Compose");
+    .expect("the images, named by FIN Bot's own Compose");
     assert!(started.elapsed() >= Duration::from_millis(300));
     let said = std::fs::read_to_string(&asked).unwrap();
     assert!(said.contains("config --images"), "{said}");
@@ -1397,7 +1397,7 @@ fn live_podman_with_no_compose_still_has_its_images_named() {
     assert!(through_podman.is_err(), "{through_podman:?}");
     eprintln!("podman compose: {}", through_podman.unwrap_err());
     let cache = temp_root("early-no-compose-cache");
-    let images = named_images(&release, own_compose(&cache)).expect("named by OpenBot's own");
+    let images = named_images(&release, own_compose(&cache)).expect("named by FIN Bot's own");
     assert_eq!(images.len(), 5, "{images:#?}");
     let _ = std::fs::remove_dir_all(&release);
     let _ = std::fs::remove_dir_all(&cache);

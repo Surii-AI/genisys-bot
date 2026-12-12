@@ -96,7 +96,7 @@ test.each(STEPS)("%s draws as a named step, never as JSON", (name) => {
   expect(output).not.toContain(ID);
 });
 
-test("an OpenBot step's answer opens in words: its summary and counts, its id left out", () => {
+test("a FIN Bot step's answer opens in words: its summary and counts, its id left out", () => {
   const view = render(
     <QueryClientProvider client={new QueryClient()}>
       <ServerToolLine args="{}" name="openbot_weekly_review" result={ANSWER} />

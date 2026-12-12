@@ -108,7 +108,7 @@ beforeAll(() => {
               title: "Service Unavailable",
               status: 503,
               code: "SERVICE_UNAVAILABLE",
-              detail: "This OpenBot has no computers for Bots.",
+              detail: "This FIN Bot has no computers for Bots.",
             },
             {
               status: 503,

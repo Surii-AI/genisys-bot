@@ -34,7 +34,7 @@ const VIEWER_MARK_FOR_TESTS =
   '<meta name="openbot:surface" content="artifact-viewer" />';
 const INSTALL_REFUSAL = {
   error:
-    "This OpenBot only answers its own app. Open it from the OpenBot app, or use an API key.",
+    "This FIN Bot only answers its own app. Open it from the FIN Bot app, or use an API key.",
 };
 
 let signedOutAnswer: () => Response = () =>
@@ -85,7 +85,7 @@ test("the viewer's mark says when nobody signs in on this host", () => {
   document.head.innerHTML = "";
 });
 
-test("on OpenBot Desktop's host, a browser is told the artifact is in OpenBot and offered to open it there, with no Sign in", async () => {
+test("on FIN Bot Desktop's host, a browser is told the artifact is in FIN Bot and offered to open it there, with no Sign in", async () => {
   signedOutAnswer = () => HttpResponse.json(INSTALL_REFUSAL, { status: 403 });
   const replace = spyOn(window.location, "replace").mockImplementation(
     () => {},
@@ -93,10 +93,10 @@ test("on OpenBot Desktop's host, a browser is told the artifact is in OpenBot an
   try {
     const view = draw("none");
     await view.findByText(
-      "This artifact is in OpenBot on this computer. Open it in OpenBot to see it.",
+      "This artifact is in FIN Bot on this computer. Open it in FIN Bot to see it.",
     );
     // The design system's Button drawn as a link: role button, and an address to open.
-    const open = view.getByRole("button", { name: "Open in OpenBot" });
+    const open = view.getByRole("button", { name: "Open in FIN Bot" });
     expect(open.getAttribute("href")).toBe(
       `openbot://open?path=%2Fartifacts%2F${ARTIFACT}`,
     );

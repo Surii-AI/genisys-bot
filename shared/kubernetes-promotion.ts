@@ -170,7 +170,7 @@ export function selectedImage(manifest: ReleaseManifest) {
 export function imageParts(reference: string) {
   const [repository, digest] = reference.split("@");
   if (!repository || !digest)
-    throw new Error("Expected a digest-pinned OpenBot image");
+    throw new Error("Expected a digest-pinned FIN Bot image");
   // Repository names can carry a registry port; only a colon after the final slash is a tag.
   const tagPosition = repository.lastIndexOf(":");
   return {

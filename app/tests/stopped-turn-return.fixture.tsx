@@ -100,7 +100,7 @@ const conversation = createRoute({
 const elsewhere = createRoute({
   getParentRoute: () => rootRoute,
   path: "$",
-  component: () => <p>Somewhere else in OpenBot</p>,
+  component: () => <p>Somewhere else in FIN Bot</p>,
 });
 const router = createRouter({
   history: createBrowserHistory(),

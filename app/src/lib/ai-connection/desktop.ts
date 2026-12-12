@@ -174,7 +174,7 @@ export function prepareAiConnection(
   return desktop(
     "prepare_ai_connection",
     { provider, login },
-    "OpenBot couldn't start what this plan needs. Try again.",
+    "FIN Bot couldn't start what this plan needs. Try again.",
   );
 }
 
@@ -204,6 +204,6 @@ export function settleAiConnection(connection: {
         ? { endpointHost: connection.endpointHost }
         : {}),
     },
-    "OpenBot Desktop couldn't finish the switch.",
+    "FIN Bot Desktop couldn't finish the switch.",
   );
 }

@@ -194,7 +194,7 @@ async function connectionsListed() {
   ).toBeTruthy();
   // A browser in Computer's Connected browsers' words: when, from where, and its last use.
   expect(
-    card.getByText(/^Connected .+ from OpenBot, last used .+ ago$/),
+    card.getByText(/^Connected .+ from FIN Bot, last used .+ ago$/),
   ).toBeTruthy();
   expect(card.getByText("Invoices 2026")).toBeTruthy();
   expect(card.getByText("Scout · Read-only")).toBeTruthy();

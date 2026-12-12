@@ -257,7 +257,7 @@ fn begin_sizing<R: tauri::Runtime>(app: &tauri::AppHandle<R>) {
             let started = std::time::Instant::now();
             let total = footprint(&handle);
             log::info!(
-                "[move] sized OpenBot's files on this computer in {:.1}s: {}",
+                "[move] sized FIN Bot's files on this computer in {:.1}s: {}",
                 started.elapsed().as_secs_f64(),
                 total.map_or_else(
                     || "nothing measured".to_owned(),
@@ -269,7 +269,7 @@ fn begin_sizing<R: tauri::Runtime>(app: &tauri::AppHandle<R>) {
             moving.sized.notify_all();
         });
     if let Err(error) = begun {
-        log::warn!("[move] couldn't begin sizing OpenBot's files: {error}");
+        log::warn!("[move] couldn't begin sizing FIN Bot's files: {error}");
         *state(app).sizing.lock().unwrap() = Sizing::Done(None);
         state(app).sized.notify_all();
     }
@@ -298,7 +298,7 @@ fn sized_within<R: tauri::Runtime>(
         .unwrap();
     if waited.timed_out() {
         log::warn!(
-            "[move] sizing OpenBot's files is still going after {}s; the move is offered without it",
+            "[move] sizing FIN Bot's files is still going after {}s; the move is offered without it",
             cap.as_secs()
         );
     }
@@ -315,10 +315,10 @@ pub async fn keep_self_contained<R: tauri::Runtime>(
     app: tauri::AppHandle<R>,
 ) -> Result<(), Problem> {
     let dir = config_dir(&app)
-        .ok_or_else(|| Problem::plain("OpenBot couldn't save your choice on this computer."))?;
+        .ok_or_else(|| Problem::plain("FIN Bot couldn't save your choice on this computer."))?;
     let recorded = moving::record_kept(&dir, &release(&app)).map_err(|error| {
         Problem::with(
-            "OpenBot couldn't save your choice on this computer. Try again.",
+            "FIN Bot couldn't save your choice on this computer. Try again.",
             error.to_string(),
         )
     })?;
@@ -326,9 +326,9 @@ pub async fn keep_self_contained<R: tauri::Runtime>(
     state(&app).on_screen.store(false, Ordering::SeqCst);
     match recorded.kept_after_failed_move_in {
         Some(_) => log::info!(
-            "[move] the person keeps OpenBot (Self-Contained) after a failed move; offered again after the next update"
+            "[move] the person keeps FIN Bot (Self-Contained) after a failed move; offered again after the next update"
         ),
-        None => log::info!("[move] the person keeps OpenBot (Self-Contained)"),
+        None => log::info!("[move] the person keeps FIN Bot (Self-Contained)"),
     }
     Ok(())
 }
@@ -380,7 +380,7 @@ pub async fn move_preview<R: tauri::Runtime>(
         let estimate = moving::Local::estimate(&mut local).map_err(|detail| {
             log::warn!("[move] could not read what would move: {detail}");
             Problem::with(
-                "OpenBot couldn't read what's on this computer. Try again in a moment.",
+                "FIN Bot couldn't read what's on this computer. Try again in a moment.",
                 detail,
             )
         })?;
@@ -468,7 +468,7 @@ pub async fn move_destinations<R: tauri::Runtime>(
 ) -> Result<Vec<Destination>, Problem> {
     if state(&app).running.swap(true, Ordering::SeqCst) {
         return Err(Problem::plain(
-            "OpenBot is already moving to OpenBot Cloud.",
+            "FIN Bot is already moving to FIN Bot Cloud.",
         ));
     }
     let opened = std::sync::Arc::new(AtomicBool::new(false));
@@ -491,14 +491,14 @@ pub async fn move_destinations<R: tauri::Runtime>(
         .map_err(|detail| {
             log::warn!("[move] could not list the person's organizations: {detail}");
             let mut problem = Problem::with(
-                "OpenBot couldn't start the move. Nothing was removed from this computer. Try again.",
+                "FIN Bot couldn't start the move. Nothing was removed from this computer. Try again.",
                 detail,
             );
             problem.kind = Some("move-failed");
             problem
         })?;
         log::info!(
-            "[move] the person belongs to {} organization(s) on OpenBot Cloud, {} of which take moves",
+            "[move] the person belongs to {} organization(s) on FIN Bot Cloud, {} of which take moves",
             organizations.len(),
             organizations
                 .iter()
@@ -510,7 +510,7 @@ pub async fn move_destinations<R: tauri::Runtime>(
     .await;
     state(&app).running.store(false, Ordering::SeqCst);
     if opened.load(Ordering::SeqCst) {
-        crate::bring_to_front(&app, "the move to OpenBot Cloud signed in");
+        crate::bring_to_front(&app, "the move to FIN Bot Cloud signed in");
     }
     listed
 }
@@ -529,7 +529,7 @@ pub async fn move_to_cloud<R: tauri::Runtime>(
 ) -> Result<moving::Moved, Problem> {
     if state(&app).running.swap(true, Ordering::SeqCst) {
         return Err(Problem::plain(
-            "OpenBot is already moving to OpenBot Cloud.",
+            "FIN Bot is already moving to FIN Bot Cloud.",
         ));
     }
     let asked = std::time::Instant::now();
@@ -557,7 +557,7 @@ pub async fn move_to_cloud<R: tauri::Runtime>(
     note_outcome(&app, &moved);
     crate::setup_again_after_move(&app);
     if opened.load(Ordering::SeqCst) {
-        crate::bring_to_front(&forward, "the move to OpenBot Cloud signed in");
+        crate::bring_to_front(&forward, "the move to FIN Bot Cloud signed in");
     }
     moved
 }
@@ -703,7 +703,7 @@ fn move_now<R: tauri::Runtime>(
 
     let not_moved = |detail: String| {
         let mut problem = Problem::with(
-            "OpenBot couldn't start the move. Nothing was removed from this computer. Try again.",
+            "FIN Bot couldn't start the move. Nothing was removed from this computer. Try again.",
             detail,
         );
         problem.kind = Some("move-failed");
@@ -768,7 +768,7 @@ fn move_now<R: tauri::Runtime>(
     // the result leads with, so a question it can't answer is logged and never fails the move.
     moved.connect_ai = match cloud.needs_ai_connection() {
         Ok(needs) => {
-            log::info!("[move] OpenBot Cloud needs the person's AI: {needs}");
+            log::info!("[move] FIN Bot Cloud needs the person's AI: {needs}");
             Some(needs)
         }
         Err(detail) => {
@@ -818,7 +818,7 @@ pub async fn open_moved_cloud<R: tauri::Runtime>(
 /// Settings' "Move to OpenBot Cloud": the setup window, at the move, with OpenBot left running.
 pub fn ask_from_settings<R: tauri::Runtime>(app: &tauri::AppHandle<R>) -> Result<(), String> {
     if !offered_in_settings(app) {
-        return Err("Moving to OpenBot Cloud isn't available here.".into());
+        return Err("Moving to FIN Bot Cloud isn't available here.".into());
     }
     state(app).from_settings.store(true, Ordering::SeqCst);
     log::info!("[move] asked from Settings");
@@ -830,7 +830,7 @@ async fn blocking<T: Send + 'static>(
 ) -> Result<T, Problem> {
     tauri::async_runtime::spawn_blocking(work)
         .await
-        .map_err(|error| Problem::with("OpenBot couldn't do that. Try again.", error.to_string()))
+        .map_err(|error| Problem::with("FIN Bot couldn't do that. Try again.", error.to_string()))
         .and_then(|done| done)
 }
 
@@ -871,9 +871,9 @@ pub(crate) fn local_api<R: tauri::Runtime>(
 ) -> Result<moving::Api, Problem> {
     this_computers_api(app).map_err(|not_here| match not_here {
         NotHere::Ports(problem) => problem,
-        NotHere::NotRunning => Problem::plain("OpenBot isn't running on this computer."),
+        NotHere::NotRunning => Problem::plain("FIN Bot isn't running on this computer."),
         NotHere::Unopened(detail) => Problem::with(
-            "OpenBot couldn't reach its server on this computer.",
+            "FIN Bot couldn't reach its server on this computer.",
             detail,
         ),
     })
@@ -884,12 +884,12 @@ fn move_local_api<R: tauri::Runtime>(app: &tauri::AppHandle<R>) -> Result<moving
     this_computers_api(app).map_err(|not_here| match not_here {
         NotHere::Ports(problem) => problem,
         NotHere::NotRunning => Problem::plain(
-            "OpenBot needs to be running on this computer to move. Start it, then try again.",
+            "FIN Bot needs to be running on this computer to move. Start it, then try again.",
         ),
         NotHere::Unopened(detail) => {
-            log::warn!("[move] could not open the OpenBot here: {detail}");
+            log::warn!("[move] could not open the FIN Bot here: {detail}");
             Problem::with(
-                "OpenBot couldn't reach its server on this computer. Try again in a moment.",
+                "FIN Bot couldn't reach its server on this computer. Try again in a moment.",
                 detail,
             )
         }
@@ -931,8 +931,8 @@ fn source_name() -> String {
         .map(|name| name.trim().to_owned())
         .filter(|name| !name.is_empty());
     match name {
-        Some(name) => format!("OpenBot on {name}"),
-        None => "OpenBot (Self-Contained)".to_owned(),
+        Some(name) => format!("FIN Bot on {name}"),
+        None => "FIN Bot (Self-Contained)".to_owned(),
     }
 }
 
@@ -1046,7 +1046,7 @@ impl<R: tauri::Runtime> moving::Here for ThisComputer<R> {
         let root = root(&self.app);
         let mut left = Vec::new();
         if let Err(detail) = crate::stop_everything(&self.app, &root).into_result() {
-            log::warn!("[move] OpenBot didn't stop cleanly before removal: {detail}");
+            log::warn!("[move] FIN Bot didn't stop cleanly before removal: {detail}");
         }
         left.extend(uninstall::stop_with(
             &mut crate::ThisComputerAtUninstall,

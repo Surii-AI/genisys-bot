@@ -74,7 +74,7 @@ describe("below the floor", () => {
     expect(belowFloor(null, "desktop", "0.0.1")).toBeNull();
   });
 
-  test("a company's own OpenBot ignores the floor; Desktop's own back end and a listed Cloud follow it", async () => {
+  test("a company's own FIN Bot ignores the floor; Desktop's own back end and a listed Cloud follow it", async () => {
     const verified = await verifySecurityFloor(doc("current"), keys);
     if (!verified.ok) throw new Error(verified.reason);
     const floor = verified.floor;

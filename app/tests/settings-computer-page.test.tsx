@@ -154,17 +154,17 @@ test("with no section named, the page scrolls nowhere", async () => {
   expect(scrolledTo).toEqual([]);
 });
 
-test("in the team edition, what OpenBot runs on this computer is promised only inside OpenBot Desktop", async () => {
+test("in the team edition, what FIN Bot runs on this computer is promised only inside FIN Bot Desktop", async () => {
   const browser = renderPage("team");
   expect(await descriptionOf(browser)).toContain(
     "Connect the browsers you teach your Bots in.",
   );
-  expect(await descriptionOf(browser)).not.toContain("what OpenBot runs");
+  expect(await descriptionOf(browser)).not.toContain("what FIN Bot runs");
   cleanup();
 
   const desktop = renderPage("team", { desktop: true });
   expect(await descriptionOf(desktop)).toContain(
-    "Connect the browsers you teach your Bots in, and see what OpenBot runs on this computer.",
+    "Connect the browsers you teach your Bots in, and see what FIN Bot runs on this computer.",
   );
 });
 

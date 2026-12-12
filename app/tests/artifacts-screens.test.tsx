@@ -424,7 +424,7 @@ describe.concurrent.skipIf(!asked)("artifacts in a conversation", () => {
    * says so on the page (`openbot:download`, desktop/src-tauri/src/downloads.rs, whose real window
    * is tested in window_e2e_tests.rs), and the page says where the file went.
    */
-  test("in OpenBot Desktop, a download says where the file went and shows it in Finder", async () => {
+  test("in FIN Bot Desktop, a download says where the file went and shows it in Finder", async () => {
     const { page } = await open({
       entry: "app",
       path: `/artifacts?artifact=${PLAN_ID}`,

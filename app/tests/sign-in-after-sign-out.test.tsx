@@ -97,7 +97,7 @@ async function answer(request: Request): Promise<Response> {
     signedIn = false;
     return NativeResponse.json({ success: true });
   }
-  if (!signedIn) return problem(401, "UNAUTHENTICATED", "Sign in to OpenBot.");
+  if (!signedIn) return problem(401, "UNAUTHENTICATED", "Sign in to FIN Bot.");
   if (path === "/api/v2/people/me/organizations")
     return NativeResponse.json(
       ListOrganizationsResponse.parse({
@@ -237,7 +237,7 @@ function openApp(start: string) {
   return { view, router, person: userEvent.setup({ document }) };
 }
 
-test("on a hosted OpenBot, signing out also signs this browser out of OpenBot by CopilotKit, then comes back to sign-in", async () => {
+test("on a hosted FIN Bot, signing out also signs this browser out of FIN Bot by CopilotKit, then comes back to sign-in", async () => {
   const { view, person } = openApp("/");
   await view.findByText("The app");
   await person.click(view.getByRole("button", { name: "Sign out" }));
@@ -253,7 +253,7 @@ test("on a hosted OpenBot, signing out also signs this browser out of OpenBot by
   expect(requests.indexOf(`leave for ${left[0]}`)).toBeGreaterThan(signedOutAt);
 }, 15_000);
 
-test("on an OpenBot that isn't hosted, signing out goes straight to the sign-in screen", async () => {
+test("on a FIN Bot that isn't hosted, signing out goes straight to the sign-in screen", async () => {
   hosted = false;
   const { view, router, person } = openApp("/");
   await view.findByText("The app");

@@ -119,7 +119,7 @@ test("embedded, an action's consent comes back the same way", async () => {
   expect(bodies.at(-1)?.body.returnTo).toBe("window");
 });
 
-test("not embedded, a connect comes back to OpenBot's own pages as before", async () => {
+test("not embedded, a connect comes back to FIN Bot's own pages as before", async () => {
   const bodies = server(true);
   await connect("settings");
   expect(bodies.at(-1)?.body.returnTo).toBe("connections");
@@ -140,7 +140,7 @@ test("embedded, against a server that doesn't offer it, a connect never sends wi
  * browser blocked, or a connect a page started by itself, opens the sign-in in the host page; a page
  * that closes its tab can't close that one, so it would strand the person there.
  */
-test("embedded, with no tab held, a connect comes back to OpenBot's own pages as before", async () => {
+test("embedded, with no tab held, a connect comes back to FIN Bot's own pages as before", async () => {
   const bodies = server(true);
   embed();
   await connect("settings");

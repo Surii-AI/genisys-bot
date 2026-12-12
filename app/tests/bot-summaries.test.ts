@@ -28,7 +28,7 @@ test("sharing names the audience", () => {
   );
 });
 
-test("setup names where a connected Bot runs, and says nothing for one that runs inside OpenBot", () => {
+test("setup names where a connected Bot runs, and says nothing for one that runs inside FIN Bot", () => {
   expect(
     setupSummary({ builtIn: true, endpoint: "http://localhost:4201/ag-ui" }),
   ).toBe("");
@@ -67,7 +67,7 @@ test("the personal edition names what runs a Bot instead of its address", () => 
   ).toBe("127.0.0.1:8000");
   expect(
     setupSummary(
-      { builtIn: true, endpoint: null, framework: "OpenBot" },
+      { builtIn: true, endpoint: null, framework: "FIN Bot" },
       "personal",
     ),
   ).toBe("");
@@ -90,7 +90,7 @@ test("a public Bot nobody published is open to everyone in the organization, not
 });
 
 test("reach names the places a Bot continues the conversation", () => {
-  expect(reachSummary([])).toBe("Only in OpenBot");
+  expect(reachSummary([])).toBe("Only in FIN Bot");
   expect(reachSummary(["slack"])).toBe("Slack");
   expect(reachSummary(["sms", "slack", "slack"])).toBe("Slack, SMS");
   expect(reachSummary(["teams"])).toBe("Microsoft Teams");

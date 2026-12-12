@@ -205,7 +205,7 @@ pub fn image_reference(root: &Path, published: &str) -> Result<String, Reference
         .map(|image| image.reference.clone())
         .ok_or_else(|| {
             ReferenceError::NotIncluded(format!(
-                "OpenBot {} does not include {published}.",
+                "FIN Bot {} does not include {published}.",
                 manifest.version
             ))
         })
@@ -1389,7 +1389,7 @@ mod tests {
         assert_eq!(
             image_reference(&root, "agent-langgraph-ts"),
             Err(ReferenceError::NotIncluded(
-                "OpenBot v0.0.7 does not include agent-langgraph-ts.".into()
+                "FIN Bot v0.0.7 does not include agent-langgraph-ts.".into()
             ))
         );
         assert_eq!(

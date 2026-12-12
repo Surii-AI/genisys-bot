@@ -229,7 +229,7 @@ export function CheckInPage({
                 <ItemContent>
                   <ItemTitle>Looks with its own agent</ItemTitle>
                   <ItemDescription className="line-clamp-none">
-                    OpenBot can't stop that agent's own tools from making
+                    FIN Bot can't stop that agent's own tools from making
                     changes. Anything it raises still needs your approval.
                   </ItemDescription>
                 </ItemContent>

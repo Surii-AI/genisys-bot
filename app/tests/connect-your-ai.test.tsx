@@ -236,10 +236,10 @@ const CHATGPT_NO_CODE =
 const CHATGPT_NOT_APPROVED =
   "The ChatGPT sign-in was not approved. Sign in again.";
 /** The server's sentence when OpenAI gives it no code for ChatGPT's code sign-in. */
-const CHATGPT_NO_START = "OpenBot could not start the sign-in with OpenAI.";
+const CHATGPT_NO_START = "FIN Bot could not start the sign-in with OpenAI.";
 /** What the person reads then: the setting that is most likely off. */
 const CHATGPT_DEVICE_OFF =
-  "ChatGPT didn't give OpenBot a code. Device code sign-in is probably turned off. Turn it on in ChatGPT's security settings, then try again.";
+  "ChatGPT didn't give FIN Bot a code. Device code sign-in is probably turned off. Turn it on in ChatGPT's security settings, then try again.";
 /** ChatGPT's security settings, as OpenAI's help center links to them. */
 const CHATGPT_SECURITY_SETTINGS = "https://chatgpt.com/#settings/Security";
 
@@ -906,7 +906,7 @@ function desktopStub(listens: boolean | null, port: number) {
       calls.push({ command: name, args: { ...args } });
       if (name === "begin_sign_in_redirect") {
         if (!listens)
-          throw "OpenBot Desktop couldn't listen for the sign-in. Another app is using its port.";
+          throw "FIN Bot Desktop couldn't listen for the sign-in. Another app is using its port.";
         attempts += 1;
         return {
           attemptId: `attempt-${attempts}`,
@@ -1108,14 +1108,14 @@ async function arrive(
 const heading = (page: Page, name: string) =>
   page.getByRole("heading", { level: 1, name }).waitFor();
 
-describe.concurrent.skipIf(!asked)("Connect your AI on OpenBot Cloud", () => {
+describe.concurrent.skipIf(!asked)("Connect your AI on FIN Bot Cloud", () => {
   for (const engine of engines)
     test(`a new person is held at Connect your AI until they connect, then goes in, in ${engine}`, async () => {
       const server = new FakeServer("none");
       const page = await open("/", server, engine, "light", WIDE);
       try {
         // The gate sends a new person to onboarding; Welcome first, then Connect your AI.
-        await heading(page, "Welcome to OpenBot");
+        await heading(page, "Welcome to FIN Bot");
         await page.waitForFunction(
           () =>
             !document
@@ -1361,7 +1361,7 @@ describe.concurrent.skipIf(!asked)("Connect your AI on OpenBot Cloud", () => {
       const server = new FakeServer("organization");
       const page = await open("/", server, engine, "light", WIDE);
       try {
-        await heading(page, "Welcome to OpenBot");
+        await heading(page, "Welcome to FIN Bot");
         // One step: no "Step 1 of 2", no Connect your AI.
         await expectSettled(() =>
           page.locator("[data-onboarding-steps]").count(),
@@ -1471,7 +1471,7 @@ describe.concurrent.skipIf(!asked)("Connect your AI on OpenBot Cloud", () => {
         WIDE,
       );
       try {
-        await heading(page, "Welcome to OpenBot");
+        await heading(page, "Welcome to FIN Bot");
         expect(new URL(page.url()).searchParams.get("next")).toBe(
           "/connections/gmail",
         );
@@ -1502,7 +1502,7 @@ describe.concurrent.skipIf(!asked)("Connect your AI on OpenBot Cloud", () => {
     }, 60_000);
 
   for (const engine of engines)
-    test(`an address that isn't a page of OpenBot is never followed out of onboarding, in ${engine}`, async () => {
+    test(`an address that isn't a page of FIN Bot is never followed out of onboarding, in ${engine}`, async () => {
       const server = new FakeServer("none", true);
       const page = await open(
         `/onboarding?step=ai&next=${encodeURIComponent("//evil.example/x")}`,
@@ -1529,7 +1529,7 @@ describe.concurrent.skipIf(!asked)("Connect your AI on OpenBot Cloud", () => {
     }, 60_000);
 
   for (const engine of engines)
-    test(`inside OpenBot Desktop: the ChatGPT plan signs in through the server, in ${engine}`, async () => {
+    test(`inside FIN Bot Desktop: the ChatGPT plan signs in through the server, in ${engine}`, async () => {
       const server = new FakeServer("none", true);
       const page = await open(
         "/onboarding?step=ai",
@@ -1569,7 +1569,7 @@ describe.concurrent.skipIf(!asked)("Connect your AI on OpenBot Cloud", () => {
     }, 60_000);
 
   for (const engine of engines)
-    test(`inside OpenBot Desktop, a Claude plan finishes with nothing pasted: Desktop takes Claude's redirect, in ${engine}`, async () => {
+    test(`inside FIN Bot Desktop, a Claude plan finishes with nothing pasted: Desktop takes Claude's redirect, in ${engine}`, async () => {
       const server = new FakeServer("none", true);
       const page = await open(
         "/onboarding?step=ai",
@@ -1641,7 +1641,7 @@ describe.concurrent.skipIf(!asked)("Connect your AI on OpenBot Cloud", () => {
     }, 90_000);
 
   for (const engine of engines)
-    test(`inside OpenBot Desktop, Claude declining says so and signs in again, in ${engine}`, async () => {
+    test(`inside FIN Bot Desktop, Claude declining says so and signs in again, in ${engine}`, async () => {
       const server = new FakeServer("none", true);
       const page = await open(
         "/onboarding?step=ai",
@@ -1679,7 +1679,7 @@ describe.concurrent.skipIf(!asked)("Connect your AI on OpenBot Cloud", () => {
     }, 60_000);
 
   for (const engine of engines)
-    test(`inside OpenBot Desktop, ChatGPT's browser sign-in comes first and finishes with nothing pasted, and a code is the other way, in ${engine}`, async () => {
+    test(`inside FIN Bot Desktop, ChatGPT's browser sign-in comes first and finishes with nothing pasted, and a code is the other way, in ${engine}`, async () => {
       const server = new FakeServer("none", true);
       const page = await open(
         "/onboarding?step=ai",
@@ -1806,7 +1806,7 @@ describe.concurrent.skipIf(!asked)("Connect your AI on OpenBot Cloud", () => {
     }, 90_000);
 
   for (const engine of engines)
-    test(`inside OpenBot Desktop, Claude falls back to today's paste when Desktop can't listen, the server refuses the port, or the page isn't Desktop's, and ChatGPT to its code sign-in, in ${engine}`, async () => {
+    test(`inside FIN Bot Desktop, Claude falls back to today's paste when Desktop can't listen, the server refuses the port, or the page isn't Desktop's, and ChatGPT to its code sign-in, in ${engine}`, async () => {
       const cases: {
         name: string;
         listens: boolean;
@@ -2172,7 +2172,7 @@ describe.concurrent.skipIf(!asked)("Connect your AI on OpenBot Cloud", () => {
 
   /** Welcome's button, once it can be pressed, and on to Connect your AI with its way out drawn. */
   async function toTheStep(page: Page, other: string) {
-    await heading(page, "Welcome to OpenBot");
+    await heading(page, "Welcome to FIN Bot");
     await page.waitForFunction(
       () =>
         !document
@@ -2553,7 +2553,7 @@ describe.concurrent.skipIf(!asked)("Connect your AI on OpenBot Cloud", () => {
         const dialog = page.getByRole("dialog");
         await dialog
           .getByText(
-            "Bots use OpenAI when they work for you. It's yours alone, and OpenBot keeps you signed in.",
+            "Bots use OpenAI when they work for you. It's yours alone, and FIN Bot keeps you signed in.",
           )
           .waitFor();
         await dialog.getByText("ChatGPT plan", { exact: true }).waitFor();
@@ -3418,7 +3418,7 @@ describe.concurrent.skipIf(!asked)("Connect your AI on OpenBot Cloud", () => {
             const fresh = new FakeServer("none");
             const page = await open("/", fresh, engine, theme, window);
             try {
-              await heading(page, "Welcome to OpenBot");
+              await heading(page, "Welcome to FIN Bot");
               await shoot(page, "compare-welcome", engine, theme, window);
               await page.waitForFunction(
                 () =>

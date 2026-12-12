@@ -9,7 +9,7 @@ export const HISTORY_SYNC_SENTENCE =
 
 /** Said wherever a source is connected: who sees what, and who is left out. */
 export const WHO_SEES_WHAT =
-  "OpenBot matches each member to the person here with the same verified email, and each person sees only their own conversations. Members without an OpenBot account are skipped until they join.";
+  "FIN Bot matches each member to the person here with the same verified email, and each person sees only their own conversations. Members without a FIN Bot account are skipped until they join.";
 
 export type SourceWords = {
   name: string;
@@ -28,7 +28,7 @@ export const SOURCE_WORDS: Record<HistorySyncSource, SourceWords> = {
     name: "Claude Enterprise",
     mark: "claude",
     brings:
-      "Brings each member's Claude conversations and projects into OpenBot, and keeps them up to date every hour. Projects become Bots.",
+      "Brings each member's Claude conversations and projects into FIN Bot, and keeps them up to date every hour. Projects become Bots.",
     keyLabel: "Compliance access key",
     keyHelp:
       "The Primary Owner of your Claude organization creates one in Claude's admin settings, under Compliance.",
@@ -37,7 +37,7 @@ export const SOURCE_WORDS: Record<HistorySyncSource, SourceWords> = {
     name: "ChatGPT Enterprise",
     mark: "openai",
     brings:
-      "Brings each member's ChatGPT conversations into OpenBot, and keeps them up to date every hour. The first sync goes back 30 days.",
+      "Brings each member's ChatGPT conversations into FIN Bot, and keeps them up to date every hour. The first sync goes back 30 days.",
     keyLabel: "Compliance API key",
     keyHelp: "Create one for your workspace in the ChatGPT admin console.",
     workspace: {

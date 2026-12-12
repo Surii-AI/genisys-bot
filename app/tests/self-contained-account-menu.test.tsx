@@ -273,11 +273,11 @@ async function menuRows(page: Page) {
 }
 
 describe.skipIf(!asked)(
-  "the account menu with OpenBot on this computer",
+  "the account menu with FIN Bot on this computer",
   () => {
     for (const engine of engines)
       for (const theme of THEMES)
-        test(`says OpenBot runs on this computer, not the stand-in email, and Connect to an OpenBot opens the connection choices, in ${engine}, ${theme}`, async () => {
+        test(`says FIN Bot runs on this computer, not the stand-in email, and Connect to a FIN Bot opens the connection choices, in ${engine}, ${theme}`, async () => {
           const page = await open(engine, theme);
           try {
             const account = page.getByRole("button", { name: /Sofía/ });
@@ -291,22 +291,22 @@ describe.skipIf(!asked)(
 
             const menu = await menuRows(page);
             expect(menu.text).not.toContain(STAND_IN);
-            expect(menu.rows[0]).toBe("S Sofía OpenBot runs on this computer");
-            expect(menu.rows.at(-1)).toBe("Connect to an OpenBot");
+            expect(menu.rows[0]).toBe("S Sofía FIN Bot runs on this computer");
+            expect(menu.rows.at(-1)).toBe("Connect to a FIN Bot");
             expect(menu.rows).not.toContain("Sign out");
             expect(menu.inside).toBe(true);
             // Drawn as every other row of the menu is: one height for all of them.
             expect(new Set(menu.heights).size).toBe(1);
 
             await page
-              .getByRole("menuitem", { name: "Connect to an OpenBot" })
+              .getByRole("menuitem", { name: "Connect to a FIN Bot" })
               .click();
             await page.waitForURL(`${ORIGIN}/settings/computer#connection`);
             const move = page.getByRole("button", {
-              name: "Move to OpenBot Cloud",
+              name: "Move to FIN Bot Cloud",
             });
             const connect = page.getByRole("button", {
-              name: "Connect to an OpenBot",
+              name: "Connect to a FIN Bot",
             });
             await move.waitFor();
             await connect.waitFor();

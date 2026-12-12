@@ -164,7 +164,7 @@ const STARTED_BY: Record<string, string> = {
   handoff: "Another Bot",
   responsibility: "A goal",
   memory: "A memory source",
-  deployment: "OpenBot",
+  deployment: "FIN Bot",
   directory: "Your company's directory",
   unknown: "Not recorded",
 };
@@ -173,7 +173,7 @@ const STARTED_BY: Record<string, string> = {
 const SIGNED_IN_WITH: Record<string, string> = {
   session: "Their sign-in",
   "api-key": "An API key",
-  "app-token": "An OpenBot app",
+  "app-token": "A FIN Bot app",
 };
 
 /** Groups of event types an admin adds by name, from the lists the saved views are built from. */

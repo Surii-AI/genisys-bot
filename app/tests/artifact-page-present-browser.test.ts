@@ -42,7 +42,7 @@ const CONTENT_POLICY =
   "sandbox allow-scripts; default-src 'none'; script-src 'self' 'unsafe-inline' 'unsafe-eval' blob:; style-src 'self' 'unsafe-inline'";
 
 /** The reported deck's Present, as the Bot wrote it: a layout, never full screen. */
-const CSS_DECK = `<header><strong>OpenBot from fast to focused</strong>
+const CSS_DECK = `<header><strong>FIN Bot from fast to focused</strong>
 <button id="present" aria-pressed="false">Present</button></header>
 <main><div id="slide">Slide 1</div></main>
 <style>.present header strong{display:none}</style>

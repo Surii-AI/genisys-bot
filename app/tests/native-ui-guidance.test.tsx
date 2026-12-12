@@ -78,7 +78,7 @@ const BUILT_IN_ASSISTANT = {
   systemOwned: true,
   packageBotId: "personal-assistant",
   endpoint: null,
-  framework: "OpenBot",
+  framework: "FIN Bot",
 };
 const CONNECTED_STOCK_AGENT = {
   id: BOT,
@@ -198,7 +198,7 @@ test.each([
       'Where the generative UI guide lists a "canvas" target, an analysis or dashboard with several views is drawn there instead, with render_ui and target canvas',
     );
     // Never under OpenBot's reserved prefix, which OpenBot's Mastra harness keeps from the model.
-    expect(NATIVE_UI_GUIDANCE_DESCRIPTION.startsWith("OpenBot ")).toBe(false);
+    expect(NATIVE_UI_GUIDANCE_DESCRIPTION.startsWith("FIN Bot ")).toBe(false);
     // The iframe's design guide is still there, and now says it is for HTML only.
     const html = sent.context.find((entry) =>
       entry.value.endsWith(GENERATIVE_UI_DESIGN_SKILL),

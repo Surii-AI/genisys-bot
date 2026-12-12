@@ -51,7 +51,7 @@ test("a new sign-in shows only its own code, never the one before, even when the
   const screen = render(
     <CopilotKitSignInWait
       attempt="timed-out"
-      waiting="Finish signing in to OpenBot in your browser…"
+      waiting="Finish signing in to FIN Bot in your browser…"
       onCancel={() => {}}
     />,
   );
@@ -62,7 +62,7 @@ test("a new sign-in shows only its own code, never the one before, even when the
   screen.rerender(
     <CopilotKitSignInWait
       attempt="try-again"
-      waiting="Finish signing in to OpenBot in your browser…"
+      waiting="Finish signing in to FIN Bot in your browser…"
       onCancel={() => {}}
     />,
   );
@@ -152,9 +152,9 @@ test("the optional instruction heading appears only for the current browser page
       answer = resolve;
     });
   const props = {
-    waiting: "Finish signing in to OpenBot in your browser…",
+    waiting: "Finish signing in to FIN Bot in your browser…",
     waitingStatus: "Waiting for you to finish signing in…",
-    before: "Checking your OpenBot account…",
+    before: "Checking your FIN Bot account…",
     onCancel: () => {},
   };
   const screen = render(<CopilotKitSignInWait {...props} attempt="first" />);

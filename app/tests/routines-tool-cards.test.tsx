@@ -399,7 +399,7 @@ describe.skipIf(!asked)("the Routines cards", () => {
               "Release notes sweep Weekdays at 9:00 AM",
             ]);
             expect(askGoal?.text).toContain(
-              "You can't undo this, so OpenBot asks you every time.",
+              "You can't undo this, so FIN Bot asks you every time.",
             );
             // Asked every time: no standing answer is offered.
             expect(askGoal?.text).toContain("Allow once");
@@ -416,7 +416,7 @@ describe.skipIf(!asked)("the Routines cards", () => {
               "How often": "Once a day",
             });
             expect(askCheckIn?.text).toContain(
-              "You can't undo this, so OpenBot asks you every time.",
+              "You can't undo this, so FIN Bot asks you every time.",
             );
             expect(askCheckIn?.text).not.toContain(
               APPROVAL_CHOICES.allow_always.label,

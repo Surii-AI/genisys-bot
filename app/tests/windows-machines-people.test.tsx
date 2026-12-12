@@ -114,7 +114,7 @@ beforeEach(() => {
           title: "The Windows computer is still there.",
           status: 409,
           detail:
-            "OpenBot made Sam Ortiz a Windows computer here. Remove or forget it under Computers first.",
+            "FIN Bot made Sam Ortiz a Windows computer here. Remove or forget it under Computers first.",
           code: "WINDOWS_COMPUTER_STILL_THERE",
           category: "conflict",
           retryable: false,
@@ -179,7 +179,7 @@ async function listed(view: Awaited<ReturnType<typeof draw>>) {
   await settleReactWork();
 }
 
-test("hidden where this OpenBot can't create Windows computers", async () => {
+test("hidden where this FIN Bot can't create Windows computers", async () => {
   creation = "unavailable";
   const view = await draw();
   await listed(view);
@@ -300,7 +300,7 @@ test.each([
   [
     "ready",
     SLEEP_REFUSED,
-    `Ready. ${SLEEP_REFUSED} OpenBot tries to put it to sleep again when it's next idle.`,
+    `Ready. ${SLEEP_REFUSED} FIN Bot tries to put it to sleep again when it's next idle.`,
   ],
 ])(
   "a %s Windows computer with an error says why once, and what happens next",
@@ -366,7 +366,7 @@ test("a failed Windows computer says it the way Computers does", async () => {
   ).toBeTruthy();
 });
 
-test("removing a person OpenBot made a Windows computer for says, in the dialog, to remove it first", async () => {
+test("removing a person FIN Bot made a Windows computer for says, in the dialog, to remove it first", async () => {
   machines = [machineFor("sam", "ready")];
   const view = await draw();
   await listed(view);
@@ -375,7 +375,7 @@ test("removing a person OpenBot made a Windows computer for says, in the dialog,
   fireEvent.click(within(dialog).getByRole("button", { name: "Remove" }));
   const alert = await within(dialog).findByRole("alert");
   expect(alert.textContent).toContain(
-    "OpenBot made Sam Ortiz a Windows computer here. Remove or forget it under Computers first.",
+    "FIN Bot made Sam Ortiz a Windows computer here. Remove or forget it under Computers first.",
   );
   expect(posts).toContain(`${PEOPLE_PATH}/sam/revoke-access`);
   expect(view.queryByRole("dialog")).not.toBeNull();

@@ -191,7 +191,7 @@ export function createBridgeHost(options: BridgeHostOptions): BridgeHost {
       return fail(id, "failed", "Too many calls at once.");
     const method = methodOf(registry.get(message.capability), message.method);
     if (!method)
-      return fail(id, "unavailable", "OpenBot doesn't offer that here.");
+      return fail(id, "unavailable", "FIN Bot doesn't offer that here.");
     if (jsonLength(message.args) > LIMITS.args)
       return fail(id, "invalid", "The arguments are too big.");
     const args = method.args.safeParse(message.args);
@@ -280,7 +280,7 @@ export function createBridgeHost(options: BridgeHostOptions): BridgeHost {
       destroy();
       onError({
         kind: "navigated",
-        message: "The artifact's page left itself, so OpenBot stopped it.",
+        message: "The artifact's page left itself, so FIN Bot stopped it.",
       });
       return;
     }

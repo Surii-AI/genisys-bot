@@ -162,7 +162,7 @@ test("an approval for a settings change says what it changes, in words a person 
     "manage_app_for_org",
     "manage_organization",
   ]) {
-    expect(asks(tool)).not.toContain("OpenBot settings");
+    expect(asks(tool)).not.toContain("FIN Bot settings");
     expect(asks(tool)).not.toContain(tool.replaceAll("_", " "));
   }
   // A rule saved from the card is titled as the card was.
@@ -199,7 +199,7 @@ test("a step shows the words on the screen in bold and never an asterisk", () =>
   expect(plain.container.textContent).toBe("Type * to search, or _this_.");
 });
 
-test("how to do a job: opening the screen then the job, three answers at most, only OpenBot's screens linked", () => {
+test("how to do a job: opening the screen then the job, three answers at most, only FIN Bot's screens linked", () => {
   const answer = (task: string, path: string | null) => ({
     task,
     screen: { topic: "t", title: "Apps", path },

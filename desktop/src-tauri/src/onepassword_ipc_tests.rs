@@ -34,7 +34,7 @@ mod onepassword_ipc {
     const USERNAME: &str = "octocat-the-username";
     const PASSWORD: &str = "correct-horse-battery-staple";
     /// What a picker command answers any window but the picker's own.
-    const NOT_THE_PICKER: &str = "Only OpenBot Desktop's 1Password window may ask this.";
+    const NOT_THE_PICKER: &str = "Only FIN Bot Desktop's 1Password window may ask this.";
     /// Pages that may never reach a picker command: remote ones, and OpenBot's own at the relay.
     const NOT_LOCAL: [&str; 3] = [
         "http://127.0.0.1:49200/",
@@ -1109,7 +1109,7 @@ mod onepassword_ipc {
         assert_eq!(
             answered,
             Err(serde_json::json!(
-                "OpenBot Desktop couldn't forget the login. Try again."
+                "FIN Bot Desktop couldn't forget the login. Try again."
             ))
         );
         assert!(forgetting.remembered(SITE));
@@ -2198,7 +2198,7 @@ mod onepassword_ipc {
                         let stream = match stream {
                             Ok(stream) => stream,
                             Err(error) => {
-                                eprintln!("the stand-in OpenBot could not accept: {error}");
+                                eprintln!("the stand-in FIN Bot could not accept: {error}");
                                 continue;
                             }
                         };
@@ -2275,7 +2275,7 @@ mod onepassword_ipc {
         // A connection closed before it asked anything is not a request.
         if reader
             .read_line(&mut line)
-            .expect("the stand-in OpenBot: reading the request line")
+            .expect("the stand-in FIN Bot: reading the request line")
             == 0
         {
             return;
@@ -2289,7 +2289,7 @@ mod onepassword_ipc {
             let mut header = String::new();
             let read = reader
                 .read_line(&mut header)
-                .expect("the stand-in OpenBot: reading a header");
+                .expect("the stand-in FIN Bot: reading a header");
             if read == 0 || header.trim().is_empty() {
                 break;
             }
@@ -2305,7 +2305,7 @@ mod onepassword_ipc {
         let mut body = vec![0; length];
         reader
             .read_exact(&mut body)
-            .expect("the stand-in OpenBot: reading the body");
+            .expect("the stand-in FIN Bot: reading the body");
         let seen = Seen {
             port,
             method,
@@ -2339,7 +2339,7 @@ mod onepassword_ipc {
             )
             .as_bytes(),
         ) {
-            eprintln!("the stand-in OpenBot could not answer {}: {error}", seen.path);
+            eprintln!("the stand-in FIN Bot could not answer {}: {error}", seen.path);
         }
         if seen.path == "/api/auth/oauth2/token" {
             state.lock().unwrap().tokens_answered += 1;

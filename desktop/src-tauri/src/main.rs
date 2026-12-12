@@ -254,7 +254,7 @@ impl<'a> StartAttempt<'a> {
             return Err(Self::cancelled());
         }
         shell.starting.compare_exchange(false, true, SeqCst, SeqCst).map_err(|_| {
-            Problem::plain("OpenBot is already starting or finishing a cancelled startup. Wait for it to finish, then try again.")
+            Problem::plain("FIN Bot is already starting or finishing a cancelled startup. Wait for it to finish, then try again.")
         })?;
         Ok(Self {
             shell,
@@ -282,7 +282,7 @@ impl<'a> StartAttempt<'a> {
     }
 
     fn cancelled() -> Problem {
-        Problem::plain("OpenBot startup was cancelled by Stop. Start again when you are ready.")
+        Problem::plain("FIN Bot startup was cancelled by Stop. Start again when you are ready.")
     }
 }
 
@@ -525,7 +525,7 @@ async fn wake_installation_engine<R: tauri::Runtime>(
     .await
     .map_err(|error| {
         Problem::with(
-            "OpenBot could not start the software it runs on. Try again.",
+            "FIN Bot could not start the software it runs on. Try again.",
             error.to_string(),
         )
     })?
@@ -567,7 +567,7 @@ async fn wake_engine(app: tauri::AppHandle, root: String) -> Result<(), Problem>
     .await
     .unwrap_or(false);
     let woken = if gone {
-        log::info!("[wake engine] OpenBot's Podman machine is gone; making it again as setup does");
+        log::info!("[wake engine] FIN Bot's Podman machine is gone; making it again as setup does");
         match engine_ready(&app, saved).await {
             Ok(_) => machine_before_back_end(&app, saved).await,
             Err(problem) => Err(problem),
@@ -652,7 +652,7 @@ async fn machine_before_back_end<R: tauri::Runtime>(
     .await
     .map_err(|error| {
         Problem::with(
-            "OpenBot could not start the software it runs on. Try again.",
+            "FIN Bot could not start the software it runs on. Try again.",
             error.to_string(),
         )
     })?
@@ -727,7 +727,7 @@ fn back_end_started_again(
 ) -> Result<(), Problem> {
     let failed = |detail: String| {
         Problem::with(
-            "OpenBot couldn't start again after reconnecting to the internet. Try Start again.",
+            "FIN Bot couldn't start again after reconnecting to the internet. Try Start again.",
             detail,
         )
     };
@@ -845,7 +845,7 @@ async fn heal_installation_engine<R: tauri::Runtime>(
     .await
     .map_err(|error| {
         Problem::with(
-            "OpenBot could not start the software it runs on. Try again.",
+            "FIN Bot could not start the software it runs on. Try again.",
             error.to_string(),
         )
     })?
@@ -876,9 +876,9 @@ fn ready_responding_engine_after_compose_repair(
     let Some(address) = ready.address.clone().filter(|_| ready.responding) else {
         return Err(Problem::with(
             if install_missing_native {
-                "OpenBot installed the software it runs on, but it isn't answering yet. Try again."
+                "FIN Bot installed the software it runs on, but it isn't answering yet. Try again."
             } else {
-                "OpenBot installed a piece it needs, but the software it runs on isn't answering yet. \
+                "FIN Bot installed a piece it needs, but the software it runs on isn't answering yet. \
                  Try again."
             },
             ready.detail,
@@ -935,32 +935,32 @@ fn plain_row(step: &str, ok: bool, running: bool) -> &'static str {
     if running {
         return match step {
             "engine" | "install-engine" | "create-machine" | "start-machine" | "health-gate" => {
-                "Preparing this computer to run OpenBot."
+                "Preparing this computer to run FIN Bot."
             }
-            "deployment" | "images" => "Downloading OpenBot.",
+            "deployment" | "images" => "Downloading FIN Bot.",
             "installation" => "Finishing the installation.",
             "env" => "Saving your settings.",
-            "services" => "Starting OpenBot's services.",
+            "services" => "Starting FIN Bot's services.",
             "carry-over" => "Bringing your Bots' files and sign-ins across.",
-            "answering" => "Waiting for OpenBot to respond.",
-            "release" => "Updating OpenBot.",
-            "cleanup" | "stopped" | "quit" => "Stopping OpenBot.",
-            "open" => "Opening OpenBot.",
+            "answering" => "Waiting for FIN Bot to respond.",
+            "release" => "Updating FIN Bot.",
+            "cleanup" | "stopped" | "quit" => "Stopping FIN Bot.",
+            "open" => "Opening FIN Bot.",
             _ => "Working on it.",
         };
     }
     match step {
         "engine" | "install-engine" | "create-machine" | "start-machine" | "health-gate" => {
-            "This computer is ready to run OpenBot."
+            "This computer is ready to run FIN Bot."
         }
-        "deployment" | "images" => "OpenBot is downloaded.",
-        "installation" => "OpenBot is installed.",
+        "deployment" | "images" => "FIN Bot is downloaded.",
+        "installation" => "FIN Bot is installed.",
         "env" => "Your settings are saved.",
-        "services" => "OpenBot's services are running.",
+        "services" => "FIN Bot's services are running.",
         "carry-over" => "Your Bots' files and sign-ins are in place.",
-        "answering" | "open" => "OpenBot is ready.",
-        "release" => "OpenBot is updated.",
-        "cleanup" | "stopped" | "quit" => "OpenBot has stopped.",
+        "answering" | "open" => "FIN Bot is ready.",
+        "release" => "FIN Bot is updated.",
+        "cleanup" | "stopped" | "quit" => "FIN Bot has stopped.",
         _ => "Done.",
     }
 }
@@ -1108,7 +1108,7 @@ fn setup_page_stuck(app: &tauri::AppHandle) {
     let handle = app.clone();
     show_prompt(app, setup_stuck_prompt(), move |restart| {
         if restart {
-            log::info!("[ui] restarting OpenBot from the stuck window's alert");
+            log::info!("[ui] restarting FIN Bot from the stuck window's alert");
             restart_into_update(&handle);
         }
         log::info!("[ui] getting the troubleshooting logs from the stuck window's alert");
@@ -1129,8 +1129,8 @@ pub(crate) fn setup_stuck_prompt() -> app_update::Prompt {
     }
 }
 
-const SETUP_STUCK_TITLE: &str = "OpenBot's window isn't responding";
-const SETUP_STUCK_MESSAGE: &str = "OpenBot tried reloading it, and it still isn't updating. Restart OpenBot to try again. Get logs saves what happened to a file you can share.";
+const SETUP_STUCK_TITLE: &str = "FIN Bot's window isn't responding";
+const SETUP_STUCK_MESSAGE: &str = "FIN Bot tried reloading it, and it still isn't updating. Restart FIN Bot to try again. Get logs saves what happened to a file you can share.";
 
 /// The running step last written to the log, so a step that says the same thing on every poll
 /// (an engine that is still starting) is one entry rather than one a second.
@@ -1157,8 +1157,8 @@ fn current_setup_phase() -> telemetry::FailingStep {
 /// update in progress. None of them is recorded as `setup_failed`.
 fn refused_not_failed(problem: &Problem) -> bool {
     problem.said == StartAttempt::cancelled().said
-        || problem.said.starts_with("OpenBot is already starting")
-        || problem.said.starts_with("OpenBot is updating.")
+        || problem.said.starts_with("FIN Bot is already starting")
+        || problem.said.starts_with("FIN Bot is updating.")
 }
 
 fn forget_running_logged() {
@@ -1499,7 +1499,7 @@ back, as every moment is, while the browser sign-in is open (`held_back`).
 */
 fn forward_at_first_show(started_by_installer: bool, come_forward: impl FnOnce(&str)) {
     if started_by_installer {
-        come_forward("the installer started OpenBot");
+        come_forward("the installer started FIN Bot");
     }
 }
 
@@ -1526,7 +1526,7 @@ fn pass_the_foreground_on() {
             "[app update] passed the foreground on, for the installer and the new version"
         ),
         Err(error) => log::info!(
-            "[app update] could not pass the foreground on ({error}); OpenBot was no longer in front"
+            "[app update] could not pass the foreground on ({error}); FIN Bot was no longer in front"
         ),
     }
 }
@@ -1620,7 +1620,7 @@ fn start_own_machine<R: tauri::Runtime>(
             let given = own_machine::PAUSE_GATE.wait(
                 || {
                     report_running_line(app, own_machine::PAUSE_STEP, offer, None);
-                    bring_to_front(app, "OpenBot asks to pause the person's Podman");
+                    bring_to_front(app, "FIN Bot asks to pause the person's Podman");
                 },
                 cancelled,
             );
@@ -1797,7 +1797,7 @@ fn report_downloads<R: tauri::Runtime>(
         Progress {
             step: "images".into(),
             ok: true,
-            detail: "Downloading OpenBot.".into(),
+            detail: "Downloading FIN Bot.".into(),
             running: true,
             download_bytes: (downloads.bytes > 0).then_some(downloads.bytes),
             downloads: Some(downloads),
@@ -1952,7 +1952,7 @@ async fn windows_blocker_from<R: tauri::Runtime>(
     .await
     .unwrap_or_else(|error| {
         Err(Problem::with(
-            "OpenBot could not check Windows setup. Close and reopen OpenBot to try again.",
+            "FIN Bot could not check Windows setup. Close and reopen FIN Bot to try again.",
             error.to_string(),
         ))
     });
@@ -2020,13 +2020,13 @@ fn windows_blocker_instruction(blocker: win::Blocker) -> String {
 async fn windows_fix(app: tauri::AppHandle, blocker: win::Blocker) -> Result<win::Fixed, Problem> {
     let failed = |detail: String| {
         Problem::with(
-            "OpenBot could not set up Windows Subsystem for Linux. Try again, or run the commands \
+            "FIN Bot could not set up Windows Subsystem for Linux. Try again, or run the commands \
              yourself.",
             detail,
         )
     };
     let fix = blocker.fix().ok_or_else(|| {
-        Problem::plain("OpenBot cannot change this setting. Follow the steps on this screen.")
+        Problem::plain("FIN Bot cannot change this setting. Follow the steps on this screen.")
     })?;
     let data = app
         .path()
@@ -2061,7 +2061,7 @@ async fn windows_restart_pending(app: tauri::AppHandle) -> Result<bool, Problem>
     tauri::async_runtime::spawn_blocking(move || Ok(win::restart_pending(&data, &win::boot()?)))
         .await
         .map_err(|error| {
-            Problem::with("OpenBot could not check Windows setup.", error.to_string())
+            Problem::with("FIN Bot could not check Windows setup.", error.to_string())
         })?
 }
 
@@ -2081,7 +2081,7 @@ async fn windows_restart<R: tauri::Runtime>(app: tauri::AppHandle<R>) -> Result<
         win::restart()
     })
     .await
-    .map_err(|error| Problem::with("OpenBot could not restart Windows.", error.to_string()))?
+    .map_err(|error| Problem::with("FIN Bot could not restart Windows.", error.to_string()))?
 }
 
 /// A fix's Windows restart is still owed (`win::record_restart_needed`). Only whether the record is
@@ -2118,7 +2118,7 @@ impl<R: tauri::Runtime> RuntimeUpdateGuard<R> {
                 std::sync::atomic::Ordering::SeqCst,
                 std::sync::atomic::Ordering::SeqCst,
             )
-            .map_err(|_| Problem::plain("OpenBot is already updating."))?;
+            .map_err(|_| Problem::plain("FIN Bot is already updating."))?;
         shell
             .update_cancelled
             .store(false, std::sync::atomic::Ordering::SeqCst);
@@ -2160,16 +2160,16 @@ fn require_update_root(shell: &Shell, root: &Path) -> Result<(), Problem> {
 /// the screen a failed Start leaves, whose Retry runs Start again: `upgrade_due` sends it to
 /// `upgrade_and_start`, which puts the previous version back first.
 const UPGRADE_INTERRUPTED: &str =
-    "OpenBot's last update did not finish. Choose Retry to put the previous version back.";
+    "FIN Bot's last update did not finish. Choose Retry to put the previous version back.";
 
 /// The same, on the installation screen a failed Install or Repair leaves, whose button installs
 /// again, which puts the previous version back first (`put_back_interrupted_upgrade`).
 const UPGRADE_INTERRUPTED_INSTALL: &str =
-    "OpenBot's last update did not finish. Choose Retry installation to put the previous version back.";
+    "FIN Bot's last update did not finish. Choose Retry installation to put the previous version back.";
 
 /// The same, on the running screen, where Show OpenBot is refused and Stop OpenBot leads to Start.
 const UPGRADE_INTERRUPTED_SHOWING: &str =
-    "OpenBot's last update did not finish. Choose Stop OpenBot, then Start OpenBot, to put the previous version back.";
+    "FIN Bot's last update did not finish. Choose Stop FIN Bot, then Start FIN Bot, to put the previous version back.";
 
 /// What Start is given, for an upgrade to start the version it leaves in place.
 struct StartWith {
@@ -2250,7 +2250,7 @@ impl upgrade::Steps for DesktopSteps {
     fn stop(&mut self) -> Result<(), Problem> {
         self.own_containers();
         stop_for_update(&self.app, &self.root)
-            .map_err(|error| Problem::with("OpenBot could not stop to update.", error))
+            .map_err(|error| Problem::with("FIN Bot could not stop to update.", error))
     }
 
     fn has_database(&mut self) -> Result<bool, Problem> {
@@ -2268,7 +2268,7 @@ impl upgrade::Steps for DesktopSteps {
         })
         .map_err(|error| {
             Problem::with(
-                "OpenBot could not back up its database, so it did not update.",
+                "FIN Bot could not back up its database, so it did not update.",
                 error,
             )
         })
@@ -2283,7 +2283,7 @@ impl upgrade::Steps for DesktopSteps {
         .map_err(|error| {
             report(&self.app, "deployment", false, error.clone());
             Problem::with(
-                "OpenBot could not download its new version. Check the internet connection and \
+                "FIN Bot could not download its new version. Check the internet connection and \
                  try again.",
                 error,
             )
@@ -2318,7 +2318,7 @@ impl upgrade::Steps for DesktopSteps {
             stack::start_runtime_database(engine, root, secrets)?;
             stack::restore_runtime_database(engine, root, secrets, from)
         })
-        .map_err(|error| Problem::with("OpenBot could not put its database back.", error))
+        .map_err(|error| Problem::with("FIN Bot could not put its database back.", error))
     }
 }
 
@@ -2401,7 +2401,7 @@ async fn upgrade_and_start_now(
         .load(std::sync::atomic::Ordering::SeqCst)
     {
         return Err(Problem::plain(
-            "OpenBot is already updating. Wait for it to finish before starting.",
+            "FIN Bot is already updating. Wait for it to finish before starting.",
         ));
     }
     let ran = {
@@ -2430,7 +2430,7 @@ async fn upgrade_and_start_now(
                 report_running_plain(
                     &handle,
                     "release",
-                    "Putting back the version OpenBot was updating from.",
+                    "Putting back the version FIN Bot was updating from.",
                 );
                 let previous = upgrade::previous_version(&target);
                 upgrade::recover(&target, &mut steps).map_err(|problem| {
@@ -2491,8 +2491,8 @@ async fn upgrade_and_start_now(
                 &app,
                 "release",
                 true,
-                engine::StepLine::here("OpenBot is updated.")
-                    .logged(format!("OpenBot is on {}.", planned.to)),
+                engine::StepLine::here("FIN Bot is updated.")
+                    .logged(format!("FIN Bot is on {}.", planned.to)),
             );
             remove_superseded_images(&app, &selected);
             desktop_telemetry::installation_settled(&app);
@@ -2514,7 +2514,7 @@ async fn upgrade_and_start_now(
         upgrade::Ran::Back { failed, .. } if cancelled => {
             desktop_telemetry::update_restored(&app, &planned.from, &planned.to);
             Err(Problem::with(
-                "OpenBot stopped before it finished updating, and the version it had is back in place.",
+                "FIN Bot stopped before it finished updating, and the version it had is back in place.",
                 format!(
                     "{}: {}",
                     upgrade::moved_log(&planned),
@@ -2688,7 +2688,7 @@ fn follow_company_release_after_load<R: tauri::Runtime>(app: &tauri::AppHandle<R
         if known.read_is_stale() {
             if let Some(feed) = app_update_feed(&app) {
                 log::info!(
-                    "[app update] the connected OpenBot runs {}; reading the update feed again",
+                    "[app update] the connected FIN Bot runs {}; reading the update feed again",
                     known.server().map_or_else(
                         || "no release that bounds updates".into(),
                         |r| r.to_string()
@@ -2785,7 +2785,7 @@ fn security_floor_backend_due<R: tauri::Runtime>(app: &tauri::AppHandle<R>, root
 
 /// What Start says below the security floor, the notice's own words.
 const SECURITY_FLOOR_SAID: &str =
-    "This version of OpenBot has a security problem. Update to keep using it.";
+    "This version of FIN Bot has a security problem. Update to keep using it.";
 
 /// Whether this version is below the security floor here. The window shows the notice alone while
 /// it is (`desktop/src/SecurityFloor.tsx`).
@@ -2814,7 +2814,7 @@ fn hold_below_security_floor<R: tauri::Runtime>(app: &tauri::AppHandle<R>) {
         return;
     }
     log::warn!(
-        "[security floor] {} is below the security floor {minimum}; OpenBot stays stopped here until it is updated",
+        "[security floor] {} is below the security floor {minimum}; FIN Bot stays stopped here until it is updated",
         app.package_info().version
     );
     let app = app.clone();
@@ -3382,7 +3382,7 @@ async fn check_app_update_for_page<R: tauri::Runtime>(
     check_app_update_now(app).await.map_err(|error| {
         log::warn!("[app update] could not read the update feed: {error}");
         Problem::with(
-            "OpenBot couldn't check for updates. Check your internet connection and try again.",
+            "FIN Bot couldn't check for updates. Check your internet connection and try again.",
             error,
         )
     })
@@ -3516,7 +3516,7 @@ fn dismiss_app_update_for<R: tauri::Runtime>(
     version: &str,
 ) -> Result<(), Problem> {
     let version = semver::Version::parse(version)
-        .map_err(|_| Problem::plain("That isn't a version of OpenBot."))?;
+        .map_err(|_| Problem::plain("That isn't a version of FIN Bot."))?;
     let config = app
         .path()
         .app_config_dir()
@@ -3526,7 +3526,7 @@ fn dismiss_app_update_for<R: tauri::Runtime>(
     app.state::<Shell>()
         .app_update
         .close(&config, &version)
-        .map_err(|e| Problem::from(format!("OpenBot couldn't remember that: {e}")))
+        .map_err(|e| Problem::from(format!("FIN Bot couldn't remember that: {e}")))
 }
 
 /**
@@ -3568,7 +3568,7 @@ async fn install_app_update_steps<R: tauri::Runtime>(
 ) -> Result<(), Problem> {
     // The one condition the updater plugin is registered on (see `setup`).
     if !app.config().plugins.0.contains_key("updater") {
-        return Err(Problem::plain("This build of OpenBot can't update itself."));
+        return Err(Problem::plain("This build of FIN Bot can't update itself."));
     }
     let _update = RuntimeUpdateGuard::begin(&app)?;
     let stopped = std::sync::Arc::new(std::sync::atomic::AtomicBool::new(false));
@@ -3600,7 +3600,7 @@ async fn install_app_update_steps<R: tauri::Runtime>(
         {
             attempt.failed(&app, telemetry::UpdateFailureClass::Cancelled);
             return Err(Problem::plain(
-                "OpenBot was stopped before the update was installed.",
+                "FIN Bot was stopped before the update was installed.",
             ));
         }
         app.state::<Shell>().app_update.restarting();
@@ -3641,8 +3641,8 @@ async fn install_app_update_steps<R: tauri::Runtime>(
         Ok(Ok(())) => {}
         // The new version is already installed, and restarting into it is still right: its Start
         // finds whatever is left running.
-        Ok(Err(error)) => log::warn!("[app update] stopping OpenBot before the restart: {error}"),
-        Err(error) => log::warn!("[app update] stopping OpenBot before the restart: {error}"),
+        Ok(Err(error)) => log::warn!("[app update] stopping FIN Bot before the restart: {error}"),
+        Err(error) => log::warn!("[app update] stopping FIN Bot before the restart: {error}"),
     }
     log::info!("[app update] installed; restarting into it");
     restart_into_update(&app)
@@ -3715,7 +3715,7 @@ async fn download_app_update(
                 .await
                 .map_err(failed)?
                 .ok_or_else(|| DownloadFailed {
-                    problem: Problem::plain("OpenBot is already up to date."),
+                    problem: Problem::plain("FIN Bot is already up to date."),
                     class: telemetry::UpdateFailureClass::Unknown,
                 })
         }
@@ -3805,7 +3805,7 @@ starts the new version, whose Start moves the installation to its release (`foll
 fn stop_before_installer<R: tauri::Runtime>(app: &tauri::AppHandle<R>) {
     if let Err(error) = stop_for_update(app, &stack::default_root()) {
         // The installer runs either way: the new version's Start finds whatever is left running.
-        log::warn!("[app update] stopping OpenBot before the installer: {error}");
+        log::warn!("[app update] stopping FIN Bot before the installer: {error}");
     }
     // While the window is still up and in front: the new version comes forward as it first shows.
     #[cfg(windows)]
@@ -3846,7 +3846,7 @@ fn open_in_place_once_exited(env: &tauri::Env, args: &[std::ffi::OsString]) -> b
     let bundle = match tauri::process::current_binary(env) {
         Ok(exe) => app_location::bundle_of(&exe),
         Err(error) => {
-            log::warn!("[restart] could not read where OpenBot runs from: {error}");
+            log::warn!("[restart] could not read where FIN Bot runs from: {error}");
             None
         }
     };
@@ -3861,13 +3861,13 @@ fn open_in_place_once_exited(env: &tauri::Env, args: &[std::ffi::OsString]) -> b
     ) {
         Ok(_) => {
             log::info!(
-                "[restart] {} opens again once this OpenBot has exited",
+                "[restart] {} opens again once this FIN Bot has exited",
                 bundle.display()
             );
             true
         }
         Err(error) => {
-            log::warn!("[restart] could not start opening OpenBot again after exit: {error}");
+            log::warn!("[restart] could not start opening FIN Bot again after exit: {error}");
             false
         }
     }
@@ -3905,7 +3905,7 @@ fn this_app_place<R: tauri::Runtime>(app: &tauri::AppHandle<R>) -> app_location:
     match std::env::current_exe() {
         Ok(exe) => app_location::place(&exe),
         Err(error) => {
-            log::warn!("[move to Applications] could not read where OpenBot runs from: {error}");
+            log::warn!("[move to Applications] could not read where FIN Bot runs from: {error}");
             app_location::Place::Fine
         }
     }
@@ -4177,10 +4177,10 @@ machine's drive again every few seconds and send `setup:downloads`.
 async fn move_engine_here(app: tauri::AppHandle) -> Result<(), Problem> {
     desktop_connected::local_only(&app)?;
     if !cfg!(target_os = "windows") {
-        return Err(Problem::plain("OpenBot moves its storage only on Windows."));
+        return Err(Problem::plain("FIN Bot moves its storage only on Windows."));
     }
     let home = engine::machine_home()
-        .ok_or_else(|| Problem::plain("OpenBot has no folder to move its storage to."))?;
+        .ok_or_else(|| Problem::plain("FIN Bot has no folder to move its storage to."))?;
     let target = home
         .join("containers")
         .join("podman")
@@ -4273,16 +4273,16 @@ fn move_steps(
 fn move_engine_failed_line(to: Option<&str>, now_on: Option<&str>) -> String {
     match (to, now_on) {
         (Some(to), Some(now_on)) if to == now_on => {
-            format!("OpenBot moved its storage to {to}, but couldn't start it again.")
+            format!("FIN Bot moved its storage to {to}, but couldn't start it again.")
         }
         (Some(to), Some(now_on)) => {
-            format!("OpenBot couldn't move its storage to {to}. It is still on {now_on}.")
+            format!("FIN Bot couldn't move its storage to {to}. It is still on {now_on}.")
         }
-        (Some(to), None) => format!("OpenBot couldn't move its storage to {to}."),
+        (Some(to), None) => format!("FIN Bot couldn't move its storage to {to}."),
         (None, Some(now_on)) => {
-            format!("OpenBot couldn't move its storage. It is still on {now_on}.")
+            format!("FIN Bot couldn't move its storage. It is still on {now_on}.")
         }
-        (None, None) => "OpenBot couldn't move its storage.".to_string(),
+        (None, None) => "FIN Bot couldn't move its storage.".to_string(),
     }
 }
 
@@ -4304,7 +4304,7 @@ async fn prepare_installation(
         .load(std::sync::atomic::Ordering::SeqCst)
     {
         return Err(Problem::plain(
-            "OpenBot is updating. Wait for it to finish before repairing.",
+            "FIN Bot is updating. Wait for it to finish before repairing.",
         ));
     }
     let asked = std::time::Instant::now();
@@ -4369,7 +4369,7 @@ async fn prepare_installation_inner(
             let _startup = attempt.lock_current()?;
             if shell.containers.lock().unwrap().is_some() || shell.root.lock().unwrap().is_some() {
                 return Err(Problem::plain(
-                    "Stop OpenBot before changing its local installation.",
+                    "Stop FIN Bot before changing its local installation.",
                 ));
             }
             remember_selected_root(&shell, &root);
@@ -4410,7 +4410,7 @@ async fn prepare_installation_inner(
                 &handle,
                 "installation",
                 true,
-                "OpenBot is already installed.",
+                "FIN Bot is already installed.",
             );
             return Ok(harness);
         }
@@ -4432,7 +4432,7 @@ async fn prepare_installation_inner(
         report_running_plain(
             &handle,
             "images",
-            "Checking what OpenBot needs to download.",
+            "Checking what FIN Bot needs to download.",
         );
         // On OpenBot's own machine on Windows the downloads go through the machine's network, which
         // a Retry reaches without starting the machine again: checked, and set up again, first.
@@ -4492,7 +4492,7 @@ async fn prepare_installation_inner(
             &handle,
             "images",
             true,
-            engine::StepLine::here("OpenBot is downloaded.").logged(format!(
+            engine::StepLine::here("FIN Bot is downloaded.").logged(format!(
                 "Local software is downloaded ({}/{}).",
                 images.len(),
                 images.len()
@@ -4507,7 +4507,7 @@ async fn prepare_installation_inner(
                 .map_err(|e| Problem::from(e.to_string()))?,
             &root,
         )?;
-        report_plain(&handle, "installation", true, "OpenBot is installed.");
+        report_plain(&handle, "installation", true, "FIN Bot is installed.");
         Ok::<Option<harness::HarnessChoice>, Problem>(harness)
     })
     .await
@@ -4600,7 +4600,7 @@ async fn engine_new_enough<R: tauri::Runtime>(
     .await
     .map_err(|error| {
         Problem::with(
-            "OpenBot could not check the software it runs on. Try again.",
+            "FIN Bot could not check the software it runs on. Try again.",
             format!("the engine version check did not run: {error}"),
         )
     })?;
@@ -4635,7 +4635,7 @@ async fn engine_answering(
     app: &tauri::AppHandle,
     saved: Option<engine::Engine>,
 ) -> Result<(engine::Address, engine::StepLine), Problem> {
-    report_running_plain(app, "engine", "Checking the software OpenBot needs.");
+    report_running_plain(app, "engine", "Checking the software FIN Bot needs.");
     let found = engine::detect_saved(saved);
     desktop_telemetry::observe_engine(app, &found);
     let root = stack::default_root();
@@ -4651,7 +4651,7 @@ async fn engine_answering(
     .await
     .map_err(|error| {
         Problem::with(
-            "OpenBot could not check the software it runs on. Try again.",
+            "FIN Bot could not check the software it runs on. Try again.",
             format!("the engine check did not run: {error}"),
         )
     })?;
@@ -4672,7 +4672,7 @@ async fn engine_answering(
                 .await
                 .map_err(|error| {
                     Problem::with(
-                        "OpenBot couldn't start the software it runs on. Try again.",
+                        "FIN Bot couldn't start the software it runs on. Try again.",
                         error.to_string(),
                     )
                 })??;
@@ -4697,7 +4697,7 @@ async fn engine_answering(
     report_running(
         app,
         "install-engine",
-        "Looking for the software OpenBot runs on.",
+        "Looking for the software FIN Bot runs on.",
         None,
     );
     let telemetry_app = app.clone();
@@ -4745,7 +4745,7 @@ async fn engine_answering(
     .await
     .map_err(|error| {
         Problem::with(
-            "OpenBot could not install the software it needs. Try again.",
+            "FIN Bot could not install the software it needs. Try again.",
             format!("the install task did not run: {error}"),
         )
     })?;
@@ -4854,7 +4854,7 @@ async fn engine_answering(
     .await
     .map_err(|error| {
         Problem::with(
-            "OpenBot couldn't start the software it runs on. Try again.",
+            "FIN Bot couldn't start the software it runs on. Try again.",
             format!("the machine start did not run: {error}"),
         )
     })??;
@@ -4878,7 +4878,7 @@ async fn engine_answering(
         .filter(|_| ready.responding)
         .ok_or_else(|| {
             Problem::with(
-                "OpenBot set up the software it runs on, but it is still not answering. Try again.",
+                "FIN Bot set up the software it runs on, but it is still not answering. Try again.",
                 ready.detail,
             )
         })?;
@@ -4891,7 +4891,7 @@ async fn engine_answering(
 fn ensure_linux_podman_api(shell: &Shell, address: &engine::Address) -> Result<(), Problem> {
     if !matches!(*shell.quit.phase.lock().unwrap(), QuitPhase::Idle) {
         return Err(Problem::plain(
-            "OpenBot is quitting. Start it again to continue.",
+            "FIN Bot is quitting. Start it again to continue.",
         ));
     }
     shell
@@ -4942,8 +4942,8 @@ async fn deployment_ready<R: tauri::Runtime>(
     report_running_line(
         app,
         "deployment",
-        engine::StepLine::here("Checking which version of OpenBot to download.")
-            .logged("Checking the OpenBot release."),
+        engine::StepLine::here("Checking which version of FIN Bot to download.")
+            .logged("Checking the FIN Bot release."),
         None,
     );
     // Both release discovery and downloading use blocking HTTP. Keeping them in a blocking task
@@ -4958,8 +4958,8 @@ async fn deployment_ready<R: tauri::Runtime>(
             report_running_line(
                 &handle,
                 "deployment",
-                engine::StepLine::here("Downloading OpenBot.")
-                    .logged(format!("Downloading OpenBot {version}.")),
+                engine::StepLine::here("Downloading FIN Bot.")
+                    .logged(format!("Downloading FIN Bot {version}.")),
                 None,
             );
             // A pinned build lays out the commit it was cut from; any other release is a tag.
@@ -4976,7 +4976,7 @@ async fn deployment_ready<R: tauri::Runtime>(
     .map_err(|error| {
         report(app, "deployment", false, error.clone());
         Problem::with(
-            "OpenBot could not download what it needs to run. Check the internet \
+            "FIN Bot could not download what it needs to run. Check the internet \
              connection and try again.",
             error,
         )
@@ -4985,11 +4985,11 @@ async fn deployment_ready<R: tauri::Runtime>(
     // app published ahead of the release it needs. Saying so beats the Compose error that follows.
     if deployment::predates_containers(root) {
         let detail = format!(
-            "OpenBot {version} runs its server on the host; this app runs it in a container."
+            "FIN Bot {version} runs its server on the host; this app runs it in a container."
         );
         report(app, "deployment", false, detail.clone());
         return Err(Problem::with(
-            "This OpenBot app needs a newer OpenBot release than the latest one. Try again \
+            "This FIN Bot app needs a newer FIN Bot release than the latest one. Try again \
              once it is published.",
             detail,
         ));
@@ -5029,7 +5029,7 @@ fn download_missing<R: tauri::Runtime>(
         "[images] downloading {}, which this needs and the engine does not have",
         missing.join(", ")
     );
-    report_running_plain(app, "images", "Downloading OpenBot.");
+    report_running_plain(app, "images", "Downloading FIN Bot.");
     let pacer = Mutex::new(pull_metrics::Pacer::default());
     let sizes = {
         let address = address.clone();
@@ -5058,7 +5058,7 @@ fn download_missing<R: tauri::Runtime>(
             }
         },
     )?;
-    report_plain(app, "images", true, "OpenBot is downloaded.");
+    report_plain(app, "images", true, "FIN Bot is downloaded.");
     Ok(())
 }
 
@@ -5070,8 +5070,8 @@ fn sign_in_reference(
 ) -> Result<String, Problem> {
     reference(root, published).map_err(|error| {
         Problem::with(
-            "This version of OpenBot cannot sign in to that plan. Use an API key instead, or \
-             update OpenBot.",
+            "This version of FIN Bot cannot sign in to that plan. Use an API key instead, or \
+             update FIN Bot.",
             error,
         )
     })
@@ -5208,7 +5208,7 @@ impl ChosenModel {
                     openbot_env::read_plan_store(root)
                         .map_err(|error| {
                             Problem::with(
-                                "OpenBot could not read the saved ChatGPT sign-in.",
+                                "FIN Bot could not read the saved ChatGPT sign-in.",
                                 format!("{}: {error}", root.join(openbot_env::CHATGPT_STORE_FILE).display()),
                             )
                         })?
@@ -5310,7 +5310,7 @@ fn intelligence_key_for_start(
     })?;
     if key.trim().is_empty() {
         return Err(Problem::plain(
-            "OpenBot's connection to its services on this computer is missing. Start OpenBot to set \
+            "FIN Bot's connection to its services on this computer is missing. Start FIN Bot to set \
              it up again.",
         )
         .connection(openbot_desktop_lib::problem::Connection::Intelligence));
@@ -5338,7 +5338,7 @@ fn require_existing_encryption_key(
     // Only a verified fresh database may receive a newly minted encryption key.
     if configured || existing_postgres_volume()? {
         return Err(Problem::plain(
-            "This installation's saved encryption key is missing, invalid, or public. Restore its original private key from backup, or get help preserving its saved data. OpenBot will not replace the key automatically.",
+            "This installation's saved encryption key is missing, invalid, or public. Restore its original private key from backup, or get help preserving its saved data. FIN Bot will not replace the key automatically.",
         ));
     }
     Ok(())
@@ -5379,7 +5379,7 @@ fn require_existing_encryption_key_with_recovery(
             if found.volumes.is_empty() {
                 return Ok(());
             }
-            let mut problem = Problem::plain("OpenBot found data from a previous installation, such as Bots' files and browser sign-ins. OpenBot will not reuse it in a new installation. Restore the previous installation's folder to keep it, or choose Start fresh to delete it.");
+            let mut problem = Problem::plain("FIN Bot found data from a previous installation, such as Bots' files and browser sign-ins. FIN Bot will not reuse it in a new installation. Restore the previous installation's folder to keep it, or choose Start fresh to delete it.");
             match fresh_root_without_encryption_key(root, secrets) {
                 Ok(true) if found.resettable() => {
                     problem.leftover = Some(Box::new(LeftoverReset {
@@ -5408,9 +5408,9 @@ fn require_existing_encryption_key_with_recovery(
     match recovery {
         Ok(Some(found)) if found.database.is_some() && found.resettable() => {
             problem.said = if found.volumes.len() > 1 {
-                "OpenBot found a database and other data from a previous installation, but its encryption key is unavailable. Restore the original key to keep its saved data, or choose Start fresh to delete it."
+                "FIN Bot found a database and other data from a previous installation, but its encryption key is unavailable. Restore the original key to keep its saved data, or choose Start fresh to delete it."
             } else {
-                "OpenBot found a database from a previous installation, but its encryption key is unavailable. Restore the original key to keep its saved data, or choose Start fresh to delete it."
+                "FIN Bot found a database from a previous installation, but its encryption key is unavailable. Restore the original key to keep its saved data, or choose Start fresh to delete it."
             }
             .into();
             problem.leftover = Some(Box::new(LeftoverReset {
@@ -5464,7 +5464,7 @@ fn fresh_root_without_encryption_key(
         return Ok(false);
     }
     let unknown = || {
-        Problem::plain("OpenBot could not verify that this is an unconfigured installation. Its leftover data cannot be reset here.")
+        Problem::plain("FIN Bot could not verify that this is an unconfigured installation. Its leftover data cannot be reset here.")
     };
     let settings = openbot_env::read_already_set(&root.join(".env"), &["DATABASE_URL"])
         .map_err(|_| unknown())?;
@@ -5504,7 +5504,7 @@ fn reset_leftover_database_with(
     let attempt = StartAttempt::begin(shell)?;
     let _startup = attempt.lock_current()?;
     if shell.containers.lock().unwrap().is_some() || shell.root.lock().unwrap().is_some() {
-        return Err(Problem::plain("OpenBot still owns running services. Choose Stop OpenBot before resetting leftover data."));
+        return Err(Problem::plain("FIN Bot still owns running services. Choose Stop FIN Bot before resetting leftover data."));
     }
     if shell
         .selected_root
@@ -5638,7 +5638,7 @@ async fn start_stack_now<R: tauri::Runtime>(
         .load(std::sync::atomic::Ordering::SeqCst)
     {
         return Err(Problem::plain(
-            "OpenBot is updating. Wait for it to finish before starting.",
+            "FIN Bot is updating. Wait for it to finish before starting.",
         ));
     }
     let root = stack::root_from(&root);
@@ -5716,7 +5716,7 @@ async fn start_stack_inner<R: tauri::Runtime>(
             .is_some_and(|owned| owned.root != root)
         {
             return Err(Problem::plain(
-                "OpenBot still has services from another installation to stop. Choose Stop OpenBot before starting in a different folder.",
+                "FIN Bot still has services from another installation to stop. Choose Stop FIN Bot before starting in a different folder.",
             ));
         }
         // A rejected concurrent Start must not replace the accepted attempt's selection.
@@ -5788,8 +5788,8 @@ async fn start_stack_inner<R: tauri::Runtime>(
         // evidence, not the sentence: it names a published image, which is not a thing the
         // person chose or can change.
         harness::PickError::Refused(detail) => Problem::with(
-            "This version of OpenBot does not include the Bot you picked. Go back and choose \
-                 another, or update OpenBot.",
+            "This version of FIN Bot does not include the Bot you picked. Go back and choose \
+                 another, or update FIN Bot.",
             detail,
         ),
     })?;
@@ -5876,7 +5876,7 @@ async fn start_stack_inner<R: tauri::Runtime>(
         {
             stack::down(&found, &root).map_err(|error| {
                 Problem::with(
-                    "OpenBot couldn't restart with its new network settings. Try Start again.",
+                    "FIN Bot couldn't restart with its new network settings. Try Start again.",
                     error,
                 )
             })?;
@@ -5959,7 +5959,7 @@ async fn start_stack_inner<R: tauri::Runtime>(
             picked.as_ref().and_then(|picked| picked.installed_port()),
         )
         .map_err(|error| {
-            Problem::with("OpenBot could not read its local ports.", error.to_string())
+            Problem::with("FIN Bot could not read its local ports.", error.to_string())
         })?;
         setup_phase("cleanup");
         let reclaimed = cleanup_before_start(&app, &attempt, &root, stack::stop_processes_under)?;
@@ -5973,7 +5973,7 @@ async fn start_stack_inner<R: tauri::Runtime>(
         let ours = stack::ports_we_already_publish(&found, &root);
         // The last run's own ports are waited for before anything moves off them (`for_start`).
         let own = openbot_env::Ports::recorded(&root).map_err(|error| {
-            Problem::with("OpenBot could not read its local ports.", error.to_string())
+            Problem::with("FIN Bot could not read its local ports.", error.to_string())
         })?;
         let ports = previous_ports
             .for_start(
@@ -5984,7 +5984,7 @@ async fn start_stack_inner<R: tauri::Runtime>(
             )
             .map_err(|error| {
                 Problem::with(
-                    "OpenBot could not find available local ports. Try Start again.",
+                    "FIN Bot could not find available local ports. Try Start again.",
                     error.to_string(),
                 )
             })?;
@@ -6061,7 +6061,7 @@ async fn start_stack_inner<R: tauri::Runtime>(
             use std::os::unix::fs::MetadataExt as _;
             let owner = std::fs::metadata(&root).map_err(|error| {
                 Problem::with(
-                    "OpenBot could not read its installation folder.",
+                    "FIN Bot could not read its installation folder.",
                     format!("{}: {error}", root.display()),
                 )
             })?;
@@ -6090,7 +6090,7 @@ async fn start_stack_inner<R: tauri::Runtime>(
 
         // Installation already verified these images. Start only raises the local containers;
         // its no-pull policy sends missing assets back to the installation step.
-        report_running_plain(&app, "services", "Starting OpenBot's services.");
+        report_running_plain(&app, "services", "Starting FIN Bot's services.");
 
         // Only an installed harness needs the local service; a BYO endpoint is already running
         // elsewhere, and a Bot a plan's own engine serves runs there (`stack::plan_engine`).
@@ -6136,7 +6136,7 @@ async fn start_stack_inner<R: tauri::Runtime>(
         // The server applies its migrations as it starts. In an installation whose Compose file is
         // an earlier release's, they ran with that `up`: `migrate` is the dependency Compose
         // completes before it starts `server`, once, and a failed one fails the `up`.
-        report_plain(&app, "services", true, "OpenBot's services are running.");
+        report_plain(&app, "services", true, "FIN Bot's services are running.");
 
         // `compose up` succeeds once it has asked for everything. A service that then exits is not its
         // problem, and both Bots exit immediately without a model key. Reported and made fatal here;
@@ -6171,7 +6171,7 @@ async fn start_stack_inner<R: tauri::Runtime>(
                     &app,
                     "carry-over",
                     false,
-                    "Your Bots' files and sign-ins from before are not in place yet. OpenBot tries \
+                    "Your Bots' files and sign-ins from before are not in place yet. FIN Bot tries \
                      again the next time it starts.",
                 );
             }
@@ -6191,7 +6191,7 @@ async fn start_stack_inner<R: tauri::Runtime>(
     report_running_plain(
         &app,
         "answering",
-        "Starting OpenBot. This can take a few minutes the first time.",
+        "Starting FIN Bot. This can take a few minutes the first time.",
     );
     let ticket = attempt.generation;
     let waiting = app.clone();
@@ -6254,7 +6254,7 @@ async fn start_stack_inner<R: tauri::Runtime>(
         .map(|owned| owned.address.clone())
         .ok_or_else(|| {
             Problem::with(
-                "The software OpenBot runs on isn't running. Try Start again.",
+                "The software FIN Bot runs on isn't running. Try Start again.",
                 "the local container runtime is unavailable",
             )
         })?;
@@ -6266,7 +6266,7 @@ async fn start_stack_inner<R: tauri::Runtime>(
     preparation::record_launch(&root, requested_harness.as_ref())?;
     let config = app.path().app_config_dir().map_err(|error| {
         Problem::with(
-            "OpenBot could not remember this installation for next time.",
+            "FIN Bot could not remember this installation for next time.",
             error.to_string(),
         )
     })?;
@@ -6284,7 +6284,7 @@ async fn start_stack_inner<R: tauri::Runtime>(
     );
     watch_connections(app.clone(), root, host_token, generation, ports.server);
 
-    report_plain(&app, "answering", true, "OpenBot is ready.");
+    report_plain(&app, "answering", true, "FIN Bot is ready.");
     Ok(())
 }
 
@@ -6734,7 +6734,7 @@ fn show_shutting_down<R: tauri::Runtime>(app: &tauri::AppHandle<R>) {
     }
     let _ = window.show();
     let _ = window.unminimize();
-    focus(&window, "OpenBot is shutting down");
+    focus(&window, "FIN Bot is shutting down");
 }
 
 fn report_quit<R: tauri::Runtime>(app: &tauri::AppHandle<R>, step: QuitStep, state: QuitStepState) {
@@ -7015,7 +7015,7 @@ where
             })),
         },
         Err(local_eval::Failure::Unavailable) => {
-            Err("this build has no command-line tool to stop the backend OpenBot created".into())
+            Err("this build has no command-line tool to stop the backend FIN Bot created".into())
         }
         Err(local_eval::Failure::Cancelled) if by == local_eval::ShutdownBy::Stop => Ok(()),
         Err(failure) => Err(not_stopped(wire_name(failure))),
@@ -7038,7 +7038,7 @@ fn stop_for_uninstall(asked: uninstall::Asked) -> i32 {
     std::thread::spawn(|| {
         std::thread::sleep(uninstall::LIMIT);
         log::warn!("[uninstall] gave up after {:?}", uninstall::LIMIT);
-        println!("OpenBot didn't finish stopping in time. Uninstalling anyway.");
+        println!("FIN Bot didn't finish stopping in time. Uninstalling anyway.");
         std::process::exit(1);
     });
     let root = last_launched_root().unwrap_or_else(stack::default_root);
@@ -7125,7 +7125,7 @@ fn machine_home_fallback_line(root: &Path, profile: Option<&str>) -> String {
     let profile = profile
         .and_then(win::drive_of)
         .unwrap_or_else(|| "C:".to_string());
-    format!("{install} can't hold OpenBot's storage, so it's on {profile}.")
+    format!("{install} can't hold FIN Bot's storage, so it's on {profile}.")
 }
 
 /// At every launch, delete the Google sign-in for Gemini an earlier version saved in the install
@@ -7323,7 +7323,7 @@ fn down_owned_containers(shell: &Shell, root: &Path) -> Result<(), String> {
         Some(owned) => stack::down(&owned.address, root),
         None if shell.stopped_container_root.lock().unwrap().as_deref() == Some(root) => Ok(()),
         None if root.join("docker-compose.yml").exists() => Err(
-            "OpenBot has no runtime ownership for this installation. Stop its containers using the original engine and context before starting OpenBot again.".into(),
+            "FIN Bot has no runtime ownership for this installation. Stop its containers using the original engine and context before starting FIN Bot again.".into(),
         ),
         None => Ok(()),
     }
@@ -7375,7 +7375,7 @@ fn answering_before_stop(address: &engine::Address) {
 
 /// What Stop says, first, when the software OpenBot runs on did not answer and its machine did not
 /// say it was stopped. The next launch says it of a Quit that found the same, as its headline.
-const ENGINE_UNREACHABLE_AT_STOP: &str = "OpenBot couldn't reach the software it runs on, so some of OpenBot may still be running. Stop OpenBot again to retry.";
+const ENGINE_UNREACHABLE_AT_STOP: &str = "FIN Bot couldn't reach the software it runs on, so some of FIN Bot may still be running. Stop FIN Bot again to retry.";
 
 /**
 What Stop and Quit find of the engine before they stop anything.
@@ -7413,7 +7413,7 @@ impl EngineAtStop {
     fn down<'a>(self, down: impl FnOnce(&Path) -> Result<(), String> + 'a) -> StopStep<'a> {
         if self == EngineAtStop::MachineStopped {
             Box::new(|_| {
-                log::info!("[stop] OpenBot's machine is stopped: its containers stopped with it");
+                log::info!("[stop] FIN Bot's machine is stopped: its containers stopped with it");
                 Ok(())
             })
         } else {
@@ -7617,11 +7617,11 @@ where
             Err(Problem::with(ENGINE_UNREACHABLE_AT_STOP, error))
         }
         (Err(error), Ok(_)) => Err(Problem::with(
-            "OpenBot could not stop a folder operation.",
+            "FIN Bot could not stop a folder operation.",
             error,
         )),
         (Err(error), Err(problem)) => Err(Problem::with(
-            "OpenBot could not finish stopping its work.",
+            "FIN Bot could not finish stopping its work.",
             format!("{error}\n{}", problem_detail(problem)),
         )),
     };
@@ -7656,7 +7656,7 @@ fn require_no_exited_compose_services(
         report_failure(line.to_string());
     }
     Err(Problem::with(
-        "Part of OpenBot stopped during startup.",
+        "Part of FIN Bot stopped during startup.",
         detail,
     ))
 }
@@ -7705,7 +7705,7 @@ fn compose_environment<R: tauri::Runtime>(
 
 /// What Restart says when it cannot make the server again with the settings it has now.
 const RESTART_NEEDS_START: &str =
-    "OpenBot couldn't restart with your current settings. Choose Stop OpenBot, then Start OpenBot.";
+    "FIN Bot couldn't restart with your current settings. Choose Stop FIN Bot, then Start FIN Bot.";
 
 /**
 `compose_environment` for the running deployment at `root`, from where Start left everything: the
@@ -7749,10 +7749,10 @@ fn saved_start_environment<R: tauri::Runtime>(
     credentials.extend(broker_runtime(root));
     let settings =
         openbot_env::read_already_set(&root.join(".env"), &PINNED_SETTINGS).map_err(|error| {
-            Problem::with("OpenBot could not read its settings.", error.to_string())
+            Problem::with("FIN Bot could not read its settings.", error.to_string())
         })?;
     let ports = openbot_env::Ports::read(root).map_err(|error| {
-        Problem::with("OpenBot could not read its local ports.", error.to_string())
+        Problem::with("FIN Bot could not read its local ports.", error.to_string())
     })?;
     Ok(compose_environment(
         app,
@@ -7906,8 +7906,8 @@ fn known_safe_quit_cleanup_failure(line: &str) -> QuitCleanupFailure {
 
 fn quit_cleanup_failure_summary(failure: QuitCleanupFailure) -> &'static str {
     match failure {
-        QuitCleanupFailure::HostProcesses => "OpenBot could not confirm all app processes stopped.",
-        QuitCleanupFailure::Containers => "OpenBot could not confirm all containers stopped.",
+        QuitCleanupFailure::HostProcesses => "FIN Bot could not confirm all app processes stopped.",
+        QuitCleanupFailure::Containers => "FIN Bot could not confirm all containers stopped.",
     }
 }
 
@@ -7947,9 +7947,9 @@ notice records only that it happened.
 fn take_local_eval_stop_notice(root: &Path) -> Option<Problem> {
     std::fs::remove_file(root.join(LOCAL_EVAL_STOP_NOTICE_FILE)).ok()?;
     Some(Problem::with(
-        "When OpenBot last quit, some of its services didn't stop. They may still be running. \
-         Stopping OpenBot again asks them to stop.",
-        "the backend stack did not stop when OpenBot last quit",
+        "When FIN Bot last quit, some of its services didn't stop. They may still be running. \
+         Stopping FIN Bot again asks them to stop.",
+        "the backend stack did not stop when FIN Bot last quit",
     ))
 }
 
@@ -8011,7 +8011,7 @@ fn read_quit_cleanup_notice(root: &Path) -> Result<Option<Problem>, Problem> {
         Err(error) if error.kind() == std::io::ErrorKind::NotFound => return Ok(None),
         Err(error) => {
             return Err(Problem::with(
-                "OpenBot could not read its previous shutdown notice.",
+                "FIN Bot could not read its previous shutdown notice.",
                 format!("{}: {error}", path.display()),
             ))
         }
@@ -8020,14 +8020,14 @@ fn read_quit_cleanup_notice(root: &Path) -> Result<Option<Problem>, Problem> {
         .metadata()
         .map_err(|error| {
             Problem::with(
-                "OpenBot could not read its previous shutdown notice.",
+                "FIN Bot could not read its previous shutdown notice.",
                 format!("{}: {error}", path.display()),
             )
         })?
         .len();
     if size > QUIT_CLEANUP_NOTICE_LIMIT as u64 {
         return Err(Problem::with(
-            "OpenBot could not read its previous shutdown notice.",
+            "FIN Bot could not read its previous shutdown notice.",
             format!(
                 "{}: shutdown notice exceeded its size limit",
                 path.display()
@@ -8036,13 +8036,13 @@ fn read_quit_cleanup_notice(root: &Path) -> Result<Option<Problem>, Problem> {
     }
     let notice: QuitCleanupNotice = serde_json::from_reader(file).map_err(|error| {
         Problem::with(
-            "OpenBot could not read its previous shutdown notice.",
+            "FIN Bot could not read its previous shutdown notice.",
             format!("{}: {error}", path.display()),
         )
     })?;
     std::fs::remove_file(&path).map_err(|error| {
         Problem::with(
-            "OpenBot could not clear its previous shutdown notice.",
+            "FIN Bot could not clear its previous shutdown notice.",
             format!("{}: {error}", path.display()),
         )
     })?;
@@ -8059,7 +8059,7 @@ fn read_quit_cleanup_notice(root: &Path) -> Result<Option<Problem>, Problem> {
     let said = if notice.engine_unreachable {
         ENGINE_UNREACHABLE_AT_STOP
     } else {
-        "OpenBot had trouble shutting down last time."
+        "FIN Bot had trouble shutting down last time."
     };
     Ok(Some(Problem::with(said, detail)))
 }
@@ -8370,7 +8370,7 @@ async fn show_openbot<R: tauri::Runtime>(app: tauri::AppHandle<R>) -> Result<(),
         show_openbot_on(app, &ports)
     })
     .await
-    .map_err(|error| Problem::with("OpenBot could not open its window.", error.to_string()))
+    .map_err(|error| Problem::with("FIN Bot could not open its window.", error.to_string()))
     .and_then(|shown| shown);
     logging::outcome("show", asked, &shown);
     shown
@@ -8381,7 +8381,7 @@ fn ports_for_shell<R: tauri::Runtime>(
 ) -> Result<openbot_env::Ports, Problem> {
     let root = cleanup_root(&app.state::<Shell>(), &stack::default_root());
     openbot_env::Ports::read(&root).map_err(|error| {
-        Problem::with("OpenBot could not read its local ports.", error.to_string())
+        Problem::with("FIN Bot could not read its local ports.", error.to_string())
     })
 }
 
@@ -8400,10 +8400,10 @@ fn show_openbot_on<R: tauri::Runtime>(
         return Err(Problem::plain(UPGRADE_INTERRUPTED_SHOWING));
     }
     if recovery_required_or_pending_quit_notice(&shell, &root) {
-        return Err("Part of OpenBot needs recovery. Try starting OpenBot once more.".into());
+        return Err("Part of FIN Bot needs recovery. Try starting FIN Bot once more.".into());
     }
     let (url, address) = owned_app(&shell, &root, ports).ok_or_else(|| {
-        format!("OpenBot could not verify its app on port {port} belongs to this installation. Try starting OpenBot again.")
+        format!("FIN Bot could not verify its app on port {port} belongs to this installation. Try starting FIN Bot again.")
     })?;
     // Held either way: it is running, and this session's from now on, as one Start raised is. A
     // launch that found it running and needs a newer app said "Not running" in the tray otherwise.
@@ -8427,24 +8427,24 @@ fn show_openbot_on<R: tauri::Runtime>(
         }
         None => url,
     };
-    log::info!("[show] navigating to the owned OpenBot app");
+    log::info!("[show] navigating to the owned FIN Bot app");
     let window = app
         .get_webview_window("main")
-        .ok_or("the OpenBot window is not there to show it in")?;
+        .ok_or("the FIN Bot window is not there to show it in")?;
     let destination: tauri::Url = destination
         .parse()
-        .map_err(|_| "OpenBot returned an invalid app destination.".to_string())?;
+        .map_err(|_| "FIN Bot returned an invalid app destination.".to_string())?;
     let destination = opened_by_setup(destination);
     // Through the entry address, so the window has the install's cookie (`owned_app_entry`).
     let destination = owned_app_entry(&shell, &root, &address, &destination);
     let outcome = window
         .navigate(destination)
-        .map_err(|_| Problem::plain("OpenBot could not navigate to its app."));
+        .map_err(|_| Problem::plain("FIN Bot could not navigate to its app."));
     log::info!("[show] navigate returned {outcome:?}");
     // Setup is over and OpenBot is what the person uses now: in front, wherever they had gone
     // while it started.
     if outcome.is_ok() {
-        bring_to_front(&app, "OpenBot is showing");
+        bring_to_front(&app, "FIN Bot is showing");
     }
     outcome
 }
@@ -8463,7 +8463,7 @@ fn configured_setup_url(
         .windows
         .iter()
         .find(|window| window.label == "main")
-        .ok_or("the OpenBot setup window is not configured")?;
+        .ok_or("the FIN Bot setup window is not configured")?;
     match &window.url {
         tauri::WebviewUrl::External(url) | tauri::WebviewUrl::CustomProtocol(url) => {
             Ok(url.clone())
@@ -8502,7 +8502,7 @@ fn configured_setup_url(
                     .map_err(|error| format!("invalid setup page path: {error}"))
             }
         }
-        _ => Err("the OpenBot setup window URL is not supported".into()),
+        _ => Err("the FIN Bot setup window URL is not supported".into()),
     }
 }
 
@@ -8528,7 +8528,7 @@ fn setup_destination<R: tauri::Runtime>(app: &tauri::AppHandle<R>) -> Result<tau
 fn show_setup<R: tauri::Runtime>(app: tauri::AppHandle<R>) -> Result<(), String> {
     let window = app
         .get_webview_window("main")
-        .ok_or("the OpenBot window is not there")?;
+        .ok_or("the FIN Bot window is not there")?;
     window
         .navigate(setup_destination(&app)?)
         .map_err(|error| format!("could not go back to setup: {error}"))
@@ -8834,7 +8834,7 @@ fn build_main_window<R: tauri::Runtime>(app: &tauri::AppHandle<R>) -> tauri::Res
     drop(watching);
     if let Some(after) = first_paint::shown_after_start() {
         log::info!(
-            "[window] showed {:.1}s after OpenBot started, saying {} until its page paints; WebView2 was ready {:.1}s after that",
+            "[window] showed {:.1}s after FIN Bot started, saying {} until its page paints; WebView2 was ready {:.1}s after that",
             after.as_secs_f64(),
             first_paint::HEADING,
             building.elapsed().as_secs_f64()
@@ -10420,8 +10420,8 @@ mod app_page_tests {
         // The installation it last opened is read from its own folder, never the installed one's.
         let config = app.path().app_config_dir().unwrap();
         let installed = config.with_file_name(APP_IDENTIFIER);
-        let first = home.join("OpenBot");
-        let second = home.join("second").join("OpenBot");
+        let first = home.join("FIN Bot");
+        let second = home.join("second").join("FIN Bot");
         std::fs::create_dir_all(&first).unwrap();
         std::fs::create_dir_all(&second).unwrap();
         // Where Windows keeps them is not under HOME: the installed app's record there is a real one.
@@ -10526,7 +10526,7 @@ mod app_page_tests {
             .expect("engine commands get a PATH");
         assert_eq!(
             std::env::split_paths(path).next(),
-            Some(home.join("OpenBot").join("openbot-engine").join("bin"))
+            Some(home.join("FIN Bot").join("openbot-engine").join("bin"))
         );
         let data = headless_local_data_dir().expect("a local data folder");
         assert_eq!(
@@ -10549,7 +10549,7 @@ mod app_page_tests {
         let (app, _) = app();
         let config = app.config();
         assert_eq!(config.identifier, "ai.copilotkit.openbot.desktop");
-        assert_eq!(config.product_name.as_deref(), Some("OpenBot"));
+        assert_eq!(config.product_name.as_deref(), Some("FIN Bot"));
         // Read from the files the installer is built from, the base and every overlay a build
         // passes with --config: the app's runtime config leaves the bundle settings out.
         let folder = std::path::Path::new(env!("CARGO_MANIFEST_DIR"));
@@ -10574,7 +10574,7 @@ mod app_page_tests {
                 assert_eq!(identifier, "ai.copilotkit.openbot.desktop", "{name}");
             }
             if let Some(product) = file.get("productName") {
-                assert_eq!(product, "OpenBot", "{name}");
+                assert_eq!(product, "FIN Bot", "{name}");
             }
             checked += 1;
         }
@@ -10626,7 +10626,7 @@ mod app_page_tests {
             assert_eq!(
                 ask(&window, owned.as_str(), &command),
                 Ok(serde_json::Value::Null),
-                "{command} from OpenBot"
+                "{command} from FIN Bot"
             );
         }
     }
@@ -10706,7 +10706,7 @@ fn open_status_window<R: tauri::Runtime>(app: &tauri::AppHandle<R>) {
         tauri::WebviewUrl::CustomProtocol(url)
     };
     let built = tauri::WebviewWindowBuilder::new(app, "status", page)
-        .title("OpenBot Status")
+        .title("FIN Bot Status")
         .inner_size(640.0, 720.0)
         .min_inner_size(520.0, 480.0)
         .build();
@@ -11243,7 +11243,7 @@ fn gather_troubleshooting_logs<R: tauri::Runtime>(
 /// `OpenBot Desktop 1.2.0 (Built … from …)`, as the launch line says it.
 fn desktop_description<R: tauri::Runtime>(app: &tauri::AppHandle<R>) -> String {
     format!(
-        "OpenBot Desktop {} ({})",
+        "FIN Bot Desktop {} ({})",
         desktop_version(app),
         build_description(
             env!("OPENBOT_BUILD_COMMIT"),
@@ -11321,7 +11321,7 @@ async fn restart_openbot_from<R: tauri::Runtime>(
     // Compose takes seconds to make a container again. Off Tauri's threads, as Stop is.
     let restarted = tauri::async_runtime::spawn_blocking(move || restart_openbot_now(&app))
         .await
-        .map_err(|error| Problem::with("OpenBot could not restart.", error.to_string()))
+        .map_err(|error| Problem::with("FIN Bot could not restart.", error.to_string()))
         .and_then(|restarted| restarted);
     logging::outcome("restart", asked, &restarted);
     restarted
@@ -11347,11 +11347,11 @@ fn restart_openbot_now<R: tauri::Runtime>(app: &tauri::AppHandle<R>) -> Result<(
         .filter(|owned| Some(&owned.root) == root.as_ref())
         .map(|owned| owned.address.clone());
     let (Some(root), Some(address)) = (root, address) else {
-        return Err(Problem::plain("OpenBot is not running."));
+        return Err(Problem::plain("FIN Bot is not running."));
     };
     let secrets = saved_start_environment(app, &address, &root)?;
     stack::recreate_openbot(&address, &root, &secrets)
-        .map_err(|error| Problem::with("OpenBot could not restart.", error))
+        .map_err(|error| Problem::with("FIN Bot could not restart.", error))
 }
 
 /// Stop, as the menu used to offer it: everything, Intelligence included if OpenBot started it.
@@ -11380,7 +11380,7 @@ fn start_openbot_from_status<R: tauri::Runtime>(app: tauri::AppHandle<R>) -> Res
     ask_setup_to_start(&app.state::<Shell>());
     let window = app
         .get_webview_window("main")
-        .ok_or("the OpenBot window is not there")?;
+        .ok_or("the FIN Bot window is not there")?;
     let on_setup = window.url().is_ok_and(|url| on_setup_page(&app, &url));
     if !on_setup {
         show_setup(app.clone())?;
@@ -11429,7 +11429,7 @@ fn show_setup_and_focus<R: tauri::Runtime>(app: tauri::AppHandle<R>) -> Result<(
     show_setup(app.clone())?;
     let window = app
         .get_webview_window("main")
-        .ok_or("the OpenBot window is not there")?;
+        .ok_or("the FIN Bot window is not there")?;
     window
         .show()
         .map_err(|error| format!("could not show setup: {error}"))?;
@@ -11818,7 +11818,7 @@ fn show_test_app<R: tauri::Runtime>(app: &tauri::AppHandle<R>, address: &str) {
             .as_deref(),
     );
     if let Err(error) = window.navigate(url) {
-        log::warn!("[window] could not show the test OpenBot: {error}");
+        log::warn!("[window] could not show the test FIN Bot: {error}");
     }
 }
 
@@ -11971,7 +11971,7 @@ async fn last_failure<R: tauri::Runtime>(
         .await
         .unwrap_or_else(|error| {
             Some(Problem::with(
-                "OpenBot could not read what stopped it.",
+                "FIN Bot could not read what stopped it.",
                 error.to_string(),
             ))
         })
@@ -12536,7 +12536,7 @@ fn local_eval_answer(
         preparation::saved_engine(root),
     ) {
         log::info!(
-            "[local eval] {action:?} not asked: OpenBot's own engine does not answer, and the \
+            "[local eval] {action:?} not asked: FIN Bot's own engine does not answer, and the \
              backend's tool would take Podman's default connection"
         );
         return Ok(local_eval::Report::engine_not_answering());
@@ -12564,7 +12564,7 @@ fn local_eval_answer(
     ) {
         let kept = openbot_database_kept(root);
         log::warn!(
-            "[local eval] {} is gone, its record or its cluster, and OpenBot's own database {}; \
+            "[local eval] {} is gone, its record or its cluster, and FIN Bot's own database {}; \
              offering to set the backend up again",
             stack.as_str(),
             if kept { "is still there" } else { "is not" }
@@ -12938,7 +12938,7 @@ async fn resize_podman_machine(cpus: u64, memory_mib: u64) -> Result<(), ResizeS
             resized: true,
         }),
         Err(machine_size::Stopped::Refused(_)) => Err(ResizeStopped {
-            said: "OpenBot couldn't resize your Podman machine. Use the steps below instead."
+            said: "FIN Bot couldn't resize your Podman machine. Use the steps below instead."
                 .to_string(),
             resized: false,
         }),
@@ -13088,7 +13088,7 @@ where
     };
     if !ours {
         log::warn!(
-            "[local setup] {} is recorded for another folder; OpenBot keeps it as shared and never stops it",
+            "[local setup] {} is recorded for another folder; FIN Bot keeps it as shared and never stops it",
             stack.as_str()
         );
     }
@@ -13177,7 +13177,7 @@ where
 {
     let unconnected = |said: &str| ConnectError::Unconnected(Problem::plain(said));
     let recorded = local_eval_state::read(root, None)
-        .ok_or_else(|| unconnected("Set up the backend before connecting OpenBot to it."))?;
+        .ok_or_else(|| unconnected("Set up the backend before connecting FIN Bot to it."))?;
     let connection = connect(root).map_err(ConnectError::Failure)?;
     if connection.outcome != local_eval::Outcome::Completed || connection.conflicted {
         return Ok(connection);
@@ -13188,7 +13188,7 @@ where
         .filter(|stack| stack.id == recorded.stack)
     else {
         return Err(unconnected(
-            "A different backend was connected. OpenBot did not use it.",
+            "A different backend was connected. FIN Bot did not use it.",
         ));
     };
     let env_file = root.join(".env");
@@ -13202,7 +13202,7 @@ where
     )
     .map_err(|error| {
         ConnectError::Unconnected(Problem::with(
-            "OpenBot could not read the connection settings for its backend.",
+            "FIN Bot could not read the connection settings for its backend.",
             format!("{}: {}", env_file.display(), error.kind()),
         ))
     })?;
@@ -13229,7 +13229,7 @@ where
             != Some(reported)
     }) {
         return Err(unconnected(
-            "The connection settings do not match the backend that was set up. OpenBot did not use them.",
+            "The connection settings do not match the backend that was set up. FIN Bot did not use them.",
         ));
     }
     match written
@@ -13246,7 +13246,7 @@ where
             let purge = [(LOCAL_EVAL_CONNECTED_KEY.to_owned(), String::new())].into();
             openbot_env::write(&env_file, &settings, &purge).map_err(|error| {
                 ConnectError::Unconnected(Problem::with(
-                    "OpenBot kept the backend's key but could not remove it from its settings file.",
+                    "FIN Bot kept the backend's key but could not remove it from its settings file.",
                     format!("{}: {}", env_file.display(), error.kind()),
                 ))
             })?;
@@ -13258,7 +13258,7 @@ where
                     .is_some_and(|key| !key.trim().is_empty());
             if !kept {
                 return Err(unconnected(
-                    "The backend connected, but OpenBot has no key for it.",
+                    "The backend connected, but FIN Bot has no key for it.",
                 ));
             }
         }
@@ -13649,7 +13649,7 @@ fn match_window_size<R: tauri::Runtime>(app: &tauri::AppHandle<R>, url: &tauri::
             fit_setup_to_screen(&window);
         }
         window_size::Change::ToApp(app_size) => {
-            log::info!("[window] OpenBot's page: resizable, at {app_size:?}");
+            log::info!("[window] FIN Bot's page: resizable, at {app_size:?}");
             if let Some(window_size::AppSize { size, maximized }) = app_size {
                 if let Some((width, height)) = size {
                     resize_in_place(&window, width, height);
@@ -13774,8 +13774,8 @@ fn keep_app_size_for_next_launch<R: tauri::Runtime>(app: &tauri::AppHandle<R>) {
         return;
     };
     match std::fs::write(&file, kept) {
-        Ok(()) => log::info!("[window] kept OpenBot's size for the next launch: {app_size:?}"),
-        Err(error) => log::warn!("[window] could not keep OpenBot's size: {error}"),
+        Ok(()) => log::info!("[window] kept FIN Bot's size for the next launch: {app_size:?}"),
+        Err(error) => log::warn!("[window] could not keep FIN Bot's size: {error}"),
     }
 }
 
@@ -13935,9 +13935,9 @@ fn publish_connection_failure<R: tauri::Runtime>(
         return Ok(true);
     }
     let said = match connection {
-        openbot_desktop_lib::problem::Connection::Model => "Your AI connection was refused. Refresh it to continue using your existing OpenBot.",
-        openbot_desktop_lib::problem::Connection::Intelligence => "Your OpenBot account connection was refused. Refresh it to continue using your existing OpenBot.",
-        openbot_desktop_lib::problem::Connection::Installation => "Part of OpenBot has to be installed again. OpenBot does that, then you can continue using your existing OpenBot.",
+        openbot_desktop_lib::problem::Connection::Model => "Your AI connection was refused. Refresh it to continue using your existing FIN Bot.",
+        openbot_desktop_lib::problem::Connection::Intelligence => "Your FIN Bot account connection was refused. Refresh it to continue using your existing FIN Bot.",
+        openbot_desktop_lib::problem::Connection::Installation => "Part of FIN Bot has to be installed again. FIN Bot does that, then you can continue using your existing FIN Bot.",
     };
     mark_recovery_required(&shell, root, generation);
     if let Some(recovery) = shell.recovery_required.lock().unwrap().as_mut() {
@@ -14015,7 +14015,7 @@ fn watch_connections<R: tauri::Runtime>(
             // A 429 is the server answering, over its limit: not a silence.
             if !matches!(polled, Err(desktop_connection::PollFailure::Failed(_))) {
                 if busy_said {
-                    log::info!("[watch] OpenBot is answering again");
+                    log::info!("[watch] FIN Bot is answering again");
                 }
                 poll_failed = false;
                 unanswered_since = None;
@@ -14035,7 +14035,7 @@ fn watch_connections<R: tauri::Runtime>(
                 // Asked again only after the wait it gave (`next_ask_after`, from the watch).
                 Err(desktop_connection::PollFailure::Busy(wait)) => {
                     log::info!(
-                        "[watch] OpenBot is over its limit; asking again in {}s",
+                        "[watch] FIN Bot is over its limit; asking again in {}s",
                         wait.as_secs()
                     );
                 }
@@ -14067,7 +14067,7 @@ fn watch_connections<R: tauri::Runtime>(
                         Ok(Unanswered::Busy(said)) => {
                             if !busy_said {
                                 log::info!(
-                                    "[watch] OpenBot hasn't answered for {}s, and {said}, so it is left to finish",
+                                    "[watch] FIN Bot hasn't answered for {}s, and {said}, so it is left to finish",
                                     since.elapsed().as_secs()
                                 );
                             }
@@ -14109,22 +14109,22 @@ fn server_stopped_problem(container: &stack::ServerContainer) -> Option<Problem>
             out_of_memory: true,
             code,
         } => Some(Problem::with(
-            "OpenBot stopped because it ran out of memory. Start it again to continue.",
+            "FIN Bot stopped because it ran out of memory. Start it again to continue.",
             format!(
-                "The engine stopped OpenBot's server container for using too much memory (exit code {}).",
+                "The engine stopped FIN Bot's server container for using too much memory (exit code {}).",
                 code.map_or("unknown".to_owned(), |code| code.to_string())
             ),
         )),
         stack::ServerContainer::Exited { code, .. } => Some(Problem::with(
-            "OpenBot stopped unexpectedly. Start it again to continue.",
+            "FIN Bot stopped unexpectedly. Start it again to continue.",
             format!(
-                "OpenBot's server container stopped with exit code {} and was not restarted.",
+                "FIN Bot's server container stopped with exit code {} and was not restarted.",
                 code.map_or("unknown".to_owned(), |code| code.to_string())
             ),
         )),
         stack::ServerContainer::Missing => Some(Problem::with(
-            "OpenBot stopped unexpectedly. Start it again to continue.",
-            "OpenBot's server container is no longer there.",
+            "FIN Bot stopped unexpectedly. Start it again to continue.",
+            "FIN Bot's server container is no longer there.",
         )),
         stack::ServerContainer::Running | stack::ServerContainer::Restarting => None,
     }
@@ -14186,19 +14186,19 @@ fn show_setup_when_stopped<R: tauri::Runtime>(
             ))
         }
         Some(Ok(container)) => {
-            log::info!("[watch] the engine says OpenBot's server container stopped: {container:?}");
+            log::info!("[watch] the engine says FIN Bot's server container stopped: {container:?}");
             server_stopped_problem(container)
         }
         // The engine itself is gone (Docker quit, its machine stopped): setup, as before.
         Some(Err(stack::ServerContainerUnknown::Unreachable(error))) => {
-            log::info!("[watch] the engine could not be asked about OpenBot's server: {error}");
+            log::info!("[watch] the engine could not be asked about FIN Bot's server: {error}");
             None
         }
         None => None,
     };
     let window = app
         .get_webview_window("main")
-        .ok_or("the OpenBot window is not there")?;
+        .ok_or("the FIN Bot window is not there")?;
     // Said on setup, which then waits for the person's Start (`last_failure`).
     if let Some(problem) = stopped {
         *shell.last_failure.lock().unwrap() = Some(problem);
@@ -14206,7 +14206,7 @@ fn show_setup_when_stopped<R: tauri::Runtime>(
     if window.url().is_ok_and(|url| on_setup_page(app, &url)) {
         return Ok(Unanswered::Stopped);
     }
-    log::info!("[watch] OpenBot stopped answering and is not running; the window shows setup");
+    log::info!("[watch] FIN Bot stopped answering and is not running; the window shows setup");
     window
         .navigate(setup_destination(app)?)
         .map_err(|error| format!("could not go back to setup: {error}"))?;
@@ -14252,7 +14252,7 @@ fn reopen_on<R: tauri::Runtime>(
     ports: openbot_env::Ports,
 ) -> Option<std::thread::JoinHandle<()>> {
     let window = app.get_webview_window("main")?;
-    show_in_front(app, &window, "OpenBot is showing");
+    show_in_front(app, &window, "FIN Bot is showing");
     let placing = app.clone();
     std::thread::Builder::new()
         .name("openbot-restore".into())
@@ -14269,7 +14269,7 @@ fn restore_window_on<R: tauri::Runtime>(app: &tauri::AppHandle<R>, ports: &openb
     let Some(window) = app.get_webview_window("main") else {
         return;
     };
-    show_in_front(app, &window, "OpenBot is showing");
+    show_in_front(app, &window, "FIN Bot is showing");
 }
 
 /// `window` out of the Dock or the tray, unminimized and in front.
@@ -14311,7 +14311,7 @@ fn place_window_on<R: tauri::Runtime>(app: &tauri::AppHandle<R>, ports: &openbot
     // (`setup_again_after_move`).
     let moving = desktop_move::moving(app);
     if moving {
-        log::info!("[window] a move to OpenBot Cloud is running; the window stays where it is");
+        log::info!("[window] a move to FIN Bot Cloud is running; the window stays where it is");
     }
     // Its screens waiting for an answer hold the window too, while it is on them: showing the
     // OpenBot here in their place left the move unstarted with nothing to say so (1.2.0-rc.3).
@@ -14320,7 +14320,7 @@ fn place_window_on<R: tauri::Runtime>(app: &tauri::AppHandle<R>, ports: &openbot
         && window.url().is_ok_and(|url| on_setup_page(app, &url));
     if offered {
         log::info!(
-            "[window] the move to OpenBot Cloud is waiting for an answer; the window stays on it"
+            "[window] the move to FIN Bot Cloud is waiting for an answer; the window stays on it"
         );
     }
     let startup = startup.filter(|_| !moving && !offered);
@@ -14617,7 +14617,7 @@ On Windows this OpenBot's right to the foreground is passed on first, as the upd
 (`pass_the_foreground_on`).
 */
 fn open_again_after_quit<R: tauri::Runtime>(app: &tauri::AppHandle<R>) -> ! {
-    log::info!("[quit] everything stopped; opening OpenBot again for the launch made meanwhile");
+    log::info!("[quit] everything stopped; opening FIN Bot again for the launch made meanwhile");
     #[cfg(windows)]
     pass_the_foreground_on();
     app.cleanup_before_exit();
@@ -14642,8 +14642,8 @@ fn kept_for_after_quit<R: tauri::Runtime>(app: &tauri::AppHandle<R>) -> bool {
     if !launch_while_quitting(&app.state::<Shell>().quit) {
         return false;
     }
-    log::info!("[launch] OpenBot is quitting; it opens again once everything has stopped");
-    bring_to_front(app, "OpenBot was launched while it quits");
+    log::info!("[launch] FIN Bot is quitting; it opens again once everything has stopped");
+    bring_to_front(app, "FIN Bot was launched while it quits");
     true
 }
 
@@ -14664,13 +14664,13 @@ fn another_launch<R: tauri::Runtime>(
             &reporting_app,
             "open",
             false,
-            format!("OpenBot could not show the existing window: {error}"),
+            format!("FIN Bot could not show the existing window: {error}"),
         );
     }
 }
 
 fn publish_quit_notice_failure<R: tauri::Runtime>(app: tauri::AppHandle<R>, error: String) {
-    let problem = Problem::with("OpenBot could not record a shutdown problem.", error);
+    let problem = Problem::with("FIN Bot could not record a shutdown problem.", error);
     let shell = app.state::<Shell>();
     {
         let _startup = shell.startup.lock().unwrap();
@@ -14750,7 +14750,7 @@ fn running_installation<R: tauri::Runtime>(
         .unwrap()
         .as_ref()
         .map(|owned| (owned.root.clone(), owned.address.clone()))
-        .ok_or_else(|| "OpenBot isn't running on this computer. Start it, then try again.".into())
+        .ok_or_else(|| "FIN Bot isn't running on this computer. Start it, then try again.".into())
 }
 
 /// The installation a sign-in keeps what it gets in: the running one, or the one selected.
@@ -14826,7 +14826,7 @@ pub(crate) async fn finish_plan_sign_in_now(
             })
             .await
             .map_err(|error| error.to_string())?
-            .map_err(|_| "OpenBot couldn't save the ChatGPT sign-in. Try again.".to_string())
+            .map_err(|_| "FIN Bot couldn't save the ChatGPT sign-in. Try again.".to_string())
         }
     }
 }
@@ -14925,7 +14925,7 @@ pub(crate) async fn settle_ai_connection_now(
 #[tauri::command]
 fn record_ai_connection_chosen(root: String) -> Result<(), String> {
     openbot_desktop_lib::ai_connection::record_chosen_at(&stack::root_from(&root))
-        .map_err(|error| format!("OpenBot couldn't record that choice: {error}"))
+        .map_err(|error| format!("FIN Bot couldn't record that choice: {error}"))
 }
 
 /**
@@ -14992,7 +14992,7 @@ fn stop_then_show_setup<R: tauri::Runtime>(
             desktop_connected::ask_to_choose(&app);
         }
         match settled {
-            Ok(()) => report_plain(&app, "stopped", true, "OpenBot has stopped."),
+            Ok(()) => report_plain(&app, "stopped", true, "FIN Bot has stopped."),
             // Said rather than swallowed. A menu item that fails silently is worse than one
             // that is not there: the person believes the stack is down and it is not.
             Err(problem) => report_plain(&app, "stopped", false, problem.said),
@@ -15007,12 +15007,12 @@ fn settle_menu_stop(shell: &Shell, fallback_root: &Path, stopped: Stopped) -> Op
     let openbot_failed = !stopped.openbot.is_empty();
     let problem = if openbot_failed {
         Problem::with(
-            "OpenBot could not finish stopping. Try Stop OpenBot again.",
+            "FIN Bot could not finish stopping. Try Stop FIN Bot again.",
             stopped.lines().join("\n"),
         )
     } else {
         Problem::with(
-            "OpenBot stopped, but some of its services didn't. They may still be running.",
+            "FIN Bot stopped, but some of its services didn't. They may still be running.",
             stopped.intelligence?,
         )
     };
@@ -15288,7 +15288,7 @@ fn about_openbot(
         format!("{}\n\n{built}", runs.join("\n"))
     };
     tauri::menu::AboutMetadata {
-        name: Some("OpenBot".into()),
+        name: Some("FIN Bot".into()),
         short_version: Some(version),
         version: Some(env!("OPENBOT_BUILD_COMMIT").into()),
         credits: Some(said.clone()),
@@ -15325,7 +15325,7 @@ fn log_launch<R: tauri::Runtime>(app: &tauri::AppHandle<R>, local_offset: Option
         .map(|folder| folder.display().to_string())
         .unwrap_or_else(|error| format!("unknown ({error})"));
     log::info!(
-        "[launch] OpenBot Desktop {} ({}) on {} {}; local time is {local}; logs in {folder}",
+        "[launch] FIN Bot Desktop {} ({}) on {} {}; local time is {local}; logs in {folder}",
         desktop_version(app),
         build_description(
             env!("OPENBOT_BUILD_COMMIT"),
@@ -15602,7 +15602,7 @@ fn install_menus<R: tauri::Runtime>(app: &tauri::AppHandle<R>) -> tauri::Result<
     let window_entries = || -> tauri::Result<Vec<MenuEntry<R>>> {
         let mut entries = vec![MenuEntry::Native(PredefinedMenuItem::about(
             app,
-            Some("About OpenBot"),
+            Some("About FIN Bot"),
             Some(about_openbot_now(app)),
         )?)];
         // Where every Mac app keeps it: under About.
@@ -15704,7 +15704,7 @@ fn install_menus<R: tauri::Runtime>(app: &tauri::AppHandle<R>) -> tauri::Result<
     // outlive each other.
     let window = window_entries()?;
     // A submenu, because a top-level entry in a menu bar has to be one to open at all.
-    let openbot = Submenu::with_items(app, "OpenBot", true, &menu_refs(&window))?;
+    let openbot = Submenu::with_items(app, "FIN Bot", true, &menu_refs(&window))?;
     /*
      * AN EDIT MENU, WITHOUT WHICH COMMAND-V DOES NOTHING.
      *
@@ -16032,7 +16032,7 @@ fn install_recorder_host_for_this_user() -> Result<Vec<PathBuf>, Problem> {
         .unwrap_or_else(|poisoned| poisoned.into_inner());
     let current_exe = std::env::current_exe().map_err(|error| {
         Problem::with(
-            "OpenBot Desktop could not set up the Recorder.",
+            "FIN Bot Desktop could not set up the Recorder.",
             error.to_string(),
         )
     })?;
@@ -16052,7 +16052,7 @@ fn install_recorder_host_for_this_user() -> Result<Vec<PathBuf>, Problem> {
         (home, None, None, None)
     } else {
         let home = recorder_home()
-            .ok_or_else(|| Problem::plain("OpenBot Desktop could not find your home folder."))?;
+            .ok_or_else(|| Problem::plain("FIN Bot Desktop could not find your home folder."))?;
         (
             home,
             non_empty_var("XDG_CONFIG_HOME").map(PathBuf::from),
@@ -16482,7 +16482,7 @@ fn main() {
             // started comes forward now, while Starting OpenBot is what it shows.
             forward_at_first_show(from_installer, |why| bring_to_front(app.handle(), why));
             if reopened {
-                bring_to_front(app.handle(), "OpenBot opened again after quitting");
+                bring_to_front(app.handle(), "FIN Bot opened again after quitting");
             }
             // Built by `generate_context!`, so the permissions OpenBot's page is granted are
             // compiled in. First, before anything that could trust an app and open it.
@@ -16535,7 +16535,7 @@ fn main() {
             // Connected to an OpenBot that runs elsewhere, no installation here is looked for.
             let connected = desktop_connected::is_connected(app.handle());
             if connected {
-                log::info!("[launch] connected to an OpenBot that runs elsewhere");
+                log::info!("[launch] connected to an FIN Bot that runs elsewhere");
             }
             if let Some(root) = app
                 .path()
@@ -16583,7 +16583,7 @@ fn main() {
             tauri::tray::TrayIconBuilder::with_id("openbot")
                 .icon(tray::icon())
                 .icon_as_template(false)
-                .tooltip("OpenBot")
+                .tooltip("FIN Bot")
                 .build(app)?;
             install_menus(app.handle())?;
             app.on_menu_event(|app, event| chose(app, event.id().as_ref()));
@@ -16602,7 +16602,7 @@ fn main() {
             Ok(())
         })
         .build(context)
-        .expect("the OpenBot window could not be created")
+        .expect("the FIN Bot window could not be created")
         .run(|app, event| {
             match event {
                 #[cfg(target_os = "macos")]
@@ -16652,7 +16652,7 @@ fn main() {
                             app,
                             "quit",
                             false,
-                            "OpenBot couldn't start shutting down. Try Quit again.",
+                            "FIN Bot couldn't start shutting down. Try Quit again.",
                         );
                     }
                 }
@@ -16762,7 +16762,7 @@ mod relaunch_in_place_tests {
             let body = body(code, restart);
             let in_place = body
                 .find("if open_in_place_once_exited(")
-                .unwrap_or_else(|| panic!("{restart} opens the bundle once OpenBot has exited"));
+                .unwrap_or_else(|| panic!("{restart} opens the bundle once FIN Bot has exited"));
             let fallback = body.find(tauris).unwrap();
             assert!(
                 in_place < fallback,
@@ -16974,7 +16974,7 @@ mod check_for_updates_tests {
         let failure = check(&window).unwrap_err();
         assert_eq!(
             failure["said"],
-            "OpenBot couldn't check for updates. Check your internet connection and try again."
+            "FIN Bot couldn't check for updates. Check your internet connection and try again."
         );
         assert!(failure["detail"].as_str().is_some_and(|d| !d.is_empty()));
     }
@@ -17071,7 +17071,7 @@ mod update_download_fallback_tests {
     /// A test signing key's public half, as `tauri signer generate` writes it. Its secret half was
     /// used once, to sign `PACKAGE`, and is kept nowhere.
     const PUBKEY: &str = "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IDQ3ODJGM0QyNDNFRTk4QUYKUldTdm1PNUQwdk9DUjJWTWEyaHJFWjNkck9KK0N6emtZcmVZVDIxTm1UaGhPNy9YRmMyYTRQRVgK";
-    const PACKAGE: &[u8] = b"OpenBot update fallback test package\n";
+    const PACKAGE: &[u8] = b"FIN Bot update fallback test package\n";
     /// `tauri signer sign` of `PACKAGE` with that key.
     const SIGNATURE: &str = "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTdm1PNUQwdk9DUjBYZFFYWnQrWVZDMXNqbjY1TEdsQ0xDNHhjUnZvdEl4L2RaSEgwbVdadEpEVHcxYUVXb0lseG1mYkpQc2xjQzNydWxOS0JGcjBsRGh0NzUrTzI2ZEFVPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk0MTgwNDYzCWZpbGU6cGF5bG9hZC5iaW4KaFF5azhkUzRYNW1LWk1SRW5YRk53SVVyTXlUbmdoOXFYMmVYa3FEangwRzF3d08zWTc0dDg4alBOTmVMZ2Vid0dheldNRzVRRFB3UDJRRDB3TVBpQkE9PQo=";
 
@@ -17785,7 +17785,7 @@ mod tests {
     fn machine_home_fallback_line_names_both_drives() {
         assert_eq!(
             machine_home_fallback_line(Path::new(r"\\?\F:\openbot"), Some(r"D:\Users\ada")),
-            "F: can't hold OpenBot's storage, so it's on D:."
+            "F: can't hold FIN Bot's storage, so it's on D:."
         );
     }
 
@@ -17794,7 +17794,7 @@ mod tests {
     fn machine_home_fallback_line_without_drive_letters() {
         assert_eq!(
             machine_home_fallback_line(Path::new(r"\\fileserver\homes\openbot"), None),
-            "The install folder can't hold OpenBot's storage, so it's on C:."
+            "The install folder can't hold FIN Bot's storage, so it's on C:."
         );
     }
 
@@ -17885,7 +17885,7 @@ mod tests {
     fn move_engine_failed_line_says_the_engine_is_still_on_its_drive() {
         assert_eq!(
             move_engine_failed_line(Some("F:"), Some("C:")),
-            "OpenBot couldn't move its storage to F:. It is still on C:."
+            "FIN Bot couldn't move its storage to F:. It is still on C:."
         );
     }
 
@@ -17894,7 +17894,7 @@ mod tests {
     fn move_engine_failed_line_says_the_engine_moved_when_it_is_on_the_new_drive() {
         assert_eq!(
             move_engine_failed_line(Some("F:"), Some("F:")),
-            "OpenBot moved its storage to F:, but couldn't start it again."
+            "FIN Bot moved its storage to F:, but couldn't start it again."
         );
     }
 
@@ -17902,7 +17902,7 @@ mod tests {
     fn move_engine_failed_line_without_known_drives() {
         assert_eq!(
             move_engine_failed_line(None, None),
-            "OpenBot couldn't move its storage."
+            "FIN Bot couldn't move its storage."
         );
     }
 
@@ -18492,7 +18492,7 @@ mod tests {
         assert_eq!(
             after_exit(&quit),
             AfterExit::OpenAgain,
-            "a launch that came while OpenBot quit was dropped"
+            "a launch that came while FIN Bot quit was dropped"
         );
         // The Shutting down screen stays as it is: the launch is not a restore that takes the
         // window to OpenBot or setup halfway through stopping.
@@ -18769,7 +18769,7 @@ mod tests {
             .unwrap()
             .expect("notice should be present");
         let detail = first.detail.unwrap();
-        assert_eq!(first.said, "OpenBot had trouble shutting down last time.");
+        assert_eq!(first.said, "FIN Bot had trouble shutting down last time.");
         assert!(detail.contains("containers stopped"), "{detail}");
         assert!(detail.contains("app processes stopped"), "{detail}");
         assert!(!detail.contains("Compose down failed"), "{detail}");
@@ -19012,7 +19012,7 @@ mod tests {
         assert_eq!(
             window.url().unwrap().as_str(),
             home,
-            "a server that answers keeps the window on OpenBot"
+            "a server that answers keeps the window on FIN Bot"
         );
 
         let gone = std::time::Instant::now();
@@ -19026,7 +19026,7 @@ mod tests {
         }
         assert!(
             gone.elapsed() >= SERVER_GONE_AFTER,
-            "a moment's silence is not a stopped OpenBot"
+            "a moment's silence is not a stopped FIN Bot"
         );
         // Shown as stopped, the way bringing the window forward shows it: no failure to explain,
         // and the run is still this session's for Start to raise again.
@@ -19129,7 +19129,7 @@ mod tests {
             assert_eq!(
                 window.url().unwrap().as_str(),
                 home,
-                "a server whose container is up is not a stopped OpenBot"
+                "a server whose container is up is not a stopped FIN Bot"
             );
             std::thread::sleep(std::time::Duration::from_millis(100));
         }
@@ -19148,10 +19148,10 @@ mod tests {
             std::thread::sleep(std::time::Duration::from_millis(100));
         }
         // Setup says what happened, and waits for the person's Start rather than starting itself.
-        let problem = last_failure_now(app.handle()).expect("setup is told why OpenBot stopped");
+        let problem = last_failure_now(app.handle()).expect("setup is told why FIN Bot stopped");
         assert_eq!(
             problem.said,
-            "OpenBot stopped because it ran out of memory. Start it again to continue."
+            "FIN Bot stopped because it ran out of memory. Start it again to continue."
         );
         assert!(
             problem
@@ -20107,7 +20107,7 @@ mod tests {
         )
         .expect_err("unreadable .env must stop saved-key resolution");
 
-        assert_eq!(problem.said, "OpenBot could not read its settings.");
+        assert_eq!(problem.said, "FIN Bot could not read its settings.");
         assert!(
             problem
                 .detail
@@ -20362,7 +20362,7 @@ mod tests {
         assert!(error.leftover_volumes().is_empty());
         assert!(error
             .said
-            .contains("OpenBot will not replace the key automatically"));
+            .contains("FIN Bot will not replace the key automatically"));
 
         // Stopped containers that hold the volumes join the confirmation; running ones block it.
         let mut held = leftovers_without_database(&BOT_LEFTOVERS);
@@ -21419,7 +21419,7 @@ mod tests {
             },
         )
         .unwrap();
-        assert!(started.into_inner(), "OpenBot's machine is started");
+        assert!(started.into_inner(), "FIN Bot's machine is started");
 
         // While the machine answers, a running OpenBot's engine is still left alone.
         assert!(own_containers_up(&shell, |_| true));
@@ -21627,7 +21627,7 @@ mod tests {
         .unwrap_err();
         assert_eq!(
             error.said,
-            "OpenBot couldn't start again after reconnecting to the internet. Try Start again."
+            "FIN Bot couldn't start again after reconnecting to the internet. Try Start again."
         );
     }
 
@@ -21889,8 +21889,8 @@ mod tests {
             true,
             Ok(()),
             Err(Problem::plain(
-                "Docker on this computer is too old to run OpenBot. Update Docker, then start \
-                 OpenBot again.",
+                "Docker on this computer is too old to run FIN Bot. Update Docker, then start \
+                 FIN Bot again.",
             )),
         );
         assert!(result
@@ -22128,7 +22128,7 @@ mod tests {
                     .borrow_mut()
                     .push(format!("cleanup:{}", root.display()));
                 Err(Problem::with(
-                    "OpenBot could not inspect or stop its host processes.",
+                    "FIN Bot could not inspect or stop its host processes.",
                     "lsof exited with status 2",
                 ))
             },
@@ -22147,7 +22147,7 @@ mod tests {
             ]
         );
         assert!(
-            problem.contains("OpenBot could not inspect or stop its host processes."),
+            problem.contains("FIN Bot could not inspect or stop its host processes."),
             "{problem}"
         );
         assert!(problem.contains("lsof exited with status 2"), "{problem}");
@@ -22179,7 +22179,7 @@ mod tests {
                     .borrow_mut()
                     .push(format!("cleanup:{}", root.display()));
                 Err(Problem::with(
-                    "OpenBot could not inspect or stop its host processes.",
+                    "FIN Bot could not inspect or stop its host processes.",
                     "taskkill exited with status 5",
                 ))
             },
@@ -22629,7 +22629,7 @@ mod tests {
             (
                 "deployment",
                 true,
-                "Downloading OpenBot internal-d2df1b062ac0.",
+                "Downloading FIN Bot internal-d2df1b062ac0.",
             ),
             ("deployment", false, "v1.0.1 in C:\\Users\\you\\OpenBot"),
             ("install-engine", false, "Compose 5.5.1 installed."),
@@ -22645,10 +22645,10 @@ mod tests {
                 "deployment",
                 true,
                 true,
-                "Downloading OpenBot internal-d2df1b062ac0.".into()
+                "Downloading FIN Bot internal-d2df1b062ac0.".into()
             )
             .said,
-            "Downloading OpenBot."
+            "Downloading FIN Bot."
         );
     }
 
@@ -23004,7 +23004,7 @@ mod tests {
             while_signing_in(|| panic!("the sign-in failed"), || {});
         });
         assert!(failed.is_err());
-        assert!(!held_back("OpenBot is showing"));
+        assert!(!held_back("FIN Bot is showing"));
         // `bring_to_front` asks before it does anything, and the sign-in runs inside the hold.
         let main = include_str!("main.rs");
         let body = &main[main.find("fn bring_to_front<").unwrap()..];
@@ -23058,7 +23058,7 @@ mod tests {
         });
         assert_eq!(
             *asked.borrow(),
-            [("the installer started OpenBot".to_owned(), false)]
+            [("the installer started FIN Bot".to_owned(), false)]
         );
         // Any other launch asks nothing.
         forward_at_first_show(false, |why| {
@@ -23144,7 +23144,7 @@ mod tests {
         // window is now: one size it can't be resized or zoomed from, under an overlay title bar
         // with no title text (`window_size`, `match_title_bar`), from the first frame.
         let pinned = serde_json::json!({
-            "title": "OpenBot",
+            "title": "FIN Bot",
             "width": 1000,
             "height": 800,
             "minWidth": 720,
@@ -23182,7 +23182,7 @@ mod tests {
             .iter()
             .find(|window| window.label == "main")
             .unwrap();
-        assert_eq!(built.title, "OpenBot");
+        assert_eq!(built.title, "FIN Bot");
         assert_eq!((built.width, built.height), (1000.0, 800.0));
         assert_eq!(
             (built.min_width, built.min_height),
@@ -23514,7 +23514,7 @@ mod tests {
     fn about_openbot_says_self_contained_or_openbot_cloud_and_as_whom() {
         use openbot_desktop_lib::connected::choice;
         let base = temp_root("about-openbot-mode");
-        let root = base.join("OpenBot");
+        let root = base.join("FIN Bot");
         let config = base.join("config");
         let said = |app: &tauri::App<tauri::test::MockRuntime>| {
             let about = about_openbot_now(app.handle());
@@ -23537,10 +23537,10 @@ mod tests {
         let app = launched_at(&root, &config, "1.2.0");
         let credits = said(&app);
         assert!(
-            credits.starts_with("OpenBot (Self-Contained)\n\nBuilt "),
+            credits.starts_with("FIN Bot (Self-Contained)\n\nBuilt "),
             "{credits}"
         );
-        assert!(!credits.contains("OpenBot Cloud"));
+        assert!(!credits.contains("FIN Bot Cloud"));
 
         // OpenBot Cloud, before it has said which account: the mode alone.
         choice::write(
@@ -23557,7 +23557,7 @@ mod tests {
         let credits = said(&app);
         // Connected, the app's own version is named for what it is, above its build.
         assert!(
-            credits.starts_with("OpenBot Cloud\n\nOpenBot Desktop v1.2.0\nBuilt "),
+            credits.starts_with("FIN Bot Cloud\n\nOpenBot Desktop v1.2.0\nBuilt "),
             "{credits}"
         );
         assert!(!credits.contains("Self-Contained"));
@@ -23572,14 +23572,14 @@ mod tests {
         let credits = said(&app);
         assert!(
             credits.starts_with(
-                "OpenBot Cloud\nSigned in as sam@example.com\n\nOpenBot Desktop v1.2.0\nBuilt "
+                "FIN Bot Cloud\nSigned in as sam@example.com\n\nOpenBot Desktop v1.2.0\nBuilt "
             ),
             "{credits}"
         );
 
         // The sign-in ended: no account named.
         desktop_connected::session_ended(app.handle(), "api.open.bot");
-        assert!(said(&app).starts_with("OpenBot Cloud\n\nOpenBot Desktop v1.2.0\nBuilt "));
+        assert!(said(&app).starts_with("FIN Bot Cloud\n\nOpenBot Desktop v1.2.0\nBuilt "));
 
         // An account from another address than the one on record is never named here, nor the
         // release it said.
@@ -23613,7 +23613,7 @@ mod tests {
         let credits = said(&app);
         assert!(
             credits.starts_with(
-                "OpenBot Cloud (staging)\nSigned in as sam@copilotkit.ai\n\nOpenBot Desktop v1.2.0\nBuilt "
+                "FIN Bot Cloud (staging)\nSigned in as sam@copilotkit.ai\n\nOpenBot Desktop v1.2.0\nBuilt "
             ),
             "{credits}"
         );
@@ -23629,7 +23629,7 @@ mod tests {
             },
         )
         .unwrap();
-        assert!(said(&app).starts_with("OpenBot (Self-Contained)\n\nBuilt "));
+        assert!(said(&app).starts_with("FIN Bot (Self-Contained)\n\nBuilt "));
         let _ = std::fs::remove_dir_all(base);
     }
 
@@ -23643,7 +23643,7 @@ mod tests {
     fn about_openbot_connected_names_clouds_release_and_the_apps_own() {
         use openbot_desktop_lib::connected::choice;
         let base = temp_root("about-openbot-versions");
-        let root = base.join("OpenBot");
+        let root = base.join("FIN Bot");
         let config = base.join("config");
         choice::write(
             &config,
@@ -23667,7 +23667,7 @@ mod tests {
         let credits = about.credits.unwrap();
         assert!(
             credits.starts_with(
-                "OpenBot Cloud v1.2.10\nSigned in as sam@example.com\n\nOpenBot Desktop v1.2.8\nBuilt "
+                "FIN Bot Cloud v1.2.10\nSigned in as sam@example.com\n\nOpenBot Desktop v1.2.8\nBuilt "
             ),
             "{credits}"
         );
@@ -24230,7 +24230,7 @@ mod tests {
             let path = body(path);
             let machine = path
                 .find("stop_own_machine(")
-                .unwrap_or_else(|| panic!("OpenBot's machine is left running:\n{path}"));
+                .unwrap_or_else(|| panic!("FIN Bot's machine is left running:\n{path}"));
             assert!(machine > path.find(rest).unwrap(), "{path}");
             assert!(path.contains("&mut own_machine::ThisComputer"), "{path}");
         }
@@ -24485,7 +24485,7 @@ mod tests {
         })
         .unwrap();
         let openbot = read_quit_cleanup_notice(&root).unwrap().unwrap();
-        assert_eq!(openbot.said, "OpenBot had trouble shutting down last time.");
+        assert_eq!(openbot.said, "FIN Bot had trouble shutting down last time.");
         assert!(openbot
             .detail
             .as_deref()
@@ -24779,7 +24779,7 @@ mod tests {
 
         assert_eq!(
             failed(Err(local_eval::Failure::Unavailable)),
-            "this build has no command-line tool to stop the backend OpenBot created"
+            "this build has no command-line tool to stop the backend FIN Bot created"
         );
         assert_eq!(
             failed(Err(local_eval::Failure::Timeout)),
@@ -24853,14 +24853,14 @@ mod tests {
             [
                 "Compose down failed: compose down refused",
                 "Backend stop failed: this build has no command-line tool to stop the backend \
-                 OpenBot created"
+                 FIN Bot created"
             ]
         );
         let _ = std::fs::remove_dir_all(root);
     }
 
     const NO_CLI_LINE: &str =
-        "Backend stop failed: this build has no command-line tool to stop the backend OpenBot created";
+        "Backend stop failed: this build has no command-line tool to stop the backend FIN Bot created";
 
     #[test]
     fn an_intelligence_failure_on_quit_is_shown_next_launch_without_recovery() {
@@ -24891,8 +24891,8 @@ mod tests {
         // Said in the window's words: the part of OpenBot that did not stop, not its product name.
         assert_eq!(
             problem.said,
-            "When OpenBot last quit, some of its services didn't stop. They may still be running. \
-             Stopping OpenBot again asks them to stop."
+            "When FIN Bot last quit, some of its services didn't stop. They may still be running. \
+             Stopping FIN Bot again asks them to stop."
         );
         assert!(!problem.said.contains("app processes"), "{problem:?}");
         assert_eq!(take_local_eval_stop_notice(&root), None, "shown once");
@@ -24916,7 +24916,7 @@ mod tests {
         let openbot = read_quit_cleanup_notice(&root).unwrap().unwrap();
         assert_eq!(
             openbot.detail.as_deref(),
-            Some("OpenBot could not confirm all containers stopped.")
+            Some("FIN Bot could not confirm all containers stopped.")
         );
         assert!(take_local_eval_stop_notice(&root).is_some());
         let _ = std::fs::remove_dir_all(root);
@@ -24935,7 +24935,7 @@ mod tests {
             .expect("an Intelligence failure is still said");
         assert_eq!(
             problem.said,
-            "OpenBot stopped, but some of its services didn't. They may still be running."
+            "FIN Bot stopped, but some of its services didn't. They may still be running."
         );
         assert_eq!(problem.detail.as_deref(), Some(NO_CLI_LINE));
         assert!(!recovery_required(&shell, &root));
@@ -24948,7 +24948,7 @@ mod tests {
         let problem = settle_menu_stop(&shell, &root, both).unwrap();
         assert_eq!(
             problem.said,
-            "OpenBot could not finish stopping. Try Stop OpenBot again."
+            "FIN Bot could not finish stopping. Try Stop FIN Bot again."
         );
         assert_eq!(
             problem.detail.as_deref(),
@@ -25480,7 +25480,7 @@ fn main() {
     #[test]
     fn a_stack_recorded_for_another_folder_is_never_recorded_as_openbots() {
         let home = temp_root("openbot-local-eval-setup-foreign");
-        let root = home.join("OpenBot");
+        let root = home.join("FIN Bot");
         std::fs::create_dir_all(&root).unwrap();
         let foreign = local_eval_completed_for("local-abc123", &[&home]);
         set_up_local_eval_at(&root, |_| Ok((foreign.clone(), LOCAL_EVAL_PIN.to_owned()))).unwrap();
@@ -25541,7 +25541,7 @@ fn main() {
                 LOCAL_EVAL_PIN.to_owned(),
             ))
         })
-        .expect_err("an unrecorded stack would never be stopped with OpenBot");
+        .expect_err("an unrecorded stack would never be stopped with FIN Bot");
         let SetupError::Unrecorded(problem) = error else {
             panic!("{error:?}");
         };
@@ -25912,7 +25912,7 @@ fn main() {
     #[test]
     fn details_name_the_installation_folder_without_the_windows_extended_length_prefix() {
         let config = temp_root("openbot-details-installed-in");
-        let root = config.join("OpenBot");
+        let root = config.join("FIN Bot");
         std::fs::create_dir_all(&root).unwrap();
         preparation::save_selected_root(&config, &root).unwrap();
         let shown = |config: &Path| {
@@ -27649,7 +27649,7 @@ fn main() {
 
         let commands = std::fs::read_to_string(&record).expect("command record");
         assert_eq!(
-            problem.said, "Part of OpenBot stopped during startup.",
+            problem.said, "Part of FIN Bot stopped during startup.",
             "problem={problem:?} commands={commands}"
         );
         assert_eq!(
@@ -27816,8 +27816,8 @@ fn main() {
 
         assert_eq!(
             problem.said,
-            "This version of OpenBot does not include the Bot you picked. Go back and choose \
-             another, or update OpenBot.",
+            "This version of FIN Bot does not include the Bot you picked. Go back and choose \
+             another, or update FIN Bot.",
             "{problem:?}"
         );
         assert_ne!(
@@ -27829,7 +27829,7 @@ fn main() {
             problem
                 .detail
                 .as_deref()
-                .is_some_and(|detail| detail.starts_with("OpenBot v0.0.8 does not include ")),
+                .is_some_and(|detail| detail.starts_with("FIN Bot v0.0.8 does not include ")),
             "{problem:?}"
         );
         let _ = std::fs::remove_dir_all(root);
@@ -27886,7 +27886,7 @@ fn main() {
         .expect_err("the fixture's dead service fails Start after the identity handoff");
         let took = asked.elapsed();
 
-        assert_eq!(problem.said, "Part of OpenBot stopped during startup.");
+        assert_eq!(problem.said, "Part of FIN Bot stopped during startup.");
         let commands = std::fs::read_to_string(&record).expect("command record");
         assert!(
             commands.contains(
@@ -27959,7 +27959,7 @@ fn main() {
             ),
             "{commands}"
         );
-        assert_eq!(problem.said, "Part of OpenBot stopped during startup.");
+        assert_eq!(problem.said, "Part of FIN Bot stopped during startup.");
         let detail = problem.detail.as_deref().unwrap_or_default();
         assert!(
             detail.contains("agent-computer stopped: agent-computer died after boot"),
@@ -28033,7 +28033,7 @@ fn main() {
             (
                 "dead-service",
                 telemetry::SetupErrorClass::Unknown,
-                "Part of OpenBot stopped during startup.",
+                "Part of FIN Bot stopped during startup.",
             ),
         ] {
             let root = temp_root(&format!("openbot-failed-start-{scenario}"));
@@ -28713,7 +28713,7 @@ fn escaped(path: &Path) -> String {
             format!("{HOME_STACK}\t{}\t52796", home.display()),
         )
         .unwrap();
-        let root = home.join("OpenBot");
+        let root = home.join("FIN Bot");
         std::fs::create_dir_all(&root).unwrap();
         std::fs::write(
             root.join(".env"),
@@ -28985,7 +28985,7 @@ fn main() {
         };
         assert!(
             problem.said.starts_with(
-                "The saved settings of OpenBot's services on this computer can't be read."
+                "The saved settings of FIN Bot's services on this computer can't be read."
             ),
             "{problem:?}"
         );
@@ -29345,7 +29345,7 @@ fn main() {
         )
         .unwrap();
         let notice = last_failure_now(app.handle()).expect("persisted Quit notice");
-        assert_eq!(notice.said, "OpenBot had trouble shutting down last time.");
+        assert_eq!(notice.said, "FIN Bot had trouble shutting down last time.");
         assert!(notice
             .detail
             .as_ref()
@@ -29421,7 +29421,7 @@ fn main() {
             "restore must not consume the persisted notice before React asks for it"
         );
         let notice = last_failure_now(app.handle()).expect("persisted Quit notice");
-        assert_eq!(notice.said, "OpenBot had trouble shutting down last time.");
+        assert_eq!(notice.said, "FIN Bot had trouble shutting down last time.");
         assert!(notice
             .detail
             .as_ref()
@@ -29452,7 +29452,7 @@ fn main() {
 
         assert!(recovery_required(&shell, &f.owned));
         let failure = last_failure_now(app.handle()).expect("volatile sink failure");
-        assert_eq!(failure.said, "OpenBot could not record a shutdown problem.");
+        assert_eq!(failure.said, "FIN Bot could not record a shutdown problem.");
         assert!(failure
             .detail
             .as_ref()
@@ -30084,7 +30084,7 @@ fn main() {
         config.app.windows[0].label = "another-window".into();
         assert_eq!(
             configured_setup_url(&config, true, true).unwrap_err(),
-            "the OpenBot setup window is not configured",
+            "the FIN Bot setup window is not configured",
         );
     }
 
@@ -30256,10 +30256,10 @@ fn main() {
         chosen.join().unwrap();
         assert!(
             shown,
-            "the window waited for OpenBot to answer before it showed"
+            "the window waited for FIN Bot to answer before it showed"
         );
-        assert!(answered, "the press waited for OpenBot to answer");
-        assert!(was_waiting, "the page it belongs on is asked of OpenBot");
+        assert!(answered, "the press waited for FIN Bot to answer");
+        assert!(was_waiting, "the page it belongs on is asked of FIN Bot");
         // Then it goes where it belongs: OpenBot here, which answers and is this installation's.
         let app_origin = format!("http://127.0.0.1:{}/", f.ports.app);
         assert!(
@@ -30312,14 +30312,14 @@ fn main() {
         let was_waiting = within(std::time::Duration::from_millis(200), &waiting);
         std::fs::remove_file(f.owned.join("pause-response")).unwrap();
         let deciding = chosen.join().unwrap();
-        assert!(answered, "the press waited for OpenBot to answer");
+        assert!(answered, "the press waited for FIN Bot to answer");
         assert!(
             shown,
-            "the main window, already on OpenBot, waited to come forward"
+            "the main window, already on FIN Bot, waited to come forward"
         );
         assert!(
             was_waiting,
-            "whether Settings can show it is asked of OpenBot"
+            "whether Settings can show it is asked of FIN Bot"
         );
         deciding.expect("decided on a thread").join().unwrap();
         assert_eq!(
@@ -30475,7 +30475,7 @@ fn main() {
         security["securityMinimumClients"]["desktop"] = format!("{}.0.0", major + 1).into();
         let plain = (
             "app-too-old",
-            "The OpenBot on this computer needs a newer version of this app. Update OpenBot to keep going.",
+            "The FIN Bot on this computer needs a newer version of this app. Update FIN Bot to keep going.",
         );
 
         for (too_new, (kind, said)) in [
@@ -30485,7 +30485,7 @@ fn main() {
                 security,
                 (
                     "app-too-old-security",
-                    "This version of OpenBot has a security problem. Update to keep using it.",
+                    "This version of FIN Bot has a security problem. Update to keep using it.",
                 ),
             ),
         ] {
@@ -30933,7 +30933,7 @@ fn main() {
         assert_eq!(
             window.url().unwrap().as_str(),
             setup,
-            "a restore during the move must not replace its screens with the OpenBot it removes"
+            "a restore during the move must not replace its screens with the FIN Bot it removes"
         );
         assert!(
             window.is_visible().unwrap(),
@@ -30980,7 +30980,7 @@ fn main() {
         assert_eq!(
             window.url().unwrap().as_str(),
             setup,
-            "a restore must not replace the move's screens with the OpenBot here before it is answered"
+            "a restore must not replace the move's screens with the FIN Bot here before it is answered"
         );
         assert!(
             window.is_visible().unwrap(),
@@ -31043,7 +31043,7 @@ fn main() {
         assert_eq!(
             window.url().unwrap().as_str(),
             setup,
-            "a move that ends must not leave the window on the OpenBot it was moving from"
+            "a move that ends must not leave the window on the FIN Bot it was moving from"
         );
 
         // On setup already, as a move's own screens are, the window stays where it is.
@@ -31108,7 +31108,7 @@ fn main() {
     #[test]
     fn the_move_holds_the_window_from_its_offer_until_it_is_answered() {
         let base = temp_root("move-offer-on-screen");
-        let root = base.join("OpenBot");
+        let root = base.join("FIN Bot");
         write_installed_deployment(&root);
         let own = upgrade::own();
         deployment::record(&root, &own.version, own.pinned).unwrap();
@@ -31136,7 +31136,7 @@ fn main() {
     #[test]
     fn the_move_question_is_answered_at_once_however_long_sizing_takes() {
         let base = temp_root("move-offer-at-once");
-        let root = base.join("OpenBot");
+        let root = base.join("FIN Bot");
         write_installed_deployment(&root);
         let own = upgrade::own();
         deployment::record(&root, &own.version, own.pinned).unwrap();
@@ -31188,7 +31188,7 @@ fn main() {
     #[test]
     fn a_keep_after_a_failed_move_is_offered_again_after_an_update() {
         let base = temp_root("move-offer-again");
-        let root = base.join("OpenBot");
+        let root = base.join("FIN Bot");
         write_installed_deployment(&root);
         let own = upgrade::own();
         deployment::record(&root, &own.version, own.pinned).unwrap();
@@ -31284,9 +31284,9 @@ mod release_1_0_3_quit_notice {
     fn quit_cleanup_failure_summary(failure: QuitCleanupFailure) -> &'static str {
         match failure {
             QuitCleanupFailure::HostProcesses => {
-                "OpenBot could not confirm all app processes stopped."
+                "FIN Bot could not confirm all app processes stopped."
             }
-            QuitCleanupFailure::Containers => "OpenBot could not confirm all containers stopped.",
+            QuitCleanupFailure::Containers => "FIN Bot could not confirm all containers stopped.",
         }
     }
 
@@ -31297,7 +31297,7 @@ mod release_1_0_3_quit_notice {
             Err(error) if error.kind() == std::io::ErrorKind::NotFound => return Ok(None),
             Err(error) => {
                 return Err(Problem::with(
-                    "OpenBot could not read its previous shutdown notice.",
+                    "FIN Bot could not read its previous shutdown notice.",
                     format!("{}: {error}", path.display()),
                 ))
             }
@@ -31306,14 +31306,14 @@ mod release_1_0_3_quit_notice {
             .metadata()
             .map_err(|error| {
                 Problem::with(
-                    "OpenBot could not read its previous shutdown notice.",
+                    "FIN Bot could not read its previous shutdown notice.",
                     format!("{}: {error}", path.display()),
                 )
             })?
             .len();
         if size > QUIT_CLEANUP_NOTICE_LIMIT as u64 {
             return Err(Problem::with(
-                "OpenBot could not read its previous shutdown notice.",
+                "FIN Bot could not read its previous shutdown notice.",
                 format!(
                     "{}: shutdown notice exceeded its size limit",
                     path.display()
@@ -31322,13 +31322,13 @@ mod release_1_0_3_quit_notice {
         }
         let notice: QuitCleanupNotice = serde_json::from_reader(file).map_err(|error| {
             Problem::with(
-                "OpenBot could not read its previous shutdown notice.",
+                "FIN Bot could not read its previous shutdown notice.",
                 format!("{}: {error}", path.display()),
             )
         })?;
         std::fs::remove_file(&path).map_err(|error| {
             Problem::with(
-                "OpenBot could not clear its previous shutdown notice.",
+                "FIN Bot could not clear its previous shutdown notice.",
                 format!("{}: {error}", path.display()),
             )
         })?;
@@ -31342,7 +31342,7 @@ mod release_1_0_3_quit_notice {
             return Ok(None);
         }
         Ok(Some(Problem::with(
-            "OpenBot had trouble shutting down last time.",
+            "FIN Bot had trouble shutting down last time.",
             detail,
         )))
     }
@@ -31373,11 +31373,11 @@ mod release_1_0_3_quit_notice {
             .expect("and says it");
         assert_eq!(
             rolled_back.said,
-            "OpenBot had trouble shutting down last time."
+            "FIN Bot had trouble shutting down last time."
         );
         assert_eq!(
             rolled_back.detail.as_deref(),
-            Some("OpenBot could not confirm all app processes stopped.\nOpenBot could not confirm all containers stopped.")
+            Some("FIN Bot could not confirm all app processes stopped.\nOpenBot could not confirm all containers stopped.")
         );
 
         super::write_quit_cleanup_notice(&root, &lines).unwrap();
@@ -31385,7 +31385,7 @@ mod release_1_0_3_quit_notice {
         assert_eq!(now.said, ENGINE_UNREACHABLE_AT_STOP);
         assert_eq!(
             now.detail.as_deref(),
-            Some("OpenBot could not confirm all app processes stopped.\nOpenBot could not confirm all containers stopped.")
+            Some("FIN Bot could not confirm all app processes stopped.\nOpenBot could not confirm all containers stopped.")
         );
         let _ = std::fs::remove_dir_all(root);
     }
@@ -31403,7 +31403,7 @@ mod release_1_0_3_quit_notice {
         let rolled_back = read_quit_cleanup_notice(&root).unwrap().unwrap();
         assert_eq!(
             rolled_back.detail.as_deref(),
-            Some("OpenBot could not confirm all containers stopped.")
+            Some("FIN Bot could not confirm all containers stopped.")
         );
 
         super::write_quit_cleanup_notice(&root, &lines).unwrap();
@@ -31411,7 +31411,7 @@ mod release_1_0_3_quit_notice {
         assert_eq!(now.said, ENGINE_UNREACHABLE_AT_STOP);
         assert_eq!(
             now.detail.as_deref(),
-            Some("OpenBot could not confirm all containers stopped.")
+            Some("FIN Bot could not confirm all containers stopped.")
         );
         let _ = std::fs::remove_dir_all(root);
     }
@@ -31564,7 +31564,7 @@ fn main() {
             return;
         }
         let (dir, bin) = hanging_engine("logs-engine-hangs");
-        let root = dir.join("OpenBot");
+        let root = dir.join("FIN Bot");
         std::fs::create_dir_all(&root).unwrap();
         let address = engine::Address::new(engine::Engine::Docker, None);
         local_eval::use_engine(&address);

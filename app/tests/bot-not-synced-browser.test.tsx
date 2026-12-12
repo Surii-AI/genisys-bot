@@ -317,7 +317,7 @@ const go = (page: Page, to: string) =>
 /** The app, opened somewhere other than a Bot's page, once the runtime has said which Bots it has. */
 async function openElsewhere(page: Page, theme: string) {
   await page.goto(`${origin}/bots?theme=${theme}`);
-  await page.getByText("Somewhere else in OpenBot").waitFor();
+  await page.getByText("Somewhere else in FIN Bot").waitFor();
   const deadline = Date.now() + 15_000;
   while (scene.infoAsked === 0 && Date.now() < deadline)
     await new Promise((resolve) => setTimeout(resolve, 50));
@@ -337,7 +337,7 @@ const LOOKS = [
 describe.skipIf(!asked)("a Bot's page", () => {
   for (const engine of engines)
     for (const look of LOOKS)
-      test(`opens and answers for a Bot made after OpenBot opened, in ${engine}, ${look.theme}, ${look.width}px`, async () => {
+      test(`opens and answers for a Bot made after FIN Bot opened, in ${engine}, ${look.theme}, ${look.width}px`, async () => {
         scene = fresh();
         const browser = browsers.get(engine);
         if (!browser) throw new Error(`no ${engine}`);
@@ -422,7 +422,7 @@ describe.skipIf(!asked)("a Bot's page", () => {
             0,
           );
           await page.getByRole("button", { name: "Open Bots" }).click();
-          await page.getByText("Somewhere else in OpenBot").waitFor();
+          await page.getByText("Somewhere else in FIN Bot").waitFor();
           expect(new URL(page.url()).pathname).toBe("/bots");
         } finally {
           await page.close();

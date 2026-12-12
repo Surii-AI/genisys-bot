@@ -74,7 +74,7 @@ function answer(request: Request): Response {
         ssoRequired: false,
       }),
     );
-  if (!signedIn) return problem(401, "UNAUTHENTICATED", "Sign in to OpenBot.");
+  if (!signedIn) return problem(401, "UNAUTHENTICATED", "Sign in to FIN Bot.");
   if (path === "/api/v2/people/me/organizations")
     return NativeResponse.json(
       ListOrganizationsResponse.parse({

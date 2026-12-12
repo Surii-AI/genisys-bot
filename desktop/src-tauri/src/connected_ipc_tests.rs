@@ -1255,12 +1255,12 @@ mod connected_ipc {
         std::fs::create_dir_all(&base).unwrap();
         let record = base.join("commands.log");
         std::env::set_var("OPENBOT_TEST_ENGINE_RECORD", &record);
-        let root = base.join("OpenBot");
+        let root = base.join("FIN Bot");
         let asked_the_engine = || record.exists();
 
         // On this computer, as before: the same status question asks the engine.
         let local = Connected::new();
-        let local_root = base.join("OpenBot on this computer");
+        let local_root = base.join("FIN Bot on this computer");
         remember_selected_root(&local.app.state::<Shell>(), &local_root);
         let status = tauri::async_runtime::block_on(desktop_status_for(local.handle().clone(), None, false))
             .unwrap();
@@ -1298,7 +1298,7 @@ mod connected_ipc {
         );
 
         // What is about this computer's own OpenBot is refused, in the agreed words.
-        let refused = "This app is connected to an OpenBot that runs somewhere else, so there's nothing to do here on this computer.";
+        let refused = "This app is connected to an FIN Bot that runs somewhere else, so there's nothing to do here on this computer.";
         assert_eq!(
             tauri::async_runtime::block_on(desktop_page::restart(shell.handle().clone())),
             Err(refused.to_owned())
@@ -1308,7 +1308,7 @@ mod connected_ipc {
             Err(refused.to_owned())
         );
         let shown = tauri::async_runtime::block_on(show_openbot(shell.handle().clone()))
-            .expect_err("there is no OpenBot here to show");
+            .expect_err("there is no FIN Bot here to show");
         assert_eq!(shown.said, refused);
         assert_eq!(
             desktop_connected::local_only(shell.handle()).unwrap_err().said,
@@ -1533,7 +1533,7 @@ mod connected_ipc {
         assert_eq!(shell.window.url().unwrap().as_str(), SETUP);
         let said = serde_json::json!({
             "kind": "session-ended",
-            "message": "The OpenBot at openbot.example.com ended your sign-in. You may have signed out somewhere else, or an admin changed your access. Sign in again to keep going."
+            "message": "The FIN Bot at openbot.example.com ended your sign-in. You may have signed out somewhere else, or an admin changed your access. Sign in again to keep going."
         });
         let event: serde_json::Value =
             serde_json::from_str(&events.recv_timeout(Duration::from_secs(5)).unwrap()).unwrap();
@@ -1747,7 +1747,7 @@ mod connected_ipc {
             Ok(serde_json::json!({
                 "kind": "session-ended",
                 "message": format!(
-                    "The OpenBot at {host} ended your sign-in. You may have signed out somewhere \
+                    "The FIN Bot at {host} ended your sign-in. You may have signed out somewhere \
                      else, or an admin changed your access. Sign in again to keep going."
                 )
             }))
@@ -1794,7 +1794,7 @@ mod connected_ipc {
         shell.store.set(&address, "obr_saved").unwrap();
         let problem = shell
             .ask(SETUP, "show_connected")
-            .expect_err("the Wi-Fi's page is not OpenBot");
+            .expect_err("the Wi-Fi's page is not FIN Bot");
         eprintln!("show_connected behind a Wi-Fi sign-in page: {problem}");
         assert_eq!(problem["kind"], "unreachable", "{problem}");
         assert_eq!(
@@ -2177,8 +2177,8 @@ mod connected_ipc {
         // This app's log as it reads after a reply broke: the relay's lines among the others.
         std::fs::write(
             folder.join("openbot-desktop.log"),
-            "2026-11-24T09:59:58.000Z INFO  [connect] showing the OpenBot at 127.0.0.1\n\
-             2026-11-24T09:59:59.000Z WARN  [relay] the connection to OpenBot closed before it \
+            "2026-11-24T09:59:58.000Z INFO  [connect] showing the FIN Bot at 127.0.0.1\n\
+             2026-11-24T09:59:59.000Z WARN  [relay] the connection to FIN Bot closed before it \
              answered GET /api/v2/organizations/default/control; sending it once more\n\
              2026-11-24T10:00:00.000Z INFO  [account] signed in as dana.rivera@acme-robotics.io\n",
         )
@@ -2258,10 +2258,10 @@ mod connected_ipc {
              http://127.0.0.1:49200/assets/index-abc.js:12:345)"
                 .to_owned(),
             "## Relay (recent lines)".to_owned(),
-            "[relay] the connection to OpenBot closed before it answered GET \
+            "[relay] the connection to FIN Bot closed before it answered GET \
              /api/v2/organizations/default/control; sending it once more"
                 .to_owned(),
-            "## OpenBot Desktop log (end)".to_owned(),
+            "## FIN Bot Desktop log (end)".to_owned(),
             "[account] signed in as [email]".to_owned(),
         ] {
             assert!(text.contains(&expected), "{expected:?} not in\n{text}");

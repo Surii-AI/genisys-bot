@@ -49,7 +49,7 @@ function show(
     asked.push(`${init?.method ?? "GET"} ${String(input)}`);
     return connectionsProblem(
       403,
-      "This OpenBot only answers its own app. Open it from the OpenBot app, or use an API key.",
+      "This FIN Bot only answers its own app. Open it from the FIN Bot app, or use an API key.",
     );
   }) as unknown as typeof fetch;
   const root = createRootRoute();
@@ -87,7 +87,7 @@ function show(
   return { asked, opened, router, view };
 }
 
-test("in the browser, it says the app is connected, counts down, then brings OpenBot Desktop forward", async () => {
+test("in the browser, it says the app is connected, counts down, then brings FIN Bot Desktop forward", async () => {
   const { asked, opened, view } = show("composio-gmail", "success");
 
   expect(
@@ -96,7 +96,7 @@ test("in the browser, it says the app is connected, counts down, then brings Ope
   expect(view.getByText("Bots that have Gmail can use it now.")).toBeTruthy();
   // It stays to be read: the countdown starts at 5 and nothing has handed back yet.
   expect(view.getByTestId("return-countdown").textContent).toBe(
-    `Back to OpenBot in ${CONSENT_COUNTDOWN_SECONDS}`,
+    `Back to FIN Bot in ${CONSENT_COUNTDOWN_SECONDS}`,
   );
   expect(opened).toEqual([]);
 
@@ -105,11 +105,11 @@ test("in the browser, it says the app is connected, counts down, then brings Ope
     timeout: (CONSENT_COUNTDOWN_SECONDS + 2) * 1_000,
   });
   expect(
-    view.getByText("OpenBot opens on its own. You can close this tab."),
+    view.getByText("FIN Bot opens on its own. You can close this tab."),
   ).toBeTruthy();
   expect(asked).toEqual([]);
   expect(
-    view.getByRole("link", { name: "Open OpenBot" }).getAttribute("href"),
+    view.getByRole("link", { name: "Open FIN Bot" }).getAttribute("href"),
   ).toBe("openbot://open");
 }, 15_000);
 
@@ -120,7 +120,7 @@ test("a sign-in the broker reports as failed says nothing was connected", async 
     await view.findByRole("heading", { name: "Couldn't connect Slack" }),
   ).toBeTruthy();
   expect(
-    view.getByText("Nothing was connected. You can try again in OpenBot."),
+    view.getByText("Nothing was connected. You can try again in FIN Bot."),
   ).toBeTruthy();
 });
 
@@ -148,18 +148,18 @@ test("a sign-in the app refused says why, with its reference, and waits for the 
     setTimeout(resolve, (CONSENT_COUNTDOWN_SECONDS + 1) * 1_000),
   );
   expect(opened).toEqual([]);
-  fireEvent.click(view.getByText("Back to OpenBot"));
+  fireEvent.click(view.getByText("Back to FIN Bot"));
   expect(opened).toEqual([DESKTOP_LINK]);
 }, 15_000);
 
-test("with no app named, Back to OpenBot now hands back at once", async () => {
+test("with no app named, Back to FIN Bot now hands back at once", async () => {
   const { asked, opened, view } = show(undefined);
 
   expect(
-    await view.findByRole("heading", { name: "Back to OpenBot" }),
+    await view.findByRole("heading", { name: "Back to FIN Bot" }),
   ).toBeTruthy();
   expect(opened).toEqual([]);
-  fireEvent.click(view.getByText("Back to OpenBot now"));
+  fireEvent.click(view.getByText("Back to FIN Bot now"));
   expect(opened).toEqual([DESKTOP_LINK]);
   expect(asked).toEqual([]);
 });

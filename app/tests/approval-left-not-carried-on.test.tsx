@@ -39,7 +39,7 @@ afterAll(async () => {
 });
 
 const DONE =
-  "Done: send message on Slack. OpenBot couldn't carry on the conversation after that, so nothing else was done. Send a message to continue.";
+  "Done: send message on Slack. FIN Bot couldn't carry on the conversation after that, so nothing else was done. Send a message to continue.";
 const ANSWER =
   'Ran: the app made this change. It answered: {"ok":true,"channel":"C0LAUNCH01"}';
 
@@ -116,7 +116,7 @@ test("a step folded into its group says so beside the group, where a waiting car
 
 test("one that was not done says so as an alert", async () => {
   const message =
-    "Not done: send message on Slack. OpenBot couldn't carry on the conversation. Send a message to try again.";
+    "Not done: send message on Slack. FIN Bot couldn't carry on the conversation. Send a message to try again.";
   const view = drawn(inbox({ done: false, message, answer: "Not done." }));
   const told = await waitFor(() => view.getByTestId("approval-left"));
   expect(told.textContent).toBe(message);

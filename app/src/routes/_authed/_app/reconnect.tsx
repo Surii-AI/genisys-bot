@@ -167,7 +167,7 @@ export function ReconnectList({
           size="sm"
           variant={done ? "default" : "outline"}
         >
-          {done ? "Done" : "Go to OpenBot"}
+          {done ? "Done" : "Go to FIN Bot"}
         </Button>
       }
       description={describe(moved.apps)}

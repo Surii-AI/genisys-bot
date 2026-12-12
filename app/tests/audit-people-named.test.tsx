@@ -180,7 +180,7 @@ test("each row names who started it, read by the ids on the page: one request, n
   );
 });
 
-test("an OpenBot from before readOrganizationMembers is read a page at a time, only until everybody on the rows is found", async () => {
+test("a FIN Bot from before readOrganizationMembers is read a page at a time, only until everybody on the rows is found", async () => {
   const sent = serving({ older: true });
   const view = await drawn();
   await waitFor(() =>

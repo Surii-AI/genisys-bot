@@ -125,7 +125,7 @@ pub fn probe(address: &str) -> Result<Metadata, Problem> {
     let (Some(deployment), Some(edition)) = (deployment.as_ref(), edition) else {
         return Err(Kind::NotOpenBot.problem(
             &host,
-            format!("GET {DEPLOYMENT} answered {status}, not as an OpenBot does"),
+            format!("GET {DEPLOYMENT} answered {status}, not as an FIN Bot does"),
         ));
     };
     remember_artifacts_origin(address, deployment);
@@ -434,7 +434,7 @@ mod tests {
             assert_eq!(kind_of(&problem), Some(Kind::AddressInvalid), "{typed}");
             assert_eq!(
                 problem.said,
-                "That isn't an address OpenBot can connect to. Use one that starts with https://, such as https://openbot.example.com."
+                "That isn't an address FIN Bot can connect to. Use one that starts with https://, such as https://openbot.example.com."
             );
         }
     }
@@ -477,7 +477,7 @@ mod tests {
         assert_eq!(kind_of(&problem), Some(Kind::Unreachable));
         assert_eq!(
             problem.said,
-            format!("OpenBot couldn't reach 127.0.0.1:{port}. Check the address and your network, then try again.")
+            format!("FIN Bot couldn't reach 127.0.0.1:{port}. Check the address and your network, then try again.")
         );
     }
 
@@ -494,7 +494,7 @@ mod tests {
             assert_eq!(
                 problem.said,
                 format!(
-                    "The OpenBot at {} is getting a lot of requests right now. Try again in a moment.",
+                    "The FIN Bot at {} is getting a lot of requests right now. Try again in a moment.",
                     host_of(&server.address())
                 )
             );
@@ -563,7 +563,7 @@ mod tests {
             assert_eq!(
                 problem.said,
                 format!(
-                    "The OpenBot at {} needs a newer version of this app. Update OpenBot, then connect again.",
+                    "The FIN Bot at {} needs a newer version of this app. Update FIN Bot, then connect again.",
                     host_of(&server.address())
                 ),
                 "{name}"
@@ -577,7 +577,7 @@ mod tests {
         assert_eq!(kind_of(&problem), Some(Kind::AppTooOldSecurity));
         assert_eq!(
             problem.said,
-            "This version of OpenBot has a security problem. Update to keep using it."
+            "This version of FIN Bot has a security problem. Update to keep using it."
         );
         assert_eq!(
             problem.detail.as_deref(),

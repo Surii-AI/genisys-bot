@@ -165,7 +165,7 @@ function receiptNow() {
     systems: [
       {
         system: "account",
-        name: "Your OpenBot account",
+        name: "Your FIN Bot account",
         outcome: "deleted",
         detail: "Your account, sign-ins and API keys are deleted.",
       },
@@ -236,7 +236,7 @@ async function answer(
   if (path.startsWith(DELETION) && (server.older || server.edition !== "team"))
     return Response.json({ error: "not served" }, { status: 404 });
   if (server.deleted && init?.credentials !== "omit")
-    return problem(401, "UNAUTHENTICATED", "Sign in to OpenBot.");
+    return problem(401, "UNAUTHENTICATED", "Sign in to FIN Bot.");
   if (path === DELETION && method === "GET")
     return checked(GetAccountDeletionResponse, {
       status: server.deleting ? "deleting" : "none",
@@ -261,7 +261,7 @@ async function answer(
       return problem(
         422,
         "ACCOUNT_DELETION_NOT_CONFIRMED",
-        "Update OpenBot to delete your account. Deleting is now immediate.",
+        "Update FIN Bot to delete your account. Deleting is now immediate.",
       );
     const refusal = server.refuse;
     server.refuseTimes -= 1;
@@ -667,14 +667,14 @@ describe("deleting your account", () => {
     );
   });
 
-  test("a Windows computer OpenBot made is listed with who settles it, offers no Leave, which wouldn't, and opens Computers for an admin there", async () => {
+  test("a Windows computer FIN Bot made is listed with who settles it, offers no Leave, which wouldn't, and opens Computers for an admin there", async () => {
     server.blockers = [WINDOWS];
     const app = await open();
     const acme = (await app.view.findByText("Acme")).closest(
       "[data-slot=item]",
     ) as HTMLElement;
     expect(acme.textContent).toContain(
-      "OpenBot made a Windows computer here. An admin removes or forgets it under Computers first.",
+      "FIN Bot made a Windows computer here. An admin removes or forgets it under Computers first.",
     );
     expect(
       within(acme).queryByRole("button", { name: "Leave organization" }),
@@ -834,7 +834,7 @@ describe("deleting your account", () => {
     ).toEqual(["Done"]);
     expect(app.view.queryByRole("link")).toBeNull();
     expect(app.view.queryByText(/receipt/i)).toBeNull();
-    expect(app.view.queryByText("Your OpenBot account")).toBeNull();
+    expect(app.view.queryByText("Your FIN Bot account")).toBeNull();
     expect(app.view.queryByRole("button", { name: /copy/i })).toBeNull();
     // In place of the app where it was deleted, with no receipt's address to go to.
     expect(app.router.state.location.pathname).toBe("/settings");
@@ -1249,7 +1249,7 @@ describe("deleting your account", () => {
     expect(back.view.getByText("Your account is being deleted.")).toBeTruthy();
   });
 
-  test("an OpenBot older than deleting an account shows nothing for it", async () => {
+  test("a FIN Bot older than deleting an account shows nothing for it", async () => {
     server.older = true;
     const app = await open();
     await waitFor(() => expect(requests).toContain(`GET ${DELETION}`));

@@ -51,7 +51,7 @@ function answer(request: Request): Response {
     JSON.stringify({
       status: 401,
       code: "UNAUTHENTICATED",
-      detail: "Sign in to OpenBot.",
+      detail: "Sign in to FIN Bot.",
     }),
     {
       status: 401,
@@ -234,7 +234,7 @@ test("an invitation the hosted sign-in already accepted signs in to that organiz
   );
 });
 
-test("with no ticket the page says so and offers a way into OpenBot, and goes nowhere", async () => {
+test("with no ticket the page says so and offers a way into FIN Bot, and goes nowhere", async () => {
   const view = openApp("/accept-invite?organization=O");
   await view.findByText(/This link is missing part of the invitation/);
   const way = view.getByRole("link", { name: /^Open / });
@@ -243,7 +243,7 @@ test("with no ticket the page says so and offers a way into OpenBot, and goes no
   expect(new URL(window.location.href).pathname).toBe("/accept-invite");
 });
 
-test("an OpenBot that doesn't sign in through the hosted sign-in keeps the ticket to itself", async () => {
+test("a FIN Bot that doesn't sign in through the hosted sign-in keeps the ticket to itself", async () => {
   deployment = { ...deployment, hostedSignIn: false };
   const view = openApp("/accept-invite?ticket=T&organization=O");
   await view.findByText("Sign in to see your invitations.");

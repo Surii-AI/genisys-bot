@@ -62,7 +62,7 @@ const send = {
 } satisfies Message;
 
 const LEFT_DONE =
-  "Done: send direct message on Slack. OpenBot couldn't carry on the conversation after that, so nothing else was done. Send a message to continue.";
+  "Done: send direct message on Slack. FIN Bot couldn't carry on the conversation after that, so nothing else was done. Send a message to continue.";
 const LEFT_ANSWER = "Sent.";
 const CARRIED_ON = "I sent Ana the decisions, and I'm on to the next meeting.";
 

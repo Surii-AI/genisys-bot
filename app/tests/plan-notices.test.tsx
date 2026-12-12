@@ -132,7 +132,7 @@ test("while runs are left on the free trial nothing shows over the page, and Bot
   expect(view.container.textContent).toBe("");
 });
 
-test("an OpenBot that needs no plan, or one from before plans, draws nothing", async () => {
+test("a FIN Bot that needs no plan, or one from before plans, draws nothing", async () => {
   answer({
     required: false,
     status: "not_required",

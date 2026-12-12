@@ -157,7 +157,7 @@ function serve(server: Server) {
                   // A space OpenBot made is named in the backend by its id alone.
                   container: {
                     id,
-                    name: DIGEST.test(id) ? `OpenBot: ${id}` : "OpenBot",
+                    name: DIGEST.test(id) ? `FIN Bot: ${id}` : "FIN Bot",
                   },
                 }
               : { configuration: "not_configured", container: undefined },
@@ -334,7 +334,7 @@ test("an install's first organization reads as it always did", async () => {
       saved: [],
     });
     const view = page();
-    await view.findByText("OpenBot (openbot)");
+    await view.findByText("FIN Bot (openbot)");
     expect(
       view.getByRole("combobox", { name: "Show the container for" })
         .textContent,
@@ -348,7 +348,7 @@ test("an install's first organization reads as it always did", async () => {
     ) as HTMLInputElement;
     expect(field.value).toBe("openbot");
     await view.findByText(
-      'OpenBot assigned this project\'s "openbot" container automatically',
+      'FIN Bot assigned this project\'s "openbot" container automatically',
       { exact: false },
     );
     cleanup();
@@ -379,7 +379,7 @@ test("in an organization of its own project, with no container named for it, the
   const user = userEvent.setup({ document });
 
   await view.findByText(
-    'Bots in Harbor Finance learn into its "openbot" container, which OpenBot assigned automatically. You can change it here.',
+    'Bots in Harbor Finance learn into its "openbot" container, which FIN Bot assigned automatically. You can change it here.',
   );
   const shown = view.getByRole("combobox", { name: "Show the container for" });
   expect(shown.textContent).toContain("This organization's default");

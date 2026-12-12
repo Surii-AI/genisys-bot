@@ -40,7 +40,7 @@ const WIDTHS = [1440, 390];
 const THEMES = ["light", "dark"] as const;
 
 const NOTE =
-  "OpenBot adds the technical details itself, such as its version and recent errors. None of your messages are sent.";
+  "FIN Bot adds the technical details itself, such as its version and recent errors. None of your messages are sent.";
 
 /** The fixture bundled for the browser. `@/lib/marks` is Vite's `import.meta.glob`, so no marks. */
 async function bundle(): Promise<string> {
@@ -225,7 +225,7 @@ function frame(page: Page) {
 }
 
 /** What the page says once a report is sent. */
-const SENT = "Sent to OpenBot by CopilotKit";
+const SENT = "Sent to FIN Bot by CopilotKit";
 
 /** A file to add, made in the test. */
 const picked = (name: string, mimeType: string, bytes: number) => ({
@@ -410,7 +410,7 @@ describe.skipIf(!asked)("Report a bug, in a real browser", () => {
             await page.getByText(SENT, { exact: true }).waitFor();
             await page
               .getByText(
-                "The OpenBot team will look into it. Its reference is FOR-123.",
+                "The FIN Bot team will look into it. Its reference is FOR-123.",
                 { exact: true },
               )
               .waitFor();
@@ -489,7 +489,7 @@ describe.skipIf(!asked)("Report a bug, in a real browser", () => {
               .waitFor({ timeout: 15_000 });
             await page
               .getByText(
-                "The OpenBot team will look into it. Its reference is FOR-123.",
+                "The FIN Bot team will look into it. Its reference is FOR-123.",
                 { exact: true },
               )
               .waitFor();

@@ -195,7 +195,7 @@ for (const [status, decision, said] of [
     const view = draw(
       turn(
         decision === "deny"
-          ? "OpenBot error: The person declined this action."
+          ? "FIN Bot error: The person declined this action."
           : "Event created.",
       ),
     );

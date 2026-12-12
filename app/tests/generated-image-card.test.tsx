@@ -345,7 +345,7 @@ for (const [reason, heading, message] of [
   [
     "too_large",
     "The image was too large to keep",
-    "The picture came back larger than OpenBot keeps. Ask for it again, smaller.",
+    "The picture came back larger than FIN Bot keeps. Ask for it again, smaller.",
   ],
   [
     "failed",
@@ -368,9 +368,9 @@ for (const [reason, heading, message] of [
  * settings page, and the button read "Open 127.0.0.1" and opened it in a new tab: a link was named
  * by its address. It says what the person does there, and a page of OpenBot opens in place.
  */
-test("no image model offers to connect one, on OpenBot's own page, opened in place", async () => {
+test("no image model offers to connect one, on FIN Bot's own page, opened in place", async () => {
   const message =
-    "None of the AI you use in OpenBot can make images. Connect an OpenAI or Gemini key in Settings, under AI providers, to make them.";
+    "None of the AI you use in FIN Bot can make images. Connect an OpenAI or Gemini key in Settings, under AI providers, to make them.";
   const view = draw(
     storedThread(
       { prompt: PROMPT },

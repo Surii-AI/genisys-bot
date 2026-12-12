@@ -301,7 +301,7 @@ test("a sentence that names Atlas with @ is read for Atlas, without the name, an
   expect(editor.textContent).toBe("");
 });
 
-test("a sentence that names nobody is routed once, then read for the Bot OpenBot picked", async () => {
+test("a sentence that names nobody is routed once, then read for the Bot FIN Bot picked", async () => {
   serving({
     read: () => Response.json(ready(TELL_DRAFT)),
   });
@@ -428,7 +428,7 @@ test("a ready check-in the Bot already has makes no routine and says so", async 
 
 test("a 503 with the server's sentence shows it and keeps the sentence", async () => {
   const said =
-    "OpenBot needs a model key to read a sentence. Add one in the Vault.";
+    "FIN Bot needs a model key to read a sentence. Add one in the Vault.";
   serving({ read: () => problemResponse(503, said) });
   const view = draw();
   const { editor, user } = await mention(view, "Atlas");

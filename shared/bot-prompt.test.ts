@@ -431,7 +431,7 @@ describe("how a Bot asks, and how an unattended run ends", () => {
     }
   });
 
-  test("a brought Bot is told OpenBot asks only for what OpenBot gives it", () => {
+  test("a brought Bot is told FIN Bot asks only for what FIN Bot gives it", () => {
     const said = flat(BROUGHT_BOT_ASKING_GUIDANCE);
     expect(said).toContain("when you use the apps and tools openbot gives you");
     expect(said).toContain(
@@ -1361,7 +1361,7 @@ describe("personGuidance", () => {
     expect(guidance).not.toContain("\n");
   });
 
-  test("names them alone when there is no address, as on OpenBot Desktop", () => {
+  test("names them alone when there is no address, as on FIN Bot Desktop", () => {
     const guidance = personGuidance("Heidi Lund", null);
     expect(guidance).toStartWith("You are working with Heidi Lund.");
     expect(guidance).not.toContain("(");

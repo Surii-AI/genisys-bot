@@ -99,7 +99,7 @@ const refused = (sentence: string) => ({
 });
 
 const NOT_ENABLED =
-  "1Password isn't set up for OpenBot Desktop. In 1Password, turn on Settings → Developer → Integrate with 1Password SDKs, then try again.";
+  "1Password isn't set up for FIN Bot Desktop. In 1Password, turn on Settings → Developer → Integrate with 1Password SDKs, then try again.";
 const ENDED = "This fill from 1Password has ended.";
 
 function shell(answers: Record<string, unknown>): Invoke {
@@ -156,7 +156,7 @@ test("the window is the setup page at its own fragment", () => {
   expect(isOnePasswordPickPage("")).toBe(false);
 });
 
-test("begin names the site and the OpenBot, and Continue sends the fill and renders the pick session it returns", async () => {
+test("begin names the site and the FIN Bot, and Continue sends the fill and renders the pick session it returns", async () => {
   invokeHandler = shell({
     onepassword_session: begin("my.1password.com"),
     onepassword_begin_answer: pick([
@@ -166,7 +166,7 @@ test("begin names the site and the OpenBot, and Continue sends the fill and rend
   const view = render(<OnePasswordPicker />);
   await view.findByText(SITE, { exact: false });
   expect(view.container.textContent).toContain(
-    "Requested by the OpenBot on openbot.example.com",
+    "Requested by the FIN Bot on openbot.example.com",
   );
   const field = view.getByLabelText("1Password account") as HTMLInputElement;
   expect(field.value).toBe("my.1password.com");
@@ -179,14 +179,14 @@ test("begin names the site and the OpenBot, and Continue sends the fill and rend
   expect(sent("onepassword_session")).toHaveLength(1);
 });
 
-test("a fill this computer's OpenBot asked for reads as asked on this computer", async () => {
+test("a fill this computer's FIN Bot asked for reads as asked on this computer", async () => {
   invokeHandler = shell({
     onepassword_session: begin("my.1password.com", "this computer"),
   });
   const view = render(<OnePasswordPicker />);
   await view.findByText(SITE, { exact: false });
   expect(view.container.textContent).toContain(
-    "Requested by the OpenBot on this computer",
+    "Requested by the FIN Bot on this computer",
   );
 });
 
@@ -485,14 +485,14 @@ test("a closed session says the fill ended", async () => {
 test("a session the desktop refuses to show says the fill ended, and goes to the Desktop log", async () => {
   invokeHandler = async (command) => {
     if (command === "page_error") return null;
-    throw "Only OpenBot Desktop's 1Password window may ask this.";
+    throw "Only FIN Bot Desktop's 1Password window may ask this.";
   };
   const refusedView = render(<OnePasswordPicker />);
   await refusedView.findByText(ENDED, { exact: false });
-  expect(refusedView.container.textContent).not.toContain("Only OpenBot");
+  expect(refusedView.container.textContent).not.toContain("Only FIN Bot");
   await waitFor(() =>
     expect(reported()).toEqual([
-      "failed command: 1Password window: onepassword_session was refused: Only OpenBot Desktop's 1Password window may ask this.",
+      "failed command: 1Password window: onepassword_session was refused: Only FIN Bot Desktop's 1Password window may ask this.",
     ]),
   );
 });
@@ -761,7 +761,7 @@ test("a refused Forget keeps the pick, says so, and goes to the Desktop log", as
     { onepassword_session: session, onepassword_pick_answer: CLOSED },
     {
       onepassword_forget:
-        "OpenBot Desktop couldn't forget the login. Try again.",
+        "FIN Bot Desktop couldn't forget the login. Try again.",
     },
   );
   const view = render(<OnePasswordPicker />);
@@ -777,7 +777,7 @@ test("a refused Forget keeps the pick, says so, and goes to the Desktop log", as
   expect(sent("onepassword_session")).toHaveLength(2);
   await waitFor(() =>
     expect(reported()).toContain(
-      "failed command: 1Password window: onepassword_forget was refused: OpenBot Desktop couldn't forget the login. Try again.",
+      "failed command: 1Password window: onepassword_forget was refused: FIN Bot Desktop couldn't forget the login. Try again.",
     ),
   );
   // The pick still answers.

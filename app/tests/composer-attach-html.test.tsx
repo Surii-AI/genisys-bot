@@ -45,7 +45,7 @@ let uploaded: { name: string; type: string }[];
 const ATTACHABLE =
   "You can attach images (PNG, JPEG, GIF, WebP), PDFs, Word documents, Excel workbooks, PowerPoint presentations, and text, Markdown, CSV, JSON, HTML, diff, TSV, YAML, TOML, XML, SQL, Python, JavaScript, TypeScript, Go, Rust, Java, Ruby, C, C++, C#, PHP, shell script or CSS files.";
 
-const ZIP_REFUSAL = `'archive.zip' isn't a file type OpenBot can read. ${ATTACHABLE}`;
+const ZIP_REFUSAL = `'archive.zip' isn't a file type FIN Bot can read. ${ATTACHABLE}`;
 
 beforeEach(() => {
   uploaded = [];
@@ -118,7 +118,7 @@ test("a file the server refuses is named once, with what can be attached", async
 
   const alert = await view.findByRole("alert");
   expect(alert.textContent).toBe(
-    `archive.zip: isn't a file type OpenBot can read. ${ATTACHABLE}`,
+    `archive.zip: isn't a file type FIN Bot can read. ${ATTACHABLE}`,
   );
   expect(alert.textContent?.split("archive.zip")).toHaveLength(2);
 });

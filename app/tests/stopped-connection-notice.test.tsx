@@ -405,7 +405,7 @@ test("a model that doesn't exist: Choose a model that exists, Check again and Ch
   ).toBeTruthy();
 });
 
-test("no AI connected at all: Connect your AI, to the person's own chooser on OpenBot Cloud, and no other model to choose", async () => {
+test("no AI connected at all: Connect your AI, to the person's own chooser on FIN Bot Cloud, and no other model to choose", async () => {
   servePerson("member");
   server.use(
     getGetAiConnectionMockHandler({
@@ -609,9 +609,9 @@ test("a run on a retired Google sign-in says so, with Add a Gemini API key strai
 });
 
 const RETIRED_SAYS =
-  "OpenBot no longer offers this AI provider. Remove it and connect another AI.";
+  "FIN Bot no longer offers this AI provider. Remove it and connect another AI.";
 const RETIRED_SAYS_TO_A_MEMBER =
-  "OpenBot no longer offers your organization's AI provider. An admin has to connect another one.";
+  "FIN Bot no longer offers your organization's AI provider. An admin has to connect another one.";
 
 function retired(owner: "personal" | "organization", member = false) {
   return connection({
@@ -626,7 +626,7 @@ function retired(owner: "personal" | "organization", member = false) {
   });
 }
 
-test("a run on a provider OpenBot no longer offers says so, with Remove it to its page", async () => {
+test("a run on a provider FIN Bot no longer offers says so, with Remove it to its page", async () => {
   serveStopped({
     listed: retired("personal"),
     problem: { code: "provider-retired", detail: RETIRED_SAYS },

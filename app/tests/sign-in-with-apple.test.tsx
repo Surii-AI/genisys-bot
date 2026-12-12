@@ -56,7 +56,7 @@ function refuseAsSignedOut(): Response {
     JSON.stringify({
       status: 401,
       code: "UNAUTHENTICATED",
-      detail: "Sign in to OpenBot.",
+      detail: "Sign in to FIN Bot.",
     }),
     {
       status: 401,

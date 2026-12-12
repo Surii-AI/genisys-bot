@@ -34,7 +34,7 @@
  * OpenBot's server, `BUILT_IN_CATALOGUE`). A catalogue key is OpenBot's, never somebody's name.
  */
 const OWN_APPS: Readonly<Record<string, string>> = {
-  "openbot-settings": "OpenBot settings",
+  "openbot-settings": "FIN Bot settings",
   routines: "Routines",
   notion: "Notion",
   "google-drive": "Google Drive",

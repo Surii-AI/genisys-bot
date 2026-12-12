@@ -13,7 +13,7 @@ import { runReply } from "@/lib/channels/run-reply";
  */
 
 const NOTICE =
-  "OpenBot stopped this run after 100 steps, the most a run takes when nobody is watching. What the Bot got done is above. To finish the rest, reply here and it carries on where it stopped.";
+  "FIN Bot stopped this run after 100 steps, the most a run takes when nobody is watching. What the Bot got done is above. To finish the rest, reply here and it carries on where it stopped.";
 
 const turn = (noticeId: string): Message[] => [
   { id: "ask", role: "user", content: "Count every shelf." },
@@ -36,7 +36,7 @@ test("a stopped run's line is the Bot's last words, whatever the notice's id say
     });
 });
 
-test("a turn whose only words are OpenBot's notice says nothing in the Bot's name", () => {
+test("a turn whose only words are FIN Bot's notice says nothing in the Bot's name", () => {
   const onlyNotice: Message[] = [
     { id: "ask", role: "user", content: "Count every shelf." },
     { id: "openbot-run-guard:run-2", role: "assistant", content: NOTICE },

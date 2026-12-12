@@ -33,7 +33,7 @@ import { toolName as toolInWordsName } from "@/lib/plugins/tool-words";
 
 /** Said under a connected Bot that holds the tool and has no key: see `mayNeedKey`. */
 export const KEY_FOR_OWN_CALLS =
-  "If its agent calls OpenBot's tools itself, make a key in its Setup.";
+  "If its agent calls FIN Bot's tools itself, make a key in its Setup.";
 
 /**
  * One tool, and which Bots hold it.

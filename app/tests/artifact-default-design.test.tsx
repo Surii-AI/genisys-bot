@@ -158,7 +158,7 @@ test("a theme a viewer passes wins over the default the same way", () => {
   expect(scope?.style.getPropertyValue("--primary")).toBe("#0f766e");
 });
 
-test("a page artifact is given the default's brand blue with the rest of OpenBot's theme", () => {
+test("a page artifact is given the default's brand blue with the rest of FIN Bot's theme", () => {
   document.documentElement.style.setProperty("--primary", "oklch(0.2 0 0)");
   document.documentElement.style.setProperty("--background", "oklch(1 0 0)");
   const theme = pageTheme();

@@ -20,7 +20,7 @@ import {
 beforeAll(() => GlobalRegistrator.register({ url: "http://127.0.0.1:57230/" }));
 afterAll(() => GlobalRegistrator.unregister());
 
-test("a step left by OpenBot is found once, and a name nobody left finds nothing", () => {
+test("a step left by FIN Bot is found once, and a name nobody left finds nothing", () => {
   const id = storeConsentHandoff({
     app: "Gmail",
     signIn: "Google",

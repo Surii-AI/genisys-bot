@@ -157,7 +157,7 @@ function renderComputer(kind: Shell) {
   );
 }
 
-test("connected, Settings → Computer says where the app is connected and shows nothing of a local OpenBot", async () => {
+test("connected, Settings → Computer says where the app is connected and shows nothing of a local FIN Bot", async () => {
   const view = renderComputer("connected");
   await view.findByRole("heading", { name: "Connection" });
   expect(view.getByText(ADDRESS)).toBeTruthy();
@@ -168,7 +168,7 @@ test("connected, Settings → Computer says where the app is connected and shows
   expect(view.getByRole("button", { name: "Open log folder" })).toBeTruthy();
   // Nothing OpenBot runs here: no services, no install folder, no engine.
   expect(view.queryByRole("heading", { name: "App" })).toBeNull();
-  expect(view.queryByText("Software OpenBot runs on")).toBeNull();
+  expect(view.queryByText("Software FIN Bot runs on")).toBeNull();
   expect(view.queryByText("Installed in")).toBeNull();
   expect(view.queryByRole("button", { name: "Stop" })).toBeNull();
   expect(view.queryByRole("button", { name: "Restart" })).toBeNull();
@@ -176,28 +176,28 @@ test("connected, Settings → Computer says where the app is connected and shows
     .getByRole("heading", { level: 1, name: "Computer" })
     .closest("header");
   expect(header?.textContent).toContain(
-    "Connect the browsers you teach your Bots in, and see which OpenBot this app is connected to.",
+    "Connect the browsers you teach your Bots in, and see which FIN Bot this app is connected to.",
   );
   expect(header?.textContent).not.toContain("runs on this computer");
 });
 
-test("with OpenBot on this computer, its services are as they were, and the way to connect to an OpenBot instead is offered", async () => {
+test("with FIN Bot on this computer, its services are as they were, and the way to connect to a FIN Bot instead is offered", async () => {
   const view = renderComputer("local");
   await view.findByRole("heading", { name: "App" });
   expect(view.getByText("Installed in")).toBeTruthy();
   expect(view.queryByText("Connected to")).toBeNull();
   await view.findByRole("heading", { name: "Connection" });
-  expect(view.getByText("OpenBot runs on this computer")).toBeTruthy();
+  expect(view.getByText("FIN Bot runs on this computer")).toBeTruthy();
 });
 
-test("Connect to an OpenBot asks first, saying OpenBot stops here and nothing is lost, then asks the desktop app", async () => {
+test("Connect to a FIN Bot asks first, saying FIN Bot stops here and nothing is lost, then asks the desktop app", async () => {
   const view = renderComputer("local");
   fireEvent.click(
-    await view.findByRole("button", { name: "Connect to an OpenBot" }),
+    await view.findByRole("button", { name: "Connect to a FIN Bot" }),
   );
   const dialog = await view.findByRole("dialog");
-  expect(dialog.textContent).toContain("Connect to an OpenBot instead?");
-  expect(dialog.textContent).toContain("OpenBot stops on this computer");
+  expect(dialog.textContent).toContain("Connect to a FIN Bot instead?");
+  expect(dialog.textContent).toContain("FIN Bot stops on this computer");
   expect(dialog.textContent).toContain("Nothing on this computer is lost");
   expect(asked).not.toContain("change_connection");
   fireEvent.click(
@@ -208,18 +208,18 @@ test("Connect to an OpenBot asks first, saying OpenBot stops here and nothing is
   await waitFor(() => expect(asked).toContain("change_connection"));
 });
 
-test("Move to OpenBot Cloud says what happens first, then asks the desktop app to open the move", async () => {
+test("Move to FIN Bot Cloud says what happens first, then asks the desktop app to open the move", async () => {
   const view = renderComputer("movable");
   fireEvent.click(
-    await view.findByRole("button", { name: "Move to OpenBot Cloud" }),
+    await view.findByRole("button", { name: "Move to FIN Bot Cloud" }),
   );
   const dialog = await view.findByRole("dialog");
-  expect(dialog.textContent).toContain("Move to OpenBot Cloud?");
+  expect(dialog.textContent).toContain("Move to FIN Bot Cloud?");
   expect(dialog.textContent).toContain(
-    "Your Bots, conversations, memory, skills, routines and files move to your OpenBot Cloud account.",
+    "Your Bots, conversations, memory, skills, routines and files move to your FIN Bot Cloud account.",
   );
   expect(dialog.textContent).toContain(
-    "Apps connected with a key come across connected. You'll sign in to the rest again in OpenBot Cloud.",
+    "Apps connected with a key come across connected. You'll sign in to the rest again in FIN Bot Cloud.",
   );
   expect(dialog.textContent).toContain(
     "Nothing is removed from this computer until everything has arrived and been checked.",
@@ -236,22 +236,22 @@ test("Move to OpenBot Cloud says what happens first, then asks the desktop app t
   expect(asked).not.toContain("change_connection");
 });
 
-test("Move to OpenBot Cloud is offered only by a desktop build that offers OpenBot Cloud", async () => {
+test("Move to FIN Bot Cloud is offered only by a desktop build that offers FIN Bot Cloud", async () => {
   const view = renderComputer("local");
-  await view.findByRole("button", { name: "Connect to an OpenBot" });
+  await view.findByRole("button", { name: "Connect to a FIN Bot" });
   expect(
-    view.queryByRole("button", { name: "Move to OpenBot Cloud" }),
+    view.queryByRole("button", { name: "Move to FIN Bot Cloud" }),
   ).toBeNull();
 });
 
-test("a desktop app from before it could connect is read as OpenBot on this computer", async () => {
+test("a desktop app from before it could connect is read as FIN Bot on this computer", async () => {
   const view = renderComputer("older");
   await view.findByRole("heading", { name: "App" });
   expect(asked).toContain("connection");
   // It cannot connect, so it is not offered.
   expect(view.queryByRole("heading", { name: "Connection" })).toBeNull();
   expect(
-    view.queryByRole("button", { name: "Connect to an OpenBot" }),
+    view.queryByRole("button", { name: "Connect to a FIN Bot" }),
   ).toBeNull();
 });
 
@@ -277,7 +277,7 @@ test("Use this computer asks first, saying nothing here is lost, then asks the d
     await view.findByRole("button", { name: "Use this computer" }),
   );
   const dialog = await view.findByRole("dialog");
-  expect(dialog.textContent).toContain("Use OpenBot on this computer instead?");
+  expect(dialog.textContent).toContain("Use FIN Bot on this computer instead?");
   expect(dialog.textContent).toContain("Nothing on this computer is lost");
   expect(asked).not.toContain("change_connection");
   fireEvent.click(
@@ -299,7 +299,7 @@ test("connected, the account menu's Sign out is the desktop app's, and the page 
   expect(outcome).toEqual({ leaving: true });
 });
 
-test("with OpenBot on this computer or in a browser, Sign out is the web sign-out as before", async () => {
+test("with FIN Bot on this computer or in a browser, Sign out is the web sign-out as before", async () => {
   for (const kind of ["local", "browser"] as const) {
     asked = [];
     fetched = [];

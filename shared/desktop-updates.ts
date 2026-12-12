@@ -4,7 +4,7 @@
  * say it up front, with nothing to check, and from these words alone, so the two can't drift.
  */
 export const DOESNT_UPDATE_ITSELF =
-  "This version of OpenBot doesn't update itself. Install a released version of OpenBot to get updates.";
+  "This version of FIN Bot doesn't update itself. Install a released version of FIN Bot to get updates.";
 
 /**
  * How ready a newer OpenBot Desktop is to install, as the desktop app says
@@ -31,7 +31,7 @@ export type UpdateReadiness =
 export function updateOffered(
   version: string,
   ready?: UpdateReadiness | null,
-  app = "OpenBot",
+  app = "FIN Bot",
 ): string {
   if (ready?.state === "ready") {
     return `${app} ${version} is ready to install. It takes a few minutes.`;

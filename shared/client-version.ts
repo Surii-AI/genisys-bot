@@ -85,16 +85,16 @@ export const LAUNCHER_API: number = policy.compatibility.launcherApi;
 export const EXTENSION_API: number = policy.compatibility.extensionApi;
 
 /** What a person reads when the app is older than the OpenBot it talks to serves. */
-export const APP_UPDATE_SENTENCE = "Update OpenBot";
+export const APP_UPDATE_SENTENCE = "Update FIN Bot";
 /**
  * What a person reads, in place of "Update OpenBot", when the minimum the app is below was raised
  * because of a security problem in older releases.
  */
 export const SECURITY_UPDATE_SENTENCE =
-  "This version of OpenBot has a security problem. Update to keep using it.";
+  "This version of FIN Bot has a security problem. Update to keep using it.";
 /** What a person reads when the OpenBot is older than the app can use. */
 export const SERVER_UPDATE_SENTENCE =
-  "Ask whoever runs your OpenBot to update it";
+  "Ask whoever runs your FIN Bot to update it";
 
 /** The problem code a server answers an app below its minimum with. */
 export const CLIENT_UPDATE_REQUIRED = "CLIENT_UPDATE_REQUIRED";
@@ -213,13 +213,13 @@ export function clientUpdateDetail(
   const version = minimum.replace(/^v/, "");
   switch (kind) {
     case "web":
-      return "This page is from an older version of OpenBot. Update OpenBot to keep going.";
+      return "This page is from an older version of FIN Bot. Update FIN Bot to keep going.";
     case "desktop":
-      return `This OpenBot needs OpenBot Desktop ${version} or later. Update OpenBot, then try again.`;
+      return `This FIN Bot needs FIN Bot Desktop ${version} or later. Update FIN Bot, then try again.`;
     case "mobile":
-      return `This OpenBot needs OpenBot Mobile ${version} or later. Update OpenBot, then try again.`;
+      return `This FIN Bot needs FIN Bot Mobile ${version} or later. Update FIN Bot, then try again.`;
     case "recorder":
-      return `This OpenBot needs the OpenBot Recorder ${version} or later. Update OpenBot, then try again.`;
+      return `This FIN Bot needs the FIN Bot Recorder ${version} or later. Update FIN Bot, then try again.`;
   }
 }
 

@@ -191,7 +191,7 @@ describe("when an unused computer is removed", () => {
     expect(view.queryByText(/will be removed/)).toBeNull();
   });
 
-  test("says nothing where this OpenBot never removes unused computers", async () => {
+  test("says nothing where this FIN Bot never removes unused computers", async () => {
     const server = serve(
       retention({
         removeUnusedAfterDays: null,
@@ -203,7 +203,7 @@ describe("when an unused computer is removed", () => {
     expect(notice(view)).toBeNull();
   });
 
-  test("says when OpenBot removed it, why, and that Bots start on a fresh one", async () => {
+  test("says when FIN Bot removed it, why, and that Bots start on a fresh one", async () => {
     const removedAt = daysFromNow(-3);
     const server = serve(retention({ removedAt }));
     const view = draw();
@@ -213,7 +213,7 @@ describe("when an unused computer is removed", () => {
     expect(shownNotice?.getAttribute("data-variant")).toBe("default");
     expect(shownNotice?.getAttribute("role")).toBe("status");
     expect(shownNotice?.textContent).toContain(
-      `On ${shown(removedAt)}, OpenBot removed this computer's files and browser sign-ins.`,
+      `On ${shown(removedAt)}, FIN Bot removed this computer's files and browser sign-ins.`,
     );
     expect(shownNotice?.textContent).toContain(
       "No Bot had used it for 30 days. Bots on it now start on a fresh computer.",

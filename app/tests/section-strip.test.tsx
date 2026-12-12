@@ -420,7 +420,7 @@ function stripVersion(view: ReturnType<typeof render>) {
  * taken on. Since the strip, the version was only inside the account menu, and the strip's foot
  * showed the person's initials and nothing else. On Cloud it now sits under them, on every page.
  */
-test("on OpenBot Cloud the strip shows the release the server runs, with no menu open", async () => {
+test("on FIN Bot Cloud the strip shows the release the server runs, with no menu open", async () => {
   const { view, user } = renderApp("/", {
     deployment: { hostedSignIn: true },
     openbotVersion: "main-20261113-9",
@@ -441,7 +441,7 @@ test("on OpenBot Cloud the strip shows the release the server runs, with no menu
   );
 });
 
-test("on OpenBot Cloud a release's number reads with its v, on a page with no panel too", async () => {
+test("on FIN Bot Cloud a release's number reads with its v, on a page with no panel too", async () => {
   const { view } = renderApp("/routines", {
     deployment: { hostedSignIn: true },
     openbotVersion: "1.2.0",
@@ -450,7 +450,7 @@ test("on OpenBot Cloud a release's number reads with its v, on a page with no pa
   await waitFor(() => expect(stripVersion(view)).toBe("v1.2.0"));
 });
 
-test("an OpenBot a company runs itself, and the personal edition, keep the version in the account menu only", async () => {
+test("a FIN Bot a company runs itself, and the personal edition, keep the version in the account menu only", async () => {
   for (const deployment of [
     { hostedSignIn: false },
     { hostedSignIn: false, edition: "personal" as const },
@@ -465,7 +465,7 @@ test("an OpenBot a company runs itself, and the personal edition, keep the versi
   }
 });
 
-test("on OpenBot Cloud, a server with no version to give shows none on the strip", async () => {
+test("on FIN Bot Cloud, a server with no version to give shows none on the strip", async () => {
   const { view } = renderApp("/", { deployment: { hostedSignIn: true } });
   await view.findByRole("button", { name: "Chats" });
   expect(stripVersion(view)).toBeNull();

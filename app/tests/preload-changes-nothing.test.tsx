@@ -47,7 +47,7 @@ async function answer(request: Request): Promise<Response> {
   asked.push(path);
   if (!signedIn)
     return NativeResponse.json(
-      { status: 401, code: "UNAUTHENTICATED", detail: "Sign in to OpenBot." },
+      { status: 401, code: "UNAUTHENTICATED", detail: "Sign in to FIN Bot." },
       { status: 401, headers: { "content-type": "application/problem+json" } },
     );
   if (path === "/api/v2/people/me/organizations")

@@ -69,7 +69,7 @@ function computer(
 }
 
 const WAKE_FAILED =
-  "OpenBot couldn't start your Windows computer. Wake it again.";
+  "FIN Bot couldn't start your Windows computer. Wake it again.";
 
 function draw(value: WindowsComputer) {
   return render(
@@ -112,7 +112,7 @@ test("a computer still being created says it is being created, not waking", () =
     "[data-slot=computer-starting] [role=status]",
   );
   expect(status?.textContent).toContain(
-    "OpenBot is creating your Windows computer. This takes a few minutes.",
+    "FIN Bot is creating your Windows computer. This takes a few minutes.",
   );
   expect(status?.textContent).not.toContain("Waking");
 });
@@ -144,7 +144,7 @@ const CANT_WAKE: Problem = {
   type: "https://open.bot/errors/windows-computer-creation-unavailable",
   title: "Windows computer creation is unavailable.",
   status: 503,
-  detail: "OpenBot can't start Windows computers now.",
+  detail: "FIN Bot can't start Windows computers now.",
   code: "WINDOWS_COMPUTER_CREATION_UNAVAILABLE",
   category: "dependency",
   retryable: false,

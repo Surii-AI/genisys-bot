@@ -46,11 +46,11 @@ export function UpdateBanner() {
   const busy = updateUnderWay(install.isPending, progress, movesFirst);
 
   // Named for the app it updates: the page above can be an OpenBot elsewhere, on its own release.
-  const said = updateOffered(version, offer.data?.ready, "OpenBot Desktop");
+  const said = updateOffered(version, offer.data?.ready, "FIN Bot Desktop");
 
   return (
     <aside
-      aria-label="OpenBot update"
+      aria-label="FIN Bot update"
       className="flex shrink-0 flex-col border-b border-border bg-muted/60 px-4 py-1.5 text-sm"
     >
       {/* One line, as tall as its buttons, in every state, so the page under it never moves as

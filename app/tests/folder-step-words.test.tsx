@@ -34,7 +34,7 @@ afterAll(async () => {
 });
 
 /** What the desktop answers when the person presses Deny, behind the server's refusal marker. */
-const DECLINED = `${REFUSAL_MARKER} Declined in OpenBot Desktop.`;
+const DECLINED = `${REFUSAL_MARKER} Declined in FIN Bot Desktop.`;
 
 const write = JSON.stringify({
   grantId: "host-grant-1",
@@ -237,7 +237,7 @@ test("an opened Check your folders step names the folders, never JSON or a grant
     JSON.stringify({ connected: false, folders: [] }),
   );
   expect(offline.container.textContent).toContain(
-    "No folders are shared with this Bot. OpenBot Desktop isn't running.",
+    "No folders are shared with this Bot. FIN Bot Desktop isn't running.",
   );
 });
 

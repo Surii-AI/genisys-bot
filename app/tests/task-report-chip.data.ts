@@ -38,7 +38,7 @@ export const RESULTS: Record<CardState | "away", string> = {
    * sentence the task's `failure` carries.
    */
   stopped_short:
-    "OpenBot stopped this run because the Bot's last steps kept turning up nothing new. Open its conversation and reply with what to try differently.",
+    "FIN Bot stopped this run because the Bot's last steps kept turning up nothing new. Open its conversation and reply with what to try differently.",
   away: "Booked at Nue for 7 PM: confirmation NUE-5521.",
 };
 

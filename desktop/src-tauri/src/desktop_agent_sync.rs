@@ -114,10 +114,10 @@ pub fn set<R: tauri::Runtime>(
     conversations: Option<bool>,
     setup: Option<bool>,
 ) -> Result<View, String> {
-    let source = Source::from_id(source).ok_or("OpenBot doesn't know that app.")?;
-    let dir = desktop_connected::config_dir(app).ok_or("OpenBot couldn't save this setting.")?;
+    let source = Source::from_id(source).ok_or("FIN Bot doesn't know that app.")?;
+    let dir = desktop_connected::config_dir(app).ok_or("FIN Bot couldn't save this setting.")?;
     let sync_now = {
-        let state = state(app).ok_or("OpenBot couldn't save this setting.")?;
+        let state = state(app).ok_or("FIN Bot couldn't save this setting.")?;
         let _file = state.file.lock().unwrap();
         let mut saved = Saved::read(&dir);
         let kept = saved.source(source);
@@ -168,12 +168,12 @@ pub fn sync_now<R: tauri::Runtime>(
     source: Option<&str>,
 ) -> Result<View, String> {
     let only = match source {
-        Some(id) => Some(Source::from_id(id).ok_or("OpenBot doesn't know that app.")?),
+        Some(id) => Some(Source::from_id(id).ok_or("FIN Bot doesn't know that app.")?),
         None => None,
     };
-    let dir = desktop_connected::config_dir(app).ok_or("OpenBot couldn't sync now.")?;
+    let dir = desktop_connected::config_dir(app).ok_or("FIN Bot couldn't sync now.")?;
     {
-        let state = state(app).ok_or("OpenBot couldn't sync now.")?;
+        let state = state(app).ok_or("FIN Bot couldn't sync now.")?;
         let _file = state.file.lock().unwrap();
         let mut saved = Saved::read(&dir);
         for (source, kept) in saved.sources.iter_mut() {
@@ -287,7 +287,7 @@ fn run_due<R: tauri::Runtime>(app: &tauri::AppHandle<R>) {
         Ok(Some(found)) => found,
         Ok(None) => return,
         Err(detail) => {
-            log::warn!("[agent-sync] couldn't open OpenBot's API: {detail}");
+            log::warn!("[agent-sync] couldn't open FIN Bot's API: {detail}");
             return;
         }
     };

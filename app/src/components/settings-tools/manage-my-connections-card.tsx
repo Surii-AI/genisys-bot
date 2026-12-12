@@ -182,7 +182,7 @@ const ACT: Record<
     done: "Reset",
   },
   clear_my_browser: {
-    title: () => "Clear your OpenBot browser",
+    title: () => "Clear your FIN Bot browser",
     icon: IconBrowser,
     done: "Cleared",
   },
@@ -283,7 +283,7 @@ function ConnectionsList({
     : undefined;
   return (
     <SettingsReadCard
-      caption={output.summary ?? "What you've connected to OpenBot."}
+      caption={output.summary ?? "What you've connected to FIN Bot."}
       icon={IconPlug}
       state={state}
       title={
@@ -561,15 +561,15 @@ function browserLine(browser: Browser): string {
   const own = browser.via === "openbot-browser";
   if (!at || Number.isNaN(at.getTime()))
     return own
-      ? `Your OpenBot browser, ${browserUse(browser)}`
+      ? `Your FIN Bot browser, ${browserUse(browser)}`
       : capitalised(browserUse(browser));
   const from =
     browser.via === "desktop"
-      ? " from OpenBot Desktop"
+      ? " from FIN Bot Desktop"
       : browser.via === "web"
-        ? " from OpenBot"
+        ? " from FIN Bot"
         : "";
-  return `${own ? "Your OpenBot browser, connected " : "Connected "}${connectedOn.format(at)}${from}, ${browserUse(browser)}`;
+  return `${own ? "Your FIN Bot browser, connected " : "Connected "}${connectedOn.format(at)}${from}, ${browserUse(browser)}`;
 }
 
 export function ManageMyConnectionsCard({

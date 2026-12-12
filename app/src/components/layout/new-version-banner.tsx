@@ -6,7 +6,7 @@ import { thisBuild } from "@/lib/chunk-recovery";
 import { servedPageQueryOptions } from "@/lib/deployment/queries";
 
 /** What the bar says. */
-export const NEW_VERSION_SENTENCE = "A new version of OpenBot is available.";
+export const NEW_VERSION_SENTENCE = "A new version of FIN Bot is available.";
 
 /** The served build this browser closed the bar on, kept so it stays closed until a newer one. */
 export const NEW_VERSION_DISMISSED = "openbot:new-version-dismissed";
@@ -41,7 +41,7 @@ export function NewVersionBanner() {
 
   return (
     <aside
-      aria-label="New version of OpenBot"
+      aria-label="New version of FIN Bot"
       className="flex shrink-0 flex-col border-b border-border bg-muted/60 px-4 py-1.5 text-sm"
     >
       <div className="flex h-7 min-w-0 items-center gap-x-2">

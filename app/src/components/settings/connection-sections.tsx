@@ -121,7 +121,7 @@ function SignOutRow({ host }: { host: string }) {
         <ItemContent>
           <ItemTitle>Sign out</ItemTitle>
           <ItemDescription className="line-clamp-none">
-            Sign out of this OpenBot on this computer.
+            Sign out of this FIN Bot on this computer.
           </ItemDescription>
         </ItemContent>
         <ItemActions>
@@ -135,7 +135,7 @@ function SignOutRow({ host }: { host: string }) {
           <DialogHeader>
             <DialogTitle>Sign out of {host}?</DialogTitle>
             <DialogDescription>
-              You'll sign in again in your browser the next time you use OpenBot
+              You'll sign in again in your browser the next time you use FIN Bot
               here. Your Bots and conversations stay as they are.
             </DialogDescription>
           </DialogHeader>
@@ -193,14 +193,14 @@ export function ConnectInsteadSection({
         ) : null}
         <Item size="sm">
           <ItemContent>
-            <ItemTitle>OpenBot runs on this computer</ItemTitle>
+            <ItemTitle>FIN Bot runs on this computer</ItemTitle>
             <ItemDescription className="line-clamp-none">
-              You can connect to an OpenBot your company runs instead.
+              You can connect to a FIN Bot your company runs instead.
             </ItemDescription>
           </ItemContent>
           <ItemActions>
             <Button onClick={() => setOpen(true)} size="sm" variant="outline">
-              Connect to an OpenBot
+              Connect to a FIN Bot
             </Button>
           </ItemActions>
         </Item>
@@ -208,10 +208,10 @@ export function ConnectInsteadSection({
       <Dialog onOpenChange={setOpen} open={open}>
         <DialogContent>
           <DialogHeader>
-            <DialogTitle>Connect to an OpenBot instead?</DialogTitle>
+            <DialogTitle>Connect to a FIN Bot instead?</DialogTitle>
             <DialogDescription>
-              OpenBot stops on this computer and setup opens, where you type the
-              address of the OpenBot to connect to. Nothing on this computer is
+              FIN Bot stops on this computer and setup opens, where you type the
+              address of the FIN Bot to connect to. Nothing on this computer is
               lost, and you can come back to it later.
             </DialogDescription>
           </DialogHeader>
@@ -231,7 +231,7 @@ export function ConnectInsteadSection({
               onClick={() => change.mutate()}
               size="sm"
             >
-              {leaving ? "Stopping OpenBot…" : "Stop and open setup"}
+              {leaving ? "Stopping FIN Bot…" : "Stop and open setup"}
             </Button>
           </DialogFooter>
         </DialogContent>
@@ -255,25 +255,25 @@ function MoveToCloudRow() {
     <>
       <Item size="sm">
         <ItemContent>
-          <ItemTitle>OpenBot Cloud</ItemTitle>
+          <ItemTitle>FIN Bot Cloud</ItemTitle>
           <ItemDescription className="line-clamp-none">
-            Move your Bots and their work to OpenBot Cloud, and free up space on
+            Move your Bots and their work to FIN Bot Cloud, and free up space on
             this computer.
           </ItemDescription>
         </ItemContent>
         <ItemActions>
           <Button onClick={() => setOpen(true)} size="sm" variant="outline">
-            Move to OpenBot Cloud
+            Move to FIN Bot Cloud
           </Button>
         </ItemActions>
       </Item>
       <Dialog onOpenChange={setOpen} open={open}>
         <DialogContent>
           <DialogHeader>
-            <DialogTitle>Move to OpenBot Cloud?</DialogTitle>
+            <DialogTitle>Move to FIN Bot Cloud?</DialogTitle>
             <DialogDescription>
               Your Bots, conversations, memory, skills, routines and files move
-              to your OpenBot Cloud account. Then OpenBot is removed from this
+              to your FIN Bot Cloud account. Then FIN Bot is removed from this
               computer to free up space.
             </DialogDescription>
           </DialogHeader>
@@ -282,11 +282,11 @@ function MoveToCloudRow() {
               {[
                 {
                   icon: IconListCheck,
-                  said: "Setup opens next and shows everything that moves before you confirm. You'll sign in to OpenBot Cloud in your browser.",
+                  said: "Setup opens next and shows everything that moves before you confirm. You'll sign in to FIN Bot Cloud in your browser.",
                 },
                 {
                   icon: IconPlug,
-                  said: "Apps connected with a key come across connected. You'll sign in to the rest again in OpenBot Cloud.",
+                  said: "Apps connected with a key come across connected. You'll sign in to the rest again in FIN Bot Cloud.",
                 },
                 {
                   icon: IconShieldCheck,
@@ -328,9 +328,9 @@ function UseThisComputerRow({ host }: { host: string }) {
     <>
       <Item size="sm">
         <ItemContent>
-          <ItemTitle>Use OpenBot on this computer instead</ItemTitle>
+          <ItemTitle>Use FIN Bot on this computer instead</ItemTitle>
           <ItemDescription className="line-clamp-none">
-            Run every part of OpenBot on this computer.
+            Run every part of FIN Bot on this computer.
           </ItemDescription>
         </ItemContent>
         <ItemActions>
@@ -342,10 +342,10 @@ function UseThisComputerRow({ host }: { host: string }) {
       <Dialog onOpenChange={setOpen} open={open}>
         <DialogContent>
           <DialogHeader>
-            <DialogTitle>Use OpenBot on this computer instead?</DialogTitle>
+            <DialogTitle>Use FIN Bot on this computer instead?</DialogTitle>
             <DialogDescription>
               This signs you out of {host} and opens setup, where you choose
-              where OpenBot runs. Nothing on this computer is lost, and you can
+              where FIN Bot runs. Nothing on this computer is lost, and you can
               connect to {host} again later.
             </DialogDescription>
           </DialogHeader>

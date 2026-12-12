@@ -688,7 +688,7 @@ mod tests {
                 assert_eq!(refused, Refusal::Server(None));
                 assert_eq!(
                     refused.said(),
-                    "OpenBot Desktop couldn't complete this sign-in with OpenBot. Try again."
+                    "FIN Bot Desktop couldn't complete this sign-in with FIN Bot. Try again."
                 );
             }
             let nowhere =

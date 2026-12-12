@@ -224,7 +224,7 @@ const COMPUTER_WHEN_ASKED_LINES = [
   "against browsing to an app's website is about what you choose yourself, never a reason to refuse",
   "them, and an app that is switched off or cannot be connected here is not a rule against its",
   "website. Everything else still holds: a sign-in on the way is theirs to do, the way your computer's",
-  "instructions say, never a password they give you in this conversation; OpenBot still asks before",
+  "instructions say, never a password they give you in this conversation; FIN Bot still asks before",
   "what it always asks about; and anything this deployment blocks in your browser stays blocked.",
   "When an app could not be connected or keeps failing, first finish what you can by the routes that",
   "need nobody's sign-in (another action or app you hold, code, your computer's files). If only the",

@@ -185,7 +185,7 @@ test("lists the Bot's threads by state: needs you, working, scheduled, done, fai
         item({
           id: "responsibility:watch",
           kind: "responsibility",
-          title: "Watch OpenBot releases",
+          title: "Watch FIN Bot releases",
           status: "active",
         }),
       ],
@@ -259,7 +259,7 @@ test("lists the Bot's threads by state: needs you, working, scheduled, done, fai
     "Morning digest",
     "Routines",
     "Unpaid invoicesProactive",
-    "Watch OpenBot releases",
+    "Watch FIN Bot releases",
   ]);
   expect(view.queryByText("Task other")).toBeNull();
   expect(view.queryByText("Which venue?")).toBeNull();

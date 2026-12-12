@@ -422,7 +422,7 @@ async function opensIn(
 
 describe.skipIf(!asked)("a sign-in through Composio", () => {
   for (const name of engines) {
-    test(`in ${name}: Connect shows OpenBot's step, counts down from 5, then opens the consent page by itself`, async () => {
+    test(`in ${name}: Connect shows FIN Bot's step, counts down from 5, then opens the consent page by itself`, async () => {
       const { page, server } = await launch(name);
       const connect = await accountPage(page, "composio-gmail");
       await connect.click();
@@ -434,7 +434,7 @@ describe.skipIf(!asked)("a sign-in through Composio", () => {
       ).toBe(1);
       const text = (await step.textContent()) ?? "";
       expect(text).toContain(
-        "OpenBot connects to your apps through Composio, the service that holds those connections for OpenBot.",
+        "FIN Bot connects to your apps through Composio, the service that holds those connections for FIN Bot.",
       );
       expect(text).toContain(
         "Next, Google will ask you to allow Composio to access your Google Account.",
@@ -602,14 +602,14 @@ describe.skipIf(!asked)("a sign-in through Composio", () => {
       const line = page.getByTestId("return-countdown");
       await expectSettled(async () =>
         ((await line.textContent()) ?? "").trim(),
-      ).toBe(`Back to OpenBot in ${SECONDS}`);
+      ).toBe(`Back to FIN Bot in ${SECONDS}`);
       await page.waitForTimeout(2_000);
       await expectSettled(async () =>
         ((await line.textContent()) ?? "").trim(),
-      ).toMatch(/^Back to OpenBot in [2-4]$/);
+      ).toMatch(/^Back to FIN Bot in [2-4]$/);
       // At 0 it hands back to the window, and says the tab can be closed.
       await page
-        .getByText("OpenBot opens on its own. You can close this tab.")
+        .getByText("FIN Bot opens on its own. You can close this tab.")
         .waitFor({ timeout: MS(SECONDS + 2) });
     }, 30_000);
   }
@@ -625,7 +625,7 @@ describe.skipIf(!asked)("a sign-in through Composio", () => {
  * account), and a consent address reaching the window's guard is the browser opening.
  */
 describe.skipIf(!asked)(
-  "a sign-in through Composio in OpenBot Desktop's window",
+  "a sign-in through Composio in FIN Bot Desktop's window",
   () => {
     /** The step in the window: its heading, its words and where its countdown stands. */
     async function expectStep(page: Page) {

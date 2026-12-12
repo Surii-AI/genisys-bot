@@ -224,7 +224,7 @@ test("a drawing the runtime says drew nothing reads as not drawn", async () => {
 test("a call to a name with no label reads in words from its first frame", async () => {
   const view = draw(
     [
-      { id: "u1", role: "user", content: "Search the web for OpenBot." },
+      { id: "u1", role: "user", content: "Search the web for FIN Bot." },
       {
         id: "a1",
         role: "assistant",
@@ -246,7 +246,7 @@ test("a call to a name with no label reads in words from its first frame", async
 
 test("once a call to a name with no label is answered, it still reads in words", async () => {
   const view = draw([
-    { id: "u1", role: "user", content: "Search the web for OpenBot." },
+    { id: "u1", role: "user", content: "Search the web for FIN Bot." },
     ...step("web_search", "Error: no tool by that name."),
   ]);
   expect(await lineSays(view, "Web search")).toBeTruthy();

@@ -243,7 +243,7 @@ pub async fn sign_in_with_browser<R: tauri::Runtime>(
     .await
     .unwrap_or_else(|error| {
         Err(crate::Problem::with(
-            "OpenBot couldn't do that. Try again.",
+            "FIN Bot couldn't do that. Try again.",
             error.to_string(),
         ))
     });
@@ -470,7 +470,7 @@ pub async fn save_logs<R: tauri::Runtime>(app: tauri::AppHandle<R>) -> Result<()
     tauri::async_runtime::spawn_blocking(move || crate::save_troubleshooting_logs_now(&app, None))
         .await
         .map_err(|error| format!("the logs could not be saved: {error}"))?
-        .map_err(|_| "OpenBot couldn't save the troubleshooting logs. Try again.".to_owned())
+        .map_err(|_| "FIN Bot couldn't save the troubleshooting logs. Try again.".to_owned())
 }
 
 /// A Bot's notification: shown by the system, and opening OpenBot at `path` when it is clicked,
@@ -616,7 +616,7 @@ async fn await_sign_in_redirect(
 ) -> Result<openbot_desktop_lib::sign_in_redirect::Redirected, String> {
     tauri::async_runtime::spawn_blocking(move || {
         openbot_desktop_lib::sign_in_redirect::wait(&attempt_id, &state, || {
-            crate::bring_to_front(&app, "a sign-in came back to OpenBot");
+            crate::bring_to_front(&app, "a sign-in came back to FIN Bot");
         })
     })
     .await

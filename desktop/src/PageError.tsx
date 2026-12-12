@@ -89,7 +89,7 @@ function reload() {
 }
 
 /** What the person reads when a screen failed to draw. */
-export const PAGE_PROBLEM_HEADING = "OpenBot hit a problem";
+export const PAGE_PROBLEM_HEADING = "FIN Bot hit a problem";
 export const PAGE_PROBLEM_SAID =
   "This window stopped working. Reload it to carry on.";
 

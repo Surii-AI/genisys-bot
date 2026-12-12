@@ -203,7 +203,7 @@ mod security_floor_ipc {
                         "stack": "local-abc123",
                     }),
                 )
-                .expect_err("OpenBot's services refuse to start below the floor");
+                .expect_err("FIN Bot's services refuse to start below the floor");
             assert_eq!(
                 refused,
                 serde_json::json!("below-security-floor"),

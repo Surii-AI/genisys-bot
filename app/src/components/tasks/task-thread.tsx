@@ -733,7 +733,7 @@ const ANSWERED: Record<CardState, string> = {
   failed: "You answered this, but it couldn't finish.",
   stopped: "You stopped this task, so it no longer needs this.",
   stopped_short:
-    "You answered this. OpenBot stopped it later. Reply in its thread to carry it on.",
+    "You answered this. FIN Bot stopped it later. Reply in its thread to carry it on.",
 };
 
 /**

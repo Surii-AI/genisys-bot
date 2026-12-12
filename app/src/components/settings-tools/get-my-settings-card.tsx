@@ -49,7 +49,7 @@ const TRANSPORTS: Record<string, string> = {
 const TRANSPORT_ORDER = Object.keys(TRANSPORTS);
 
 const SKINS: Record<string, string> = {
-  openbot: "OpenBot",
+  openbot: "FIN Bot",
   openduet: "OpenDuet",
   opendots: "OpenDots",
   openfuse: "OpenFuse",
@@ -124,7 +124,7 @@ export function GetMySettingsCard({
               {one.reaches === "everywhere" || one.reaches === undefined ? (
                 "Every way you can be reached"
               ) : one.reaches.length === 0 ? (
-                <NotSet>Only in OpenBot</NotSet>
+                <NotSet>Only in FIN Bot</NotSet>
               ) : (
                 // In the Notifications screen's order: Push, Slack, Microsoft Teams, SMS.
                 [...one.reaches]

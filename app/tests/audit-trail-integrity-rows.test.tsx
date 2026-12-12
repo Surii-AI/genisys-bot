@@ -82,7 +82,7 @@ const ROWS = [
     why: "broken",
     failed: ["shell"],
     reason:
-      "This computer said it could no longer work, so OpenBot replaced it from its image. Its files and sign-ins are kept.",
+      "This computer said it could no longer work, so FIN Bot replaced it from its image. Its files and sign-ins are kept.",
   }),
   row("dropped", 56, "computer.reports_dropped", {
     computer: "person:ben",
@@ -154,7 +154,7 @@ test("a connection the computer refused is a refusal, in the Blocked view's list
   expect(outcomeOf("computer.reports_dropped")).toBe("did-not-happen");
 });
 
-test("Activity draws what the computer and OpenBot did by themselves in words, with what came of it and why", async () => {
+test("Activity draws what the computer and FIN Bot did by themselves in words, with what came of it and why", async () => {
   const view = await renderAdmin();
   expect(drawn(view.container)).toEqual([
     {
@@ -174,8 +174,8 @@ test("Activity draws what the computer and OpenBot did by themselves in words, w
       what: "Replace a broken computer",
       on: null,
       decision: [
-        "Replaced by OpenBot",
-        "This computer said it could no longer work, so OpenBot replaced it from its image. Its files and sign-ins are kept.",
+        "Replaced by FIN Bot",
+        "This computer said it could no longer work, so FIN Bot replaced it from its image. Its files and sign-ins are kept.",
       ],
     },
     {

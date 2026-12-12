@@ -44,7 +44,7 @@ test("the export reads as the file, and its headers reach the caller", async () 
 test("a page answering a JSON operation is a failed request, with the caller's words", async () => {
   answer(
     () =>
-      new Response("<!doctype html><title>OpenBot</title>", {
+      new Response("<!doctype html><title>FIN Bot</title>", {
         headers: { "content-type": "text/html" },
       }),
   );

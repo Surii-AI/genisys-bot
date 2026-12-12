@@ -75,7 +75,7 @@ function createBotResultOf(value: unknown): CreateBotResult | undefined {
     name,
     instructions: text(value.instructions),
     visibility: visibilityOf(value.visibility),
-    runsOn: text(value.runsOn) || "OpenBot",
+    runsOn: text(value.runsOn) || "FIN Bot",
     shared: saysWhoCanSee(value.changes, value.affected),
     affected: text(value.affected),
     screen: path.startsWith("/")
@@ -98,7 +98,7 @@ function plannedBotOf(change: {
     name: text(after.name),
     instructions: text(after.instructions),
     visibility: visibilityOf(after.visibility),
-    runsOn: text(after.runsOn) || "OpenBot",
+    runsOn: text(after.runsOn) || "FIN Bot",
     shared: saysWhoCanSee(change.changes, change.affected),
     affected: typeof change.affected === "string" ? change.affected.trim() : "",
   };
@@ -264,7 +264,7 @@ export function CreateBotCard({
 export const CreateBotApproval: SettingsApprovalBody = ({ args, change }) => {
   const planned = plannedBotOf(change);
   const name = planned?.name || text(args.name) || "A new Bot";
-  const runsOn = planned?.runsOn ?? "OpenBot";
+  const runsOn = planned?.runsOn ?? "FIN Bot";
   return (
     <div className="flex flex-col gap-3" data-create-bot="approval">
       <CardRows>

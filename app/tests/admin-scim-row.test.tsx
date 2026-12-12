@@ -114,7 +114,7 @@ test("with several organizations, deprovisioning takes the person out of this or
   expect(said).not.toContain("blocks the address");
 });
 
-test("where OpenBot keeps one organization, deprovisioning still ends their access", async () => {
+test("where FIN Bot keeps one organization, deprovisioning still ends their access", async () => {
   queryClient.setQueryDefaults(organizationKeys.mine(), {
     staleTime: Number.POSITIVE_INFINITY,
   });

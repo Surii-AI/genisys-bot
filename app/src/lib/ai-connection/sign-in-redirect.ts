@@ -56,7 +56,7 @@ export async function beginSignInRedirect(
     });
   } catch (error) {
     throw new Error(
-      desktopSentence(error, "OpenBot Desktop couldn't wait for the sign-in."),
+      desktopSentence(error, "FIN Bot Desktop couldn't wait for the sign-in."),
     );
   }
   const listening = answer as Partial<RedirectListening> | null;
@@ -66,7 +66,7 @@ export async function beginSignInRedirect(
     typeof listening.port !== "number" ||
     !Number.isInteger(listening.port)
   )
-    throw new Error("OpenBot Desktop couldn't wait for the sign-in.");
+    throw new Error("FIN Bot Desktop couldn't wait for the sign-in.");
   return { attemptId: listening.attemptId, port: listening.port };
 }
 

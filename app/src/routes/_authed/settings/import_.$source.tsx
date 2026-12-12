@@ -45,7 +45,7 @@ function ImportSourcePage() {
           icon={IconDownload}
           title="Nothing to import from here"
         >
-          OpenBot can't import from this place yet.
+          FIN Bot can't import from this place yet.
         </PageEmpty>
       </PageShell>
     );

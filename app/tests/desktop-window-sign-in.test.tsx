@@ -178,7 +178,7 @@ class FakeOpenBot {
     if (path === "/api/auth/window/sign-in")
       return route.fulfill({
         contentType: "text/html",
-        body: "<h1>Back to OpenBot Desktop</h1>",
+        body: "<h1>Back to FIN Bot Desktop</h1>",
       });
     if (path === "/api/auth/hosted/sign-in")
       return route.fulfill({
@@ -588,7 +588,7 @@ describe.concurrent.skipIf(!asked)(
         );
       }, 240_000);
 
-      test(`with Desktop's installation id, tells OpenBot which installation signed in, once, after the trade, in ${engine}`, async () => {
+      test(`with Desktop's installation id, tells FIN Bot which installation signed in, once, after the trade, in ${engine}`, async () => {
         await inWindow(
           {
             engine,
@@ -739,7 +739,7 @@ describe.concurrent.skipIf(!asked)(
   "Signing in inside Desktop in cookie mode",
   () => {
     for (const engine of engines) {
-      test(`OpenBot Cloud's Sign in asks Desktop to sign in in the browser, with where to come back, in ${engine}`, async () => {
+      test(`FIN Bot Cloud's Sign in asks Desktop to sign in in the browser, with where to come back, in ${engine}`, async () => {
         await inWindow(
           { engine, way: "hosted", path: "/channel/c_1" },
           async (page, openbot, calls) => {
@@ -876,7 +876,7 @@ describe.concurrent.skipIf(!asked)(
 );
 
 describe.concurrent.skipIf(!asked)(
-  "OpenBot ending the window's session",
+  "FIN Bot ending the window's session",
   () => {
     for (const engine of engines) {
       test(`a 401 in cookie mode goes to the sign-in screen and never asks Desktop to sign out, in ${engine}`, async () => {
@@ -887,7 +887,7 @@ describe.concurrent.skipIf(!asked)(
             await page
               .getByRole("heading", {
                 level: 1,
-                name: "Sign in to OpenBot",
+                name: "Sign in to FIN Bot",
               })
               .waitFor();
             expect(named(calls, "sign_out")).toEqual([]);
@@ -909,7 +909,7 @@ describe.concurrent.skipIf(!asked)(
         );
       }, 240_000);
 
-      test(`a captive portal in OpenBot's place shows the connection line and never signs out, in ${engine}`, async () => {
+      test(`a captive portal in FIN Bot's place shows the connection line and never signs out, in ${engine}`, async () => {
         let portal = true;
         await inWindow(
           {
@@ -987,7 +987,7 @@ describe.concurrent.skipIf(!asked)(
           },
           async (page, openbot) => {
             await page
-              .getByRole("heading", { name: "Back to OpenBot Desktop" })
+              .getByRole("heading", { name: "Back to FIN Bot Desktop" })
               .waitFor();
             expect(landed(page)).toBe(WINDOW_SIGN_IN_START);
             expect(openbot.asked("/api/auth/window/sign-in")).toHaveLength(1);

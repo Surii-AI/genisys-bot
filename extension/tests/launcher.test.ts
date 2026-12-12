@@ -116,7 +116,7 @@ function route(request: Request): Response | Promise<Response> | null {
     if (!liveTokens.has(token))
       return Response.json(
         {
-          detail: "This browser is no longer connected to OpenBot.",
+          detail: "This browser is no longer connected to FIN Bot.",
           code: RECORDER_SIGNED_OUT,
           reason: "revoked",
         },
@@ -455,7 +455,7 @@ test("connect stores the connection as an approved Connect does, with no Connect
   expect(stored()?.connectedAt).toBe(connectedAt);
 });
 
-test("connect refuses an address the Recorder would not connect to, a malformed request and a policy that pins another OpenBot", async () => {
+test("connect refuses an address the Recorder would not connect to, a malformed request and a policy that pins another FIN Bot", async () => {
   for (const openbotUrl of [
     "http://openbot.example.com",
     "http://localhost:3010",
@@ -491,13 +491,13 @@ test("connect refuses an address the Recorder would not connect to, a malformed 
   ).toEqual({
     ok: false,
     error:
-      "Your organization's Recorder policy does not allow this OpenBot. Ask your IT team.",
+      "Your organization's Recorder policy does not allow this FIN Bot. Ask your IT team.",
   });
   expect(stored()).toBeUndefined();
   expect(meAsked).toEqual([]);
 });
 
-test("a connection OpenBot already signed out is refused and forgotten, with the signed-out notice", async () => {
+test("a connection FIN Bot already signed out is refused and forgotten, with the signed-out notice", async () => {
   liveTokens.clear();
   expect(
     await launcher().connect({ connection: connection(), narration: "own" }),
@@ -531,7 +531,7 @@ test("a revoked connection handed to a Recorder holding a good one is refused an
   });
 });
 
-test("disconnect forgets the connection OpenBot revoked at once and reports signed out, as OpenBot's own signed-out answer does", async () => {
+test("disconnect forgets the connection FIN Bot revoked at once and reports signed out, as FIN Bot's own signed-out answer does", async () => {
   // The second end-to-end run: Disconnect in Settings, Browsers, and the Recorder went on reporting itself connected
   // until its next call to OpenBot, which on a quiet browser is the keep-alive, twelve hours away.
   await launcher().connect({ connection: connection(), narration: "external" });
@@ -569,7 +569,7 @@ test("disconnect forgets the connection OpenBot revoked at once and reports sign
   openOrder();
   expect(
     await launcher().record({ action: "start", title: "After Disconnect" }),
-  ).toEqual({ ok: false, error: "Connect this browser to OpenBot first." });
+  ).toEqual({ ok: false, error: "Connect this browser to FIN Bot first." });
 
   // Told again, or told with nothing stored: nothing more happens.
   expect(await launcher().disconnect()).toEqual({ ok: true });
@@ -590,7 +590,7 @@ test.each([
   ["", 0],
   [", even when the document is slow to store the outcome", 30],
 ])(
-  "a recording disconnect finds running stops as a sign-out stops one, kept for its person, and goes to OpenBot's backend once the browser is connected again%s",
+  "a recording disconnect finds running stops as a sign-out stops one, kept for its person, and goes to FIN Bot's backend once the browser is connected again%s",
   async (_, delayMs) => {
     await launcher().connect({
       connection: connection(),
@@ -664,7 +664,7 @@ test.each([
   15_000,
 );
 
-test("an OpenBot browser shows no setup tab and no Connect page: none on a later launch, and the first launch's are closed", async () => {
+test("a FIN Bot browser shows no setup tab and no Connect page: none on a later launch, and the first launch's are closed", async () => {
   // OpenBot Desktop's native host answers in this profile too, and hands over a code its OpenBot takes.
   fake.native.reply = (message) =>
     (message as { type: string }).type === "ping"
@@ -703,7 +703,7 @@ test("an OpenBot browser shows no setup tab and no Connect page: none on a later
   expect(stored()).toMatchObject({ via: "openbot-browser", token: TOKEN });
 });
 
-test("the launcher's connection that comes while the install's OpenBot Desktop code is exchanged keeps that one out, revoked", async () => {
+test("the launcher's connection that comes while the install's FIN Bot Desktop code is exchanged keeps that one out, revoked", async () => {
   fake.native.reply = (message) =>
     (message as { type: string }).type === "ping"
       ? { ok: true }
@@ -1043,7 +1043,7 @@ test("the Recorder says whether it hears the person: off while nothing records, 
   expect((await launcher().state()).voice).toBeUndefined();
 }, 15_000);
 
-test("Stop leaves the recording it ended, by name, for OpenBot to confirm it went to the person's Learning space", async () => {
+test("Stop leaves the recording it ended, by name, for FIN Bot to confirm it went to the person's Learning space", async () => {
   await launcher().connect({ connection: connection(), narration: "external" });
   const trajectoryId = await record(clock, "Archive order 1043");
   const recordingId = (await launcher().state()).recordingId;
@@ -1111,7 +1111,7 @@ test("Stop says the recording is still sending until the last of it has reached 
   expect(after).not.toHaveProperty("sending");
 }, 15_000);
 
-test("a recording Intelligence refused is reported kept, never sent or still sending, for OpenBot to say it was not saved", async () => {
+test("a recording Intelligence refused is reported kept, never sent or still sending, for FIN Bot to say it was not saved", async () => {
   // OpenBot Desktop, 2026-11-06: the local Intelligence has Trajectories turned off and refused the capture pass, and
   // OpenBot said the recording was saved to the person's Learning space.
   passRefusal = {
@@ -1149,7 +1149,7 @@ test("a recording Intelligence refused is reported kept, never sent or still sen
   expect(stopped).not.toHaveProperty("discarded");
 }, 15_000);
 
-test("a stopped recording whose capture pass keeps failing reports why while it retries, and goes once OpenBot answers", async () => {
+test("a stopped recording whose capture pass keeps failing reports why while it retries, and goes once FIN Bot answers", async () => {
   // OpenBot Desktop, 2026-11-07: the capture pass could not reach OpenBot, the Recorder retried it for half an hour
   // before holding it, and the whole time Teach a Bot said "Saving … to your Learning space" with no reason.
   passRefusal = { status: 503, body: {} };
@@ -1174,7 +1174,7 @@ test("a stopped recording whose capture pass keeps failing reports why while it 
     recordingId: recordingId ?? "",
     sending: true,
     retrying:
-      "OpenBot's backend is busy or unreachable. Retrying; nothing is lost.",
+      "FIN Bot's backend is busy or unreachable. Retrying; nothing is lost.",
   });
   // OpenBot answers again: the reason goes, and so does the rest of the recording.
   passRefusal = null;

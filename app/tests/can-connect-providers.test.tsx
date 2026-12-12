@@ -68,7 +68,7 @@ async function settled() {
   return view.result.current;
 }
 
-test("on OpenBot Cloud everybody can connect their own", async () => {
+test("on FIN Bot Cloud everybody can connect their own", async () => {
   personal = { available: true, required: false, uses: "organization" };
   expect(await settled()).toBe(true);
 });
@@ -100,13 +100,13 @@ async function address(listed = true) {
  * the list of providers, a press short of connecting one, and Simplified (the picker most people see)
  * had no plus at all.
  */
-test("on OpenBot Cloud, someone on their own AI connects another of their own", async () => {
+test("on FIN Bot Cloud, someone on their own AI connects another of their own", async () => {
   personal = { available: true, required: true, uses: "personal" };
   organization = { editable: true };
   expect(await address()).toBe("/settings/providers/new?owner=personal");
 });
 
-test("on OpenBot Cloud, a member on the organization's AI connects their own", async () => {
+test("on FIN Bot Cloud, a member on the organization's AI connects their own", async () => {
   personal = { available: true, required: true, uses: "organization" };
   organization = { editable: false };
   expect(await address()).toBe("/settings/providers/new?owner=personal");

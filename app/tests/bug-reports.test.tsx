@@ -232,7 +232,7 @@ test("a report with no file sends what the person wrote, where they were, and th
   ).toBeTruthy();
   expect(
     view.getByText(
-      "OpenBot adds the technical details itself, such as its version and recent errors. None of your messages are sent.",
+      "FIN Bot adds the technical details itself, such as its version and recent errors. None of your messages are sent.",
     ),
   ).toBeTruthy();
 
@@ -285,10 +285,10 @@ test("a report with no file sends what the person wrote, where they were, and th
    * Sent, the person is back where they chose Report a bug, and a toast says where it went, with
    * CopilotKit's issue for it. No reply is promised.
    */
-  expect(await view.findByText("Sent to OpenBot by CopilotKit")).toBeTruthy();
+  expect(await view.findByText("Sent to FIN Bot by CopilotKit")).toBeTruthy();
   expect(
     view.getByText(
-      "The OpenBot team will look into it. Its reference is FOR-123.",
+      "The FIN Bot team will look into it. Its reference is FOR-123.",
     ),
   ).toBeTruthy();
   await waitFor(() =>
@@ -307,7 +307,7 @@ test("a report with no file sends what the person wrote, where they were, and th
  * the person sees: here OpenBot Desktop 1.2.8 connected to an OpenBot on 1.2.10, which the server
  * adds to the report itself.
  */
-test("a report from OpenBot Desktop names the desktop app's own version, the one beside the person's name", async () => {
+test("a report from FIN Bot Desktop names the desktop app's own version, the one beside the person's name", async () => {
   const release = document.createElement("meta");
   release.name = "openbot:release";
   release.content = "1.2.10";
@@ -392,7 +392,7 @@ test("a reply's report goes back to the reply: by Cancel, by Back, and once sent
   await user.click(view.getByRole("button", { name: "Send report" }));
   await backAtTheReply();
   expect(sent).toHaveLength(1);
-  expect(await view.findByText("Sent to OpenBot by CopilotKit")).toBeTruthy();
+  expect(await view.findByText("Sent to FIN Bot by CopilotKit")).toBeTruthy();
 });
 
 test("the app has no screen that lists bug reports, in the app or in Admin", () => {
@@ -430,7 +430,7 @@ test("with bug reporting switched off, nothing offers Report a bug, and its page
   // Opened by its address all the same: the page says so, and there is no form to send.
   const page = draw("/report-a-bug", { ...CAPABILITIES, bugReports: false });
   expect(
-    await page.view.findByText("Bug reporting is turned off for this OpenBot."),
+    await page.view.findByText("Bug reporting is turned off for this FIN Bot."),
   ).toBeTruthy();
   expect(page.view.queryByRole("button", { name: "Send report" })).toBeNull();
   expect(sent).toHaveLength(0);
@@ -444,16 +444,16 @@ test("with bug reporting switched off, its page doesn't invite a report it then 
     await page.view.findByRole("heading", { name: "Report a bug" }),
   ).toBeTruthy();
   expect(
-    page.view.getByText("Bug reporting is turned off for this OpenBot."),
+    page.view.getByText("Bug reporting is turned off for this FIN Bot."),
   ).toBeTruthy();
-  expect(page.view.queryByText(/Tell OpenBot by CopilotKit/)).toBeNull();
+  expect(page.view.queryByText(/Tell FIN Bot by CopilotKit/)).toBeNull();
   cleanup();
 
   // Where it's on, the invitation stays.
   const on = draw("/report-a-bug");
   expect(
     await on.view.findByText(
-      "Tell OpenBot by CopilotKit what went wrong, and they'll look into it.",
+      "Tell FIN Bot by CopilotKit what went wrong, and they'll look into it.",
     ),
   ).toBeTruthy();
 });
@@ -487,11 +487,11 @@ test("a screenshot is sent with the report, and can be taken off before sending"
   expect(sent[0]?.form.get("expected")).toBeNull();
   // Opened by its address, with nowhere to go back to: the form's card says it went, in place.
   expect(
-    await view.findByRole("heading", { name: "Sent to OpenBot by CopilotKit" }),
+    await view.findByRole("heading", { name: "Sent to FIN Bot by CopilotKit" }),
   ).toBeTruthy();
   expect(
     view.getByText(
-      "The OpenBot team will look into it. Its reference is FOR-123.",
+      "The FIN Bot team will look into it. Its reference is FOR-123.",
     ),
   ).toBeTruthy();
   expect(view.queryByLabelText("What went wrong")).toBeNull();
@@ -590,7 +590,7 @@ test("a report that couldn't be sent says so, and Send again is the same report;
       "Couldn't send your bug report just now. Try again in a moment.",
     ),
   ).toBeTruthy();
-  expect(view.queryByText("Sent to OpenBot by CopilotKit")).toBeNull();
+  expect(view.queryByText("Sent to FIN Bot by CopilotKit")).toBeNull();
   await user.click(view.getByRole("button", { name: "Send report" }));
   expect(await view.findByText("screen.png is over 10 MB.")).toBeTruthy();
   // Nothing changed between the two, so the server is asked to make it once.
@@ -600,6 +600,6 @@ test("a report that couldn't be sent says so, and Send again is the same report;
   // A change makes it another report, with a key of its own.
   await user.type(view.getByLabelText("What went wrong"), " Again.");
   await user.click(view.getByRole("button", { name: "Send report" }));
-  expect(await view.findByText("Sent to OpenBot by CopilotKit")).toBeTruthy();
+  expect(await view.findByText("Sent to FIN Bot by CopilotKit")).toBeTruthy();
   expect(sent[2]?.idempotencyKey).not.toBe(sent[0]?.idempotencyKey);
 });

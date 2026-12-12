@@ -17,7 +17,7 @@ export const CARD_TITLE =
   "Import your conversations from ChatGPT, Claude or Grok";
 export const CARD_LINK = "Open Import";
 export const ANSWER_LEAD = "I can't do this for you, on purpose";
-export const ANSWER = `- ${ANSWER_LEAD}: it happens on your own device, not in your OpenBot account, so you do it there.\n- The steps for importing your ChatGPT conversations are on the card.`;
+export const ANSWER = `- ${ANSWER_LEAD}: it happens on your own device, not in your FIN Bot account, so you do it there.\n- The steps for importing your ChatGPT conversations are on the card.`;
 
 /** A settings read's output as the server hands it to the model: its line, then the envelope. */
 function answered(output: unknown): string {
@@ -43,7 +43,7 @@ const GUIDE = answered({
       tool: null,
       doneBy: "byHand",
       reason:
-        "It happens on your own device, not in your OpenBot account, so you do it there.",
+        "It happens on your own device, not in your FIN Bot account, so you do it there.",
     },
   ],
 });

@@ -221,7 +221,7 @@ function Wheel({ seen }: { seen: Array<string | null> }) {
   return null;
 }
 
-test("the wheel's read stops on OpenBot's 401, says nothing is reconnecting, and asks who is signed in", async () => {
+test("the wheel's read stops on FIN Bot's 401, says nothing is reconnecting, and asks who is signed in", async () => {
   const server: Server = { signedIn: true, asked: new Map() };
   serve(server);
   let found = 0;
@@ -246,7 +246,7 @@ test("the wheel's read stops on OpenBot's 401, says nothing is reconnecting, and
   }
 }, 10_000);
 
-test("a 401 that is not OpenBot's (a proxy's page) is still only a missed read", async () => {
+test("a 401 that is not FIN Bot's (a proxy's page) is still only a missed read", async () => {
   const server: Server = { signedIn: true, asked: new Map() };
   serve(server);
   const seen: Array<string | null> = [];

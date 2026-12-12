@@ -217,7 +217,7 @@ test("every picker names each provider as its owner does, with its owner's mark 
  * in those windows, so a connection on OpenRouter or LiteLLM is named to Desktop as the
  * OpenAI-compatible endpoint it is: every Desktop runs an address the same way, whichever row.
  */
-test("OpenBot Desktop is told only providers every released Desktop knows", () => {
+test("FIN Bot Desktop is told only providers every released Desktop knows", () => {
   // `intent_for`'s providers in OpenBot Desktop 1.2.14 (desktop/src-tauri/src/ai_connection.rs).
   const released = new Set([
     "openai",

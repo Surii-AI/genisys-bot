@@ -309,10 +309,10 @@ describe("a sign-in through Desktop", () => {
 
   test("any other refusal to start is the sign-in's own failure, said as the server said it", async () => {
     const fake = run({
-      start: new ClientError("OpenBot could not start the sign-in.", 422),
+      start: new ClientError("FIN Bot could not start the sign-in.", 422),
     });
     await expect(signInThroughDesktop("anthropic", fake.steps)).rejects.toThrow(
-      "OpenBot could not start the sign-in.",
+      "FIN Bot could not start the sign-in.",
     );
     expect(fake.calls).toEqual([
       "begin anthropic",

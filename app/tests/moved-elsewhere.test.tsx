@@ -85,7 +85,7 @@ const OWN = { id: "org_sam", slug: "sam", name: "Sam's organization" };
 const MOVE: Import = {
   id: "imp_7a1c2e9d4b6f0a3c",
   status: "imported",
-  sourceName: "OpenBot on Sam's MacBook",
+  sourceName: "FIN Bot on Sam's MacBook",
   createdAt: "2026-11-23T16:20:00Z",
   finishedAt: "2026-11-23T16:24:10Z",
   recipientKey: {
@@ -648,7 +648,7 @@ async function cutOff(page: Page) {
 }
 
 const BAR =
-  "Your Bots from OpenBot on Sam's MacBook are in Sam's organization.";
+  "Your Bots from FIN Bot on Sam's MacBook are in Sam's organization.";
 
 describe.skipIf(!asked)("after a move, where the Bots are", () => {
   for (const engine of engines)
@@ -705,7 +705,7 @@ describe.skipIf(!asked)("after a move, where the Bots are", () => {
         }
       }, 60_000);
 
-      test(`connected from OpenBot Desktop, Settings says the account and organization it is signed in as, in ${engine}, ${theme}`, async () => {
+      test(`connected from FIN Bot Desktop, Settings says the account and organization it is signed in as, in ${engine}, ${theme}`, async () => {
         const server = new FakeServer(OWN.id);
         const page = await open(
           engine,
@@ -1016,7 +1016,7 @@ describe.skipIf(!asked)("moving the Bots to where the person works", () => {
       }, 60_000);
     }
 
-  test("where the list says nothing and OpenBot Cloud refuses, its own sentence is shown and nothing moves", async () => {
+  test("where the list says nothing and FIN Bot Cloud refuses, its own sentence is shown and nothing moves", async () => {
     const server = new FakeServer(ACME.id);
     server.canMoveIn[ACME.id] = undefined;
     server.refuseIn.add(ACME.id);

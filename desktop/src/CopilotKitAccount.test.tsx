@@ -91,12 +91,12 @@ async function startSigningIn() {
 test("checking keeps the heading outside the scrollable account interaction", async () => {
   invokeHandler = async () => new Promise(() => {});
   const screen = await startSigningIn();
-  const heading = screen.getByRole("heading", { name: "Your OpenBot account" });
+  const heading = screen.getByRole("heading", { name: "Your FIN Bot account" });
   const sheet = heading.closest<HTMLElement>(".sheet");
   expect(sheet?.classList.contains("account-layout")).toBe(true);
   expect(sheet?.classList.contains("setup-layout")).toBe(true);
   expect(heading.closest(".setup-header-block")?.parentElement).toBe(sheet);
-  const status = screen.getByText("Checking your OpenBot account…");
+  const status = screen.getByText("Checking your FIN Bot account…");
   expect(status.closest(".setup-body")?.parentElement).toBe(sheet);
   expect(status.closest(".setup-content > .setup-panel")).not.toBeNull();
   expect(!!sheet?.querySelector(".setup-panel > .row:empty")).toBe(false);
@@ -120,7 +120,7 @@ test("an engine short of disk says how to raise it, and Try again checks again",
     <CopilotKitAccount root="/tmp/account-engine" onDone={() => {}} />,
   );
   await screen.findByText(
-    "Docker Desktop doesn't have enough free disk space. OpenBot needs 40 GB free. Raise the disk limit in Docker Desktop > Settings > Resources, or free space in Docker, then Try again.",
+    "Docker Desktop doesn't have enough free disk space. FIN Bot needs 40 GB free. Raise the disk limit in Docker Desktop > Settings > Resources, or free space in Docker, then Try again.",
   );
   await userEvent.click(screen.getByRole("button", { name: "Try again" }));
   await waitFor(() =>
@@ -149,7 +149,7 @@ const windowsFShortOfDisk = JSON.parse(
  * Windows F was told "OpenBot is out of disk space. It needs 40 GB free." with 13 GB free, and
  * again on Try again. The step says what is free and what is needed, and Try again asks again.
  */
-test("a disk too short for OpenBot says what is free and what it needs", async () => {
+test("a disk too short for FIN Bot says what is free and what it needs", async () => {
   invokeHandler = alreadySignedIn(async ({ command }) => {
     if (command === "local_eval_terms") return windowsFShortOfDisk;
     throw new Error(`unexpected ${command}`);
@@ -158,7 +158,7 @@ test("a disk too short for OpenBot says what is free and what it needs", async (
     <CopilotKitAccount root="/tmp/account-windows-f" onDone={() => {}} />,
   );
   await screen.findByText(
-    "This computer has 13.2 GB of free space on drive C:, and OpenBot needs 40 GB. Free up some space, then Try again.",
+    "This computer has 13.2 GB of free space on drive C:, and FIN Bot needs 40 GB. Free up some space, then Try again.",
   );
   expect(screen.queryByText(/out of disk space/)).toBeNull();
   await userEvent.click(screen.getByRole("button", { name: "Try again" }));
@@ -203,15 +203,15 @@ test("an engine local setup doesn't run on is said at once, with how to switch",
   // OpenBot's own words: the CLI's names a rootful Podman, and goes to the log.
   expect(
     screen.getByText(
-      "OpenBot can't run with the app this computer uses to run its software. It works with Docker Desktop or Podman.",
+      "FIN Bot can't run with the app this computer uses to run its software. It works with Docker Desktop or Podman.",
     ),
   ).toBeTruthy();
   expect(screen.queryByText(/rootful/)).toBeNull();
   expect(screen.getByText("docker context use desktop-linux")).toBeTruthy();
   expect(
-    screen.queryByText("Couldn’t check your OpenBot account. Try again."),
+    screen.queryByText("Couldn’t check your FIN Bot account. Try again."),
   ).toBeNull();
-  expect(screen.queryByText("Checking your OpenBot account…")).toBeNull();
+  expect(screen.queryByText("Checking your FIN Bot account…")).toBeNull();
 
   // Not waited out: no second check comes by itself.
   await new Promise((settle) => setTimeout(settle, 2500));
@@ -285,20 +285,20 @@ test("while Install sets up the engine, the signed-in account step says so, then
   );
   const screen = render(account("Preparing the engine machine."));
   await screen.findByText(
-    "You're signed in. OpenBot is setting up the software it runs on. The license agreement comes next.",
+    "You're signed in. FIN Bot is setting up the software it runs on. The license agreement comes next.",
   );
   expect(
     screen.getByRole("heading", { name: "Setting up this computer" }),
   ).toBeTruthy();
   expectWorking(screen, "Preparing the engine machine.");
-  expect(screen.queryByText("Checking your OpenBot account…")).toBeNull();
+  expect(screen.queryByText("Checking your FIN Bot account…")).toBeNull();
 
   // Install moves on, and so does what the step says. Asking again, it still says it.
   screen.rerender(account("Starting the engine machine."));
   expectWorking(screen, "Starting the engine machine.");
   await waitFor(() => expect(asked).toBe(2), { timeout: 3000 });
   expectWorking(screen, "Starting the engine machine.");
-  expect(screen.queryByText("Checking your OpenBot account…")).toBeNull();
+  expect(screen.queryByText("Checking your FIN Bot account…")).toBeNull();
   answerSecond(noEngine);
 
   // The engine answers: the agreement.
@@ -423,7 +423,7 @@ test("the password prompt waits for Continue in the step, and a closed one is sa
 
   // Before the prompt: what comes next and why, and Continue, which lets the prompt come up.
   const before =
-    "OpenBot needs to install the software it runs on. Choose Continue, then enter your Mac password when your Mac asks for it.";
+    "FIN Bot needs to install the software it runs on. Choose Continue, then enter your Mac password when your Mac asks for it.";
   screen.rerender(account({ line: before, beforePrompt: true }));
   const card = screen.getByRole("region", {
     name: "Your Mac will ask for your password",
@@ -435,7 +435,7 @@ test("the password prompt waits for Continue in the step, and a closed one is sa
 
   // Closed without a password: what that means, and Try again.
   const declined =
-    "OpenBot needs your password to install what it needs to run. Choose Try again when you're ready.";
+    "FIN Bot needs your password to install what it needs to run. Choose Try again when you're ready.";
   screen.rerender(account({ line: declined, beforePrompt: false }));
   expect(
     screen.getByRole("region", { name: "Your password is needed" }),
@@ -450,7 +450,7 @@ test("the password prompt waits for Continue in the step, and a closed one is sa
 });
 
 /** A refusal with no sentence of the CLI's own still says what is wrong, and is not waited out. */
-test("a refused engine with no sentence from the CLI says so in OpenBot's words", async () => {
+test("a refused engine with no sentence from the CLI says so in FIN Bot's words", async () => {
   invokeHandler = alreadySignedIn(async ({ command }) => {
     if (command === "local_eval_terms")
       return { status: "blocked", reason: "unsupported-engine" };
@@ -460,7 +460,7 @@ test("a refused engine with no sentence from the CLI says so in OpenBot's words"
     <CopilotKitAccount root="/tmp/account-refused" onDone={() => {}} />,
   );
   await screen.findByText(
-    "OpenBot can't run with the app this computer uses to run its software. It works with Docker Desktop or Podman.",
+    "FIN Bot can't run with the app this computer uses to run its software. It works with Docker Desktop or Podman.",
   );
   expect(screen.getByRole("button", { name: "Try again" })).toBeTruthy();
 });
@@ -470,7 +470,7 @@ test("a sign-in waiting on the browser shows its code and a way back to the page
   const screen = await startSigningIn();
   const instruction = await screen.findByRole("heading", {
     level: 3,
-    name: "Finish signing in to OpenBot in your browser…",
+    name: "Finish signing in to FIN Bot in your browser…",
   });
   const waiting = screen.getByText("Waiting for you to finish signing in…");
   expect(waiting.closest(".status-line")).not.toBeNull();
@@ -602,7 +602,7 @@ test("after a sign-in times out, Try again shows a new code and never the old on
  * The step is OpenBot's, so it leads with OpenBot by CopilotKit, not CopilotKit's logotype, while
  * the sign-in waits and once it is stopped, and says what the free local license key is for.
  */
-test("the sign-in leads with OpenBot, while it waits and once stopped", async () => {
+test("the sign-in leads with FIN Bot, while it waits and once stopped", async () => {
   waitingSignIn();
   const screen = await startSigningIn();
   await screen.findByText(PAGE.userCode);
@@ -614,7 +614,7 @@ test("the sign-in leads with OpenBot, while it waits and once stopped", async ()
   // conversations stay on this computer (the AI provider gets them).
   expect(
     screen.getByText(
-      "Signing in gets your free license key and sets up your apps. OpenBot keeps your conversations and files on this computer.",
+      "Signing in gets your free license key and sets up your apps. FIN Bot keeps your conversations and files on this computer.",
     ),
   ).toBeTruthy();
   expect(
@@ -664,7 +664,7 @@ test("the agreement groups its explanation, legal link and explicit Accept in th
   expect(panel?.closest(".setup-body")?.parentElement).toBe(sheet);
   expect(panel?.parentElement?.classList.contains("setup-content")).toBe(true);
   const explanation = screen.getByText(
-    "To run OpenBot on this computer, accept the OpenBot by CopilotKit license agreement.",
+    "To run FIN Bot on this computer, accept the FIN Bot by CopilotKit license agreement.",
   );
   expect(explanation.closest<HTMLElement>(".setup-panel")).toBe(panel);
   expect(explanation.closest(".setup-header-block")).toBeNull();

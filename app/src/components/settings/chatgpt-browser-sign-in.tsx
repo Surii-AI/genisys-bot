@@ -333,7 +333,7 @@ export function ChatGptPaste({
       send(text);
     } catch {
       setClipboardNote(
-        `Your browser didn't let OpenBot paste. Click the box and press ${pasteKeys()}.`,
+        `Your browser didn't let FIN Bot paste. Click the box and press ${pasteKeys()}.`,
       );
       box.current?.focus();
     }

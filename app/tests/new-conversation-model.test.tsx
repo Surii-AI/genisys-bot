@@ -77,7 +77,7 @@ const bot: AgentProfile = {
   pinned: false,
   mine: true,
   name: "Terra Bot",
-  roleDescription: "Answers on OpenBot's model.",
+  roleDescription: "Answers on FIN Bot's model.",
   systemOwned: false,
   title: "Analyst",
   visibility: "private",
@@ -200,8 +200,8 @@ beforeAll(() => {
           agents: [
             {
               id: "bag_openbot",
-              name: "OpenBot",
-              description: "OpenBot's own agent.",
+              name: "FIN Bot",
+              description: "FIN Bot's own agent.",
               kind: "openbot",
               available: true,
             },

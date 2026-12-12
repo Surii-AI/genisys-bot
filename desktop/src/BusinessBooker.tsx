@@ -60,7 +60,7 @@ export type BusinessWay = "cloud" | "self-hosted";
 
 /** The page's line for each way: who runs it, and where. */
 export const BUSINESS_WAY_LINES: Record<BusinessWay, string> = {
-  cloud: "We run OpenBot for you on OpenBot Cloud.",
+  cloud: "We run FIN Bot for you on FIN Bot Cloud.",
   "self-hosted": "Run it in your own VPC on AWS, Azure or GCP, or on-prem.",
 };
 
@@ -127,7 +127,7 @@ export function BusinessBooker({
       <section
         className="business-page"
         aria-labelledby={way ? "business-way" : undefined}
-        aria-label={way ? undefined : "OpenBot for Business"}
+        aria-label={way ? undefined : "FIN Bot for Business"}
       >
         {way && (
           <div className="business-way">
@@ -264,7 +264,7 @@ function StackedBooker({ place }: { place: DesktopBusinessPlace }) {
   return (
     <section className="business-booker" aria-labelledby="business-deploy">
       <p id="business-deploy" className="business-deploy">
-        OpenBot for Business
+        FIN Bot for Business
       </p>
       <div className="business-book">
         <button type="button" onClick={toBooking}>

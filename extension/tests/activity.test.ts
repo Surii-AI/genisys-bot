@@ -48,7 +48,7 @@ const ORDER = "http://127.0.0.1:7420/orders/1043";
 const DESKTOP_TOKEN = "obr_desktop-connection";
 const LAUNCHER_TOKEN = "obr_openbot-browser";
 const SIGNED_OUT =
-  "This browser was disconnected from OpenBot. Your recording stopped, and everything in it is kept in this browser for 7 days, until you connect again.";
+  "This browser was disconnected from FIN Bot. Your recording stopped, and everything in it is kept in this browser for 7 days, until you connect again.";
 
 type Globals = { indexedDB?: IDBFactory; IDBKeyRange?: unknown };
 const globals = globalThis as unknown as Globals;
@@ -76,7 +76,7 @@ let activityAnswer:
 const signedOut = () =>
   Response.json(
     {
-      detail: "This browser is no longer connected to OpenBot.",
+      detail: "This browser is no longer connected to FIN Bot.",
       code: RECORDER_SIGNED_OUT,
       reason: "revoked",
     },
@@ -102,7 +102,7 @@ async function activity(request: Request, token: string): Promise<Response> {
       { status: 415 },
     );
   if (activityAnswer === "error")
-    return Response.json({ error: "OpenBot broke." }, { status: 500 });
+    return Response.json({ error: "FIN Bot broke." }, { status: 500 });
   if (activityAnswer === "hang") await new Promise(() => {});
   return new Response(null, { status: 204 });
 }
@@ -320,7 +320,7 @@ afterEach(async () => {
   }
 }, 15_000);
 
-test("a recording made from the popup tells OpenBot what it records: each phase, every 30 s with the actions so far, then idle", async () => {
+test("a recording made from the popup tells FIN Bot what it records: each phase, every 30 s with the actions so far, then idle", async () => {
   connectedThroughDesktop();
   // Connected and idle, nothing changes: nothing is reported.
   await advanceTo(clock + 3 * ACTIVITY_REPORT_MS);
@@ -404,7 +404,7 @@ test("once the test closes its document, a stream it had open never asks for a p
   expect(asked.length).toBeLessThanOrEqual(1);
 }, 15_000);
 
-test("an OpenBot browser's connection reports too, with the bearer its launcher handed in, and Start over reports the new recording", async () => {
+test("a FIN Bot browser's connection reports too, with the bearer its launcher handed in, and Start over reports the new recording", async () => {
   expect(
     await launcher().connect({
       connection: {
@@ -441,7 +441,7 @@ test("an OpenBot browser's connection reports too, with the bearer its launcher 
   );
 }, 20_000);
 
-test("OpenBot answering a report signed out ends the recording as any sign-out does, everything kept for its person", async () => {
+test("FIN Bot answering a report signed out ends the recording as any sign-out does, everything kept for its person", async () => {
   connectedThroughDesktop();
   await recordFromPopup("Archive order 1043");
   await until(() => last()?.phase === "recording", "the recording reported");
@@ -461,7 +461,7 @@ test("OpenBot answering a report signed out ends the recording as any sign-out d
   ).toMatchObject({ waitingForReconnect: true });
 }, 20_000);
 
-test("a report OpenBot cannot take, or never answers, holds up and fails nothing: Record, the 30 s reports and Stop go on", async () => {
+test("a report FIN Bot cannot take, or never answers, holds up and fails nothing: Record, the 30 s reports and Stop go on", async () => {
   connectedThroughDesktop();
   activityAnswer = "error";
   await recordFromPopup("Archive order 1043");
@@ -481,7 +481,7 @@ test("a report OpenBot cannot take, or never answers, holds up and fails nothing
   });
 }, 20_000);
 
-test("a report OpenBot refuses as malformed (400, 415) is said in the worker's console and stops nothing: the next one still goes", async () => {
+test("a report FIN Bot refuses as malformed (400, 415) is said in the worker's console and stops nothing: the next one still goes", async () => {
   connectedThroughDesktop();
   const said: unknown[][] = [];
   const spy = spyOn(console, "error").mockImplementation((...args) => {
@@ -494,7 +494,7 @@ test("a report OpenBot refuses as malformed (400, 415) is said in the worker's c
     await until(
       () =>
         said.some(
-          (args) => args[0] === "Recorder: OpenBot refused its activity report",
+          (args) => args[0] === "Recorder: FIN Bot refused its activity report",
         ),
       "the refusal said",
     );
@@ -505,7 +505,7 @@ test("a report OpenBot refuses as malformed (400, 415) is said in the worker's c
     await until(
       () =>
         said.filter(
-          (args) => args[0] === "Recorder: OpenBot refused its activity report",
+          (args) => args[0] === "Recorder: FIN Bot refused its activity report",
         ).length >= 2,
       "the second refusal said",
     );

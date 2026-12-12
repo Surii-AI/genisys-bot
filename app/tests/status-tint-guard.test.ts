@@ -201,7 +201,7 @@ const tinted = (body: string) => {
 // A badge's tint stays light's in dark: its color is its words (docs/design-system.md).
 const DESKTOP_BADGES = [".step-status.bad"];
 
-test("OpenBot Desktop gives every status tint its dark strength", () => {
+test("FIN Bot Desktop gives every status tint its dark strength", () => {
   const css = readFileSync(join(REPO, "desktop/src/styles.css"), "utf8");
   const all = blocks(css);
   const dark = all

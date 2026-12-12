@@ -160,7 +160,7 @@ mod logging_file {
         info(
             logger.as_ref(),
             "openbot_desktop_lib::connected::relay",
-            &format!("[relay] OpenBot refused {access} for GET /api/me"),
+            &format!("[relay] FIN Bot refused {access} for GET /api/me"),
         );
         info(
             logger.as_ref(),
@@ -182,7 +182,7 @@ mod logging_file {
         }
         assert!(!written.contains("oba_") && !written.contains("obr_"), "{written}");
         assert!(
-            written.contains("[relay] OpenBot refused [redacted] for GET /api/me"),
+            written.contains("[relay] FIN Bot refused [redacted] for GET /api/me"),
             "{written}"
         );
         assert!(

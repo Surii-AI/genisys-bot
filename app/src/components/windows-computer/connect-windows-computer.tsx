@@ -20,12 +20,12 @@ export function connectWords(computer: Pick<WindowsComputer, "enrolled">): {
     ? {
         title: "Your Windows computer isn't connected",
         description:
-          "It connects to OpenBot by itself whenever it's on and you're signed in to it. If it was set up again, connect it with a new code.",
+          "It connects to FIN Bot by itself whenever it's on and you're signed in to it. If it was set up again, connect it with a new code.",
       }
     : {
         title: "Connect your Windows computer",
         description:
-          "Make a code here, then give it to OpenBot on your Windows computer. It connects to OpenBot by itself from then on, so OpenBot never has to reach into your network.",
+          "Make a code here, then give it to FIN Bot on your Windows computer. It connects to FIN Bot by itself from then on, so FIN Bot never has to reach into your network.",
       };
 }
 
@@ -42,26 +42,26 @@ export function managedWords(
       return {
         title,
         description:
-          "OpenBot is creating your Windows computer. This takes a few minutes.",
+          "FIN Bot is creating your Windows computer. This takes a few minutes.",
       };
     case "failed":
       return {
         title,
         description:
-          "OpenBot couldn't create your Windows computer. Ask an admin to try again or remove it.",
+          "FIN Bot couldn't create your Windows computer. Ask an admin to try again or remove it.",
       };
     case "removing":
       return {
         title,
         description: machine.error
-          ? "OpenBot couldn't remove your Windows computer. Ask an admin to remove it again."
-          : "OpenBot is removing your Windows computer.",
+          ? "FIN Bot couldn't remove your Windows computer. Ask an admin to remove it again."
+          : "FIN Bot is removing your Windows computer.",
       };
     default:
       return {
         title,
         description:
-          "Your Windows computer isn't connected right now. It connects to OpenBot by itself.",
+          "Your Windows computer isn't connected right now. It connects to FIN Bot by itself.",
       };
   }
 }

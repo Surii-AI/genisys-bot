@@ -98,7 +98,7 @@ const REFUSALS = {
   default: {
     status: 409,
     code: "CONFLICT",
-    detail: "This organization comes with OpenBot, so it stays.",
+    detail: "This organization comes with FIN Bot, so it stays.",
   },
   unfinished: {
     status: 503,
@@ -393,7 +393,7 @@ describe("deleting an organization", () => {
     ]);
   });
 
-  test("the organization that comes with OpenBot stays, in the server's words", async () => {
+  test("the organization that comes with FIN Bot stays, in the server's words", async () => {
     server.organizations = [{ ...OWN }, { ...DEFAULT }];
     server.active = DEFAULT.id;
     const app = await open();

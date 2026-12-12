@@ -31,12 +31,12 @@ const REFUSED: ReadonlyMap<string, Words> = new Map([
   [
     "access_denied",
     (app) =>
-      `${app} said no, so nothing was saved. If you didn't cancel the sign-in, ${app} only lets in apps it has approved, and OpenBot isn't one of them yet. Ask ${app}'s owner to allow OpenBot.`,
+      `${app} said no, so nothing was saved. If you didn't cancel the sign-in, ${app} only lets in apps it has approved, and FIN Bot isn't one of them yet. Ask ${app}'s owner to allow FIN Bot.`,
   ],
   [
     "invalid_scope",
     (app) =>
-      `${app} refused the access OpenBot asked for, so nothing was saved. Ask ${app}'s owner which access it allows.`,
+      `${app} refused the access FIN Bot asked for, so nothing was saved. Ask ${app}'s owner which access it allows.`,
   ],
   [
     "server_error",
@@ -56,7 +56,7 @@ const REFUSED: ReadonlyMap<string, Words> = new Map([
   [
     "consent_required",
     (app) =>
-      `${app} needs you to allow OpenBot, so nothing was saved. Connect again and allow it when ${app} asks.`,
+      `${app} needs you to allow FIN Bot, so nothing was saved. Connect again and allow it when ${app} asks.`,
   ],
   [
     "interaction_required",
@@ -78,7 +78,7 @@ const STEPS: ReadonlyMap<string, Words> = new Map([
   [
     "wrong-issuer",
     (app) =>
-      `${app}'s sign-in came back from a different sign-in service than the one OpenBot sent you to, so OpenBot didn't trust it. Ask an admin to check the app.`,
+      `${app}'s sign-in came back from a different sign-in service than the one FIN Bot sent you to, so FIN Bot didn't trust it. Ask an admin to check the app.`,
   ],
   [
     "not-set-up",
@@ -88,17 +88,17 @@ const STEPS: ReadonlyMap<string, Words> = new Map([
   [
     "not-redeemed",
     (app) =>
-      `You signed in to ${app}, but it wouldn't give OpenBot access afterwards. Connect again, and ask ${app}'s owner if it keeps happening.`,
+      `You signed in to ${app}, but it wouldn't give FIN Bot access afterwards. Connect again, and ask ${app}'s owner if it keeps happening.`,
   ],
   [
     "not-recorded",
     (app) =>
-      `You signed in to ${app}, but OpenBot couldn't save the connection. Connect again, or ask an admin if it keeps happening.`,
+      `You signed in to ${app}, but FIN Bot couldn't save the connection. Connect again, or ask an admin if it keeps happening.`,
   ],
   [
     "failed",
     (app) =>
-      `Something went wrong in OpenBot while finishing the sign-in to ${app}, so nothing was saved. Connect again, or ask an admin if it keeps happening.`,
+      `Something went wrong in FIN Bot while finishing the sign-in to ${app}, so nothing was saved. Connect again, or ask an admin if it keeps happening.`,
   ],
 ]);
 
@@ -110,7 +110,7 @@ const PERSONAL_STEPS: ReadonlyMap<string, Words> = new Map([
   [
     "wrong-issuer",
     (app) =>
-      `${app}'s sign-in came back from a different sign-in service than the one OpenBot sent you to, so OpenBot didn't trust it. Check the app's address on its page.`,
+      `${app}'s sign-in came back from a different sign-in service than the one FIN Bot sent you to, so FIN Bot didn't trust it. Check the app's address on its page.`,
   ],
   [
     "not-set-up",
@@ -120,12 +120,12 @@ const PERSONAL_STEPS: ReadonlyMap<string, Words> = new Map([
   [
     "not-recorded",
     (app) =>
-      `You signed in to ${app}, but OpenBot couldn't save the connection. Connect again, or check OpenBot's logs if it keeps happening.`,
+      `You signed in to ${app}, but FIN Bot couldn't save the connection. Connect again, or check FIN Bot's logs if it keeps happening.`,
   ],
   [
     "failed",
     (app) =>
-      `Something went wrong in OpenBot while finishing the sign-in to ${app}, so nothing was saved. Connect again, or check OpenBot's logs if it keeps happening.`,
+      `Something went wrong in FIN Bot while finishing the sign-in to ${app}, so nothing was saved. Connect again, or check FIN Bot's logs if it keeps happening.`,
   ],
 ]);
 

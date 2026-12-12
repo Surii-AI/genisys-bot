@@ -895,7 +895,7 @@ test("a step the server kept nothing of the run for goes again once with the who
             title: "Send this step with its conversation.",
             status: 409,
             detail:
-              "OpenBot kept nothing of the run this step belongs to. Send it again with the whole conversation.",
+              "FIN Bot kept nothing of the run this step belongs to. Send it again with the whole conversation.",
             code: "COMPUTER_STEP_CONVERSATION_NEEDED",
             category: "conflict",
             retryable: false,

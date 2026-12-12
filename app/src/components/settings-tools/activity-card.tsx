@@ -82,7 +82,7 @@ function startedBy(event: ActivityEventRow): string {
   if (event.started === "A person" && event.who)
     return `Started by ${event.who === "You" ? "you" : event.who}`;
   if (!event.started) return "";
-  if (event.started === "OpenBot") return "Started by OpenBot";
+  if (event.started === "FIN Bot") return "Started by FIN Bot";
   return `Started by ${event.started.charAt(0).toLowerCase()}${event.started.slice(1)}`;
 }
 

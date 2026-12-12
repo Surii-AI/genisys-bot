@@ -81,7 +81,7 @@ function RouteComponent() {
     <PageShell
       // OpenBot itself, not one of this person's settings, so beside the title, not in the list.
       action={<StarOnGitHubButton />}
-      description="Set your name, how OpenBot looks, and the instructions every Bot follows."
+      description="Set your name, how FIN Bot looks, and the instructions every Bot follows."
       title="General"
     >
       {/*

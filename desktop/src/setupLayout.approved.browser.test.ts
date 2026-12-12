@@ -31,7 +31,7 @@ withSetupWindow();
  * OpenBot that fails to show, for comparison. With `OPENBOT_SHOTS_DIR` set, each is
  * saved there in light and dark, at the window's default size.
  */
-describe.concurrent.skipIf(!asked)("an OpenBot this app is too old for", () => {
+describe.concurrent.skipIf(!asked)("a FIN Bot this app is too old for", () => {
   const shots = process.env.OPENBOT_SHOTS_DIR;
   const states: {
     name: string;
@@ -44,65 +44,65 @@ describe.concurrent.skipIf(!asked)("an OpenBot this app is too old for", () => {
     {
       name: "connected-app-too-old",
       at: "#connect-app-too-old",
-      said: "needs a newer version of this app. Update OpenBot, then connect again.",
+      said: "needs a newer version of this app. Update FIN Bot, then connect again.",
       way: { role: "button", name: "Update and restart" },
     },
     {
       name: "connected-app-too-old-with-offer",
       at: "?offer#connect-app-too-old",
-      said: "needs a newer version of this app. Update OpenBot, then connect again.",
+      said: "needs a newer version of this app. Update FIN Bot, then connect again.",
       way: { role: "button", name: "Update and restart" },
     },
     {
       name: "connected-app-too-old-security",
       at: "#connect-app-too-old-security",
-      said: "This version of OpenBot has a security problem. Update to keep using it.",
+      said: "This version of FIN Bot has a security problem. Update to keep using it.",
       way: { role: "button", name: "Update and restart" },
     },
     {
       name: "local-app-too-old-security",
       at: "#local-app-too-old-security",
-      said: "This version of OpenBot has a security problem. Update to keep using it.",
+      said: "This version of FIN Bot has a security problem. Update to keep using it.",
       way: { role: "button", name: "Update and restart" },
     },
     {
       name: "local-app-too-old",
       at: "#local-app-too-old",
-      said: "The OpenBot on this computer needs a newer version of this app. Update OpenBot to keep going.",
+      said: "The FIN Bot on this computer needs a newer version of this app. Update FIN Bot to keep going.",
       way: { role: "button", name: "Update and restart" },
-      heading: "Update OpenBot",
+      heading: "Update FIN Bot",
     },
     // Found running by a launch that did not start it: the same screen as when Start finds it.
     {
       // Start refused: the release on this computer needs a newer launcher contract (launcherApi).
       name: "local-launcher-ahead",
       at: "#local-launcher-ahead",
-      said: "The OpenBot on this computer needs a newer version of this app. Update OpenBot to keep going.",
+      said: "The FIN Bot on this computer needs a newer version of this app. Update FIN Bot to keep going.",
       way: { role: "button", name: "Update and restart" },
     },
     {
       name: "local-launcher-ahead-with-offer",
       at: "?offer#local-launcher-ahead",
-      said: "The OpenBot on this computer needs a newer version of this app. Update OpenBot to keep going.",
+      said: "The FIN Bot on this computer needs a newer version of this app. Update FIN Bot to keep going.",
       way: { role: "button", name: "Update and restart" },
     },
     {
       name: "local-app-too-old-found-running",
       at: "?offer#local-app-too-old-running",
-      said: "The OpenBot on this computer needs a newer version of this app. Update OpenBot to keep going.",
+      said: "The FIN Bot on this computer needs a newer version of this app. Update FIN Bot to keep going.",
       way: { role: "button", name: "Update and restart" },
-      heading: "Update OpenBot",
+      heading: "Update FIN Bot",
     },
     {
       name: "existing-found-running-fails",
       at: "#local-running-fails",
-      said: "Part of OpenBot needs recovery. Try starting OpenBot once more.",
+      said: "Part of FIN Bot needs recovery. Try starting FIN Bot once more.",
       way: { role: "button", name: "Install" },
     },
     {
       name: "existing-session-ended",
       at: "#connect-session-ended",
-      said: "The OpenBot at openbot.example.com ended your sign-in.",
+      said: "The FIN Bot at openbot.example.com ended your sign-in.",
       way: { role: "button", name: "Sign in again" },
     },
     // A launch offline with a saved sign-in: still opening, saying why, and reconnecting by
@@ -124,13 +124,13 @@ describe.concurrent.skipIf(!asked)("an OpenBot this app is too old for", () => {
     {
       name: "window-sign-in-refused",
       at: "#connect-window-refused",
-      said: "OpenBot couldn't sign you in at openbot.example.com.",
+      said: "FIN Bot couldn't sign you in at openbot.example.com.",
       way: { role: "button", name: "Sign in again" },
     },
     {
       name: "window-sign-in-unreachable",
       at: "#connect-window-unreachable",
-      said: "OpenBot couldn't reach openbot.example.com.",
+      said: "FIN Bot couldn't reach openbot.example.com.",
       way: { role: "button", name: "Try again" },
     },
   ];
@@ -191,9 +191,9 @@ describe.concurrent.skipIf(!asked)("an OpenBot this app is too old for", () => {
                 ),
               }));
               expect(screen.heading).toBe(state.heading);
-              expect(screen.buttons).not.toContain("Start OpenBot");
-              expect(screen.buttons).toContain("Show OpenBot");
-              expect(screen.buttons).toContain("Stop OpenBot");
+              expect(screen.buttons).not.toContain("Start FIN Bot");
+              expect(screen.buttons).toContain("Show FIN Bot");
+              expect(screen.buttons).toContain("Stop FIN Bot");
             }
             // One Update and restart: the offer at the top stands back while the card says why.
             if (state.way.name === "Update and restart")
@@ -235,12 +235,12 @@ describe.concurrent.skipIf(!asked)("an OpenBot this app is too old for", () => {
     {
       name: "connected-app-too-old-internal",
       at: "?internal#connect-app-too-old",
-      said: "needs a newer version of this app. Update OpenBot, then connect again.",
+      said: "needs a newer version of this app. Update FIN Bot, then connect again.",
     },
     {
       name: "local-app-too-old-internal",
       at: "?internal#local-app-too-old",
-      said: "The OpenBot on this computer needs a newer version of this app. Update OpenBot to keep going.",
+      said: "The FIN Bot on this computer needs a newer version of this app. Update FIN Bot to keep going.",
     },
   ]) {
     test(`${state.name}: "doesn't update itself" is in the notice, in the notice's type`, async () => {
@@ -439,7 +439,7 @@ describe.concurrent.skipIf(!asked)("approved layout: account", () => {
             .getByRole("button", { name: "Install", exact: true })
             .click();
           await page
-            .getByText("Checking your OpenBot account…", { exact: true })
+            .getByText("Checking your FIN Bot account…", { exact: true })
             .waitFor();
           await shot("checking");
           const initial = await check();
@@ -498,7 +498,7 @@ describe.concurrent.skipIf(!asked)("approved layout: account", () => {
             };
           });
           expect(code.instruction).toBe(
-            "Finish signing in to OpenBot in your browser…",
+            "Finish signing in to FIN Bot in your browser…",
           );
           expect(code.status).toBe("Waiting for you to finish signing in…");
           expect(code.spinners).toBe(1);
@@ -586,7 +586,7 @@ describe.concurrent.skipIf(!asked)("approved layout: account", () => {
               mode: "fail",
               problem: {
                 said:
-                  "OpenBot couldn't connect your apps. " +
+                  "FIN Bot couldn't connect your apps. " +
                   "Check the internet connection and the organization's sign-in settings before trying again. ".repeat(
                     12,
                   ),
@@ -743,7 +743,7 @@ describe.concurrent.skipIf(!asked)("approved layout: agreement", () => {
               step: "images",
               ok: true,
               running: true,
-              detail: "Downloading OpenBot.",
+              detail: "Downloading FIN Bot.",
               downloads: {
                 done: 1,
                 total: 5,
@@ -1023,7 +1023,7 @@ describe.concurrent.skipIf(!asked)("approved layout: provider", () => {
         };
         try {
           await open(page);
-          await page.getByRole("heading", { name: "Set up OpenBot" }).waitFor();
+          await page.getByRole("heading", { name: "Set up FIN Bot" }).waitFor();
           await page.evaluate(async () => {
             const catalogue = (await globalThis.__workbench!.call(
               "providers",
@@ -1095,7 +1095,7 @@ describe.concurrent.skipIf(!asked)("approved layout: provider", () => {
             globalThis.__workbench!.setAnswer("finish_claude_sign_in", {
               mode: "fail",
               problem: {
-                said: "OpenBot could not finish signing in. Check your connection and try again.",
+                said: "FIN Bot could not finish signing in. Check your connection and try again.",
                 detail:
                   "The sign-in service could not be reached. Try signing in again after the connection is restored.",
               },
@@ -1103,7 +1103,7 @@ describe.concurrent.skipIf(!asked)("approved layout: provider", () => {
           );
           await page
             .getByText(
-              "OpenBot could not finish signing in. Check your connection and try again.",
+              "FIN Bot could not finish signing in. Check your connection and try again.",
               { exact: true },
             )
             .waitFor();
@@ -1187,7 +1187,7 @@ describe.concurrent.skipIf(!asked)("approved layout: provider", () => {
             ).finishSetUp(),
           );
           await page
-            .getByText("OpenBot is installed", { exact: true })
+            .getByText("FIN Bot is installed", { exact: true })
             .waitFor();
           expect(await measure(page)).toEqual(beforeDownload);
           await check();
@@ -1401,13 +1401,13 @@ describe.concurrent.skipIf(!asked)("approved layout: install", () => {
             .getByRole("button", { name: "Accept", exact: true })
             .click();
           await page
-            .getByRole("heading", { name: "Installing OpenBot", exact: true })
+            .getByRole("heading", { name: "Installing FIN Bot", exact: true })
             .waitFor();
           await emit({
             step: "engine",
             ok: true,
             running: false,
-            detail: "The software OpenBot runs on is ready.",
+            detail: "The software FIN Bot runs on is ready.",
           });
           await emit({
             step: "images",
@@ -1426,7 +1426,7 @@ describe.concurrent.skipIf(!asked)("approved layout: install", () => {
             .getByText("568.9 MB of 872.8 MB", { exact: false })
             .waitFor();
           const download = await check();
-          expect(download.rows[0]?.label).toBe("Downloading OpenBot");
+          expect(download.rows[0]?.label).toBe("Downloading FIN Bot");
           expect(download.rows[1]?.label).toBe("Preparing this computer");
           await expectSettled(() =>
             page.getByRole("button", { name: "Cancel", exact: true }).count(),
@@ -1445,7 +1445,7 @@ describe.concurrent.skipIf(!asked)("approved layout: install", () => {
             },
           });
           await page
-            .getByText("Unpacking OpenBot (3 of 5).", { exact: false })
+            .getByText("Unpacking FIN Bot (3 of 5).", { exact: false })
             .waitFor();
           await check();
           await shot("unpack");
@@ -1458,7 +1458,7 @@ describe.concurrent.skipIf(!asked)("approved layout: install", () => {
             asks: true,
             beforePrompt: true,
             detail:
-              "OpenBot needs to install the software it runs on. Choose Continue, then enter your Mac password when your Mac asks for it.",
+              "FIN Bot needs to install the software it runs on. Choose Continue, then enter your Mac password when your Mac asks for it.",
           });
           await page
             .getByRole("region", {
@@ -1480,7 +1480,7 @@ describe.concurrent.skipIf(!asked)("approved layout: install", () => {
             ),
           ).toBe(1);
           const asking =
-            "OpenBot needs your password to install what it needs to run. Try again to open the password prompt.";
+            "FIN Bot needs your password to install what it needs to run. Try again to open the password prompt.";
           await emit({
             step: "install-engine",
             ok: true,
@@ -1522,7 +1522,7 @@ describe.concurrent.skipIf(!asked)("approved layout: install", () => {
               mode: "fail",
               problem: {
                 said: "The download was interrupted. Check your internet connection and retry installation.",
-                detail: "Connection reset while downloading OpenBot.",
+                detail: "Connection reset while downloading FIN Bot.",
               },
             }),
           );
@@ -1746,7 +1746,7 @@ describe.concurrent.skipIf(!asked)("approved layout: finishing", () => {
           await check(true, "setup-retry");
           await releaseSetup();
           await page
-            .getByText("Connecting OpenBot to its services", { exact: true })
+            .getByText("Connecting FIN Bot to its services", { exact: true })
             .waitFor();
           await check(true, "connect");
           // Use recorded setup report instead of calling the paused run_local_eval command.
@@ -1762,7 +1762,7 @@ describe.concurrent.skipIf(!asked)("approved layout: finishing", () => {
             }),
           );
           await page
-            .getByRole("listitem", { name: "Connecting OpenBot", exact: true })
+            .getByRole("listitem", { name: "Connecting FIN Bot", exact: true })
             .waitFor();
           await check(true, "wait");
           await reach("Cancel");
@@ -1806,7 +1806,7 @@ describe.concurrent.skipIf(!asked)("approved layout: finishing", () => {
             globalThis.__workbench!.setAnswer("start_stack", {
               mode: "fail",
               problem: {
-                said: "OpenBot could not start. Retry, and copy the logs if it stops again.",
+                said: "FIN Bot could not start. Retry, and copy the logs if it stops again.",
               },
             }),
           );
@@ -1870,7 +1870,7 @@ describe.concurrent.skipIf(!asked)("approved layout: finishing", () => {
             globalThis.__workbench!.setAnswer("start_stack", {
               mode: "fail",
               problem: {
-                said: "OpenBot found data from a previous installation.",
+                said: "FIN Bot found data from a previous installation.",
                 leftover_reset: [
                   "openbot_agent-profiles",
                   "openbot-workspace-general-assistant",
@@ -1881,7 +1881,7 @@ describe.concurrent.skipIf(!asked)("approved layout: finishing", () => {
           );
           await page
             .getByRole("heading", {
-              name: "A previous OpenBot installation left data here",
+              name: "A previous FIN Bot installation left data here",
             })
             .waitFor();
           await reach("Start fresh");
@@ -1987,7 +1987,7 @@ describe.concurrent.skipIf(!asked)("approved layout: failed start", () => {
             globalThis.__workbench!.setAnswer("start_stack", {
               mode: "fail",
               problem: {
-                said: "Docker Desktop isn't sharing your OpenBot folder, so OpenBot can't start. In Docker Desktop's Settings, open File sharing, add /Users/someone/OpenBot, and apply the change. Then try again.",
+                said: "Docker Desktop isn't sharing your FIN Bot folder, so FIN Bot can't start. In Docker Desktop's Settings, open File sharing, add /Users/someone/OpenBot, and apply the change. Then try again.",
                 detail:
                   "Error response from daemon: mounts denied: The path /Users/someone/OpenBot is not shared from the host and is not known to Docker.",
               },
@@ -2173,7 +2173,7 @@ describe.concurrent.skipIf(!asked)("approved layout: finishing", () => {
         };
         try {
           await open(page);
-          await page.getByRole("heading", { name: "Set up OpenBot" }).waitFor();
+          await page.getByRole("heading", { name: "Set up FIN Bot" }).waitFor();
           await page.evaluate(() => {
             const shortfall = {
               podman: true,

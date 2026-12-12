@@ -34,7 +34,7 @@ export type Provider = {
 /** What the flow carries forward once this screen is done. */
 /** The sentence `preparation::require` refuses a sign-in or start with when Install must run again. */
 export const INSTALL_REQUIRED =
-  "Finish installing OpenBot's local software before signing in or starting. Return to Install and try again.";
+  "Finish installing FIN Bot's local software before signing in or starting. Return to Install and try again.";
 
 export type ModelChoice = {
   provider: string;
@@ -96,7 +96,7 @@ function shownAfterMore(provider: string | null): boolean {
 
 /** What approving in the browser does, for each provider that signs in that way. */
 const oauthExplanation: Record<string, string> = {
-  xai: "Authorize OpenBot to use models available to your Grok account.",
+  xai: "Authorize FIN Bot to use models available to your Grok account.",
   cloudflare:
     "Choose one Cloudflare account in your browser and approve the request. Model calls go through that account's AI Gateway and are billed to its credits.",
 };

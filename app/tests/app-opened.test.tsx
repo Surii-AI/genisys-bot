@@ -177,7 +177,7 @@ describe("the signed-in app opened in the browser", () => {
     });
 });
 
-describe("inside OpenBot Desktop's window", () => {
+describe("inside FIN Bot Desktop's window", () => {
   test("Share usage data on: sent", async () => {
     inDesktop(async () => ({ shared: true, offByEnvironment: false }));
     const page = await newPage();

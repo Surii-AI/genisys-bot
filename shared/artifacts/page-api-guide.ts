@@ -11,7 +11,7 @@ export const PAGE_API_GUIDE = `## What a page artifact can use: window.openbot
 A page runs sandboxed with no network: fetch, XHR, WebSocket and outside scripts are blocked. Instead it asks
 the person viewing it for a capability through \`window.openbot.use(name)\`. The viewer asks them once; the answer
 is kept. \`use\` resolves to null when the capability is unavailable or refused, and never throws: always write the
-page so it still works, and says what it can't do, when it gets null. Only people signed in to OpenBot get
+page so it still works, and says what it can't do, when it gets null. Only people signed in to FIN Bot get
 capabilities; on a public link every \`use\` answers null.
 
 ### storage: small JSON documents the page keeps

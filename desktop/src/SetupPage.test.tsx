@@ -47,10 +47,10 @@ test("standalone setup keeps its heading and action outside the content scroller
 test("a progress sidebar holds the page identity without duplicating it in the operation pane", () => {
   const view = render(
     <SetupPage
-      heading="Updating OpenBot"
+      heading="Updating FIN Bot"
       rail={
         <aside aria-label="Update progress">
-          <h1>Updating OpenBot</h1>
+          <h1>Updating FIN Bot</h1>
         </aside>
       }
     >

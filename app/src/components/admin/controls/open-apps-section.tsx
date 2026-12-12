@@ -51,7 +51,7 @@ export function OpenAppsSection() {
   };
   return (
     <ControlsSection
-      description="While apps are open, OpenBot gives each Bot its owner's connected apps and the apps that need no sign-in. What an admin sets on one app or one Bot holds either way."
+      description="While apps are open, FIN Bot gives each Bot its owner's connected apps and the apps that need no sign-in. What an admin sets on one app or one Bot holds either way."
       title="Giving apps"
     >
       {() => {
@@ -126,7 +126,7 @@ export function OpenAppsSection() {
                       }
                     />
                     <span>
-                      Also take back what OpenBot gave Bots while apps were open
+                      Also take back what FIN Bot gave Bots while apps were open
                       <span className="mt-1 block text-muted-foreground">
                         That's each person's connected apps on their own Bots,
                         and the apps that need no sign-in on every Bot. What

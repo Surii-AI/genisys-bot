@@ -204,7 +204,7 @@ test("the desktop fills with the request's id alone; the page posts nothing and 
   });
   expect(
     tree.getByText(
-      "OpenBot Desktop asks 1Password for your login for https://portal.example. You pick it and confirm in OpenBot Desktop, and it goes straight into the Bot's browser.",
+      "FIN Bot Desktop asks 1Password for your login for https://portal.example. You pick it and confirm in FIN Bot Desktop, and it goes straight into the Bot's browser.",
     ),
   ).toBeDefined();
 
@@ -240,7 +240,7 @@ test("the button waits on the desktop, and the typed password is untouched by th
   await user.type(tree.getByLabelText("Password"), "kept-locally");
   await user.click(button);
   const waiting = await tree.findByRole("button", {
-    name: "Waiting for you in OpenBot Desktop…",
+    name: "Waiting for you in FIN Bot Desktop…",
   });
   expect(waiting.hasAttribute("disabled")).toBe(true);
   // The other answers wait too: one at a time.

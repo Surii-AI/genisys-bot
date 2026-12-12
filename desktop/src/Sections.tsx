@@ -94,7 +94,7 @@ export function Lockup({
     <div className="lockup" aria-hidden="true">
       <Orb size={size} />
       <span>
-        OpenBot
+        FIN Bot
         <sup className="trademark" aria-hidden="true">
           ™
         </sup>
@@ -175,9 +175,9 @@ export function SetupRail({
     >
       <Lockup byCopilotKit={byCopilotKit} />
       {heading ? (
-        <h1 className="rail-title">Set up OpenBot</h1>
+        <h1 className="rail-title">Set up FIN Bot</h1>
       ) : (
-        <p className="rail-title">Set up OpenBot</p>
+        <p className="rail-title">Set up FIN Bot</p>
       )}
       {children}
       {foot && <div className="rail-foot">{foot}</div>}

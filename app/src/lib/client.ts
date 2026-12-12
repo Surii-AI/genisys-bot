@@ -158,7 +158,7 @@ export type ClientOptions = {
 
 /** What a person reads when a request got no answer at all. */
 export const NO_ANSWER =
-  "Couldn't reach OpenBot. Check your connection and try again.";
+  "Couldn't reach FIN Bot. Check your connection and try again.";
 
 /**
  * A request that got no answer: the network failed, or OpenBot wasn't there. The browser's own

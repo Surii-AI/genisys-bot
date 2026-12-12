@@ -268,7 +268,7 @@ async function press(view: ReturnType<typeof render>, name: string) {
   await user.click(await view.findByRole("button", { name }));
 }
 
-test("Allow goes out though the replayed run also ended on a wait of OpenBot's own", async () => {
+test("Allow goes out though the replayed run also ended on a wait of FIN Bot's own", async () => {
   interrupts = [fromTheBot, fromTheServer];
   const view = mounting();
   replying("Listed the files.");

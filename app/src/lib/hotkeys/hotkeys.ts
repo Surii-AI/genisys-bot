@@ -47,7 +47,7 @@ export const HOTKEYS = [
   {
     id: "new-chat",
     label: "New conversation",
-    description: "Start a new conversation from anywhere in OpenBot.",
+    description: "Start a new conversation from anywhere in FIN Bot.",
     combo: { key: "n", shift: true },
     desktopCombo: { key: "o", mod: true, shift: true },
   },
@@ -61,7 +61,7 @@ export const HOTKEYS = [
   {
     id: "settings",
     label: "Open Settings",
-    description: "Open OpenBot’s General settings.",
+    description: "Open FIN Bot’s General settings.",
     combo: { key: ",", mod: true },
     desktopOnly: true,
   },
@@ -97,7 +97,7 @@ export const HOTKEYS = [
   {
     id: "keyboard-shortcuts",
     label: "Keyboard shortcuts",
-    description: "Open this list from anywhere in OpenBot.",
+    description: "Open this list from anywhere in FIN Bot.",
     combo: { key: "/", mod: true },
   },
 ] as const satisfies readonly Hotkey[];

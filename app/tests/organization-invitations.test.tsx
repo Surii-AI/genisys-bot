@@ -718,7 +718,7 @@ describe("the words and the controls", () => {
     expect(memberControl(coOwner, { id: "ona", role: "owner" })).toBe("leave");
   });
 
-  test("somebody who hasn't opened OpenBot yet is offered no role, and removal only where the server says they can be removed", () => {
+  test("somebody who hasn't opened FIN Bot yet is offered no role, and removal only where the server says they can be removed", () => {
     const waiting = notOpened(
       "cpk_ola",
       "Ola Berg",
@@ -762,12 +762,12 @@ describe("the words and the controls", () => {
     expect(memberLine(member("sam", null, "member"))).toBe("Member");
     expect(
       memberLine(notOpened("cpk_ola", "Ola Berg", "ola@example.com", "owner")),
-    ).toBe("ola@example.com · Owner · Hasn't opened OpenBot yet");
+    ).toBe("ola@example.com · Owner · Hasn't opened FIN Bot yet");
     expect(memberLine(notOpened("cpk_kim", "Kim Lee", "", "member"))).toBe(
-      "Member · Hasn't opened OpenBot yet",
+      "Member · Hasn't opened FIN Bot yet",
     );
     expect(memberLine(notOpened("cpk_anon", null, "", "admin"))).toBe(
-      "Admin · Hasn't opened OpenBot yet",
+      "Admin · Hasn't opened FIN Bot yet",
     );
   });
 });
@@ -859,7 +859,7 @@ describe("reading", () => {
     ).toEqual({ value: [] });
   });
 
-  test("a refusal of the person's organizations is a failure, and only an OpenBot without the address keeps one organization", async () => {
+  test("a refusal of the person's organizations is a failure, and only a FIN Bot without the address keeps one organization", async () => {
     for (const [name, answer] of REFUSALS) {
       // Not signed in is an answer there, as it is for who is signed in.
       if (name === "an expired sign-in") continue;
@@ -1186,7 +1186,7 @@ describe("organization settings, for its owner", () => {
     });
   });
 
-  test("somebody who hasn't opened OpenBot yet is listed with their role, and their row offers nothing while the server says they can't be removed", async () => {
+  test("somebody who hasn't opened FIN Bot yet is listed with their role, and their row offers nothing while the server says they can't be removed", async () => {
     server.hosted = true;
     server.members = [
       ...server.members,
@@ -1203,15 +1203,15 @@ describe("organization settings, for its owner", () => {
         .getByText(name, { selector: "[data-slot=item-title] span" })
         .closest("[data-slot=item]") as HTMLElement;
     const lineOf = (name: string) =>
-      within(rowOf(name)).getByText(/Hasn't opened OpenBot yet/).textContent;
+      within(rowOf(name)).getByText(/Hasn't opened FIN Bot yet/).textContent;
     // The role from the answer, the address when there is one, and that they haven't opened it.
     expect(lineOf("Ola Berg")).toBe(
-      "ola@example.com · Admin · Hasn't opened OpenBot yet",
+      "ola@example.com · Admin · Hasn't opened FIN Bot yet",
     );
     // No address: the name, and never an empty " · ".
-    expect(lineOf("Kim Lee")).toBe("Member · Hasn't opened OpenBot yet");
+    expect(lineOf("Kim Lee")).toBe("Member · Hasn't opened FIN Bot yet");
     // Neither a name nor an address: a neutral label, and a person's mark for initials.
-    expect(lineOf("Unnamed member")).toBe("Member · Hasn't opened OpenBot yet");
+    expect(lineOf("Unnamed member")).toBe("Member · Hasn't opened FIN Bot yet");
     expect(rowOf("Unnamed member").querySelector("svg")).toBeTruthy();
 
     for (const name of ["Ola Berg", "Kim Lee", "Unnamed member"]) {
@@ -1228,7 +1228,7 @@ describe("organization settings, for its owner", () => {
     expect(sentWrites()).toEqual([]);
   });
 
-  test("somebody who hasn't opened OpenBot yet is removed, after asking, once the server says they can be", async () => {
+  test("somebody who hasn't opened FIN Bot yet is removed, after asking, once the server says they can be", async () => {
     server.hosted = true;
     server.members = [
       ...server.members,
@@ -1245,7 +1245,7 @@ describe("organization settings, for its owner", () => {
       })
     ).closest("[data-slot=item]") as HTMLElement;
     expect(
-      within(row).getByText("Member · Hasn't opened OpenBot yet"),
+      within(row).getByText("Member · Hasn't opened FIN Bot yet"),
     ).toBeTruthy();
     // Still no Role menu: only Remove.
     expect(
@@ -1265,7 +1265,7 @@ describe("organization settings, for its owner", () => {
     // They never made anything here, so the dialog says only what removing them does.
     expect(
       within(dialog).getByText(
-        "This takes them out of Acme. They haven't opened OpenBot yet.",
+        "This takes them out of Acme. They haven't opened FIN Bot yet.",
       ),
     ).toBeTruthy();
     expect(within(dialog).queryByText(/made here/)).toBeNull();
@@ -1596,7 +1596,7 @@ describe("organization settings, for its owner", () => {
   });
 });
 
-describe("invitations on a hosted OpenBot", () => {
+describe("invitations on a hosted FIN Bot", () => {
   beforeEach(() => {
     server.pageSize = 50;
   });
@@ -1611,7 +1611,7 @@ describe("invitations on a hosted OpenBot", () => {
     return within(dialog).getByText(/It lasts 7 days\./).textContent;
   }
 
-  test("self-hosted, the invitation is seen in OpenBot, and a waiting one's link can be copied", async () => {
+  test("self-hosted, the invitation is seen in FIN Bot, and a waiting one's link can be copied", async () => {
     const app = await open("/settings/organization");
     const page = within(await app.view.findByRole("main"));
     await page.findByText("ana@example.com");
@@ -1619,11 +1619,11 @@ describe("invitations on a hosted OpenBot", () => {
       page.getAllByRole("button", { name: /^Copy link for/ }),
     ).toHaveLength(1);
     expect(await inviteDialogSays(app)).toBe(
-      "They see the invitation in OpenBot when they sign in with this address. It lasts 7 days.",
+      "They see the invitation in FIN Bot when they sign in with this address. It lasts 7 days.",
     );
   });
 
-  test("hosted, the invitation is an email from OpenBot by CopilotKit, accepted there, and there's no link to copy", async () => {
+  test("hosted, the invitation is an email from FIN Bot by CopilotKit, accepted there, and there's no link to copy", async () => {
     server.hosted = true;
     const app = await open("/settings/organization");
     const page = within(await app.view.findByRole("main"));
@@ -1638,7 +1638,7 @@ describe("invitations on a hosted OpenBot", () => {
       page.getAllByRole("button", { name: /^Cancel invitation for/ }),
     ).toHaveLength(3);
     expect(await inviteDialogSays(app)).toBe(
-      "They get an email from OpenBot by CopilotKit and accept the invitation from it. It lasts 7 days.",
+      "They get an email from FIN Bot by CopilotKit and accept the invitation from it. It lasts 7 days.",
     );
   });
 });

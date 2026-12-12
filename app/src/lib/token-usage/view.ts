@@ -45,7 +45,7 @@ export const GROUP_BY: Record<TokenUsageGrouping, string> = {
 
 /** What a group with no key is: the request had no person, team, Bot or model to put it under. */
 export const NO_KEY: Record<TokenUsageGrouping, string> = {
-  person: "OpenBot",
+  person: "FIN Bot",
   team: "No team",
   bot: "No Bot",
   model: "Model not reported",

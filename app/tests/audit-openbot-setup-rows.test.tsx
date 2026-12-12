@@ -239,7 +239,7 @@ test("Activity asks without routing, a build's components or the computer's star
   // Seeded only under the query that leaves them out: rows drawn mean the page asked for exactly that.
   const view = await renderPage("personal", { [LEAVE_OUT]: KEPT });
   const person = "Started by a person";
-  const openbot = "Started by OpenBot";
+  const openbot = "Started by FIN Bot";
   expect(drawn(view.container)).toEqual([
     {
       what: [

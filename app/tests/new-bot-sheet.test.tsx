@@ -457,7 +457,7 @@ test("Create fills in what was left blank, then hands over", async () => {
   // Its subtitle says what runs it: OpenBot itself.
   expect(creates[0]).toMatchObject({
     name: "Expense Review",
-    title: "Powered by OpenBot",
+    title: "Powered by FIN Bot",
     visibility: "private",
     endpoint: "",
   });
@@ -745,12 +745,12 @@ test("personal Bot creation hides team visibility and isolation controls and lin
   // It opens the OpenBot for Business dialog over the sheet, never the website.
   expect(
     view.queryByRole("link", {
-      name: "Give each Bot its own computer with OpenBot for Business.",
+      name: "Give each Bot its own computer with FIN Bot for Business.",
     }),
   ).toBeNull();
   expect(
     view.getByRole("button", {
-      name: "Give each Bot its own computer with OpenBot for Business.",
+      name: "Give each Bot its own computer with FIN Bot for Business.",
     }),
   ).toBeTruthy();
   const user = userEvent.setup({ document: view.baseElement.ownerDocument });
@@ -888,7 +888,7 @@ test("the LangGraph harness is offered as LangChain, the name people know it by"
  */
 const FRAMEWORKS_DOCS =
   "https://github.com/CopilotKit/OpenBot/blob/main/docs/agent-frameworks.md";
-const TRUST_HINT = /your agent has to trust OpenBot/;
+const TRUST_HINT = /your agent has to trust FIN Bot/;
 
 /** The address step, reached by picking this framework. */
 async function addressStep(framework: RegExp) {
@@ -924,7 +924,7 @@ test.each([
     const view = await addressStep(framework);
     const hint = view.getByText(TRUST_HINT);
     expect(hint.textContent).toBe(
-      `For the Bot to get its full role and tool guidance, your agent has to trust OpenBot. Add your agent's key below, or give the address of a listener only OpenBot can reach, with trusted ingress turned on. Set it up for ${Object.keys(links).join(" or ")}.`,
+      `For the Bot to get its full role and tool guidance, your agent has to trust FIN Bot. Add your agent's key below, or give the address of a listener only FIN Bot can reach, with trusted ingress turned on. Set it up for ${Object.keys(links).join(" or ")}.`,
     );
     expect(setupLinks(hint)).toEqual(links);
     for (const link of hint.querySelectorAll("a")) {
@@ -1145,7 +1145,7 @@ test("a Bot started from the Business Intelligence template is made with its nam
   expect(creates).toHaveLength(1);
   expect(creates[0]).toMatchObject({
     name: "Business Intelligence",
-    title: "Powered by OpenBot",
+    title: "Powered by FIN Bot",
     roleDescription: BI.instructions,
     visibility: "private",
     endpoint: "",

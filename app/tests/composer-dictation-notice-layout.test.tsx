@@ -30,7 +30,7 @@ const shots = process.env.OPENBOT_APP_SHOTS;
 const APP = join(import.meta.dir, "..");
 const ORIGIN = "http://openbot.test";
 const NOTICE =
-  "OpenBot couldn't find a microphone. Connect one, then try again.";
+  "FIN Bot couldn't find a microphone. Connect one, then try again.";
 /** The desktop app's dictation runs on macOS and Windows; Chromium on Linux CI says it is a Mac. */
 const MAC =
   "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36";
@@ -187,7 +187,7 @@ function regions(page: Page) {
       return { top, bottom, left, right };
     };
     const hint = [...document.querySelectorAll("p")].find((p) =>
-      p.textContent?.startsWith("OpenBot picks the right Bot"),
+      p.textContent?.startsWith("FIN Bot picks the right Bot"),
     );
     return {
       notice: rect(document.querySelector('[role="alert"]')),

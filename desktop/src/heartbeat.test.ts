@@ -32,7 +32,7 @@ mock.module("@tauri-apps/api/event", () => ({
 const { startHeartbeat, SOONEST_MS } = await import("./heartbeat");
 
 /** What the window shows, as the page reads it: here a screen with its heading. */
-const SHOWN = { screen: "Starting OpenBot", drawn: true };
+const SHOWN = { screen: "Starting FIN Bot", drawn: true };
 const shown = () => SHOWN;
 
 function progress(payload: unknown) {

@@ -140,7 +140,7 @@ const PRODUCERS: readonly {
   {
     from: "headless-tools.ts, NOT_RUN_TURN_STOPPED",
     answer:
-      "Not run: OpenBot stopped this task and no more tools run in it. Nothing was done.",
+      "Not run: FIN Bot stopped this task and no more tools run in it. Nothing was done.",
     kind: "stopped",
   },
   // the server: a built-in Bot's call that threw.
@@ -213,7 +213,7 @@ const PRODUCERS: readonly {
       status: "error",
       reason: "missing_terminal_event",
       message:
-        "The Bot stopped part way because OpenBot restarted. Ask the Bot to carry on.",
+        "The Bot stopped part way because FIN Bot restarted. Ask the Bot to carry on.",
     }),
     kind: "cut-off",
   },

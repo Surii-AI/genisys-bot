@@ -51,7 +51,7 @@ export function ComponentBotsPage({ name }: { name: string }) {
         title="No such component"
       >
         <PageEmpty title={name}>
-          It may have been renamed, or OpenBot no longer ships it.
+          It may have been renamed, or FIN Bot no longer ships it.
         </PageEmpty>
       </PageShell>
     );

@@ -202,7 +202,7 @@ describe("the reason a turn ended", () => {
     ).toBe("The endpoint refused the connection");
   });
 
-  test("says OpenBot couldn't reach its backend only when nothing answered, never the raw request failure", () => {
+  test("says FIN Bot couldn't reach its backend only when nothing answered, never the raw request failure", () => {
     // What CopilotKit's Intelligence agent throws when the fetch itself fails: Chromium's words,
     // WebKit's, Firefox's, and a proxy's page or status text in front of a backend that is down.
     for (const failed of [
@@ -217,7 +217,7 @@ describe("the reason a turn ended", () => {
         stoppedReason(`REST run request failed: ${failed}`),
       ]).toEqual([
         failed,
-        "OpenBot couldn't reach its backend, so your message wasn't sent. Try again, or quit and reopen OpenBot.",
+        "FIN Bot couldn't reach its backend, so your message wasn't sent. Try again, or quit and reopen FIN Bot.",
       ]);
       // The same failure on joining a thread, which sends nothing.
       expect([
@@ -225,7 +225,7 @@ describe("the reason a turn ended", () => {
         stoppedReason(`REST connect request failed: ${failed}`),
       ]).toEqual([
         failed,
-        "OpenBot couldn't reach its backend. Try again, or quit and reopen OpenBot.",
+        "FIN Bot couldn't reach its backend. Try again, or quit and reopen FIN Bot.",
       ]);
     }
   });
@@ -327,7 +327,7 @@ describe("the reason a turn ended", () => {
         )
       ).message,
     ).toBe(
-      "OpenBot couldn't reach its backend, so your message wasn't sent. Try again, or quit and reopen OpenBot.",
+      "FIN Bot couldn't reach its backend, so your message wasn't sent. Try again, or quit and reopen FIN Bot.",
     );
     // A Bot's own words are never second-guessed, whatever the server would say of the Bot.
     expect(
@@ -378,7 +378,7 @@ describe("the reason a turn ended", () => {
         RUN_NOT_STARTED,
       );
     expect(stoppedReason("REST run request failed: not json at all")).toBe(
-      "OpenBot couldn't reach its backend, so your message wasn't sent. Try again, or quit and reopen OpenBot.",
+      "FIN Bot couldn't reach its backend, so your message wasn't sent. Try again, or quit and reopen FIN Bot.",
     );
   });
 

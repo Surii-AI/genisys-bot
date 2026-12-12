@@ -94,7 +94,7 @@ export function isNavigationLink(item: NavigationItem): item is NavigationLink {
 const TEAM_FEATURES_ITEM: NavigationItem = {
   kind: "dialog",
   id: "team-features",
-  label: "OpenBot for Business",
+  label: "FIN Bot for Business",
   icon: OpenBotLogo,
   section: "account",
 };

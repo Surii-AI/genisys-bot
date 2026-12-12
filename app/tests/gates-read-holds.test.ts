@@ -28,7 +28,7 @@ const AI_CONNECTION_PATH = `/api/v2/organizations/${ORGANIZATION}/people/me/ai-c
 const HOLDS = [
   {
     name: "a move",
-    said: "OpenBot is moving this organization. Try again in a moment.",
+    said: "FIN Bot is moving this organization. Try again in a moment.",
     retryAfter: "15",
   },
   {

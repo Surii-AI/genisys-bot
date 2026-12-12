@@ -659,7 +659,7 @@ export function SignInForm({
         <PageSection
           className={section}
           title="Fill from 1Password"
-          description={`OpenBot Desktop asks 1Password for your login for ${data.origin}. You pick it and confirm in OpenBot Desktop, and it goes straight into the Bot's browser.`}
+          description={`FIN Bot Desktop asks 1Password for your login for ${data.origin}. You pick it and confirm in FIN Bot Desktop, and it goes straight into the Bot's browser.`}
         >
           <div className="mt-4 flex flex-wrap justify-end gap-2">
             <Button
@@ -673,7 +673,7 @@ export function SignInForm({
             >
               <IconKey />
               {fillFromOnePassword.isPending
-                ? "Waiting for you in OpenBot Desktop…"
+                ? "Waiting for you in FIN Bot Desktop…"
                 : "Fill from 1Password"}
             </Button>
           </div>

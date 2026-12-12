@@ -41,7 +41,7 @@ const LINKS = [
   "",
   "| Item | Link |",
   "|---|---|",
-  "| Release | [OpenBot release notes](https://github.com/CopilotKit/OpenBot/releases/tag/v1.2.0-rc.4) |",
+  "| Release | [FIN Bot release notes](https://github.com/CopilotKit/OpenBot/releases/tag/v1.2.0-rc.4) |",
   "| Guide | See [the guide](<https://docs.example.com/guide_(beta)>) first |",
   "| Plan | [Q3 plan](https://docs.google.com/document/d/q3-plan) |",
   "| Plain | no link here |",

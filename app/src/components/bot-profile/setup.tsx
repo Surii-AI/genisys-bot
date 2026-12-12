@@ -118,7 +118,7 @@ export function SetupSections({ agent }: { agent: AgentProfile }) {
                 <ItemContent>
                   <ItemTitle>System owned</ItemTitle>
                   <ItemDescription>
-                    Comes with OpenBot. It doesn't belong to a person.
+                    Comes with FIN Bot. It doesn't belong to a person.
                   </ItemDescription>
                 </ItemContent>
               </Item>
@@ -292,7 +292,7 @@ function IsolatedRow({
     ? !agent.isolationActive && agent.isolationOffReason === "deployment"
     : !available;
   const summary = agent.systemOwned
-    ? "Comes with OpenBot, so it runs on the computer of whoever is using it."
+    ? "Comes with FIN Bot, so it runs on the computer of whoever is using it."
     : agent.isolated
       ? agent.isolationActive
         ? isolatedExplained(isPublic)

@@ -84,7 +84,7 @@ const titles = (management: boolean, hosted: boolean) =>
   );
 
 describe("Admin's pages", () => {
-  test("leave out Identity providers on OpenBot by CopilotKit, and keep it self-hosted", () => {
+  test("leave out Identity providers on FIN Bot by CopilotKit, and keep it self-hosted", () => {
     expect(titles(false, true)).not.toContain("Identity providers");
     expect(titles(true, true)).not.toContain("Identity providers");
     expect(titles(false, false)).toContain("Identity providers");
@@ -132,7 +132,7 @@ describe("an old link to Identity providers", () => {
     match: unknown,
   ) => Promise<unknown>;
 
-  test("lands on the Admin overview on OpenBot by CopilotKit", async () => {
+  test("lands on the Admin overview on FIN Bot by CopilotKit", async () => {
     deployment(true);
     const thrown = await beforeLoad({ context: { queryClient } }).then(
       () => undefined,
@@ -142,7 +142,7 @@ describe("an old link to Identity providers", () => {
     expect((thrown as { options: { to: string } }).options.to).toBe("/admin");
   });
 
-  test("opens the page on a self-hosted OpenBot", async () => {
+  test("opens the page on a self-hosted FIN Bot", async () => {
     deployment(false);
     await expect(
       beforeLoad({ context: { queryClient } }),
@@ -170,7 +170,7 @@ describe("Settings' company sign-in", () => {
     );
   }
 
-  test("isn't offered on OpenBot by CopilotKit, and isn't asked for", async () => {
+  test("isn't offered on FIN Bot by CopilotKit, and isn't asked for", async () => {
     deployment(true);
     const view = settings(false);
     await settleReactWork();
@@ -181,7 +181,7 @@ describe("Settings' company sign-in", () => {
     );
   });
 
-  test("is offered on a self-hosted OpenBot whose organization has a provider", async () => {
+  test("is offered on a self-hosted FIN Bot whose organization has a provider", async () => {
     deployment(false);
     const view = settings(true);
     await waitFor(() => expect(view.getByText("Company account")).toBeTruthy());

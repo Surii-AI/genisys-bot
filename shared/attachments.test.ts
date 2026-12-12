@@ -38,7 +38,7 @@ const DOCX =
 const PPTX =
   "application/vnd.openxmlformats-officedocument.presentationml.presentation";
 
-describe("the one list of files OpenBot takes", () => {
+describe("the one list of files FIN Bot takes", () => {
   test("is images, PDF, Word, Excel and PowerPoint, and text: prose, data, diffs and source code, and nothing else", () => {
     expect(
       ACCEPTED_FILE_TYPES.map(({ mimeType, kind, extensions }) => [
@@ -293,9 +293,9 @@ describe("refusalAfterName", () => {
     expect(
       refusalAfterName(
         "archive.zip",
-        "'archive.zip' isn't a file type OpenBot can read.",
+        "'archive.zip' isn't a file type FIN Bot can read.",
       ),
-    ).toBe("isn't a file type OpenBot can read.");
+    ).toBe("isn't a file type FIN Bot can read.");
     expect(
       refusalAfterName("a b.png", `"a b.png" couldn't be uploaded. Try again.`),
     ).toBe("couldn't be uploaded. Try again.");

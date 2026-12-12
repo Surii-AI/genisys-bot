@@ -299,24 +299,24 @@ async function measured(page: Page) {
 
 const FINE = { sideways: false, cut: [], dialogInside: true };
 
-describe.skipIf(!asked)("Move to OpenBot Cloud in Settings", () => {
+describe.skipIf(!asked)("Move to FIN Bot Cloud in Settings", () => {
   for (const engine of engines)
     for (const theme of THEMES)
       test(`the row opens a dialog that says what happens, and Continue asks the desktop app, in ${engine}, ${theme}`, async () => {
         const page = await open(engine, theme);
         try {
           const move = page.getByRole("button", {
-            name: "Move to OpenBot Cloud",
+            name: "Move to FIN Bot Cloud",
           });
           await move.waitFor();
           await page
-            .getByText("OpenBot runs on this computer", { exact: true })
+            .getByText("FIN Bot runs on this computer", { exact: true })
             .waitFor();
           // Styled first, so the row is scrolled to where it is drawn.
           await style(page);
           await page.evaluate(() =>
             [...document.querySelectorAll("button")]
-              .find((button) => button.textContent === "Move to OpenBot Cloud")
+              .find((button) => button.textContent === "Move to FIN Bot Cloud")
               ?.scrollIntoView({ block: "center" }),
           );
           await shoot(page, "row", engine, theme);
@@ -324,7 +324,7 @@ describe.skipIf(!asked)("Move to OpenBot Cloud in Settings", () => {
           await move.click();
           const dialog = page.getByRole("dialog");
           await dialog
-            .getByText("Move to OpenBot Cloud?", { exact: true })
+            .getByText("Move to FIN Bot Cloud?", { exact: true })
             .waitFor();
           await shoot(page, "dialog", engine, theme);
           expect(await measured(page)).toEqual(FINE);

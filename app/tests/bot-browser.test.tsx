@@ -564,7 +564,7 @@ test("while the Bot holds the wheel the bar shows where the Bot is, read only, a
 
 test("where the Bots share one computer, Record says why it cannot record, and asks for no task, while the bar still works", async () => {
   recordRefused =
-    "This OpenBot can't record in a Bot's browser, because its Bots share one computer.";
+    "This FIN Bot can't record in a Bot's browser, because its Bots share one computer.";
   control = heldBy(ME);
   const { dialog, user } = await openScreen();
   // Said where Record would ask for the task: no task to name, nothing to narrate.

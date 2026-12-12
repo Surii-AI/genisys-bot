@@ -119,7 +119,7 @@ impl Missed {
                  within {after}."
             ),
             Missed::ConnectedOpenBot => format!(
-                "What the OpenBot this app is connected to says about itself: it didn't answer \
+                "What the FIN Bot this app is connected to says about itself: it didn't answer \
                  within {after}."
             ),
         }
@@ -133,7 +133,7 @@ impl Missed {
             Missed::EngineDiskUse => "the container engine's disk use",
             Missed::EngineSize => "the container engine's CPUs, memory and free disk",
             Missed::ServerLog => "the server's log",
-            Missed::ConnectedOpenBot => "what the connected OpenBot says about itself",
+            Missed::ConnectedOpenBot => "what the connected FIN Bot says about itself",
         }
     }
 }
@@ -411,7 +411,7 @@ pub fn bundle(facts: &Facts, home: Option<&str>) -> String {
         .map(|failure| bounded(failure.trim(), FAILURE_BYTES))
         .filter(|failure| !failure.is_empty());
     let mut out = String::new();
-    out.push_str("# OpenBot troubleshooting logs\n\n");
+    out.push_str("# FIN Bot troubleshooting logs\n\n");
     out.push_str(&summary(facts, failure));
     out.push_str(&format!("\n{REDACTED_NOTE}\n\n"));
     out.push_str(&format!("{}\n", facts.desktop));
@@ -458,7 +458,7 @@ pub fn bundle(facts: &Facts, home: Option<&str>) -> String {
             None => out.push_str("Not found on this computer.\n"),
         }
     };
-    file(&mut out, "OpenBot Desktop log (end)", &facts.desktop_log);
+    file(&mut out, "FIN Bot Desktop log (end)", &facts.desktop_log);
     file(&mut out, "Backend CLI log (end)", &facts.cli_log);
     // What a model provider really said when a Bot's turn failed: the server writes it to its own
     // log and nowhere else, and the person reads only a sentence about it.
@@ -698,7 +698,7 @@ pub fn gather_connected(sources: ConnectedSources) -> String {
     };
     if !missed.is_empty() {
         log::warn!(
-            "[logs] no answer within {}s from the connected OpenBot",
+            "[logs] no answer within {}s from the connected FIN Bot",
             limit.as_secs()
         );
     }
@@ -764,10 +764,10 @@ pub fn connected_bundle(facts: &ConnectedFacts, home: Option<&str>) -> String {
         .address
         .as_deref()
         .map(crate::connected::host_of)
-        .unwrap_or_else(|| "an OpenBot it has no address for".to_owned());
+        .unwrap_or_else(|| "an FIN Bot it has no address for".to_owned());
 
     let mut out = String::new();
-    out.push_str("# OpenBot troubleshooting logs\n\n");
+    out.push_str("# FIN Bot troubleshooting logs\n\n");
     // The summary: which build, where it is connected, what that OpenBot said, what the app saw.
     let mut summary = vec![ids(&format!(
         "Summary: {} on {}, connected to {where_to}.",
@@ -784,7 +784,7 @@ pub fn connected_bundle(facts: &ConnectedFacts, home: Option<&str>) -> String {
     }
     summary.push(match about {
         Some(about) => ids(&format!(
-            "The connected OpenBot: {}{}.",
+            "The connected FIN Bot: {}{}.",
             about.health,
             about
                 .release
@@ -793,12 +793,12 @@ pub fn connected_bundle(facts: &ConnectedFacts, home: Option<&str>) -> String {
                 .unwrap_or_default()
         )),
         None if facts.missed.contains(&Missed::ConnectedOpenBot) => {
-            "The connected OpenBot: didn't answer in time.".to_owned()
+            "The connected FIN Bot: didn't answer in time.".to_owned()
         }
-        None => "The connected OpenBot: not asked.".to_owned(),
+        None => "The connected FIN Bot: not asked.".to_owned(),
     });
     summary.push(match facts.problems.last() {
-        None => "Problems the app recorded: none since OpenBot Desktop started.".to_owned(),
+        None => "Problems the app recorded: none since FIN Bot Desktop started.".to_owned(),
         Some(latest) => {
             let mut counted: Vec<(&str, usize)> = Vec::new();
             for problem in &facts.problems {
@@ -842,7 +842,7 @@ pub fn connected_bundle(facts: &ConnectedFacts, home: Option<&str>) -> String {
         facts.desktop, facts.system
     )));
 
-    out.push_str("\n## The connected OpenBot\n\n");
+    out.push_str("\n## The connected FIN Bot\n\n");
     let mut lines = vec![format!(
         "Address: {}",
         facts.address.as_deref().unwrap_or("none on record")
@@ -914,7 +914,7 @@ pub fn connected_bundle(facts: &ConnectedFacts, home: Option<&str>) -> String {
     ));
     if facts.problems.is_empty() {
         out.push_str(
-            "None since OpenBot Desktop started. The app records requests that failed or got no \
+            "None since FIN Bot Desktop started. The app records requests that failed or got no \
              answer, errors on its pages and runs that failed, as they happen.\n",
         );
     } else {
@@ -938,7 +938,7 @@ pub fn connected_bundle(facts: &ConnectedFacts, home: Option<&str>) -> String {
         out.push_str(&format!("```\n{}\n```\n", full(&relay)));
     }
 
-    out.push_str("\n## OpenBot Desktop log (end)\n\n");
+    out.push_str("\n## FIN Bot Desktop log (end)\n\n");
     match &facts.desktop_log {
         Some((path, tail)) => out.push_str(&full(&format!(
             "{}\n\n```\n{}\n```\n",
@@ -1137,7 +1137,7 @@ mod tests {
             "write /var/lib/docker/tmp/GetImageBlob123: no space left on device",
             "Images          14        3         18.2GB    12.1GB (66%)",
             "27.3.1",
-            "[launch] OpenBot Desktop 1.0.0-rc.1 (Built 2026-11-08 06:40 UTC from 52ea4b5) on macos aarch64",
+            "[launch] FIN Bot Desktop 1.0.0-rc.1 (Built 2026-11-08 06:40 UTC from 52ea4b5) on macos aarch64",
             "WARN [local check] before local start: 8 CPUs and 7.7 GiB of memory, 0.0 GiB free of 58.4 GiB in a container; short of disk (nearly full)",
             r#"{"level":30,"time":"2026-11-08T10:12:03.000Z","event":"consent.state.invalid","flowId":"setup-abc","runId":"run-7"}"#,
             "stack local-7f3a2c is starting",
@@ -1160,7 +1160,7 @@ mod tests {
     #[test]
     fn a_bundle_opens_with_a_summary_and_has_every_section_redacted() {
         let facts = Facts {
-            desktop: "OpenBot Desktop 1.0.0 (Built 2026-11-08 06:40 UTC from 52ea4b5)".into(),
+            desktop: "FIN Bot Desktop 1.0.0 (Built 2026-11-08 06:40 UTC from 52ea4b5)".into(),
             system: "macos aarch64".into(),
             failure: Some("The backend could not start.\nexit 1".into()),
             engine: Some(full_engine()),
@@ -1183,7 +1183,7 @@ mod tests {
         };
         let text = bundle(&facts, Some("/Users/dana"));
         assert!(text.starts_with(
-            "# OpenBot troubleshooting logs\n\nSummary: OpenBot Desktop 1.0.0 (Built 2026-11-08 06:40 UTC from 52ea4b5) on macos aarch64.\nFailed: The backend could not start. / exit 1\nContainer engine: docker 28.5.1. 8 CPUs and 7.7 GiB of memory, 0.0 GiB free of 58.4 GiB in a container; short of disk (nearly full).\n\nRedacted on this computer"
+            "# FIN Bot troubleshooting logs\n\nSummary: FIN Bot Desktop 1.0.0 (Built 2026-11-08 06:40 UTC from 52ea4b5) on macos aarch64.\nFailed: The backend could not start. / exit 1\nContainer engine: docker 28.5.1. 8 CPUs and 7.7 GiB of memory, 0.0 GiB free of 58.4 GiB in a container; short of disk (nearly full).\n\nRedacted on this computer"
         ), "{text}");
         for expected in [
             "System: macos aarch64",
@@ -1235,7 +1235,7 @@ mod tests {
             )
         };
         let log = [
-            "server-1  | OpenBot server listening on 0.0.0.0:4000".to_owned(),
+            "server-1  | FIN Bot server listening on 0.0.0.0:4000".to_owned(),
             refused("other", "API Error: Connection dropped (ECONNRESET)"),
             r#"server-1  | {"type":"run-model","agentId":"personal-assistant","runId":"run-1"}"#
                 .to_owned(),
@@ -1277,7 +1277,7 @@ mod tests {
         // A server that said nothing of the kind, and one that isn't running, each say so.
         let quiet = bundle(
             &Facts {
-                server_log: Some("server-1  | OpenBot server listening".into()),
+                server_log: Some("server-1  | FIN Bot server listening".into()),
                 ..Facts::default()
             },
             None,
@@ -1427,7 +1427,7 @@ mod tests {
         std::fs::create_dir_all(&logs).unwrap();
         std::fs::write(
             logs.join("openbot-desktop.log"),
-            "2026-11-20T18:21:25.340Z INFO  [watch] OpenBot stopped answering and is not running\n",
+            "2026-11-20T18:21:25.340Z INFO  [watch] FIN Bot stopped answering and is not running\n",
         )
         .unwrap();
         let never = |_: Instant| -> Result<Option<String>, NoAnswer> {
@@ -1436,7 +1436,7 @@ mod tests {
         };
         let started = Instant::now();
         let text = gather(Sources {
-            desktop: "OpenBot Desktop 1.1.2 (Built 2026-11-20 13:53 UTC from 8826a0fe)".into(),
+            desktop: "FIN Bot Desktop 1.1.2 (Built 2026-11-20 13:53 UTC from 8826a0fe)".into(),
             failure: None,
             log_folder: Some(&logs),
             home: None,
@@ -1474,7 +1474,7 @@ mod tests {
             "Couldn't collect: which container engine is running, the server's log.",
             "## Container engine\n\nNo container engine answered in time.\n",
             "## Model provider errors (server log)\n\nCouldn't read the server's log in time.\n",
-            "[watch] OpenBot stopped answering and is not running",
+            "[watch] FIN Bot stopped answering and is not running",
         ] {
             assert!(text.contains(expected), "missing {expected:?} in\n{text}");
         }

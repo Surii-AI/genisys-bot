@@ -196,7 +196,7 @@ function draw(screen = <ThisBrowser />) {
 test("without the Recorder the row says so and offers no button or link", async () => {
   const view = draw();
   await view.findByText(
-    "The OpenBot Recorder isn't installed in this browser.",
+    "The FIN Bot Recorder isn't installed in this browser.",
   );
   expect(view.queryByRole("button")).toBeNull();
   expect(view.queryByRole("link")).toBeNull();
@@ -211,7 +211,7 @@ test("Connect sends the code to the detected Recorder and asks for confirmation 
   fireEvent.click(
     await view.findByRole("button", { name: "Connect this browser" }),
   );
-  await view.findByText("Confirm in the OpenBot Recorder tab that opened.");
+  await view.findByText("Confirm in the FIN Bot Recorder tab that opened.");
   expect(sent).toContainEqual({
     path: `${ME}/recorder-connect-codes`,
     method: "POST",
@@ -233,7 +233,7 @@ test("once the person approves on the Connect page, the install id the Recorder 
   fireEvent.click(
     await view.findByRole("button", { name: "Connect this browser" }),
   );
-  await view.findByText("Confirm in the OpenBot Recorder tab that opened.");
+  await view.findByText("Confirm in the FIN Bot Recorder tab that opened.");
   // The person clicks Connect on the Recorder's page: the connection is OpenBot's, and the Recorder's ping says which
   // copy made it.
   connections = [connection()];
@@ -245,11 +245,11 @@ test("once the person approves on the Connect page, the install id the Recorder 
 for (const [how, sentence] of [
   [
     "cancelled",
-    "You cancelled in the OpenBot Recorder tab. Nothing was connected.",
+    "You cancelled in the FIN Bot Recorder tab. Nothing was connected.",
   ],
   [
     "closed",
-    "The OpenBot Recorder tab closed before you confirmed. Nothing was connected.",
+    "The FIN Bot Recorder tab closed before you confirmed. Nothing was connected.",
   ],
 ] as const)
   test(`once the person ${how === "cancelled" ? "cancels on" : "closes"} the Connect page, the row says so within a second, with Connect back`, async () => {
@@ -263,7 +263,7 @@ for (const [how, sentence] of [
     fireEvent.click(
       await view.findByRole("button", { name: "Connect this browser" }),
     );
-    await view.findByText("Confirm in the OpenBot Recorder tab that opened.");
+    await view.findByText("Confirm in the FIN Bot Recorder tab that opened.");
     recorder.wait = how;
     const at = Date.now();
     await view.findByText(sentence, {}, { timeout: 1500 });
@@ -273,14 +273,14 @@ for (const [how, sentence] of [
     // Connect again starts afresh: the wait before it is not read for this one.
     recorder.wait = "waiting";
     fireEvent.click(again);
-    await view.findByText("Confirm in the OpenBot Recorder tab that opened.");
+    await view.findByText("Confirm in the FIN Bot Recorder tab that opened.");
     await new Promise((resolve) => setTimeout(resolve, 1200));
     expect(
-      view.getByText("Confirm in the OpenBot Recorder tab that opened."),
+      view.getByText("Confirm in the FIN Bot Recorder tab that opened."),
     ).toBeTruthy();
   });
 
-test("a trusted OpenBot's connect, answered connected with no Connect page, reads Connected at once and never asks the person to confirm", async () => {
+test("a trusted FIN Bot's connect, answered connected with no Connect page, reads Connected at once and never asks the person to confirm", async () => {
   recorder = {
     ping: { ok: true },
     connect: { ok: true, version: "1", installId: THIS_COPY, connected: true },
@@ -306,7 +306,7 @@ test("a trusted OpenBot's connect, answered connected with no Connect page, read
   watch.disconnect();
   expect(
     said.some((text) =>
-      text.includes("Confirm in the OpenBot Recorder tab that opened."),
+      text.includes("Confirm in the FIN Bot Recorder tab that opened."),
     ),
   ).toBe(false);
   expect(view.queryByRole("button")).toBeNull();
@@ -322,11 +322,11 @@ test("a connection from another copy (Chrome connected, this is Edge) neither sh
   fireEvent.click(
     await view.findByRole("button", { name: "Connect this browser" }),
   );
-  await view.findByText("Confirm in the OpenBot Recorder tab that opened.");
+  await view.findByText("Confirm in the FIN Bot Recorder tab that opened.");
   await new Promise((resolve) => setTimeout(resolve, 2500));
   expect(view.queryByText("Connected")).toBeNull();
   expect(
-    view.getByText("Confirm in the OpenBot Recorder tab that opened."),
+    view.getByText("Confirm in the FIN Bot Recorder tab that opened."),
   ).toBeTruthy();
 });
 
@@ -350,7 +350,7 @@ test("a pinned-elsewhere refusal shows its sentence", async () => {
     await view.findByRole("button", { name: "Connect this browser" }),
   );
   await view.findByText(
-    "Your organization set the Recorder to another OpenBot.",
+    "Your organization set the Recorder to another FIN Bot.",
   );
 });
 
@@ -397,23 +397,23 @@ test("an answer with no sentence of its own still gets one", async () => {
   await view.findByText("The Recorder didn't accept the request. Try again.");
 });
 
-test("the OpenBot browser's connection says it is the person's OpenBot browser", async () => {
+test("the FIN Bot browser's connection says it is the person's FIN Bot browser", async () => {
   connections = [
     connection({
       id: "conn-2",
-      label: "OpenBot browser",
+      label: "FIN Bot browser",
       via: "openbot-browser",
       installId: "b".repeat(32),
     }),
   ];
   const view = draw(<ConnectedBrowsers />);
-  await view.findByText("OpenBot browser");
+  await view.findByText("FIN Bot browser");
   const at = new Intl.DateTimeFormat(undefined, {
     dateStyle: "medium",
     timeStyle: "short",
   }).format(new Date(String(connections[0]?.createdAt)));
   expect(
-    view.getByText(`Your OpenBot browser, connected ${at}, never used`),
+    view.getByText(`Your FIN Bot browser, connected ${at}, never used`),
   ).toBeTruthy();
 });
 
@@ -441,7 +441,7 @@ test("a browser recording now says so instead of when it was last used, and the 
       dateStyle: "medium",
       timeStyle: "short",
     }).format(new Date(String(connections[0]?.createdAt)));
-    await view.findByText(/^Connected .* from OpenBot, last used /);
+    await view.findByText(/^Connected .* from FIN Bot, last used /);
     // The browser starts recording; the screen hears of it on its next ask, with no reload.
     connections = [connection({ lastUsedAt, recording: true })];
     expect(polls.length).toBeGreaterThan(0);
@@ -449,7 +449,7 @@ test("a browser recording now says so instead of when it was last used, and the 
     act(() => {
       for (const poll of polls) poll();
     });
-    await view.findByText(`Connected ${at} from OpenBot, recording now`);
+    await view.findByText(`Connected ${at} from FIN Bot, recording now`);
     expect(connectionsFetches).toBeGreaterThan(asked);
     expect(view.queryByText(/last used/)).toBeNull();
   } finally {
@@ -466,7 +466,7 @@ test("Disconnect sends the DELETE and the row disappears", async () => {
     timeStyle: "short",
   }).format(new Date(String(connections[0]?.createdAt)));
   expect(
-    view.getByText(`Connected ${at} from OpenBot, never used`),
+    view.getByText(`Connected ${at} from FIN Bot, never used`),
   ).toBeTruthy();
   fireEvent.click(
     view.getByRole("button", { name: "Disconnect Chrome on Mac" }),
@@ -477,7 +477,7 @@ test("Disconnect sends the DELETE and the row disappears", async () => {
   });
   // Named as the row is: it is not known to be this browser, so the dialog does not say it is.
   expect(dialog.textContent).toContain(
-    "OpenBot signs the Recorder in Chrome on Mac out. It records nothing for you until you connect it again, and a recording running there stops.",
+    "FIN Bot signs the Recorder in Chrome on Mac out. It records nothing for you until you connect it again, and a recording running there stops.",
   );
   expect(dialog.textContent).not.toContain("this browser");
   expect(sent).toEqual([]);
@@ -529,7 +529,7 @@ test("the Disconnect dialog says this browser only on this browser's row, and na
     }),
     connection({
       id: "conn-3",
-      label: "OpenBot browser",
+      label: "FIN Bot browser",
       via: "openbot-browser",
       installId: "e".repeat(32),
     }),
@@ -544,13 +544,13 @@ test("the Disconnect dialog says this browser only on this browser's row, and na
     return text;
   };
   expect(await said("Disconnect Chrome on Mac · This browser")).toStartWith(
-    "OpenBot signs the Recorder in this browser out.",
+    "FIN Bot signs the Recorder in this browser out.",
   );
   expect(await said("Disconnect Edge on Windows")).toStartWith(
-    "OpenBot signs the Recorder in Edge on Windows out.",
+    "FIN Bot signs the Recorder in Edge on Windows out.",
   );
-  expect(await said("Disconnect OpenBot browser")).toStartWith(
-    "OpenBot signs the Recorder in your OpenBot browser out.",
+  expect(await said("Disconnect FIN Bot browser")).toStartWith(
+    "FIN Bot signs the Recorder in your FIN Bot browser out.",
   );
   expect(sent).toEqual([]);
 });
@@ -625,7 +625,7 @@ test("in Chrome without the Recorder, This browser offers its store page in a ne
       </QueryClientProvider>,
     );
     await view.findByText(
-      "The OpenBot Recorder isn't installed in this browser.",
+      "The FIN Bot Recorder isn't installed in this browser.",
     );
     const link = view.getByRole("link", { name: "Add to Chrome" });
     expect(link.getAttribute("href")).toBe(
@@ -687,7 +687,7 @@ test("in the personal edition Settings, Browsers says a recording goes to your o
   const view = await browsersPage("personal");
   const page = view.container.textContent ?? "";
   expect(page).toContain(
-    "What you record goes straight from your browser to your own Learning space in OpenBot's backend",
+    "What you record goes straight from your browser to your own Learning space in FIN Bot's backend",
   );
   expect(page).toContain(
     "Your recordings are used only for your own Skills, evaluations and insights.",
@@ -700,11 +700,11 @@ test("in the personal edition Settings, Browsers says a recording goes to your o
   }
 });
 
-test("in the team edition Settings, Browsers still says a recording goes to your organization's OpenBot", async () => {
+test("in the team edition Settings, Browsers still says a recording goes to your organization's FIN Bot", async () => {
   const view = await browsersPage("team");
   expect(view.getByText(RECORDER_DISCLOSURE)).toBeTruthy();
   expect(view.container.textContent).toContain(
-    "the learning part of your organization's OpenBot backend",
+    "the learning part of your organization's FIN Bot backend",
   );
 });
 
@@ -744,7 +744,7 @@ test("a connect request nobody confirms expires after five minutes and stops pol
     fireEvent.click(
       await view.findByRole("button", { name: "Connect this browser" }),
     );
-    await view.findByText("Confirm in the OpenBot Recorder tab that opened.");
+    await view.findByText("Confirm in the FIN Bot Recorder tab that opened.");
     expect(expiries.length).toBeGreaterThan(0);
     const polling = connectionsFetches;
     await new Promise((resolve) => realSetTimeout(resolve, 2500));
@@ -803,7 +803,7 @@ test("the copy in this browser is marked among connected browsers that share a n
   ).toBeTruthy();
   // Two copies connected two hours ago, a minute apart, read differently.
   const descriptions = view
-    .getAllByText(/^Connected .* from OpenBot, last used /)
+    .getAllByText(/^Connected .* from FIN Bot, last used /)
     .map((element) => element.textContent);
   expect(new Set(descriptions).size).toBe(3);
 });

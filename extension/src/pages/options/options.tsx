@@ -45,10 +45,10 @@ type OptionsDeps = {
 };
 
 const VIA: Record<RecorderConnectVia, string> = {
-  web: "Connected from OpenBot in your browser",
-  desktop: "Connected from OpenBot Desktop",
-  "openbot-browser": "Connected by OpenBot when it opened this browser",
-  "bot-browser": "Connected by OpenBot while you record in a Bot's browser",
+  web: "Connected from FIN Bot in your browser",
+  desktop: "Connected from FIN Bot Desktop",
+  "openbot-browser": "Connected by FIN Bot when it opened this browser",
+  "bot-browser": "Connected by FIN Bot while you record in a Bot's browser",
 };
 
 function plural(count: number, one: string, many: string) {
@@ -111,7 +111,7 @@ export function Options({ deps }: { deps?: Partial<OptionsDeps> }) {
 
   if (!state) {
     return (
-      <Page title="OpenBot Recorder" width="prose">
+      <Page title="FIN Bot Recorder" width="prose">
         {error ? (
           <p className="mt-4 text-destructive text-sm" role="alert">
             {error}
@@ -128,7 +128,7 @@ export function Options({ deps }: { deps?: Partial<OptionsDeps> }) {
   const recording = state.state.phase !== "idle";
   const sending = Math.max(0, state.state.draining - (kept?.recordings ?? 0));
   return (
-    <Page title="OpenBot Recorder" width="prose">
+    <Page title="FIN Bot Recorder" width="prose">
       <PageSection title="Connection">
         {connection ? (
           <PageRows>
@@ -137,7 +137,7 @@ export function Options({ deps }: { deps?: Partial<OptionsDeps> }) {
                 <IconLink />
               </ItemMedia>
               <ItemContent>
-                <ItemTitle>OpenBot address</ItemTitle>
+                <ItemTitle>FIN Bot address</ItemTitle>
                 <ItemDescription className="line-clamp-none">
                   {connection.openbotUrl}
                 </ItemDescription>
@@ -163,7 +163,7 @@ export function Options({ deps }: { deps?: Partial<OptionsDeps> }) {
               <ItemContent>
                 <ItemTitle>This browser</ItemTitle>
                 <ItemDescription>
-                  Disconnect this browser from OpenBot.
+                  Disconnect this browser from FIN Bot.
                 </ItemDescription>
               </ItemContent>
               <ItemActions>
@@ -175,7 +175,7 @@ export function Options({ deps }: { deps?: Partial<OptionsDeps> }) {
           </PageRows>
         ) : (
           <PageEmpty>
-            This browser is not connected to OpenBot. Open OpenBot, go to
+            This browser is not connected to FIN Bot. Open FIN Bot, go to
             Settings, Browsers, and choose Connect this browser.
           </PageEmpty>
         )}
@@ -270,7 +270,7 @@ export function Options({ deps }: { deps?: Partial<OptionsDeps> }) {
       {policy.openbotUrl ? (
         <PageSection
           title="Set by your organization"
-          description="Your organization chose which OpenBot this Recorder connects to."
+          description="Your organization chose which FIN Bot this Recorder connects to."
         >
           <PageRows>
             <Item size="sm">
@@ -278,7 +278,7 @@ export function Options({ deps }: { deps?: Partial<OptionsDeps> }) {
                 <IconBuildingSkyscraper />
               </ItemMedia>
               <ItemContent>
-                <ItemTitle>OpenBot address</ItemTitle>
+                <ItemTitle>FIN Bot address</ItemTitle>
               </ItemContent>
               <ItemActions>
                 <span className="text-muted-foreground text-sm">
@@ -298,14 +298,14 @@ export function Options({ deps }: { deps?: Partial<OptionsDeps> }) {
             <p>The Recorder records nothing until you connect it again.</p>
             {recording ? (
               <p className="mt-2">
-                The recording in progress stops, and what it has not sent to
-                OpenBot's backend yet is discarded.
+                The recording in progress stops, and what it has not sent to FIN
+                Bot's backend yet is discarded.
               </p>
             ) : null}
             {sending > 0 ? (
               <p className="mt-2">
                 {plural(sending, "recording", "recordings")} still sending to
-                OpenBot's backend {sending === 1 ? "stops" : "stop"}, and what{" "}
+                FIN Bot's backend {sending === 1 ? "stops" : "stop"}, and what{" "}
                 {sending === 1 ? "it has" : "they have"} not sent yet is
                 discarded.
               </p>

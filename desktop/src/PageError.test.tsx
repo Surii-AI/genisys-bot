@@ -52,11 +52,11 @@ const reported = () =>
     .filter((call) => call.command === "page_error")
     .map((call) => call.args as { kind: string; message: string });
 
-test("a screen that fails to draw shows OpenBot hit a problem, with Reload and the logs, and tells the log", async () => {
+test("a screen that fails to draw shows FIN Bot hit a problem, with Reload and the logs, and tells the log", async () => {
   const view = within(root);
   await view.findByRole(
     "heading",
-    { name: "OpenBot hit a problem" },
+    { name: "FIN Bot hit a problem" },
     { timeout: 5_000 },
   );
   expect(root.textContent).toContain(
@@ -77,7 +77,7 @@ test("a screen that fails to draw shows OpenBot hit a problem, with Reload and t
   );
   // The heartbeat says what is on screen: this sheet, drawn.
   expect(shownNow()).toEqual({
-    screen: "OpenBot hit a problem",
+    screen: "FIN Bot hit a problem",
     drawn: true,
   });
 });
@@ -93,7 +93,7 @@ test("uncaught errors and unhandled rejections go to the log, once each", async 
   const rejection = new Event("unhandledrejection") as Event & {
     reason?: unknown;
   };
-  rejection.reason = { said: "OpenBot couldn't reach its server." };
+  rejection.reason = { said: "FIN Bot couldn't reach its server." };
   window.dispatchEvent(rejection);
   const ours = reported().filter(
     (call) => call.kind !== "screen failed to draw",
@@ -105,7 +105,7 @@ test("uncaught errors and unhandled rejections go to the log, once each", async 
     }),
     expect.objectContaining({
       kind: "unhandled rejection",
-      message: "OpenBot couldn't reach its server.",
+      message: "FIN Bot couldn't reach its server.",
     }),
   ]);
 });

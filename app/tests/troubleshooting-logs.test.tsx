@@ -290,13 +290,13 @@ test("in a browser, the item saves one file of the last 30 minutes, secrets take
   const text = await download?.blob.text();
   expect(text).toBe(
     [
-      "OpenBot troubleshooting logs",
+      "FIN Bot troubleshooting logs",
       "Redacted before saving: API keys, tokens, passwords, cookies and email addresses. Request, account and organization ids are kept, so a failure can be found in the server's logs.",
       "Made 2026-11-24T10:30:00.000Z, covering the last 30 minutes (from 2026-11-24T10:00:00.000Z).",
       "",
       "Address: https://my.open.bot",
       `Front end: ${VERSION}`,
-      "OpenBot: 1.2.0",
+      "FIN Bot: 1.2.0",
       `Organization: ${ORGANIZATION}`,
       `Account: ${PERSON}`,
       `Browser: ${navigator.userAgent}`,
@@ -359,12 +359,12 @@ test("a page whose server names no release names the release it was built from",
   expect(await downloads[0]?.blob.text()).toContain(`Front end: ${RELEASE}\n`);
 });
 
-test("inside OpenBot Desktop, the item has the desktop app save its own file, and says where", async () => {
+test("inside FIN Bot Desktop, the item has the desktop app save its own file, and says where", async () => {
   calls = installDesktopShell().calls;
   await chooseGetTroubleshootingLogs();
   await waitFor(() =>
     expect(toasts()).toEqual([
-      `Troubleshooting logs savedSaved in OpenBot Desktop's log folder. ${SAVED}`,
+      `Troubleshooting logs savedSaved in FIN Bot Desktop's log folder. ${SAVED}`,
     ]),
   );
   expect(
@@ -408,7 +408,7 @@ test("a desktop app that couldn't save says so, and nothing else is saved", asyn
     invoke: async (command: string) => {
       // The desktop app's own sentence, as Tauri hands a command's Err to the page.
       if (command.endsWith("|save_logs"))
-        throw "OpenBot couldn't save the troubleshooting logs. Try again.";
+        throw "FIN Bot couldn't save the troubleshooting logs. Try again.";
       return null;
     },
   };

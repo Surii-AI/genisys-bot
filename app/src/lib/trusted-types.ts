@@ -114,7 +114,7 @@ const DEFAULT_POLICY = "default";
 /** Where the policies are kept between two runs of this module in development (hot reload). */
 const KEPT = Symbol.for("openbot.trusted-types");
 
-const sink = (what: string) => `OpenBot's Trusted Types policy refused ${what}`;
+const sink = (what: string) => `FIN Bot's Trusted Types policy refused ${what}`;
 
 /** A script on OpenBot's own address, as a URL; anything else is null. */
 function sameOriginScript(input: string): string | null {
@@ -147,7 +147,7 @@ const FRAME_GUARD =
   "<script>(function(){" +
   "var me=document.currentScript,guard=me.outerHTML;" +
   'if(self.origin!=="null"){window.stop();document.documentElement.replaceChildren();' +
-  'throw new Error("OpenBot draws a frame of markup only when it is sandboxed.")}' +
+  'throw new Error("FIN Bot draws a frame of markup only when it is sandboxed.")}' +
   "me.remove();var tt=self.trustedTypes;if(!tt||tt.defaultPolicy)return;" +
   "function guarded(s){var m=/^\\s*<!doctype[^>]*>/i.exec(s);" +
   "return m?m[0]+guard+s.slice(m[0].length):guard+s}" +

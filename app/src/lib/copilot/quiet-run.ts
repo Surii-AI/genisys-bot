@@ -90,7 +90,7 @@ export const RUN_ENDED_UNHEARD =
  * run that never started goes quiet the same way, and nothing here can tell the two apart.
  */
 export const RUN_UNREACHABLE =
-  "OpenBot lost touch with the Bot before it finished. Carry on once OpenBot is back.";
+  "FIN Bot lost touch with the Bot before it finished. Carry on once FIN Bot is back.";
 
 /**
  * What a join token says about the conversation it is for: the run in progress, or none, and the

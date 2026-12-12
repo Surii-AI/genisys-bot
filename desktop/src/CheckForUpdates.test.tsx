@@ -70,14 +70,14 @@ afterAll(() => GlobalRegistrator.unregister());
 async function check() {
   const view = render(<CheckForUpdates />);
   // The shell has said this build updates itself before anybody clicks.
-  await view.findByText(/^OpenBot updates itself/);
+  await view.findByText(/^FIN Bot updates itself/);
   fireEvent.click(view.getByRole("button", { name: "Check for updates" }));
   return view;
 }
 
 test("the feed isn't read until somebody checks", async () => {
   const view = render(<CheckForUpdates />);
-  await view.findByText(/^OpenBot updates itself/);
+  await view.findByText(/^FIN Bot updates itself/);
   await new Promise((resolve) => setTimeout(resolve, 20));
   expect(calls).toEqual(["app_update_offer"]);
 });
@@ -85,7 +85,7 @@ test("the feed isn't read until somebody checks", async () => {
 test("a build that updates itself says so up front and offers the check", async () => {
   const view = render(<CheckForUpdates />);
   await view.findByText(
-    "OpenBot updates itself with signed updates from its publisher. The next Start after an update brings this installation to the same version and keeps your data.",
+    "FIN Bot updates itself with signed updates from its publisher. The next Start after an update brings this installation to the same version and keeps your data.",
   );
   expect(view.getByRole("button", { name: "Check for updates" })).toBeTruthy();
   expect(view.container.textContent).not.toMatch(/doesn't update itself/);
@@ -100,7 +100,7 @@ test("a build that never updates itself says so up front and promises no updates
   updatesItself = false;
   const view = render(<CheckForUpdates />);
   await view.findByText(
-    "This version of OpenBot doesn't update itself. Install a released version of OpenBot to get updates.",
+    "This version of FIN Bot doesn't update itself. Install a released version of FIN Bot to get updates.",
   );
   expect(view.container.textContent).not.toMatch(
     /updates itself with|signed updates|after an update/,
@@ -113,7 +113,7 @@ test("on the newest release it says this version is up to date", async () => {
   checked = { found: "upToDate", current: "0.3.2" };
   const view = await check();
   expect((await view.findByRole("status")).textContent).toBe(
-    "OpenBot 0.3.2 is up to date.",
+    "FIN Bot 0.3.2 is up to date.",
   );
   expect(calls).toEqual(["app_update_offer", "check_app_update"]);
   expect(view.container.textContent).not.toMatch(/configured|shell/i);
@@ -123,7 +123,7 @@ test("a newer version is offered with Update and restart, which installs it", as
   checked = { found: "available", version: "0.3.3", current: "0.3.2" };
   const view = await check();
   expect((await view.findByRole("status")).textContent).toBe(
-    "OpenBot 0.3.3 is available. You are running 0.3.2.",
+    "FIN Bot 0.3.3 is available. You are running 0.3.2.",
   );
   fireEvent.click(view.getByRole("button", { name: "Update and restart" }));
   await waitFor(() => expect(calls).toContain("install_app_update"));
@@ -150,7 +150,7 @@ test("an install that fails says so and offers it again", async () => {
     await view.findByRole("button", { name: "Update and restart" }),
   );
   expect((await view.findByRole("alert")).textContent).toBe(
-    "OpenBot could not install the update: signature verification failed",
+    "FIN Bot could not install the update: signature verification failed",
   );
   expect(view.getByRole("button", { name: "Update and restart" })).toBeTruthy();
 });
@@ -159,7 +159,7 @@ test("a build without the updater says so in plain words", async () => {
   checked = { found: "notOffered", current: "0.3.2-internal.731.gabc1234" };
   const view = await check();
   expect((await view.findByRole("status")).textContent).toBe(
-    "This version of OpenBot doesn't update itself. Install a released version of OpenBot to get updates.",
+    "This version of FIN Bot doesn't update itself. Install a released version of FIN Bot to get updates.",
   );
   expect(view.container.textContent).not.toMatch(/configured|feature|shell/i);
   expect(view.queryByRole("button", { name: "Update and restart" })).toBeNull();
@@ -167,19 +167,19 @@ test("a build without the updater says so in plain words", async () => {
 
 test("a check that fails says what to do, and can be tried again", async () => {
   checkFailure = {
-    said: "OpenBot couldn't check for updates. Check your internet connection and try again.",
+    said: "FIN Bot couldn't check for updates. Check your internet connection and try again.",
     detail: "https://downloads.copilotkit.ai/latest/latest.json: timed out",
   };
   const view = await check();
   const alert = await view.findByRole("alert");
   expect(alert.textContent).toContain(
-    "OpenBot couldn't check for updates. Check your internet connection and try again.",
+    "FIN Bot couldn't check for updates. Check your internet connection and try again.",
   );
   checkFailure = null;
   checked = { found: "upToDate", current: "0.3.2" };
   fireEvent.click(view.getByRole("button", { name: "Check for updates" }));
   expect((await view.findByRole("status")).textContent).toBe(
-    "OpenBot 0.3.2 is up to date.",
+    "FIN Bot 0.3.2 is up to date.",
   );
   expect(view.queryByRole("alert")).toBeNull();
 });
@@ -188,7 +188,7 @@ test("while an update downloads it says so", async () => {
   checked = { found: "installing", version: "0.3.3", current: "0.3.2" };
   const view = await check();
   expect((await view.findByRole("status")).textContent).toBe(
-    "OpenBot is downloading 0.3.3 and restarts when it's done.",
+    "FIN Bot is downloading 0.3.3 and restarts when it's done.",
   );
 });
 
@@ -201,7 +201,7 @@ test("a newer version says it is downloading in the background, then that it is 
   };
   const view = await check();
   expect((await view.findByRole("status")).textContent).toBe(
-    "OpenBot 0.3.3 is downloading in the background (25%). You are running 0.3.2.",
+    "FIN Bot 0.3.3 is downloading in the background (25%). You are running 0.3.2.",
   );
   // Update and restart does not wait for it.
   expect(view.getByRole("button", { name: "Update and restart" })).toBeTruthy();
@@ -210,7 +210,7 @@ test("a newer version says it is downloading in the background, then that it is 
   await waitFor(
     () =>
       expect(view.getByRole("status").textContent).toBe(
-        "OpenBot 0.3.3 is ready to install. It takes a few minutes. You are running 0.3.2.",
+        "FIN Bot 0.3.3 is ready to install. It takes a few minutes. You are running 0.3.2.",
       ),
     { timeout: 7_000 },
   );

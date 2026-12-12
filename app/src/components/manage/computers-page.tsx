@@ -312,11 +312,11 @@ export function ComputersPage({
    */
   const titleOf = (computer: ComputerProfile): string => {
     if (isOwnBrowser(computer)) {
-      if (personal) return "Your OpenBot browser";
+      if (personal) return "Your FIN Bot browser";
       const owner = computer.person?.name ?? computer.person?.email;
       return owner
-        ? `${owner}'s OpenBot browser`
-        : "A person's OpenBot browser";
+        ? `${owner}'s FIN Bot browser`
+        : "A person's FIN Bot browser";
     }
     // One person, so a row is one of their Bots.
     if (personal) return computer.botId ? nameFor(computer.botId) : "Computer";
@@ -464,7 +464,7 @@ export function ComputersPage({
               icon={IconDeviceDesktopOff}
               title="No computers for Bots"
             >
-              Bots can't browse or run commands on this OpenBot. Set up
+              Bots can't browse or run commands on this FIN Bot. Set up
               computers for Bots, and they show up here.
             </PageEmpty>
           ) : computers === null && problem && !held ? (
@@ -714,7 +714,7 @@ export function ComputersPage({
           deletes a Bot's browser profile and signs it out of everything.{" "}
           {computers?.some(isOwnBrowser) ? (
             <>
-              <strong>Clear browser data</strong> does the same for your OpenBot
+              <strong>Clear browser data</strong> does the same for your FIN Bot
               browser.{" "}
             </>
           ) : null}
@@ -821,7 +821,7 @@ function HostFoldersSection({
 
   return (
     <PageSection
-      description="Choose folders a Bot can read on this computer. The desktop app asks before each edit or command. Access ends when you stop OpenBot."
+      description="Choose folders a Bot can read on this computer. The desktop app asks before each edit or command. Access ends when you stop FIN Bot."
       title="Folders on this computer"
     >
       <FailureNotice className="mb-3" error={problem} />
@@ -836,8 +836,8 @@ function HostFoldersSection({
       ) : null}
 
       {loading || unread ? null : !desktop ? (
-        <PageEmpty icon={IconDeviceDesktop} title="Needs OpenBot Desktop">
-          This OpenBot isn't running in the desktop app. Use OpenBot Desktop to
+        <PageEmpty icon={IconDeviceDesktop} title="Needs FIN Bot Desktop">
+          This FIN Bot isn't running in the desktop app. Use FIN Bot Desktop to
           let Bots read folders on this computer.
         </PageEmpty>
       ) : botIds.length === 0 ? (
@@ -1014,11 +1014,11 @@ function pendingSentence(
   if (personal) {
     switch (request.kind) {
       case "write_file":
-        return "A file change is waiting for you. OpenBot Desktop is asking you in a window.";
+        return "A file change is waiting for you. FIN Bot Desktop is asking you in a window.";
       case "run_command":
-        return "A command is waiting for you or still running. OpenBot Desktop asks you in a window.";
+        return "A command is waiting for you or still running. FIN Bot Desktop asks you in a window.";
       default:
-        return "Folder access is waiting for you. OpenBot Desktop is asking you in a window.";
+        return "Folder access is waiting for you. FIN Bot Desktop is asking you in a window.";
     }
   }
   const owner = ownerLabel(request);

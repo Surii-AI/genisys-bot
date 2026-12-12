@@ -312,15 +312,15 @@ test("where Windows computers aren't on, nothing asks about one again every few 
   expect(await askedAgainAfter()).toBe(3_000);
 });
 
-test("OpenBot holding off says its own sentence, calmly, not a failure in red", async () => {
+test("FIN Bot holding off says its own sentence, calmly, not a failure in red", async () => {
   const sentence =
-    "OpenBot is moving this organization. Try again in a moment.";
+    "FIN Bot is moving this organization. Try again in a moment.";
   server.use(
     http.get("*/api/v2/organizations/:organizationId/windows-computer", () =>
       HttpResponse.json(
         {
           type: "https://open.bot/errors/service-unavailable",
-          title: "A service OpenBot depends on is unavailable.",
+          title: "A service FIN Bot depends on is unavailable.",
           status: 503,
           detail: sentence,
         },
@@ -498,34 +498,34 @@ function managed(state: string, error: string | null = null) {
   );
 }
 
-test("a Windows computer OpenBot is creating says so and offers no code", async () => {
+test("a Windows computer FIN Bot is creating says so and offers no code", async () => {
   server.use(managed("creating"));
   const view = draw();
   expect(
     await view.findByText(
-      "OpenBot is creating your Windows computer. This takes a few minutes.",
+      "FIN Bot is creating your Windows computer. This takes a few minutes.",
     ),
   ).toBeTruthy();
   expect(view.queryByRole("button", { name: "Make a code" })).toBeNull();
 });
 
-test("a Windows computer OpenBot couldn't create says to ask an admin and offers no code", async () => {
+test("a Windows computer FIN Bot couldn't create says to ask an admin and offers no code", async () => {
   server.use(managed("failed", "Quota exceeded"));
   const view = draw();
   expect(
     await view.findByText(
-      "OpenBot couldn't create your Windows computer. Ask an admin to try again or remove it.",
+      "FIN Bot couldn't create your Windows computer. Ask an admin to try again or remove it.",
     ),
   ).toBeTruthy();
   expect(view.queryByRole("button", { name: "Make a code" })).toBeNull();
 });
 
-test("a Windows computer OpenBot made says it connects by itself and offers no code", async () => {
+test("a Windows computer FIN Bot made says it connects by itself and offers no code", async () => {
   server.use(managed("ready"));
   const view = draw();
   expect(
     await view.findByText(
-      "Your Windows computer isn't connected right now. It connects to OpenBot by itself.",
+      "Your Windows computer isn't connected right now. It connects to FIN Bot by itself.",
     ),
   ).toBeTruthy();
   expect(view.queryByRole("button", { name: "Make a code" })).toBeNull();
@@ -536,7 +536,7 @@ test("an unknown state reads as not ready", async () => {
   const view = draw();
   expect(
     await view.findByText(
-      "Your Windows computer isn't connected right now. It connects to OpenBot by itself.",
+      "Your Windows computer isn't connected right now. It connects to FIN Bot by itself.",
     ),
   ).toBeTruthy();
   expect(view.queryByRole("button", { name: "Make a code" })).toBeNull();
@@ -677,7 +677,7 @@ test("a sleeping Windows computer shows Wake it and opens no screen", async () =
 });
 
 test("a sleeping Windows computer whose wake failed says why next to Wake it", async () => {
-  const failed = "OpenBot couldn't start your Windows computer. Wake it again.";
+  const failed = "FIN Bot couldn't start your Windows computer. Wake it again.";
   server.use(
     http.get("*/api/v2/organizations/:organizationId/windows-computer", () =>
       HttpResponse.json(asleepComputer("sleeping", failed)),

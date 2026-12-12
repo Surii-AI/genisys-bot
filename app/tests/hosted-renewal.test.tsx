@@ -107,7 +107,7 @@ const expected = (page: string) => {
   return `/api/auth/hosted/sign-in?returnTo=${encodeURIComponent(back.href)}`;
 };
 
-test("the renewal address is the sign-in OpenBot names, back to this page with the marker, and never another site", () => {
+test("the renewal address is the sign-in FIN Bot names, back to this page with the marker, and never another site", () => {
   expect(renewalAddress("/api/auth/hosted/sign-in", PAGE)).toBe(expected(PAGE));
   for (const named of [
     null,

@@ -63,7 +63,7 @@ export function cloudHost(address = cloudWebAddress()): string {
 }
 
 /** The button that signs in. */
-export const SIGN_IN_TO_CLOUD = "Sign in to OpenBot Cloud";
+export const SIGN_IN_TO_CLOUD = "Sign in to FIN Bot Cloud";
 
 /** What happens when the person signs in: the browser, then straight back to this app. */
 export const CLOUD_HAND_OFF =
@@ -98,9 +98,9 @@ export function CloudSignIn({
     if (focus) connecting.action.current?.focus();
   }, [focus, connecting.action]);
   return (
-    <section className="cloud-sign-in" aria-label="OpenBot Cloud">
+    <section className="cloud-sign-in" aria-label="FIN Bot Cloud">
       <p className="lede">
-        This app connects to OpenBot Cloud, where your Bots run. Your account,
+        This app connects to FIN Bot Cloud, where your Bots run. Your account,
         Bots and conversations are the same here and at {host}.
       </p>
       {phase === "waiting" ? (
@@ -117,7 +117,7 @@ export function CloudSignIn({
           </div>
         </>
       ) : phase === "opening" ? (
-        <StatusLine>Opening OpenBot…</StatusLine>
+        <StatusLine>Opening FIN Bot…</StatusLine>
       ) : (
         <>
           {trouble && trouble.offer !== "update" && (
@@ -149,7 +149,7 @@ export function CloudSignIn({
             </div>
           )}
           {phase === "checking" ? (
-            <StatusLine>Reaching OpenBot Cloud…</StatusLine>
+            <StatusLine>Reaching FIN Bot Cloud…</StatusLine>
           ) : (
             <p className="footnote">{CLOUD_HAND_OFF}</p>
           )}

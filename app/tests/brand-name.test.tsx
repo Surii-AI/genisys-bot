@@ -22,7 +22,7 @@ function drawLink(name: string) {
   );
 }
 
-test.each(["OpenBot", "OpenBot for Business"])(
+test.each(["FIN Bot", "FIN Bot for Business"])(
   "%s is drawn with a superscript trademark sign that is not read aloud",
   (name) => {
     const view = drawLink(name);
@@ -34,7 +34,7 @@ test.each(["OpenBot", "OpenBot for Business"])(
   },
 );
 
-test.each(["Acme Assistant", "OpenBot is ready", "Bots"])(
+test.each(["Acme Assistant", "FIN Bot is ready", "Bots"])(
   "%s is drawn as it is, with no trademark sign",
   (name) => {
     const view = drawLink(name);
@@ -49,14 +49,14 @@ test.each(["Acme Assistant", "OpenBot is ready", "Bots"])(
  * Business dialog), the sign follows each OpenBot, in prose as in names, and is never read aloud.
  */
 test.each([
-  ["OpenBot for Business", "OpenBot™ for Business"],
-  ["Self-hosted OpenBot", "Self-hosted OpenBot™"],
-  ["Go to your company's OpenBot", "Go to your company's OpenBot™"],
+  ["FIN Bot for Business", "FIN Bot™ for Business"],
+  ["Self-hosted FIN Bot", "Self-hosted FIN Bot™"],
+  ["Go to your company's FIN Bot", "Go to your company's FIN Bot™"],
   [
-    "That's OpenBot Cloud. Sign in above.",
-    "That's OpenBot™ Cloud. Sign in above.",
+    "That's FIN Bot Cloud. Sign in above.",
+    "That's FIN Bot™ Cloud. Sign in above.",
   ],
-  ["OpenBot and OpenBot Desktop", "OpenBot™ and OpenBot™ Desktop"],
+  ["FIN Bot and FIN Bot Desktop", "FIN Bot™ and FIN Bot™ Desktop"],
 ])("%s is drawn as %s, read as it is written", (words, drawn) => {
   const view = render(
     <a href="/">
@@ -69,7 +69,7 @@ test.each([
     expect(sign.getAttribute("aria-hidden")).toBe("true");
 });
 
-test("words without OpenBot are drawn as they are", () => {
+test("words without FIN Bot are drawn as they are", () => {
   const view = render(
     <a href="/">
       <Trademarked>Book a demo</Trademarked>

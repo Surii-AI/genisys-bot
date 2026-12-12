@@ -43,7 +43,7 @@ const ROUTINE_RUN_LINES = [
   NO_UPDATES_LINE,
   "The person who set up this routine approved its steps, so carry them out without asking. Where",
   "something is unclear, make the most reasonable choice, say what you assumed, and keep going.",
-  "OpenBot will still ask the person before anything it gates; that is not a question for you to ask.",
+  "FIN Bot will still ask the person before anything it gates; that is not a question for you to ask.",
   "If one part cannot be done, finish every other part and say exactly what you left out and why.",
   "Before you finish, read your last paragraph: if it promises work you have not done, do that work now.",
   "",

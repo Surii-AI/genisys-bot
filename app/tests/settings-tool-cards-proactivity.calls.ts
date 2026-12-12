@@ -310,7 +310,7 @@ export const PROACTIVITY_CALLS: ProactivityCall[] = [
     args: { action: "turn_proactivity_back_on", botId: "Inbox Bot" },
     state: "refused",
     result:
-      "Refused. Turning a Bot's proactivity back on lets it look and raise things for you without being asked, so it only happens when you ask for it in a conversation. Nobody asked here, so it wasn't done. Your Bot won't try it another way, through OpenBot's screens or anything else, so ask for it in a conversation.",
+      "Refused. Turning a Bot's proactivity back on lets it look and raise things for you without being asked, so it only happens when you ask for it in a conversation. Nobody asked here, so it wasn't done. Your Bot won't try it another way, through FIN Bot's screens or anything else, so ask for it in a conversation.",
   },
 ];
 

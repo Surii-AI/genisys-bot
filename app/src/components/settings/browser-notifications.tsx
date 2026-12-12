@@ -30,10 +30,10 @@ const TITLE = "Notifications in this browser";
 
 /** What the row says, by where this browser stands. */
 const SAID = {
-  on: "Your Bots' updates show here, even when OpenBot is closed.",
-  off: "Get your Bots' updates here, even when OpenBot is closed.",
+  on: "Your Bots' updates show here, even when FIN Bot is closed.",
+  off: "Get your Bots' updates here, even when FIN Bot is closed.",
   blocked:
-    "Your browser blocks notifications from OpenBot. Allow them in your browser's settings for this site, then turn this on.",
+    "Your browser blocks notifications from FIN Bot. Allow them in your browser's settings for this site, then turn this on.",
   homeScreenFirst: HOME_SCREEN_FIRST,
   newerIosFirst: NEWER_IOS_FIRST,
 } as const;

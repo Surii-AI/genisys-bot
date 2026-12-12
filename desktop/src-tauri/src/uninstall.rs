@@ -100,7 +100,7 @@ pub fn stop_with(
     say: &mut dyn FnMut(&str),
 ) -> Vec<String> {
     log::info!(
-        "[uninstall] stopping what OpenBot runs for {}{}",
+        "[uninstall] stopping what FIN Bot runs for {}{}",
         root.display(),
         if asked.delete_data {
             ", and deleting its data"
@@ -114,28 +114,28 @@ pub fn stop_with(
     match computer.engine(root) {
         Some(engine) => {
             log::info!("[uninstall] on {engine:?}");
-            say("Stopping OpenBot.");
+            say("Stopping FIN Bot.");
             let down = computer.compose_down(&engine, root);
             note(
                 &mut failures,
-                "Couldn't stop OpenBot.",
+                "Couldn't stop FIN Bot.",
                 "compose down",
                 down,
             );
-            say("Stopping OpenBot's services.");
+            say("Stopping FIN Bot's services.");
             let backend = computer.stop_backend(&engine, root);
             note(
                 &mut failures,
-                "Couldn't stop OpenBot's services.",
+                "Couldn't stop FIN Bot's services.",
                 "the backend's stop",
                 backend,
             );
             if asked.delete_data {
-                say("Removing OpenBot's services.");
+                say("Removing FIN Bot's services.");
                 let deleted = computer.delete_backend(&engine, root);
                 note(
                     &mut failures,
-                    "Couldn't remove OpenBot's services.",
+                    "Couldn't remove FIN Bot's services.",
                     "the backend's delete",
                     deleted,
                 );
@@ -143,19 +143,19 @@ pub fn stop_with(
                 // machine of the person's), the data and the software stayed there after the
                 // containers went: nothing removes a volume or an image by itself. In OpenBot's
                 // machine they go with the machine too, and asking first changes nothing.
-                say("Removing OpenBot's data.");
+                say("Removing FIN Bot's data.");
                 let volumes = computer.remove_volumes(&engine, root);
                 note(
                     &mut failures,
-                    "Couldn't remove all of OpenBot's data.",
+                    "Couldn't remove all of FIN Bot's data.",
                     "removing the installation's volumes",
                     volumes,
                 );
-                say("Removing OpenBot's software.");
+                say("Removing FIN Bot's software.");
                 let images = computer.remove_images(&engine, root);
                 note(
                     &mut failures,
-                    "Couldn't remove all of OpenBot's software.",
+                    "Couldn't remove all of FIN Bot's software.",
                     "removing the installation's images",
                     images,
                 );
@@ -188,22 +188,22 @@ pub fn stop_with(
                 }
             }
             if running {
-                say("Stopping the software OpenBot runs on.");
+                say("Stopping the software FIN Bot runs on.");
                 let stopped = computer.stop_machine(own);
                 note(
                     &mut failures,
-                    "Couldn't stop the software OpenBot runs on.",
+                    "Couldn't stop the software FIN Bot runs on.",
                     &format!("podman machine stop {own}"),
                     stopped,
                 );
             }
             if asked.delete_data {
-                say("Removing the software OpenBot runs on.");
+                say("Removing the software FIN Bot runs on.");
                 let removed = computer.remove_machine(own);
                 machine_gone = removed.is_ok();
                 note(
                     &mut failures,
-                    "Couldn't remove the software OpenBot runs on.",
+                    "Couldn't remove the software FIN Bot runs on.",
                     &format!("podman machine rm {own}"),
                     removed,
                 );
@@ -215,7 +215,7 @@ pub fn stop_with(
         }
         Err(error) => note(
             &mut failures,
-            "Couldn't check the software OpenBot runs on.",
+            "Couldn't check the software FIN Bot runs on.",
             "podman machine list",
             Err(error),
         ),
@@ -223,7 +223,7 @@ pub fn stop_with(
 
     // Last, once nothing of OpenBot's runs from it.
     if asked.delete_data {
-        say("Removing OpenBot's files.");
+        say("Removing FIN Bot's files.");
         if !machine_gone {
             log::warn!(
                 "[uninstall] {own} was not removed, so its engine folder and the downloads stay"
@@ -232,7 +232,7 @@ pub fn stop_with(
         let removed = computer.remove_installation(root, !machine_gone);
         note(
             &mut failures,
-            "Couldn't remove all of OpenBot's files.",
+            "Couldn't remove all of FIN Bot's files.",
             "removing the installation's files",
             removed,
         );
@@ -389,7 +389,7 @@ fn remove_installation_files(
     keep_engine: bool,
 ) -> Result<(), String> {
     if !root.is_absolute() || root.parent().is_none() {
-        return Err(format!("{} is not a folder OpenBot made", root.display()));
+        return Err(format!("{} is not a folder FIN Bot made", root.display()));
     }
     if let Some(home) = home {
         if root == home || home.starts_with(root) {
@@ -398,7 +398,7 @@ fn remove_installation_files(
     }
     if !RECORDS.iter().any(|record| root.join(record).exists()) {
         log::info!(
-            "[uninstall] {} holds no OpenBot installation; nothing removed",
+            "[uninstall] {} holds no FIN Bot installation; nothing removed",
             root.display()
         );
         return Ok(());
@@ -442,7 +442,7 @@ fn remove_installation_files(
         }
     } else {
         log::info!(
-            "[uninstall] {} keeps files that are not OpenBot's",
+            "[uninstall] {} keeps files that are not FIN Bot's",
             root.display()
         );
     }
@@ -564,9 +564,9 @@ mod tests {
         assert_eq!(
             said,
             [
-                "Stopping OpenBot.",
-                "Stopping OpenBot's services.",
-                "Stopping the software OpenBot runs on.",
+                "Stopping FIN Bot.",
+                "Stopping FIN Bot's services.",
+                "Stopping the software FIN Bot runs on.",
             ]
         );
     }
@@ -599,14 +599,14 @@ mod tests {
         assert_eq!(
             said,
             [
-                "Stopping OpenBot.",
-                "Stopping OpenBot's services.",
-                "Removing OpenBot's services.",
-                "Removing OpenBot's data.",
-                "Removing OpenBot's software.",
-                "Stopping the software OpenBot runs on.",
-                "Removing the software OpenBot runs on.",
-                "Removing OpenBot's files.",
+                "Stopping FIN Bot.",
+                "Stopping FIN Bot's services.",
+                "Removing FIN Bot's services.",
+                "Removing FIN Bot's data.",
+                "Removing FIN Bot's software.",
+                "Stopping the software FIN Bot runs on.",
+                "Removing the software FIN Bot runs on.",
+                "Removing FIN Bot's files.",
             ]
         );
     }
@@ -626,7 +626,7 @@ mod tests {
             computer.calls.last().map(String::as_str),
             Some("remove installation /home/a/OpenBot keeping engine")
         );
-        assert_eq!(failures, ["Couldn't remove the software OpenBot runs on."]);
+        assert_eq!(failures, ["Couldn't remove the software FIN Bot runs on."]);
 
         let mut computer = Recorded {
             failing: vec!["machine openbot"],
@@ -799,8 +799,8 @@ mod tests {
         assert_eq!(
             failures,
             [
-                "Couldn't stop OpenBot.",
-                "Couldn't stop the software OpenBot runs on.",
+                "Couldn't stop FIN Bot.",
+                "Couldn't stop the software FIN Bot runs on.",
             ]
         );
     }
@@ -868,7 +868,7 @@ mod tests {
 
     fn installation(name: &str) -> (std::path::PathBuf, std::path::PathBuf) {
         let home = crate::test_support::temp_root(name);
-        let root = home.join("OpenBot");
+        let root = home.join("FIN Bot");
         for entry in LEFT_ON_BOX_I {
             let path = root.join(entry);
             std::fs::create_dir_all(path.parent().unwrap()).unwrap();
@@ -918,7 +918,7 @@ mod tests {
     /// application data", about 128 MB: the downloads are always there, whichever folder OpenBot
     /// was installed in. Returns the downloads folder.
     fn downloads_in(home: &Path) -> std::path::PathBuf {
-        let downloads = home.join("OpenBot").join("openbot-engine");
+        let downloads = home.join("FIN Bot").join("openbot-engine");
         for entry in [
             "bin/docker-compose.exe",
             "podman-installer.exe",
@@ -939,7 +939,7 @@ mod tests {
     #[test]
     fn deleting_the_data_removes_the_downloads_wherever_openbot_was_installed() {
         let home = crate::test_support::temp_root("uninstall-downloads");
-        let root = home.join("Elsewhere").join("OpenBot");
+        let root = home.join("Elsewhere").join("FIN Bot");
         for entry in LEFT_ON_BOX_I {
             let path = root.join(entry);
             std::fs::create_dir_all(path.parent().unwrap()).unwrap();
@@ -954,7 +954,7 @@ mod tests {
         assert!(!root.exists());
         assert!(!downloads.exists(), "the downloads were left");
         assert!(
-            !home.join("OpenBot").exists(),
+            !home.join("FIN Bot").exists(),
             "the empty default folder was left"
         );
         assert!(home.join("notes.txt").exists());
@@ -975,10 +975,10 @@ mod tests {
         remove_installation(&root, Some(&home), true).unwrap();
         assert!(downloads.join("podman-default-before.json").exists());
 
-        std::fs::write(home.join("OpenBot").join("notes.txt"), "mine").unwrap();
+        std::fs::write(home.join("FIN Bot").join("notes.txt"), "mine").unwrap();
         remove_installation(&root, Some(&home), false).unwrap();
         assert!(!downloads.exists());
-        assert!(home.join("OpenBot").join("notes.txt").exists());
+        assert!(home.join("FIN Bot").join("notes.txt").exists());
         let _ = std::fs::remove_dir_all(&home);
     }
 
@@ -990,12 +990,12 @@ mod tests {
         let elsewhere = home.join("Keep");
         std::fs::create_dir_all(&elsewhere).unwrap();
         std::fs::write(elsewhere.join("mine.txt"), "mine").unwrap();
-        std::fs::create_dir_all(home.join("OpenBot")).unwrap();
-        std::os::unix::fs::symlink(&elsewhere, home.join("OpenBot").join("openbot-engine"))
+        std::fs::create_dir_all(home.join("FIN Bot")).unwrap();
+        std::os::unix::fs::symlink(&elsewhere, home.join("FIN Bot").join("openbot-engine"))
             .unwrap();
         remove_installation(&home.join("Elsewhere"), Some(&home), false).unwrap();
         assert!(elsewhere.join("mine.txt").exists());
-        assert!(!home.join("OpenBot").exists());
+        assert!(!home.join("FIN Bot").exists());
         let _ = std::fs::remove_dir_all(&home);
     }
 
@@ -1039,7 +1039,7 @@ mod tests {
         assert!(home.join(".env").exists());
         let drive = Path::new(if cfg!(windows) { "C:\\" } else { "/" });
         assert!(remove_installation(drive, Some(&home), false).is_err());
-        assert!(remove_installation(Path::new("OpenBot"), Some(&home), false).is_err());
+        assert!(remove_installation(Path::new("FIN Bot"), Some(&home), false).is_err());
 
         // A folder with none of OpenBot's records: nothing in it goes.
         let engine = engine_left_by_podman(&root);
@@ -1117,7 +1117,7 @@ mod tests {
         let stop = nsis_macro("OPENBOT_STOP_WHAT_OPENBOT_RUNS");
         let close = stop
             .find("!insertmacro CheckIfAppIsRunning")
-            .expect("a running OpenBot is closed first");
+            .expect("a running FIN Bot is closed first");
         assert!(close < stop.find(COMMAND).unwrap());
         let ticked = stop
             .split("${If} $DeleteAppDataCheckboxState = 1")

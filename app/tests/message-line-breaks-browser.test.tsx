@@ -55,7 +55,7 @@ const WIDTHS = (process.env.OPENBOT_APP_WIDTHS ?? "1440")
 
 const APP = join(import.meta.dir, "..");
 /** The journey's two lines, word for word: one long enough to wrap in a narrow window. */
-const FIRST = 'call how_do_i {"task":"review the skills OpenBot learned"}';
+const FIRST = 'call how_do_i {"task":"review the skills FIN Bot learned"}';
 const SECOND =
   'call copilotkit_load_skill {"skill_name":"summarize-weekly-vendor-payments"}';
 const ANSWER = "Done: both called.";

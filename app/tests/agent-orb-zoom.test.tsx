@@ -133,7 +133,7 @@ async function average(page: Page, png: Buffer): Promise<number[]> {
   );
 }
 
-describe.skipIf(!asked)("OpenBot's orb at any zoom", () => {
+describe.skipIf(!asked)("FIN Bot's orb at any zoom", () => {
   for (const [engine, browser] of browsers)
     for (const size of SIZES)
       test(`${engine}: a ${size}px orb is the same colour at every device pixel ratio`, async () => {

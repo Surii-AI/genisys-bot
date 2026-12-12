@@ -62,7 +62,7 @@ async function answer(request: Request): Promise<Response> {
   }
   if (!signedIn)
     return NativeResponse.json(
-      { status: 401, code: "UNAUTHENTICATED", detail: "Sign in to OpenBot." },
+      { status: 401, code: "UNAUTHENTICATED", detail: "Sign in to FIN Bot." },
       { status: 401, headers: { "content-type": "application/problem+json" } },
     );
   if (path === "/api/v2/people/me/organizations")
@@ -227,7 +227,7 @@ test("the refusal page is told where the person was headed", async () => {
   expect(options.search).toMatchObject({ next: "/channel/c1?tab=files" });
 });
 
-test("a refusal asks the host once and OpenBot once, though the read before the renewal was refused too", async () => {
+test("a refusal asks the host once and FIN Bot once, though the read before the renewal was refused too", async () => {
   const options = redirectOf(await runGuard());
   expect(options.to).toBe("/embed-refused");
   expect(options.search).toMatchObject({ code: "EMBED_ASSERTION_EXPIRED" });
@@ -242,7 +242,7 @@ test("an accepted renewal asks the host once and lets the visit through", async 
   expect(sessionPosts).toBe(1);
 });
 
-test("a preload neither asks the host nor OpenBot for a session", async () => {
+test("a preload neither asks the host nor FIN Bot for a session", async () => {
   sessionAnswer = "accept";
   const options = redirectOf(await runGuard(true));
   expect(options.to).toBe("/embed-refused");
@@ -310,7 +310,7 @@ test("a person who signed out is refused before anybody is read, though a sessio
   expect(asked).toEqual([]);
 });
 
-test("a session started as the person signed out, that OpenBot would not end, never shows the app", async () => {
+test("a session started as the person signed out, that FIN Bot would not end, never shows the app", async () => {
   sessionAnswer = "accept";
   // The person signs out while OpenBot is starting the session the renewal asked for.
   duringSessionPost = () => markEmbeddedSignedOut();

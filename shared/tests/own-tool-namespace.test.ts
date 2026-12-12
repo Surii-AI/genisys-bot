@@ -132,7 +132,7 @@ const NAMED_BEFORE_THE_NAMESPACE: ReadonlySet<string> = new Set([
 
 const NAMESPACE = "openbot_";
 
-test("every tool OpenBot names is in its own namespace, or was named before it and keeps its name", () => {
+test("every tool FIN Bot names is in its own namespace, or was named before it and keeps its name", () => {
   const outside = OWN_TOOL_NAMES.filter(
     (name) =>
       !name.startsWith(NAMESPACE) && !NAMED_BEFORE_THE_NAMESPACE.has(name),
@@ -140,7 +140,7 @@ test("every tool OpenBot names is in its own namespace, or was named before it a
   expect(outside).toEqual([]);
 });
 
-test("the list of names from before only shrinks: each is still a tool OpenBot names", () => {
+test("the list of names from before only shrinks: each is still a tool FIN Bot names", () => {
   const gone = [...NAMED_BEFORE_THE_NAMESPACE].filter(
     (name) => !OWN_TOOL_NAMES.includes(name),
   );

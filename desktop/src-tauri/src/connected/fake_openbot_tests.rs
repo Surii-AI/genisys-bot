@@ -256,7 +256,7 @@ pub const WINDOW_SESSION_PATH: &str = "/api/auth/window/session";
 /// The page OpenBot serves at `/desktop/signed-in`, as the web app's route does it: the fragment
 /// read and taken off the address, the code traded for the session cookie on the same origin, and
 /// on to `next`; or, refused, the desktop told why (`window_sign_in_failed`).
-const SIGNED_IN_PAGE: &str = r#"<!doctype html><meta charset="utf-8"><title>OpenBot</title>
+const SIGNED_IN_PAGE: &str = r#"<!doctype html><meta charset="utf-8"><title>FIN Bot</title>
 <script>
 (async () => {
   const given = new URLSearchParams(location.hash.slice(1));
@@ -281,7 +281,7 @@ const SIGNED_IN_PAGE: &str = r#"<!doctype html><meta charset="utf-8"><title>Open
 
 /// The window's home page signed in: it says so, and quits the app a moment later through the
 /// page's own Quit, so a test of the real app can launch it again. Signed out, it says that.
-const HOME_SIGNED_IN: &str = r#"<!doctype html><meta charset="utf-8"><title>OpenBot</title>
+const HOME_SIGNED_IN: &str = r#"<!doctype html><meta charset="utf-8"><title>FIN Bot</title>
 <p id="who">Signed in</p>
 <script>
 setTimeout(() => window.__TAURI_INTERNALS__?.invoke("plugin:openbot-desktop|quit"), 1500);
@@ -289,7 +289,7 @@ setTimeout(() => window.__TAURI_INTERNALS__?.invoke("plugin:openbot-desktop|quit
 /// The window's home page signed in, when the person signs out there (`sign_out_at_home`): the
 /// page's own Sign out, as the web app runs it, Better Auth's sign-out on the same origin and then
 /// the desktop's `sign_out`.
-const HOME_SIGNS_OUT: &str = r#"<!doctype html><meta charset="utf-8"><title>OpenBot</title>
+const HOME_SIGNS_OUT: &str = r#"<!doctype html><meta charset="utf-8"><title>FIN Bot</title>
 <p id="who">Signing out</p>
 <script>
 setTimeout(async () => {
@@ -308,7 +308,7 @@ pub const EXPORT_PATH: &str =
 /// The file's name, as OpenBot's Content-Disposition gives it and the page's link asks for it.
 pub const EXPORT_FILE_NAME: &str = "Q3 launch plan.pptx";
 /// The file's bytes.
-pub const EXPORT_BYTES: &[u8] = b"PK\x03\x04 a deck, as OpenBot exports it";
+pub const EXPORT_BYTES: &[u8] = b"PK\x03\x04 a deck, as FIN Bot exports it";
 /// Where the download page reports what it heard.
 const HEARD_PATH: &str = "/test/heard";
 
@@ -322,7 +322,7 @@ pub const OUTSIDE_DOCUMENT: &str = "https://docs.example.com/document/d/q3-plan"
 /// site is pressed, as a Bot's reply draws one (`target="_blank"`). What the desktop said, and every
 /// promise the page left unhandled, is reported back; then the page quits, after ten seconds whether
 /// or not the desktop said anything.
-const HOME_DOWNLOADS: &str = r#"<!doctype html><meta charset="utf-8"><title>OpenBot</title>
+const HOME_DOWNLOADS: &str = r#"<!doctype html><meta charset="utf-8"><title>FIN Bot</title>
 <p id="who">Downloading</p>
 <script>
 const heard = [];
@@ -372,7 +372,7 @@ const KEPT_PATH: &str = "/test/kept";
 /// for its origin from the launch before, reported with the origin, then this launch's own value
 /// kept in its place, and the app quit through the page's own Quit a moment later, once WebKit has
 /// had time to write it down, as the web app keeps its settings (the model picker's mode).
-const HOME_KEEPS: &str = r#"<!doctype html><meta charset="utf-8"><title>OpenBot</title>
+const HOME_KEEPS: &str = r#"<!doctype html><meta charset="utf-8"><title>FIN Bot</title>
 <p id="who">Keeping</p>
 <script>
 (async () => {
@@ -389,7 +389,7 @@ const HOME_KEEPS: &str = r#"<!doctype html><meta charset="utf-8"><title>OpenBot<
 </script>"#;
 
 const HOME_SIGNED_OUT: &str =
-    r#"<!doctype html><meta charset="utf-8"><title>OpenBot</title><p id="who">Signed out</p>"#;
+    r#"<!doctype html><meta charset="utf-8"><title>FIN Bot</title><p id="who">Signed out</p>"#;
 
 /// An answer given whatever the request: its status, headers and JSON body.
 type Forced = (u16, Vec<(String, String)>, serde_json::Value);
@@ -1534,11 +1534,11 @@ async fn answer(
         ("GET", "/client/needs-its-own-token") => refused(),
         ("GET", "/assets/app.js") => Response::builder()
             .header("content-type", "text/javascript")
-            .body(full("console.log('OpenBot');"))
+            .body(full("console.log('FIN Bot');"))
             .unwrap(),
         ("GET", "/" | "/landing") => Response::builder()
             .header("content-type", "text/html")
-            .body(full("<!doctype html><title>OpenBot</title>"))
+            .body(full("<!doctype html><title>FIN Bot</title>"))
             .unwrap(),
         _ => json(
             StatusCode::NOT_FOUND,
@@ -1676,7 +1676,7 @@ fn window_sign_in(
             .status(StatusCode::BAD_REQUEST)
             .header("content-type", "text/html")
             .body(full(
-                "<!doctype html><title>OpenBot</title><p>That sign-in isn't valid.</p>",
+                "<!doctype html><title>FIN Bot</title><p>That sign-in isn't valid.</p>",
             ))
             .unwrap();
     }
@@ -1704,7 +1704,7 @@ fn window_sign_in(
             return Response::builder()
                 .header("content-type", "text/html")
                 .body(full(
-                    "<!doctype html><title>OpenBot</title><p>You can't sign in here.</p>",
+                    "<!doctype html><title>FIN Bot</title><p>You can't sign in here.</p>",
                 ))
                 .unwrap()
         }

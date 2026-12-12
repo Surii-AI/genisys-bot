@@ -540,7 +540,7 @@ test("fifty actions of 300 characters are read in the body, and the card draws",
   expect(sent.every((each) => each.url.length < 2048)).toBe(true);
 });
 
-test("an OpenBot from before the read in a body is asked with the actions in the address, as before", async () => {
+test("a FIN Bot from before the read in a body is asked with the actions in the address, as before", async () => {
   const { sent } = serving(
     "admin",
     { whole: holdsReadOnly, forActions: lacksPatch },

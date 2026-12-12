@@ -22,14 +22,14 @@ type Fixed = "restart-needed" | "done" | "declined";
 export const BEFORE_PROMPT_MS = 2500;
 
 const DECLINED =
-  "OpenBot needs Windows' permission to turn on a feature it needs. Choose Try again when you're ready.";
+  "FIN Bot needs Windows' permission to turn on a feature it needs. Choose Try again when you're ready.";
 
 /*
  * Windows Subsystem for Linux is named here because it is the Windows feature the person turns on:
  * Windows calls it that in every window it shows about it.
  */
 const WHY_WSL =
-  "OpenBot needs a Windows feature called Windows Subsystem for Linux (WSL 2) to run.";
+  "FIN Bot needs a Windows feature called Windows Subsystem for Linux (WSL 2) to run.";
 
 /**
  * What each blocker is called, why it matters, and how OpenBot clears it.
@@ -50,15 +50,15 @@ const SCREENS: Record<
     title: "Turn on Windows Subsystem for Linux",
     why: `${WHY_WSL} It's a one-time setup.`,
     fix: {
-      asks: "Windows will ask for your permission so OpenBot can turn it on. Then Windows needs one restart.",
+      asks: "Windows will ask for your permission so FIN Bot can turn it on. Then Windows needs one restart.",
     },
     administrator: "you",
   },
   "wsl-no-kernel": {
     title: "Finish installing Windows Subsystem for Linux",
-    why: "WSL is turned on, but OpenBot needs WSL 2 and it isn't installed yet. Any Linux distributions you run on WSL 1 stay as they are.",
+    why: "WSL is turned on, but FIN Bot needs WSL 2 and it isn't installed yet. Any Linux distributions you run on WSL 1 stay as they are.",
     fix: {
-      asks: "Windows will ask for your permission so OpenBot can finish setting it up. Then Windows needs one restart.",
+      asks: "Windows will ask for your permission so FIN Bot can finish setting it up. Then Windows needs one restart.",
     },
     administrator: "you",
   },
@@ -66,7 +66,7 @@ const SCREENS: Record<
     title: "Turn on Virtual Machine Platform",
     why: "WSL 2 needs this Windows feature, and it is turned off.",
     fix: {
-      asks: "Windows will ask for your permission so OpenBot can turn it on. Then Windows needs one restart.",
+      asks: "Windows will ask for your permission so FIN Bot can turn it on. Then Windows needs one restart.",
     },
     administrator: "you",
   },
@@ -74,13 +74,13 @@ const SCREENS: Record<
     title: "An administrator needs to turn on WSL",
     why: `${WHY_WSL} Turning it on needs administrator rights, which this account does not have.`,
     fix: {
-      asks: "Windows will ask for an administrator's name and password so OpenBot can turn it on. Then Windows needs one restart.",
+      asks: "Windows will ask for an administrator's name and password so FIN Bot can turn it on. Then Windows needs one restart.",
     },
     administrator: "someone-else",
   },
   "virtualization-disabled": {
     title: "Turn on virtualization",
-    why: "WSL 2 runs a small virtual machine, and virtualization is turned off in this computer's firmware. OpenBot cannot change that setting.",
+    why: "WSL 2 runs a small virtual machine, and virtualization is turned off in this computer's firmware. FIN Bot cannot change that setting.",
   },
   "nested-virtualization-unavailable": {
     title: "Turn on nested virtualization",
@@ -190,7 +190,7 @@ export function WindowsBlocker({
         </li>
       )}
       <li>
-        Restart Windows, then open OpenBot again
+        Restart Windows, then open FIN Bot again
         {screen.administrator === "someone-else"
           ? " from your own account."
           : "."}
@@ -210,7 +210,7 @@ export function WindowsBlocker({
         Parallels, <strong>Enable nested virtualization</strong>. In the cloud,
         choose a size that supports it.
       </li>
-      <li>Start the virtual machine, then open OpenBot again.</li>
+      <li>Start the virtual machine, then open FIN Bot again.</li>
     </ol>
   ) : (
     <ol className="blocker-steps">
@@ -222,7 +222,7 @@ export function WindowsBlocker({
         Turn on <strong>Intel VT-x</strong> (Intel Virtualization Technology) or{" "}
         <strong>AMD-V</strong> (SVM Mode), then save and restart.
       </li>
-      <li>Start OpenBot again.</li>
+      <li>Start FIN Bot again.</li>
     </ol>
   );
 
@@ -285,7 +285,7 @@ export function WindowsBlocker({
  * not running yet never lets setup carry on into a Docker that cannot start.
  */
 export function WindowsRestart({
-  lede = "Windows Subsystem for Linux is set up. Windows needs to restart before OpenBot can use it. OpenBot opens again after you sign back in.",
+  lede = "Windows Subsystem for Linux is set up. Windows needs to restart before FIN Bot can use it. FIN Bot opens again after you sign back in.",
 }: {
   lede?: string;
 }) {
@@ -299,7 +299,7 @@ export function WindowsRestart({
         <>
           <p className="footnote">
             Save your work in other apps first. To restart later, use the Start
-            menu, then open OpenBot.
+            menu, then open FIN Bot.
           </p>
           <div className="row">
             <button

@@ -275,7 +275,7 @@ export function indicatorWords(view: IndicatorView): {
       button: "Record it",
     };
   return {
-    label: "OpenBot is recording this tab",
+    label: "FIN Bot is recording this tab",
     voice: view.narrating === true ? "Listening to you" : null,
     button: `Don't record ${view.site}`,
   };

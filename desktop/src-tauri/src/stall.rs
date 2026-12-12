@@ -668,7 +668,7 @@ mod tests {
             typical(StallPart::Release, "Downloading the update."),
             (50, false)
         );
-        assert_eq!(typical(StallPart::Release, "Starting OpenBot."), (35, true));
+        assert_eq!(typical(StallPart::Release, "Starting FIN Bot."), (35, true));
         assert!(step_names().contains(&"dependencies_wait"));
         assert!(step_names().contains(&"carry_over"));
         assert!(!step_names().contains(&"image_download"));

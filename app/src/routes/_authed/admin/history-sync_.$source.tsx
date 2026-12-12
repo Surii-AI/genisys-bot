@@ -175,7 +175,7 @@ export function HistorySyncSourcePage({
       <Status source={source} sync={current} words={words} />
       {current.lastSync ? <LastSync counts={current.lastSync.counts} /> : null}
       <PageSection
-        description="Use a new key when the old one is rotated or revoked. OpenBot checks it before saving."
+        description="Use a new key when the old one is rotated or revoked. FIN Bot checks it before saving."
         title="Replace the key"
       >
         <KeyForm
@@ -306,7 +306,7 @@ function LastSync({ counts }: { counts: ImportSyncCounts }) {
   const rows: { title: string; value: number; description?: string }[] = [
     { title: "People", value: counts.people },
     {
-      title: "Members without an OpenBot account",
+      title: "Members without a FIN Bot account",
       value: counts.peopleSkipped,
       description:
         "Nothing of theirs comes in until they join with the same verified email.",
@@ -516,7 +516,7 @@ function Disconnect({
           {disconnect.isPending ? "Disconnecting…" : "Disconnect"}
         </Button>
       }
-      description={`OpenBot stops syncing ${words.name} and deletes the key. Conversations already brought in stay with their people.`}
+      description={`FIN Bot stops syncing ${words.name} and deletes the key. Conversations already brought in stay with their people.`}
       title="Disconnect"
     >
       {disconnect.error ? (
@@ -534,7 +534,7 @@ function Disconnect({
           </DialogHeader>
           <DialogBody className="mt-4">
             <DialogDescription>
-              OpenBot stops syncing and deletes the key. Conversations already
+              FIN Bot stops syncing and deletes the key. Conversations already
               brought in stay with their people. To sync again, connect with a
               key.
             </DialogDescription>

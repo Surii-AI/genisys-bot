@@ -62,11 +62,11 @@ const learning = (state: LearningSpaceState["state"]): LearningSpaceState => ({
   containerId: state === "unassigned" || state === "missing" ? null : "c1",
 });
 const UNASSIGNED_SENTENCE =
-  "Learning will not see this recording: Automatic Learning is off in this OpenBot. It still goes to OpenBot's backend.";
+  "Learning will not see this recording: Automatic Learning is off in this FIN Bot. It still goes to FIN Bot's backend.";
 const MISSING_SENTENCE =
-  "Learning will not see this recording: your Learning space could not be made. Ask an admin to check Admin, Automatic Learning. It still goes to OpenBot's backend.";
+  "Learning will not see this recording: your Learning space could not be made. Ask an admin to check Admin, Automatic Learning. It still goes to FIN Bot's backend.";
 const UNREACHED_SENTENCE =
-  "Learning may not see this recording: OpenBot could not reach your Learning space just now. It still goes to OpenBot's backend.";
+  "Learning may not see this recording: FIN Bot could not reach your Learning space just now. It still goes to FIN Bot's backend.";
 const INTO_YOUR_SPACE =
   "It goes into your Learning space, and every Bot you use learns from it.";
 
@@ -164,9 +164,9 @@ async function workerWrites(response: PageStateResponse): Promise<void> {
 
 test("not connected shows the connect instructions and no buttons by default", async () => {
   const { findByText, queryByRole } = setup(stateResponse(NOT_CONNECTED));
-  await findByText("Connect the Recorder to OpenBot");
+  await findByText("Connect the Recorder to FIN Bot");
   await findByText(
-    "Open OpenBot, go to Settings, Browsers, and choose Connect this browser.",
+    "Open FIN Bot, go to Settings, Browsers, and choose Connect this browser.",
   );
   expect(queryByRole("button")).toBeNull();
 });
@@ -202,7 +202,7 @@ function desktopAnswersEntries() {
   };
 }
 
-test("the personal edition only admits requests carrying its install's token: with OpenBot Desktop, Open <host> opens its Browsers settings through the entry address", async () => {
+test("the personal edition only admits requests carrying its install's token: with FIN Bot Desktop, Open <host> opens its Browsers settings through the entry address", async () => {
   desktopAnswersEntries();
   const { findByText } = setup(
     stateResponse({
@@ -220,7 +220,7 @@ test("the personal edition only admits requests carrying its install's token: wi
   });
 });
 
-test("with no OpenBot Desktop to answer, Open <host> opens the plain address", async () => {
+test("with no FIN Bot Desktop to answer, Open <host> opens the plain address", async () => {
   fake.native.reply = null;
   const { findByText } = setup(
     stateResponse({
@@ -234,7 +234,7 @@ test("with no OpenBot Desktop to answer, Open <host> opens the plain address", a
   );
 });
 
-test("OpenBot Desktop's entry address is used only for its own OpenBot: a team OpenBot opens as it always did", async () => {
+test("FIN Bot Desktop's entry address is used only for its own FIN Bot: a team FIN Bot opens as it always did", async () => {
   desktopAnswersEntries();
   const team = setup(
     stateResponse({
@@ -273,24 +273,24 @@ test("an invalid policy address shows the IT sentence and no button", async () =
     }),
   );
   await findByText(
-    "Your organization's Recorder policy names an OpenBot address the Recorder cannot use. Ask your IT team.",
+    "Your organization's Recorder policy names a FIN Bot address the Recorder cannot use. Ask your IT team.",
   );
   expect(queryByRole("button")).toBeNull();
   expect(queryByText(/Open invalid/)).toBeNull();
 });
 
-test("Connect with OpenBot Desktop is hidden unless Desktop answers available", async () => {
+test("Connect with FIN Bot Desktop is hidden unless Desktop answers available", async () => {
   const hidden = setup(stateResponse(NOT_CONNECTED), { desktop: false });
-  await hidden.findByText("Connect the Recorder to OpenBot");
+  await hidden.findByText("Connect the Recorder to FIN Bot");
   await waitFor(() =>
     expect(hidden.sent.some((m) => m.type === "page.desktop.available")).toBe(
       true,
     ),
   );
-  expect(hidden.queryByText("Connect with OpenBot Desktop")).toBeNull();
+  expect(hidden.queryByText("Connect with FIN Bot Desktop")).toBeNull();
   cleanup();
   const shown = setup(stateResponse(NOT_CONNECTED), { desktop: true });
-  fireEvent.click(await shown.findByText("Connect with OpenBot Desktop"));
+  fireEvent.click(await shown.findByText("Connect with FIN Bot Desktop"));
   await waitFor(() =>
     expect(shown.sent.some((m) => m.type === "page.connect.desktop")).toBe(
       true,
@@ -298,7 +298,7 @@ test("Connect with OpenBot Desktop is hidden unless Desktop answers available", 
   );
 });
 
-test("Connect with OpenBot Desktop connects this browser at once: no page opens, and the popup shows the Record form", async () => {
+test("Connect with FIN Bot Desktop connects this browser at once: no page opens, and the popup shows the Record form", async () => {
   const response = stateResponse(NOT_CONNECTED);
   const view = setup(response, {
     desktop: true,
@@ -315,7 +315,7 @@ test("Connect with OpenBot Desktop connects this browser at once: no page opens,
         });
     },
   });
-  fireEvent.click(await view.findByText("Connect with OpenBot Desktop"));
+  fireEvent.click(await view.findByText("Connect with FIN Bot Desktop"));
   await view.findByLabelText("What are you about to do?");
   expect(view.getByText("Ada Lovelace")).toBeTruthy();
   expect(fake.opened).toEqual([]);
@@ -333,13 +333,13 @@ test("a Desktop connect that fails after a good ping shows a plain sentence for 
       },
     },
   });
-  fireEvent.click(await findByText("Connect with OpenBot Desktop"));
+  fireEvent.click(await findByText("Connect with FIN Bot Desktop"));
   expect((await findByRole("alert")).textContent).toBe(
-    "OpenBot Desktop is not signed in to your organization. Sign in again in OpenBot Desktop, then try again.",
+    "FIN Bot Desktop is not signed in to your organization. Sign in again in FIN Bot Desktop, then try again.",
   );
 });
 
-test("every code OpenBot Desktop or the Recorder can give has a sentence of its own", () => {
+test("every code FIN Bot Desktop or the Recorder can give has a sentence of its own", () => {
   const general = desktopSentence("something-new");
   const codes = [
     "origin-not-allowed",
@@ -375,15 +375,15 @@ test("a Desktop code the Recorder does not know gets the general sentence", asyn
       },
     },
   });
-  fireEvent.click(await findByText("Connect with OpenBot Desktop"));
+  fireEvent.click(await findByText("Connect with FIN Bot Desktop"));
   expect((await findByRole("alert")).textContent).toBe(
-    "OpenBot Desktop could not connect this browser. Try again, or connect from OpenBot in your browser.",
+    "FIN Bot Desktop could not connect this browser. Try again, or connect from FIN Bot in your browser.",
   );
 });
 
-test("Connect with OpenBot Desktop is a secondary button even when it is the only action", async () => {
+test("Connect with FIN Bot Desktop is a secondary button even when it is the only action", async () => {
   const { findByText } = setup(stateResponse(NOT_CONNECTED), { desktop: true });
-  const button = await findByText("Connect with OpenBot Desktop");
+  const button = await findByText("Connect with FIN Bot Desktop");
   expect(button.className).toContain("bg-secondary");
   expect(button.className).not.toContain("bg-primary");
 });
@@ -683,7 +683,7 @@ test("after Stop with Intelligence's Learning delivery off, the popup says the r
     }),
     { learning: off },
   );
-  await findByText("Sent to OpenBot's backend");
+  await findByText("Sent to FIN Bot's backend");
   await findByText(INTO_YOUR_SPACE);
   expect(container.textContent).not.toContain("Recorded for");
   expect(container.textContent).not.toContain("Learning may not");
@@ -698,7 +698,7 @@ test("after Stop the Learning sentence shows once, in the sent row, not again un
     }),
     { learning: off },
   );
-  await findByText("Sent to OpenBot's backend");
+  await findByText("Sent to FIN Bot's backend");
   await findByText(MISSING_SENTENCE);
   expect(container.textContent?.split(MISSING_SENTENCE).length).toBe(2);
 });
@@ -729,19 +729,19 @@ test("each notice renders its sentence and dismisses", async () => {
   const notices = [
     [
       { kind: "interrupted", at: 1 },
-      "Your last recording stopped when the browser closed. Everything recorded until then goes to OpenBot's backend.",
+      "Your last recording stopped when the browser closed. Everything recorded until then goes to FIN Bot's backend.",
     ],
     [
       { kind: "signed-out", at: 1 },
-      "This browser was disconnected from OpenBot. Connect it again.",
+      "This browser was disconnected from FIN Bot. Connect it again.",
     ],
     [
       { kind: "signed-out", at: 1, reason: "organization" },
-      "Your organization sign-in ended. Connect this browser to OpenBot again.",
+      "Your organization sign-in ended. Connect this browser to FIN Bot again.",
     ],
     [
       { kind: "policy-moved", at: 1, origin: "https://moved.example.test" },
-      "Your organization moved the Recorder to https://moved.example.test. Connect it again from OpenBot.",
+      "Your organization moved the Recorder to https://moved.example.test. Connect it again from FIN Bot.",
     ],
   ] as const;
   for (const [notice, sentence] of notices) {
@@ -845,7 +845,7 @@ test("the recording view shows the time, the action count and the Learning captu
   }
   for (const title of ["Screen", "Voice"])
     expect(queryByText(title)).toBeNull();
-  expect(getByText("Streaming to OpenBot's backend")).toBeTruthy();
+  expect(getByText("Streaming to FIN Bot's backend")).toBeTruthy();
   expect(queryByRole("button", { name: "Record" })).toBeNull();
   expect(queryByRole("button", { name: "Record screen" })).toBeNull();
 });
@@ -1173,17 +1173,17 @@ test("held and parked capture say so, with the reason and the kept-events line",
         ...CAPTURE,
         intelligence: "held",
         intelligenceReason:
-          "Learning capture is paused: OpenBot's backend refused the capture pass (503).",
+          "Learning capture is paused: FIN Bot's backend refused the capture pass (503).",
       },
     }),
   );
   await held.findByText("Learning capture is paused");
   expect(
-    held.getByText("OpenBot's backend refused the capture pass (503)."),
+    held.getByText("FIN Bot's backend refused the capture pass (503)."),
   ).toBeTruthy();
   expect(
     held.getByText(
-      "Your events are kept in this browser and sent when OpenBot's backend accepts them; it tries again every 5 minutes.",
+      "Your events are kept in this browser and sent when FIN Bot's backend accepts them; it tries again every 5 minutes.",
     ),
   ).toBeTruthy();
   cleanup();
@@ -1193,7 +1193,7 @@ test("held and parked capture say so, with the reason and the kept-events line",
         ...CAPTURE,
         intelligence: "parked",
         intelligenceReason:
-          "Learning capture is off: OpenBot's backend refused the capture pass.",
+          "Learning capture is off: FIN Bot's backend refused the capture pass.",
       },
     }),
   );
@@ -1216,9 +1216,9 @@ test("a recording outside a Learning space says Not into a Learning space with t
 });
 
 const BUSY_REASON =
-  "OpenBot's backend is busy or unreachable. Retrying; nothing is lost.";
+  "FIN Bot's backend is busy or unreachable. Retrying; nothing is lost.";
 const HELD_LINE =
-  "Your events are kept in this browser and sent when OpenBot's backend accepts them; it tries again every 5 minutes.";
+  "Your events are kept in this browser and sent when FIN Bot's backend accepts them; it tries again every 5 minutes.";
 const PARKED_LINE =
   "Your events are kept in this browser. The Recorder tries again when the browser next starts.";
 
@@ -1238,7 +1238,7 @@ test("outside a Learning space the Learning capture row still says its status an
   expect(queryByText(/^Retrying\./)).toBeNull();
   expect(getByText("Learning capture")).toBeTruthy();
   expect(getByText("Not into a Learning space")).toBeTruthy();
-  expect(getByText(/Automatic Learning is off in this OpenBot/)).toBeTruthy();
+  expect(getByText(/Automatic Learning is off in this FIN Bot/)).toBeTruthy();
 });
 
 test("a retrying status whose reason does not say so keeps the status word", async () => {
@@ -1247,11 +1247,11 @@ test("a retrying status whose reason does not say so keeps the status word", asy
       capture: {
         ...CAPTURE,
         intelligence: "retrying",
-        intelligenceReason: "OpenBot's backend answered 502.",
+        intelligenceReason: "FIN Bot's backend answered 502.",
       },
     }),
   );
-  await findByText("Retrying. OpenBot's backend answered 502.");
+  await findByText("Retrying. FIN Bot's backend answered 502.");
 });
 
 test("while a recording is starting, the capture rows wait until it is live", async () => {
@@ -1277,11 +1277,11 @@ test("a held recording outside a Learning space keeps the pause, its reason and 
   );
   await findByText("Learning capture is paused");
   expect(
-    getByText("OpenBot could not tell its backend who you are."),
+    getByText("FIN Bot could not tell its backend who you are."),
   ).toBeTruthy();
   expect(getByText(HELD_LINE)).toBeTruthy();
   expect(getByText("Not into a Learning space")).toBeTruthy();
-  expect(getByText(/Automatic Learning is off in this OpenBot/)).toBeTruthy();
+  expect(getByText(/Automatic Learning is off in this FIN Bot/)).toBeTruthy();
 });
 
 test("a parked recording outside a Learning space says Not into a Learning space too", async () => {
@@ -1297,7 +1297,7 @@ test("a parked recording outside a Learning space says Not into a Learning space
   );
   await findByText("Learning capture is off");
   expect(
-    getByText("OpenBot says this recording belongs to another person."),
+    getByText("FIN Bot says this recording belongs to another person."),
   ).toBeTruthy();
   expect(getByText(PARKED_LINE)).toBeTruthy();
   expect(getByText("Not into a Learning space")).toBeTruthy();
@@ -1313,7 +1313,7 @@ test("a reason that goes on in lower case after its status reads as a sentence o
       },
     }),
   );
-  await findByText("This OpenBot is not connected to its backend.");
+  await findByText("This FIN Bot is not connected to its backend.");
 });
 
 test("every pass sentence loses its status phrase and starts with a capital", () => {
@@ -1324,14 +1324,14 @@ test("every pass sentence loses its status phrase and starts with a capital", ()
     expect(hint.endsWith(line.slice(1))).toBe(true);
   }
   expect(
-    stripCaptureStatus("This browser was disconnected from OpenBot."),
-  ).toBe("This browser was disconnected from OpenBot.");
+    stripCaptureStatus("This browser was disconnected from FIN Bot."),
+  ).toBe("This browser was disconnected from FIN Bot.");
 });
 
-test("while streaming, a space OpenBot could not check warns nothing, since the pass joined the person's container", async () => {
+test("while streaming, a space FIN Bot could not check warns nothing, since the pass joined the person's container", async () => {
   for (const state of ["learning-off", "unverified"] as const) {
     const view = setup(recording({ learning: { state, containerId: "c1" } }));
-    await view.findByText("Streaming to OpenBot's backend");
+    await view.findByText("Streaming to FIN Bot's backend");
     expect(view.container.textContent).not.toContain("Learning may not");
     expect(view.queryByText("Not into a Learning space")).toBeNull();
     view.unmount();
@@ -1351,7 +1351,7 @@ test("refused and dropped events are counted in the Learning capture row", async
       },
     }),
   );
-  await findByText("3 events were refused by OpenBot's backend");
+  await findByText("3 events were refused by FIN Bot's backend");
   expect(getByText("1 event could not be sent")).toBeTruthy();
 });
 
@@ -1359,18 +1359,18 @@ const STOPPED = { lastStopped: { recordingId: "r1" } };
 const SENDING =
   "The rest of the recording is on its way. You can keep browsing.";
 
-test("after stop with nothing still sending, the popup says the recording went to OpenBot's backend and into your Learning space", async () => {
+test("after stop with nothing still sending, the popup says the recording went to FIN Bot's backend and into your Learning space", async () => {
   const { findByText, getByText, queryByText } = setup(
     stateResponse({
       state: { ...STOPPED, learning: learning("assigned"), draining: 0 },
     }),
   );
-  await findByText("Sent to OpenBot's backend");
+  await findByText("Sent to FIN Bot's backend");
   expect(getByText(INTO_YOUR_SPACE)).toBeTruthy();
   expect(queryByText(/Recorded for/)).toBeNull();
   expect(queryByText(SENDING)).toBeNull();
   // Nothing about OpenBot keeping it or drafting from it.
-  expect(queryByText(/Review it in OpenBot|Saved|draft/)).toBeNull();
+  expect(queryByText(/Review it in FIN Bot|Saved|draft/)).toBeNull();
 });
 
 test("after sending, the popup links to Teach a Bot", async () => {
@@ -1379,7 +1379,7 @@ test("after sending, the popup links to Teach a Bot", async () => {
       state: { ...STOPPED, learning: learning("assigned"), draining: 1 },
     }),
   );
-  await findByText("Sending to OpenBot's backend");
+  await findByText("Sending to FIN Bot's backend");
   expect(queryByRole("link")).toBeNull();
   cleanup();
   const sent = setup(
@@ -1395,7 +1395,7 @@ test("after sending, the popup links to Teach a Bot", async () => {
   expect(link.getAttribute("rel")).toBe("noreferrer");
 });
 
-test("the Teach a Bot link keeps a path prefix on the OpenBot address", async () => {
+test("the Teach a Bot link keeps a path prefix on the FIN Bot address", async () => {
   const sent = setup(
     stateResponse({
       state: { ...STOPPED, learning: learning("assigned"), draining: 0 },
@@ -1423,7 +1423,7 @@ const sentThroughDesktop = () =>
     },
   });
 
-test("connected through OpenBot Desktop, See it on Teach a Bot opens it through the entry address", async () => {
+test("connected through FIN Bot Desktop, See it on Teach a Bot opens it through the entry address", async () => {
   desktopAnswersEntries();
   const sent = setup(sentThroughDesktop());
   fireEvent.click(
@@ -1434,7 +1434,7 @@ test("connected through OpenBot Desktop, See it on Teach a Bot opens it through 
   );
 });
 
-test("with no OpenBot Desktop to answer, See it on Teach a Bot opens the plain address", async () => {
+test("with no FIN Bot Desktop to answer, See it on Teach a Bot opens the plain address", async () => {
   fake.native.reply = null;
   const sent = setup(sentThroughDesktop());
   fireEvent.click(
@@ -1445,7 +1445,7 @@ test("with no OpenBot Desktop to answer, See it on Teach a Bot opens the plain a
   );
 });
 
-test("after stop with Automatic Learning off, the popup says Learning will not see the recording, and that it still went to OpenBot's backend", async () => {
+test("after stop with Automatic Learning off, the popup says Learning will not see the recording, and that it still went to FIN Bot's backend", async () => {
   const { findByText, getByText } = setup(
     stateResponse({
       state: {
@@ -1455,7 +1455,7 @@ test("after stop with Automatic Learning off, the popup says Learning will not s
       },
     }),
   );
-  await findByText("Sent to OpenBot's backend");
+  await findByText("Sent to FIN Bot's backend");
   expect(getByText(UNASSIGNED_SENTENCE)).toBeTruthy();
 });
 
@@ -1463,7 +1463,7 @@ test("after stop with Automatic Learning off, the popup says Learning will not s
 // while idle, so only `draining` and `kept` (from the drains) say what is still sending.
 const AFTER_STOP_CAPTURE = IDLE_STATE.capture;
 
-test("after stop with nothing kept, what is still sending says it is sending to OpenBot's backend, never Off", async () => {
+test("after stop with nothing kept, what is still sending says it is sending to FIN Bot's backend, never Off", async () => {
   const { findByText, getByText, queryByText } = setup(
     stateResponse({
       state: {
@@ -1474,10 +1474,10 @@ test("after stop with nothing kept, what is still sending says it is sending to 
       },
     }),
   );
-  await findByText("Sending to OpenBot's backend");
+  await findByText("Sending to FIN Bot's backend");
   expect(getByText(SENDING)).toBeTruthy();
-  expect(getByText(/Automatic Learning is off in this OpenBot/)).toBeTruthy();
-  expect(queryByText("Sent to OpenBot's backend")).toBeNull();
+  expect(getByText(/Automatic Learning is off in this FIN Bot/)).toBeTruthy();
+  expect(queryByText("Sent to FIN Bot's backend")).toBeNull();
   expect(queryByText("Off")).toBeNull();
   expect(queryByText(/Learning capture is (off|paused)/)).toBeNull();
 });
@@ -1501,10 +1501,10 @@ test("after stop, a parked recording still to send says Learning capture is off,
   );
   await findByText("Learning capture is off");
   expect(
-    getByText("This OpenBot is not connected to its backend."),
+    getByText("This FIN Bot is not connected to its backend."),
   ).toBeTruthy();
   expect(getByText(PARKED_LINE)).toBeTruthy();
-  expect(getByText(/Automatic Learning is off in this OpenBot/)).toBeTruthy();
+  expect(getByText(/Automatic Learning is off in this FIN Bot/)).toBeTruthy();
   expect(queryByText("Off")).toBeNull();
   // Every drain is kept: nothing is streaming right now.
   expect(queryByText(SENDING)).toBeNull();
@@ -1529,7 +1529,7 @@ test("after stop, a held recording still to send says Learning capture is paused
   await findByText("Learning capture is paused");
   expect(
     getByText(
-      "OpenBot's backend says this organization's licence does not include Product Trajectories, that its billing is blocked, or that it could not check right now.",
+      "FIN Bot's backend says this organization's licence does not include Product Trajectories, that its billing is blocked, or that it could not check right now.",
     ),
   ).toBeTruthy();
   expect(getByText(HELD_LINE)).toBeTruthy();
@@ -1550,14 +1550,14 @@ test("kept events are discarded only after the dialog confirms, and Cancel sends
     stateResponse({ state: { ...STOPPED, kept: KEPT, draining: 2 } }),
   );
   await findByText(
-    "40 events from 2 recordings are kept in this browser: OpenBot's backend refused the capture pass (503).",
+    "40 events from 2 recordings are kept in this browser: FIN Bot's backend refused the capture pass (503).",
   );
   fireEvent.click(getByRole("button", { name: "Discard kept events" }));
-  await findByText("OpenBot's backend will never receive them.");
+  await findByText("FIN Bot's backend will never receive them.");
   expect(queryByText(/Discard them\?/)).toBeNull();
   fireEvent.click(getByRole("button", { name: "Cancel" }));
   await waitFor(() =>
-    expect(queryByText(/OpenBot's backend will never receive them/)).toBeNull(),
+    expect(queryByText(/FIN Bot's backend will never receive them/)).toBeNull(),
   );
   expect(sent.some((m) => m.type === "page.kept.discard")).toBe(false);
   fireEvent.click(getByRole("button", { name: "Discard kept events" }));
@@ -1582,14 +1582,14 @@ test("the kept sentence leaves out the status phrase and starts its reason with 
     }),
   );
   await findByText(
-    "1 event from 1 recording is kept in this browser: This OpenBot is not connected to its backend.",
+    "1 event from 1 recording is kept in this browser: This FIN Bot is not connected to its backend.",
   );
 });
 
 const WAITING = (recordings: number, events: number) => ({
   recordings,
   events,
-  reason: "This browser was disconnected from OpenBot.",
+  reason: "This browser was disconnected from FIN Bot.",
   parked: true,
   waitingFor: { name: "Ada Lovelace", recordings },
 });
@@ -1599,7 +1599,7 @@ test("kept events waiting on a sign-out name the person and how to send them", a
     stateResponse({ state: { kept: WAITING(2, 40), draining: 2 } }),
   );
   await findByText(
-    "40 events from 2 recordings by Ada Lovelace are kept in this browser for up to 7 days. Connect this browser to OpenBot again as Ada Lovelace to send them.",
+    "40 events from 2 recordings by Ada Lovelace are kept in this browser for up to 7 days. Connect this browser to FIN Bot again as Ada Lovelace to send them.",
   );
 });
 
@@ -1607,15 +1607,15 @@ test("the waiting sentence agrees with one event, and leaves out an event count 
   const cases = [
     [
       WAITING(1, 1),
-      "1 event from 1 recording by Ada Lovelace is kept in this browser for up to 7 days. Connect this browser to OpenBot again as Ada Lovelace to send them.",
+      "1 event from 1 recording by Ada Lovelace is kept in this browser for up to 7 days. Connect this browser to FIN Bot again as Ada Lovelace to send them.",
     ],
     [
       WAITING(1, 0),
-      "1 recording by Ada Lovelace is kept in this browser for up to 7 days. Connect this browser to OpenBot again as Ada Lovelace to send them.",
+      "1 recording by Ada Lovelace is kept in this browser for up to 7 days. Connect this browser to FIN Bot again as Ada Lovelace to send them.",
     ],
     [
       WAITING(2, 0),
-      "2 recordings by Ada Lovelace are kept in this browser for up to 7 days. Connect this browser to OpenBot again as Ada Lovelace to send them.",
+      "2 recordings by Ada Lovelace are kept in this browser for up to 7 days. Connect this browser to FIN Bot again as Ada Lovelace to send them.",
     ],
   ] as const;
   for (const [kept, sentence] of cases) {
@@ -1636,26 +1636,26 @@ test("signed out with recordings kept, the popup says how to send them and Disca
       state: {
         ...STOPPED,
         error:
-          "This browser was disconnected from OpenBot. Your recording stopped, and everything in it is kept in this browser for 7 days, until you connect again.",
+          "This browser was disconnected from FIN Bot. Your recording stopped, and everything in it is kept in this browser for 7 days, until you connect again.",
         kept: WAITING(1, 12),
         draining: 1,
       },
     }),
   );
-  await findByText("Connect the Recorder to OpenBot");
+  await findByText("Connect the Recorder to FIN Bot");
   await findByText(
-    "12 events from 1 recording by Ada Lovelace are kept in this browser for up to 7 days. Connect this browser to OpenBot again as Ada Lovelace to send them.",
+    "12 events from 1 recording by Ada Lovelace are kept in this browser for up to 7 days. Connect this browser to FIN Bot again as Ada Lovelace to send them.",
   );
   // Nothing can send while signed out: no sent row, no sending row.
-  expect(queryByText("Sent to OpenBot's backend")).toBeNull();
-  expect(queryByText("Sending to OpenBot's backend")).toBeNull();
+  expect(queryByText("Sent to FIN Bot's backend")).toBeNull();
+  expect(queryByText("Sending to FIN Bot's backend")).toBeNull();
   expect(queryByRole("link")).toBeNull();
   fireEvent.click(getByRole("button", { name: "Discard kept events" }));
-  await findByText(/OpenBot's backend will never receive them/);
+  await findByText(/FIN Bot's backend will never receive them/);
   expect(sent.some((m) => m.type === "page.kept.discard")).toBe(false);
   fireEvent.click(getByRole("button", { name: "Cancel" }));
   await waitFor(() =>
-    expect(queryByText(/OpenBot's backend will never receive them/)).toBeNull(),
+    expect(queryByText(/FIN Bot's backend will never receive them/)).toBeNull(),
   );
   expect(sent.some((m) => m.type === "page.kept.discard")).toBe(false);
   fireEvent.click(getByRole("button", { name: "Discard kept events" }));
@@ -1673,14 +1673,14 @@ test("signed out, a Start-over drain that is not kept shows only the kept row: n
     }),
   );
   await findByText(
-    "12 events from 1 recording by Ada Lovelace are kept in this browser for up to 7 days. Connect this browser to OpenBot again as Ada Lovelace to send them.",
+    "12 events from 1 recording by Ada Lovelace are kept in this browser for up to 7 days. Connect this browser to FIN Bot again as Ada Lovelace to send them.",
   );
   expect(queryByText(SENDING)).toBeNull();
   expect(queryByText("Learning capture")).toBeNull();
-  expect(queryByText("Sending to OpenBot's backend")).toBeNull();
+  expect(queryByText("Sending to FIN Bot's backend")).toBeNull();
 });
 
-test("held out until they sign in through their company, the popup says so in the Recorder's words and opens OpenBot, where they link it", async () => {
+test("held out until they sign in through their company, the popup says so in the Recorder's words and opens FIN Bot, where they link it", async () => {
   // The re-check: while the organization held the person out (SSO_REQUIRED), the popup never said company sign-in.
   const view = setup(stateResponse(), {
     answers: {
@@ -1740,17 +1740,17 @@ test("any other refusal offers no company sign-in", async () => {
     answers: {
       "page.learning": {
         ok: false,
-        error: "OpenBot did not answer. Try again.",
+        error: "FIN Bot did not answer. Try again.",
       },
     },
   });
-  await view.findByText("OpenBot did not answer. Try again.");
+  await view.findByText("FIN Bot did not answer. Try again.");
   expect(
     view.queryByRole("button", { name: "Sign in with your company" }),
   ).toBeNull();
 });
 
-test("connected, the popup says which organization it records into, and only the OpenBot's address when none is named", async () => {
+test("connected, the popup says which organization it records into, and only the FIN Bot's address when none is named", async () => {
   const named = setup(
     stateResponse({
       connection: {

@@ -426,11 +426,11 @@ export async function localEvalSteps(
  * them (`local_update::UpdateStep`), in the CLI's own words for them.
  */
 const UPDATE_STEPS = {
-  "update-quiesce": "Pausing OpenBot's services",
-  "dependencies-install": "Updating where OpenBot keeps your data",
-  "dependencies-wait": "Waiting for where OpenBot keeps your data",
+  "update-quiesce": "Pausing FIN Bot's services",
+  "dependencies-install": "Updating where FIN Bot keeps your data",
+  "dependencies-wait": "Waiting for where FIN Bot keeps your data",
   jobs: "Updating your data",
-  "services-start": "Starting OpenBot's services",
+  "services-start": "Starting FIN Bot's services",
 } as const;
 
 export type LocalUpdateStep = {
@@ -497,16 +497,16 @@ export function updateStepSaid(step: string): string {
   if (/^(cluster-|kubeconfig|ownership-check|running-check)/.test(step))
     return "preparing this computer";
   if (step === "secrets-apply") return "applying your settings";
-  if (step.startsWith("update-")) return "pausing OpenBot's services";
+  if (step.startsWith("update-")) return "pausing FIN Bot's services";
   if (step === "dependencies-install")
-    return "updating where OpenBot keeps your data";
+    return "updating where FIN Bot keeps your data";
   if (step === "dependencies-wait")
-    return "waiting for where OpenBot keeps your data";
+    return "waiting for where FIN Bot keeps your data";
   if (step.startsWith("migration-")) return "updating your data";
   if (/^(hook-|bootstrap-)/.test(step))
     return "preparing your organization and project";
   if (/^(services-|stack-|service-status)/.test(step))
-    return "starting OpenBot's services";
+    return "starting FIN Bot's services";
   return "updating";
 }
 
@@ -536,7 +536,7 @@ export function connectCopilotKitApps(root: string): {
 
 /** What the native side says when apps could not be connected (`composio::setup_problem`). */
 export const APPS_UNAVAILABLE =
-  "OpenBot couldn't connect your apps. Check your connection, then choose Connect apps. If it keeps happening, ask an admin.";
+  "FIN Bot couldn't connect your apps. Check your connection, then choose Connect apps. If it keeps happening, ask an admin.";
 
 /** The evaluation agreement, as the CLI reports it: what the person reads before Accept. */
 export type LocalTerms =
@@ -736,7 +736,7 @@ export function splitStopFailure(thrown: unknown): {
 
 export function intelligenceStopProblem(line: string): Problem {
   return {
-    said: "OpenBot stopped, but some of its services didn't. They may still be running.",
+    said: "FIN Bot stopped, but some of its services didn't. They may still be running.",
     detail: line,
   };
 }

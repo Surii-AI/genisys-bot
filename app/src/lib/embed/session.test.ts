@@ -91,7 +91,7 @@ test("callers at the same moment share one assertion and one request", async () 
   expect(posts).toHaveLength(2);
 });
 
-test("a refusal from OpenBot is passed on as it was given", async () => {
+test("a refusal from FIN Bot is passed on as it was given", async () => {
   embed();
   const refusal = {
     code: "EMBED_REFUSED_REVOKED",
@@ -111,7 +111,7 @@ test("a host that cannot give an assertion is its own refusal", async () => {
   expect(posts).toHaveLength(0);
 });
 
-test("an answer that is not JSON means OpenBot is unavailable", async () => {
+test("an answer that is not JSON means FIN Bot is unavailable", async () => {
   embed();
   fakeFetch(() => new Response("<html>Bad gateway</html>", { status: 502 }));
   expect(await renewEmbedSession()).toMatchObject({
@@ -119,7 +119,7 @@ test("an answer that is not JSON means OpenBot is unavailable", async () => {
   });
 });
 
-test("a network failure means OpenBot is unavailable", async () => {
+test("a network failure means FIN Bot is unavailable", async () => {
   embed();
   fakeFetch(() => Promise.reject(new TypeError("Failed to fetch")));
   expect(await renewEmbedSession()).toMatchObject({
@@ -179,7 +179,7 @@ test("standalone, a socket that closed never renews", async () => {
   expect(posts).toHaveLength(0);
 });
 
-test("a renewal that OpenBot accepts after the person signed out is ended again, not kept", async () => {
+test("a renewal that FIN Bot accepts after the person signed out is ended again, not kept", async () => {
   embed();
   const answer = held<Response>();
   fakeFetch(() => answer.promise);

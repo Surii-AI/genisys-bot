@@ -33,7 +33,7 @@ afterEach(async () => {
   await GlobalRegistrator.unregister();
 });
 
-describe("cookie mode is Desktop's window on the OpenBot's own address", () => {
+describe("cookie mode is Desktop's window on the FIN Bot's own address", () => {
   for (const url of [
     "https://my.open.bot/",
     "https://openbot.example.com/channel/c_1",
@@ -52,7 +52,7 @@ describe("cookie mode is Desktop's window on the OpenBot's own address", () => {
     "http://openbot.localhost/",
     "http://[::1]:3000/",
   ])
-    test(`${url}, the relay or an OpenBot on this computer, is not`, () => {
+    test(`${url}, the relay or a FIN Bot on this computer, is not`, () => {
       windowAt(url, true);
       expect(inDesktopCookieMode()).toBe(false);
     });
@@ -96,11 +96,11 @@ describe("what Desktop says when a sign-in in the browser didn't go through", ()
     ).toBe(
       "The sign-in was closed before it finished. Sign in again to keep going.",
     );
-    expect(desktopSaid("busy: OpenBot is busy. Try again in a moment.")).toBe(
-      "OpenBot is busy. Try again in a moment.",
+    expect(desktopSaid("busy: FIN Bot is busy. Try again in a moment.")).toBe(
+      "FIN Bot is busy. Try again in a moment.",
     );
-    expect(desktopSaid(new Error("unreachable: Couldn't reach OpenBot."))).toBe(
-      "Couldn't reach OpenBot.",
+    expect(desktopSaid(new Error("unreachable: Couldn't reach FIN Bot."))).toBe(
+      "Couldn't reach FIN Bot.",
     );
   });
 

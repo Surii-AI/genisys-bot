@@ -190,19 +190,19 @@ function drawn(container: HTMLElement) {
   });
 }
 
-test("Activity says what changed in words, and that OpenBot started what it did by itself", async () => {
+test("Activity says what changed in words, and that FIN Bot started what it did by itself", async () => {
   const view = await renderAs("personal");
   expect(drawn(view.container)).toEqual([
     {
       what: "Give a Bot tools",
       on: "Complete goal, create goal and 5 more on Routines",
-      startedBy: "Started by OpenBot",
+      startedBy: "Started by FIN Bot",
     },
     {
       // Recorded as a person's before the fix. Its own actor says it was OpenBot's.
       what: "Give a Bot a tool",
       on: "Complete goal on Routines",
-      startedBy: "Started by OpenBot",
+      startedBy: "Started by FIN Bot",
     },
     {
       what: "Give a Bot a tool",

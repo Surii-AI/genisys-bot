@@ -35,7 +35,7 @@ const EXTENSION_ID = "test";
 const ada = { id: "p1", name: "Ada", email: "ada@example.test" };
 const ORDER = "http://127.0.0.1:7420/orders/1043";
 const TOKEN = "obr_openbot-page-token";
-const NOT_CONNECTED = "Connect this browser to OpenBot first.";
+const NOT_CONNECTED = "Connect this browser to FIN Bot first.";
 
 const rows = JSON.parse(
   readFileSync(
@@ -90,7 +90,7 @@ function route(request: Request): Response | Promise<Response> | null {
     if (!liveTokens.has(token))
       return Response.json(
         {
-          detail: "This browser is no longer connected to OpenBot.",
+          detail: "This browser is no longer connected to FIN Bot.",
           code: RECORDER_SIGNED_OUT,
           reason: "revoked",
         },
@@ -222,7 +222,7 @@ function openTabs(): void {
   fake.tabs.set(OPENBOT_TAB, {
     id: OPENBOT_TAB,
     url: openbotPage(),
-    title: "OpenBot",
+    title: "FIN Bot",
     active: true,
     windowId: 1,
   } as chrome.tabs.Tab);
@@ -333,7 +333,7 @@ afterEach(async () => {
   }
 }, 15_000);
 
-test("OpenBot's page connects with no Connect page, records its own tab and then a tab the person switches to, and stops", async () => {
+test("FIN Bot's page connects with no Connect page, records its own tab and then a tab the person switches to, and stops", async () => {
   expect(await ask({ type: "openbot.state" })).toEqual({ connected: false });
   await connectFromOpenBot();
   expect(exchanged).toEqual(["obc_from-openbot"]);
@@ -487,7 +487,7 @@ test("any other page gets not connected and a refusal, the same whether this cop
   expect((await recorderState()).tabIds).toEqual([OPENBOT_TAB]);
 }, 20_000);
 
-test("OpenBot's origin in a frame of another page may read the state and stop, but records only from its own top frame", async () => {
+test("FIN Bot's origin in a frame of another page may read the state and stop, but records only from its own top frame", async () => {
   await connectFromOpenBot();
   const framed = fromOpenBot({
     url: openbotPage(),
@@ -496,7 +496,7 @@ test("OpenBot's origin in a frame of another page may read the state and stop, b
   });
   expect(await ask({ type: "openbot.record", title: "x" }, framed)).toEqual({
     ok: false,
-    error: "Record from OpenBot's own tab.",
+    error: "Record from FIN Bot's own tab.",
   });
   expect(fake.storage.local.get("activeRecording")).toBeUndefined();
   expect(await ask({ type: "openbot.state" }, framed)).toEqual({
@@ -506,7 +506,7 @@ test("OpenBot's origin in a frame of another page may read the state and stop, b
   });
 });
 
-test("once the person disconnects this browser, OpenBot's page is told it is not connected and can no longer record", async () => {
+test("once the person disconnects this browser, FIN Bot's page is told it is not connected and can no longer record", async () => {
   await connectFromOpenBot();
   expect(
     await fake.sendFromPage(
@@ -523,7 +523,7 @@ test("once the person disconnects this browser, OpenBot's page is told it is not
   expect(fake.storage.local.get("activeRecording")).toBeUndefined();
 });
 
-test("Record from OpenBot's page carries the person's narration choice from their account, and without one the Recorder's own", async () => {
+test("Record from FIN Bot's page carries the person's narration choice from their account, and without one the Recorder's own", async () => {
   // OpenBot keeps the choice on the person's account, and its own Record form passes it on; a Record from its page
   // in the person's everyday browser used to leave it out, so the Recorder went by its own setting instead.
   await connectFromOpenBot();

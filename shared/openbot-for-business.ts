@@ -144,7 +144,7 @@ export const BUSINESS_FEATURE_GROUPS: readonly {
     features: [
       {
         title:
-          "Deploy in your own VPC on AWS, Azure or GCP, on-prem, or on OpenBot Cloud",
+          "Deploy in your own VPC on AWS, Azure or GCP, on-prem, or on FIN Bot Cloud",
         icon: "deploy",
       },
       {

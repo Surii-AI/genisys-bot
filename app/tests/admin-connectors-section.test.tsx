@@ -47,7 +47,7 @@ const APPS = [
   { id: "routines", title: "Routines", url: "builtin://routines" },
   {
     id: "openbot-settings",
-    title: "OpenBot settings",
+    title: "FIN Bot settings",
     url: "builtin://openbot-settings",
   },
   { id: "composio-slack", title: "Slack", url: "composio://slack" },

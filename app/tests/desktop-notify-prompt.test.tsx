@@ -60,7 +60,7 @@ function launch() {
   return desktop;
 }
 
-test("OpenBot Desktop never offers notifications: not on opening, not on coming back, not after reopening on another port", async () => {
+test("FIN Bot Desktop never offers notifications: not on opening, not on coming back, not after reopening on another port", async () => {
   launch();
 
   const first = render(<NotifyPrompt />);
@@ -131,7 +131,7 @@ const EXPENSES_NEEDS_YOU = {
   tag: "openbot-attention-expenses",
 };
 
-test("in OpenBot Desktop a Bot that starts needing the person is shown by the desktop app, naming the page a click opens", async () => {
+test("in FIN Bot Desktop a Bot that starts needing the person is shown by the desktop app, naming the page a click opens", async () => {
   const desktop = launch();
 
   await aBotStartsNeedingThePerson();
@@ -150,7 +150,7 @@ test("in OpenBot Desktop a Bot that starts needing the person is shown by the de
   ).toEqual([]);
 });
 
-test("the first question after OpenBot Desktop starts raises its notice, though the desktop app had not said yet that notices are on", async () => {
+test("the first question after FIN Bot Desktop starts raises its notice, though the desktop app had not said yet that notices are on", async () => {
   // As on Windows right after a launch: the page has not heard back from the desktop app when the
   // first question arrives, and its yes comes back over IPC a moment later. That notice was dropped.
   const desktop = launchDesktop({
@@ -178,7 +178,7 @@ test("the first question after OpenBot Desktop starts raises its notice, though 
   expect(desktop.shown()).toEqual([EXPENSES_NEEDS_YOU]);
 });
 
-test("in OpenBot Desktop a notice about a Bot waiting in a conversation opens that conversation", async () => {
+test("in FIN Bot Desktop a notice about a Bot waiting in a conversation opens that conversation", async () => {
   const desktop = launch();
 
   await aBotStartsNeedingThePerson("channel-plan");
@@ -220,7 +220,7 @@ test("a desktop app without its own notify shows the notice through the notifica
   await waitFor(() => expect(desktop.shown()).toEqual([EXPENSES_NEEDS_YOU]));
 });
 
-test("in OpenBot Desktop a Bot's notification is shown though the plugin's own first question went unanswered", async () => {
+test("in FIN Bot Desktop a Bot's notification is shown though the plugin's own first question went unanswered", async () => {
   // As on a Mac with 0.3.3's grant timing: the plugin script asked as the page started, was
   // refused, and its Notification.permission stays "default" for good. The shell answers yes from
   // then on.

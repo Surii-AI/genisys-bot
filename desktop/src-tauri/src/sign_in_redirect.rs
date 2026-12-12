@@ -40,7 +40,7 @@ const UNCLAIMED_FOR: Duration = Duration::from_secs(20 * 60);
 
 const BUSY: &str =
     "Another ChatGPT sign-in is already waiting on this computer. Finish or close it, then try again.";
-const UNKNOWN_PROVIDER: &str = "OpenBot can't wait for that provider's sign-in on this computer.";
+const UNKNOWN_PROVIDER: &str = "FIN Bot can't wait for that provider's sign-in on this computer.";
 const NOT_WAITING: &str = "That sign-in is no longer waiting. Start it again.";
 
 /// What `begin` answers: the attempt to wait on, and the port the provider sends the browser to.
@@ -161,8 +161,8 @@ pub fn wait(attempt_id: &str, state: &str, arrived: impl FnOnce()) -> Result<Red
         Outcome::Code { code, state } => {
             reply.page(
                 "200 OK",
-                "OpenBot has your sign-in",
-                &["You can close this tab and go back to OpenBot."],
+                "FIN Bot has your sign-in",
+                &["You can close this tab and go back to FIN Bot."],
             );
             Redirected {
                 code: Some(code),
@@ -174,7 +174,7 @@ pub fn wait(attempt_id: &str, state: &str, arrived: impl FnOnce()) -> Result<Red
             reply.page(
                 "200 OK",
                 "This sign-in didn't finish",
-                &["You can close this tab and go back to OpenBot to try again."],
+                &["You can close this tab and go back to FIN Bot to try again."],
             );
             Redirected {
                 code: None,
@@ -265,7 +265,7 @@ mod tests {
         assert!(stale.starts_with("HTTP/1.1 400"), "{stale}");
         assert!(stale.contains("This sign-in link is out of date"));
         assert!(ours.starts_with("HTTP/1.1 200"), "{ours}");
-        assert!(ours.contains("OpenBot has your sign-in"));
+        assert!(ours.contains("FIN Bot has your sign-in"));
         assert!(!ours.contains("ac.ours"), "a page must never echo a code");
         // Answered, and the port given back.
         assert!(std::net::TcpStream::connect(("127.0.0.1", port)).is_err());
@@ -323,7 +323,7 @@ mod tests {
         });
         let redirected = wait(&begun.attempt_id, "st", || {}).unwrap();
         assert_eq!(redirected.code.as_deref(), Some("ac.chatgpt"));
-        assert!(browser.join().unwrap().contains("OpenBot has your sign-in"));
+        assert!(browser.join().unwrap().contains("FIN Bot has your sign-in"));
 
         // The Codex CLI, or another sign-in, on the port.
         let codex = std::net::TcpListener::bind(("127.0.0.1", OPENAI_PORT)).unwrap();

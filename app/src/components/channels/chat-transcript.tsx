@@ -869,7 +869,7 @@ function Stopped({
 function RunGuardNotice({ text }: { text: string }) {
   return (
     <Item
-      aria-label="Note from OpenBot"
+      aria-label="Note from FIN Bot"
       className="w-full bg-card"
       data-testid="run-guard-notice"
       role="note"
@@ -907,7 +907,7 @@ function ModelFallbackNotice({ fallback }: { fallback: ModelFallback }) {
   const { data: catalogue } = useQuery(modelCatalogueQueryOptions());
   return (
     <Item
-      aria-label="Note from OpenBot"
+      aria-label="Note from FIN Bot"
       className="w-full bg-card"
       data-row="model-fallback"
       data-testid="model-fallback-notice"

@@ -360,7 +360,7 @@ describe.skipIf(!asked)("offer_model_choice's card", () => {
               state: "done",
               title: "Research Desk picks its own model",
               caption:
-                "OpenBot doesn't run this Bot, so there's no model to pick here.",
+                "FIN Bot doesn't run this Bot, so there's no model to pick here.",
               selected: [],
             });
             expect(cards.refused?.state).toBe("refused");

@@ -120,7 +120,7 @@ export async function connectAi({
         desktopProblem =
           error instanceof Error
             ? error.message
-            : "OpenBot Desktop couldn't finish the switch.";
+            : "FIN Bot Desktop couldn't finish the switch.";
       }
     }
     return { connection, desktopProblem, answer: { current: connection } };
@@ -525,7 +525,7 @@ async function addDesktopPlan(
         desktopProblem =
           error instanceof Error
             ? error.message
-            : "OpenBot Desktop couldn't finish the switch.";
+            : "FIN Bot Desktop couldn't finish the switch.";
       }
     }
     return {

@@ -394,7 +394,7 @@ describe.skipIf(!asked)("the artifact bridge in Chromium", () => {
     }
   }, 60_000);
 
-  test("the page follows OpenBot from light to dark, with OpenBot's own token values", async () => {
+  test("the page follows FIN Bot from light to dark, with FIN Bot's own token values", async () => {
     const page = await openHost("light");
     try {
       const frame = await mount(page, "art", "basic");
@@ -446,7 +446,7 @@ describe.skipIf(!asked)("the artifact bridge in Chromium", () => {
     }
   }, 60_000);
 
-  test("a page's own palette survives the theme: its --muted stays its own while OpenBot's tokens follow light and dark", async () => {
+  test("a page's own palette survives the theme: its --muted stays its own while FIN Bot's tokens follow light and dark", async () => {
     const page = await openHost("light");
     try {
       const frame = await mount(page, "own", "palette");
@@ -690,7 +690,7 @@ describe.skipIf(!asked)("the artifact bridge in Chromium", () => {
         "the page leaving",
       );
       expect(left.message).toBe(
-        "The artifact's page left itself, so OpenBot stopped it.",
+        "The artifact's page left itself, so FIN Bot stopped it.",
       );
       expect(
         await page.evaluate(

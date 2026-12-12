@@ -258,7 +258,7 @@ test("Audit's Person filter searches the organization's members, and its chip na
   ).toBe(true);
 });
 
-test("against an OpenBot older than the pickers, Audit's Bot filter lists the vocabulary's Bots as before", async () => {
+test("against a FIN Bot older than the pickers, Audit's Bot filter lists the vocabulary's Bots as before", async () => {
   // The older OpenBot answers the picker's address with a plain 404, and the vocabulary in full.
   serve(
     {

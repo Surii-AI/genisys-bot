@@ -49,7 +49,7 @@ import { settleReactWork } from "./settle-react-work";
 
 const STAR = "star-on-github";
 const ASK =
-  "Enjoying OpenBot? Star it on GitHub so that we can keep making it better.";
+  "Enjoying FIN Bot? Star it on GitHub so that we can keep making it better.";
 
 class OfflineWebSocket extends EventTarget {
   readyState = 0;
@@ -295,7 +295,7 @@ test("personal edition: shows right after a copy on the third day of use", async
   });
 });
 
-test("a team's OpenBot never shows it, and a copy there asks the server for nothing", async () => {
+test("a team's FIN Bot never shows it, and a copy there asks the server for nothing", async () => {
   server.personal = false;
   // Even a server that wrongly said it was due is not believed outside the personal edition.
   server.last = "win";
@@ -462,7 +462,7 @@ test("a conversation that cannot take messages never shows it", () => {
   expect(card(conversation({ disabled: true }))).toBeNull();
 });
 
-test("in OpenBot Desktop it waits until the app has said whether notifications are on", async () => {
+test("in FIN Bot Desktop it waits until the app has said whether notifications are on", async () => {
   const desktop = launchDesktop({ plugin: true, answersLate: true });
   refreshNotificationPermission();
   server.last = "win";

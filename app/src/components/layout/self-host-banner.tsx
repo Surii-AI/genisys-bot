@@ -28,7 +28,7 @@ export function SelfHostBanner() {
 
   return (
     <aside
-      aria-label="Self-host OpenBot"
+      aria-label="Self-host FIN Bot"
       className="flex shrink-0 flex-wrap items-center gap-x-2 border-b border-border bg-muted/60 px-4 py-1.5 text-sm"
     >
       {/*
@@ -40,7 +40,7 @@ export function SelfHostBanner() {
        * together and drop to the next line as one, which keeps Dismiss on the left there too.
        */}
       <p className="text-foreground">
-        Self-host OpenBot for your organization.
+        Self-host FIN Bot for your organization.
       </p>
       <span className="flex items-center gap-2">
         {/* Opens the OpenBot for Business dialog, where the calendar is, in the app. */}

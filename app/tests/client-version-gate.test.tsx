@@ -67,10 +67,10 @@ const THIS_WEB = { kind: "web" as const, version: RELEASE };
 /** The spec's example of the refusal (api/openapi/common.yaml, `clientUpdateRequired`), as is. */
 const SPEC_REFUSAL = {
   type: "https://open.bot/errors/client-update-required",
-  title: "This app is too old for this OpenBot.",
+  title: "This app is too old for this FIN Bot.",
   status: 400,
   detail:
-    "This OpenBot needs OpenBot Desktop 1.2.0 or later. Update OpenBot, then try again.",
+    "This FIN Bot needs FIN Bot Desktop 1.2.0 or later. Update FIN Bot, then try again.",
   code: "CLIENT_UPDATE_REQUIRED",
   category: "validation",
   retryable: false,
@@ -84,7 +84,7 @@ const SPEC_REFUSAL = {
 const SPEC_SECURITY_REFUSAL = {
   ...SPEC_REFUSAL,
   detail:
-    "This version of OpenBot has a security problem. Update to keep using it.",
+    "This version of FIN Bot has a security problem. Update to keep using it.",
   security: true,
 };
 
@@ -131,7 +131,7 @@ function answer(request: Request): Response {
   // Nobody is signed in.
   return problem(401, {
     code: "UNAUTHENTICATED",
-    detail: "Sign in to OpenBot.",
+    detail: "Sign in to FIN Bot.",
   });
 }
 
@@ -235,7 +235,7 @@ function expected(
   return listed?.fit ?? compatibility(publishedBy(name), client).fit;
 }
 
-test("an OpenBot of today: the sign-in screen, and no update screen", async () => {
+test("a FIN Bot of today: the sign-in screen, and no update screen", async () => {
   // This tree's own release, whatever package.json says: 1.1.0 on main, a candidate such as
   // 1.1.1-rc.1 on its release branch.
   expect(RELEASE).toBe(TREE_VERSION);
@@ -252,7 +252,7 @@ test("an OpenBot of today: the sign-in screen, and no update screen", async () =
   expect(view.queryByText(SERVER_UPDATE_SENTENCE)).toBeNull();
 }, 15_000);
 
-test("an OpenBot whose oldest web app is newer than this one: Update OpenBot, before sign-in", async () => {
+test("a FIN Bot whose oldest web app is newer than this one: Update FIN Bot, before sign-in", async () => {
   deployment = "next";
   expect(expected("next", THIS_WEB)).toBe("app");
   const view = openApp();
@@ -264,7 +264,7 @@ test("an OpenBot whose oldest web app is newer than this one: Update OpenBot, be
     ),
   ).toBeTruthy();
   expect(
-    view.getByText("This page is from an older version of OpenBot."),
+    view.getByText("This page is from an older version of FIN Bot."),
   ).toBeTruthy();
   expect(view.getByRole("button", { name: "Update" })).toBeTruthy();
   // Nothing behind it: no sign-in screen, no error screen.
@@ -272,7 +272,7 @@ test("an OpenBot whose oldest web app is newer than this one: Update OpenBot, be
   expect(view.queryByRole("alert")).toBeNull();
 }, 15_000);
 
-test("an OpenBot that serves only a newer API: Update OpenBot", async () => {
+test("a FIN Bot that serves only a newer API: Update FIN Bot", async () => {
   deployment = "v3-only";
   expect(compatibility(cases.deployments["v3-only"], THIS_WEB).fit).toBe("app");
   const view = openApp();
@@ -286,7 +286,7 @@ test("an OpenBot that serves only a newer API: Update OpenBot", async () => {
   expect(view.queryByRole("heading", { name: /Sign in to/ })).toBeNull();
 }, 15_000);
 
-test("an app that speaks only a newer API than the OpenBot serves: ask whoever runs it", async () => {
+test("an app that speaks only a newer API than the FIN Bot serves: ask whoever runs it", async () => {
   const app = { kind: "web" as const, version: "2.0.0", speaks: ["v3"] };
   expect(
     expected("current", { kind: "desktop", version: "2.0.0", speaks: ["v3"] }),
@@ -300,13 +300,13 @@ test("an app that speaks only a newer API than the OpenBot serves: ask whoever r
     ),
   ).toBeTruthy();
   expect(
-    view.getByText("This OpenBot is on a release this page can't use yet."),
+    view.getByText("This FIN Bot is on a release this page can't use yet."),
   ).toBeTruthy();
   expect(view.getByRole("button", { name: "Try again" })).toBeTruthy();
   expect(view.queryByRole("heading", { name: /Sign in to/ })).toBeNull();
 }, 15_000);
 
-test("any request refused with CLIENT_UPDATE_REQUIRED brings up Update OpenBot, in place of what failed", async () => {
+test("any request refused with CLIENT_UPDATE_REQUIRED brings up Update FIN Bot, in place of what failed", async () => {
   refuseEverything = true;
   const view = openApp();
   expect(
@@ -323,7 +323,7 @@ test("any request refused with CLIENT_UPDATE_REQUIRED brings up Update OpenBot, 
   expect(view.queryByRole("heading", { name: /Sign in to/ })).toBeNull();
 }, 15_000);
 
-test("a refusal for a security problem says so in place of Update OpenBot, with the same Update", async () => {
+test("a refusal for a security problem says so in place of Update FIN Bot, with the same Update", async () => {
   refuseEverything = true;
   refusalBody = SPEC_SECURITY_REFUSAL;
   const view = openApp();
@@ -339,7 +339,7 @@ test("a refusal for a security problem says so in place of Update OpenBot, with 
   expect(view.queryByRole("heading", { name: /Sign in to/ })).toBeNull();
 }, 15_000);
 
-test("an OpenBot whose deployment raised an app's minimum for a security problem: that app reads the security sentence", async () => {
+test("a FIN Bot whose deployment raised an app's minimum for a security problem: that app reads the security sentence", async () => {
   deployment = "security";
   const app = { kind: "recorder" as const, version: "1.1.0" };
   expect(compatibility(cases.deployments.security, app)).toEqual({
@@ -395,7 +395,7 @@ function insideDesktop(updatesItself: boolean, installed: string[]) {
   };
 }
 
-test("inside OpenBot Desktop, a refusal naming OpenBot Desktop offers its own Update and restart", async () => {
+test("inside FIN Bot Desktop, a refusal naming FIN Bot Desktop offers its own Update and restart", async () => {
   refuseEverything = true;
   const installed: string[] = [];
   insideDesktop(true, installed);
@@ -408,7 +408,7 @@ test("inside OpenBot Desktop, a refusal naming OpenBot Desktop offers its own Up
     ),
   ).toBeTruthy();
   expect(
-    view.getByText("This OpenBot needs OpenBot Desktop 1.2.0 or later."),
+    view.getByText("This FIN Bot needs FIN Bot Desktop 1.2.0 or later."),
   ).toBeTruthy();
   const update = await view.findByRole(
     "button",
@@ -422,7 +422,7 @@ test("inside OpenBot Desktop, a refusal naming OpenBot Desktop offers its own Up
   ).toBe("Couldn't install the update: No update is available right now.");
 }, 15_000);
 
-test("inside OpenBot Desktop, a refusal of it for a security problem says so, with its own Update and restart", async () => {
+test("inside FIN Bot Desktop, a refusal of it for a security problem says so, with its own Update and restart", async () => {
   refuseEverything = true;
   refusalBody = SPEC_SECURITY_REFUSAL;
   insideDesktop(true, []);
@@ -435,7 +435,7 @@ test("inside OpenBot Desktop, a refusal of it for a security problem says so, wi
     ),
   ).toBeTruthy();
   expect(
-    view.getByText("This OpenBot needs OpenBot Desktop 1.2.0 or later."),
+    view.getByText("This FIN Bot needs FIN Bot Desktop 1.2.0 or later."),
   ).toBeTruthy();
   expect(
     await view.findByRole(
@@ -446,7 +446,7 @@ test("inside OpenBot Desktop, a refusal of it for a security problem says so, wi
   ).toBeTruthy();
 }, 15_000);
 
-test("inside an OpenBot Desktop that never updates itself, it says what to do instead", async () => {
+test("inside a FIN Bot Desktop that never updates itself, it says what to do instead", async () => {
   refuseEverything = true;
   insideDesktop(false, []);
   const view = openApp();

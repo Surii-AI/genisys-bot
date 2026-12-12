@@ -191,7 +191,7 @@ test("on the Bot's page, a click says what the Bot wants to do and shows no raw 
   expectNoInternals(view.container.textContent ?? "");
 });
 
-test("a change to OpenBot's settings is listed in its own words, never by its arguments", async () => {
+test("a change to FIN Bot's settings is listed in its own words, never by its arguments", async () => {
   serving();
   const view = draw(<WaitingForYou agentId="researcher" />);
   const changed = await view.findByLabelText("What it would change");

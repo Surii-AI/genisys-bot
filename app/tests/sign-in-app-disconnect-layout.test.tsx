@@ -332,7 +332,7 @@ describe.skipIf(!asked)(
               await disconnect.waitFor({ timeout: 15_000 });
               await disconnect.click();
               await page
-                .getByText("To remove OpenBot from it too", { exact: false })
+                .getByText("To remove FIN Bot from it too", { exact: false })
                 .waitFor({ timeout: 15_000 });
               await style(page);
               await shoot(page, "fireflies-not-asked", name);

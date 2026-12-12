@@ -235,7 +235,7 @@ export function Welcome({
   // app to it. Gone while the address shows, since that is where it leads.
   const connectAside = shown !== "connect" && (
     <p className="tile-aside">
-      Already have OpenBot at work?{" "}
+      Already have FIN Bot at work?{" "}
       <button
         type="button"
         className="text-link inline-link"
@@ -250,16 +250,16 @@ export function Welcome({
   // The page's heading: the picked way's name and its line, as the sidebar names it.
   const head =
     shown === "connect"
-      ? { name: "Already have OpenBot at work?", line: null }
+      ? { name: "Already have FIN Bot at work?", line: null }
       : shown === "cloud"
-        ? { name: "OpenBot Cloud", line: CLOUD_SUMMARY }
+        ? { name: "FIN Bot Cloud", line: CLOUD_SUMMARY }
         : shown === "business"
           ? // Not where it runs: the page's next line says that, for the picked way.
             {
-              name: "OpenBot for Business",
+              name: "FIN Bot for Business",
               line: "For your whole team. Book a demo to see it.",
             }
-          : { name: "OpenBot (Self-Contained)", line: SELF_CONTAINED_SUMMARY };
+          : { name: "FIN Bot (Self-Contained)", line: SELF_CONTAINED_SUMMARY };
   const pageHead = (
     <header className="choice-head">
       <h2>{head.name}</h2>
@@ -284,7 +284,7 @@ export function Welcome({
       <HostingMark>
         <IconDeviceLaptop stroke={1.75} />
       </HostingMark>
-      <span className="tile-name">OpenBot (Self-Contained)</span>
+      <span className="tile-name">FIN Bot (Self-Contained)</span>
       <span className="tile-summary">{SELF_CONTAINED_SUMMARY}</span>
     </label>
   );
@@ -292,7 +292,7 @@ export function Welcome({
     <>
       <SetupRail
         heading
-        label="Where OpenBot runs"
+        label="Where FIN Bot runs"
         foot={
           // Main's order: the way to connect to a company's OpenBot, then OpenBot
           // (Self-Contained) last of all, never the way back from anywhere.
@@ -305,7 +305,7 @@ export function Welcome({
         }
       >
         <fieldset className="picker hosting">
-          <legend className="sr-only">Where OpenBot runs</legend>
+          <legend className="sr-only">Where FIN Bot runs</legend>
           {!cloudOn && localChoice}
           {cloudOn ? (
             <>
@@ -322,7 +322,7 @@ export function Welcome({
                 <HostingMark>
                   <IconCloud stroke={1.75} />
                 </HostingMark>
-                <span className="tile-name">OpenBot Cloud</span>
+                <span className="tile-name">FIN Bot Cloud</span>
                 <span className="tile-summary">{CLOUD_SUMMARY}</span>
               </label>
               <label
@@ -340,7 +340,7 @@ export function Welcome({
                 <HostingMark>
                   <IconBuilding stroke={1.75} />
                 </HostingMark>
-                <span className="tile-name">OpenBot for Business</span>
+                <span className="tile-name">FIN Bot for Business</span>
                 <span className="tile-summary">{BUSINESS_SUMMARY}</span>
                 <CloudMarks />
               </label>
@@ -356,7 +356,7 @@ export function Welcome({
                 <IconBuilding stroke={1.75} />
               </HostingMark>
               <span className="tile-name" id="business-name">
-                OpenBot for Business
+                FIN Bot for Business
               </span>
               <span className="tile-summary">
                 For your whole team. Book a demo to see it.
@@ -444,7 +444,7 @@ function SelfContained({
       <section className="needs" aria-labelledby="needs-heading">
         <h3 id="needs-heading">What this computer needs</h3>
         <p className="lede">
-          Every part of OpenBot runs on this computer: the app, its server and
+          Every part of FIN Bot runs on this computer: the app, its server and
           database, your Bots&apos; memory, and a computer for each Bot to work
           on.
         </p>

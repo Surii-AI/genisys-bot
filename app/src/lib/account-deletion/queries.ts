@@ -164,7 +164,7 @@ export function blockerWords(blocker: AccountDeletionBlocker): string {
   if (blocker.reason === "only_admin")
     return "You're its only admin: make someone else an admin.";
   if (blocker.reason === "windows_computer")
-    return "OpenBot made a Windows computer here. An admin removes or forgets it under Computers first.";
+    return "FIN Bot made a Windows computer here. An admin removes or forgets it under Computers first.";
   return "Leave this organization first.";
 }
 

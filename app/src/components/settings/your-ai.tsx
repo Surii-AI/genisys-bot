@@ -214,8 +214,8 @@ function YourAiDialog({
           {described
             ? `Bots use ${described.provider} when they work for you. ${
                 isSignIn(personal.connection.login)
-                  ? "It's yours alone, and OpenBot keeps you signed in."
-                  : "It's yours alone, and OpenBot never shows the key."
+                  ? "It's yours alone, and FIN Bot keeps you signed in."
+                  : "It's yours alone, and FIN Bot never shows the key."
               }`
             : "You haven't connected your own AI."}
         </DialogDescription>

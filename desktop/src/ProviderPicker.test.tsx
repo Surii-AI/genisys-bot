@@ -271,7 +271,7 @@ test("provider catalogue scrolls separately from the anchored selection and acti
       onBack={() => {}}
       onChoose={() => {}}
       failure={<p>Start needs another attempt.</p>}
-      status={<p>Setting up OpenBot meanwhile.</p>}
+      status={<p>Setting up FIN Bot meanwhile.</p>}
     />,
   );
   await view.findByRole("radio", { name: /^OpenAI-compatible/ });
@@ -294,7 +294,7 @@ test("provider catalogue scrolls separately from the anchored selection and acti
   expect(
     view.getByRole("button", { name: "Back" }).closest(".setup-footer"),
   ).toBe(footer);
-  expect(view.getByText("Setting up OpenBot meanwhile.").parentElement).toBe(
+  expect(view.getByText("Setting up FIN Bot meanwhile.").parentElement).toBe(
     footer,
   );
   expect(view.getByText("Start needs another attempt.").parentElement).toBe(
@@ -618,7 +618,7 @@ test("a plan sign-in that downloads its image shows the download as Install does
         step: "images",
         ok: true,
         running: true,
-        detail: "Downloading OpenBot.",
+        detail: "Downloading FIN Bot.",
         downloads: {
           bytes: 120_000_000,
           size: 480_000_000,
@@ -630,7 +630,7 @@ test("a plan sign-in that downloads its image shows the download as Install does
     });
   });
   const shown = await view.findByRole("list", { name: "Sign-in download" });
-  expect(shown.textContent).toContain("Downloading OpenBot.");
+  expect(shown.textContent).toContain("Downloading FIN Bot.");
   expect(shown.querySelector(".step-spinner")).not.toBeNull();
   expect(
     shown.querySelector("progress[aria-label='Download progress']"),
@@ -642,12 +642,12 @@ test("a plan sign-in that downloads its image shows the download as Install does
         step: "images",
         ok: true,
         running: false,
-        detail: "OpenBot is downloaded.",
+        detail: "FIN Bot is downloaded.",
       },
     });
   });
   expect(view.queryByRole("list", { name: "Sign-in download" })).toBeNull();
-  expect(view.getByRole("status").textContent).toBe("OpenBot is downloaded.");
+  expect(view.getByRole("status").textContent).toBe("FIN Bot is downloaded.");
   await act(async () => {
     begun.resolve("https://auth.openai.test");
   });
@@ -2144,19 +2144,19 @@ test("the background install is at the sidebar's foot, and never in the page", a
         root="/tmp/openbot-provider-root"
         onBack={() => {}}
         onChoose={() => {}}
-        status={<p>Setting up OpenBot meanwhile.</p>}
-        background={<p>Installing OpenBot in the background.</p>}
+        status={<p>Setting up FIN Bot meanwhile.</p>}
+        background={<p>Installing FIN Bot in the background.</p>}
       />,
     );
   });
   const page = view
     .getByRole("heading", { name: "Connect your AI" })
     .closest(".sheet") as HTMLElement;
-  const behind = view.getByText("Installing OpenBot in the background.");
+  const behind = view.getByText("Installing FIN Bot in the background.");
   expect(behind.closest("aside.rail > .rail-foot")).not.toBeNull();
   expect(page.contains(behind)).toBe(false);
   expect(page.previousElementSibling).toBe(behind.closest("aside.rail"));
-  expect(page.contains(view.getByText("Setting up OpenBot meanwhile."))).toBe(
+  expect(page.contains(view.getByText("Setting up FIN Bot meanwhile."))).toBe(
     true,
   );
   // The sections head the sidebar, with AI the step it is on.

@@ -825,7 +825,7 @@ describe.skipIf(!asked)("Boundaries on Cedar", () => {
           }
         }, 90_000);
 
-        test(`a rule OpenBot moved says it was moved and checked, its English before its Cedar, in ${tag}`, async () => {
+        test(`a rule FIN Bot moved says it was moved and checked, its English before its Cedar, in ${tag}`, async () => {
           const world = new World();
           const page = await open(
             world,

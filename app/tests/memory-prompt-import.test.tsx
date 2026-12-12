@@ -193,7 +193,7 @@ test("the pasted answer is sent whole, and what was added is listed with Forget"
   within(section).getByText("I'm learning Portuguese.");
 });
 
-test("where OpenBot keeps no memory, it says the answer went into standing instructions", async () => {
+test("where FIN Bot keeps no memory, it says the answer went into standing instructions", async () => {
   serving("instructions");
   const screen = draw("personal");
   const add = await screen.findByRole("button", {

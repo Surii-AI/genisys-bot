@@ -52,7 +52,7 @@ const CHECKLIST = {
       required: true,
       status: "needs_setup",
       ready: false,
-      detail: "Without a model key, OpenBot can't answer.",
+      detail: "Without a model key, FIN Bot can't answer.",
       fix: {
         kind: "env",
         names: ["OPENAI_API_KEY"],
@@ -200,26 +200,26 @@ test("an admin reopens the setup checklist in Settings, and can check again", as
  * Found on a hosted OpenBot: Setup told an organization admin "After you change a setting and restart
  * OpenBot, check again here". OpenBot by CopilotKit runs it, and nobody in an organization restarts it.
  */
-test("on a hosted OpenBot, Setup sends an admin to the pages its rows link to, not to a restart", async () => {
+test("on a hosted FIN Bot, Setup sends an admin to the pages its rows link to, not to a restart", async () => {
   hostedSignIn = true;
   const view = open("/settings/setup");
 
   await view.findByRole("heading", { name: "Setup" });
   expect(
     await view.findByText(
-      "See what's ready and what still needs setting up. Fix what you can on the page a row links to, then check again here. OpenBot by CopilotKit looks after the rest.",
+      "See what's ready and what still needs setting up. Fix what you can on the page a row links to, then check again here. FIN Bot by CopilotKit looks after the rest.",
     ),
   ).toBeTruthy();
-  expect(document.body.textContent).not.toContain("restart OpenBot, check");
+  expect(document.body.textContent).not.toContain("restart FIN Bot, check");
 });
 
-test("on a company's own OpenBot, Setup still says to restart and check again", async () => {
+test("on a company's own FIN Bot, Setup still says to restart and check again", async () => {
   const view = open("/settings/setup");
 
   await view.findByRole("list", { name: "Setup" });
   expect(
     view.getByText(
-      "See what's ready and what still needs setting up. After you change a setting and restart OpenBot, check again here.",
+      "See what's ready and what still needs setting up. After you change a setting and restart FIN Bot, check again here.",
     ),
   ).toBeTruthy();
 });

@@ -419,8 +419,8 @@ export function WindowsComputersSection() {
     <PageSection
       description={
         available
-          ? "OpenBot creates each person's Windows computer on your Azure. Removing one deletes the VM and its disk."
-          : "OpenBot isn't set up to manage Windows computers on Azure anymore, so it can't create or delete them. Forgetting one leaves its VM in Azure."
+          ? "FIN Bot creates each person's Windows computer on your Azure. Removing one deletes the VM and its disk."
+          : "FIN Bot isn't set up to manage Windows computers on Azure anymore, so it can't create or delete them. Forgetting one leaves its VM in Azure."
       }
       title={WINDOWS_COMPUTERS_TITLE}
     >
@@ -535,7 +535,7 @@ function WindowsComputerRow({
             <DialogDescription>
               {available
                 ? "The VM and its disk are deleted. Anything on it is lost."
-                : "OpenBot can't delete the VM, so it stays in Azure and is still billed. OpenBot stops using it and disconnects it. Delete the VM in Azure yourself. Activity shows its name."}
+                : "FIN Bot can't delete the VM, so it stays in Azure and is still billed. FIN Bot stops using it and disconnects it. Delete the VM in Azure yourself. Activity shows its name."}
             </DialogDescription>
           </DialogHeader>
           <DialogFooter className="mt-4">

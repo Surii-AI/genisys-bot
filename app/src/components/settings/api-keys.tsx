@@ -120,7 +120,7 @@ export function ApiKeysPage() {
           </PageAddButton>
         ) : undefined
       }
-      description="Create a key so a script or another program can use OpenBot as you."
+      description="Create a key so a script or another program can use FIN Bot as you."
       title="API keys"
     >
       {/* One section, so it carries no heading: the page title already names it. */}
@@ -135,9 +135,9 @@ export function ApiKeysPage() {
         ) : list.data.state === "unavailable" ? (
           <PageEmpty
             icon={IconKey}
-            title="API keys aren't available on this OpenBot"
+            title="API keys aren't available on this FIN Bot"
           >
-            This OpenBot runs on one computer for one person and has no sign-in,
+            This FIN Bot runs on one computer for one person and has no sign-in,
             so it has no API keys.
           </PageEmpty>
         ) : list.data.state === "browser-only" ? (
@@ -148,7 +148,7 @@ export function ApiKeysPage() {
             icon={IconKey}
             title="No API keys yet"
           >
-            A key lets a script or another program use OpenBot as you.
+            A key lets a script or another program use FIN Bot as you.
           </PageEmpty>
         ) : (
           <PageRows>
@@ -214,7 +214,7 @@ function BrowserOnly() {
       icon={IconKey}
       title="API keys are managed in your browser"
     >
-      Create API keys from OpenBot in your browser.
+      Create API keys from FIN Bot in your browser.
     </PageEmpty>
   );
 }

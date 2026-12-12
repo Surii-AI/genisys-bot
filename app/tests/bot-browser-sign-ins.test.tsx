@@ -218,7 +218,7 @@ test("with no sites, it says how one gets here", async () => {
   expect(view.queryByRole("button", { name: /Sign out/ })).toBeNull();
 });
 
-test("an OpenBot that doesn't list sign-ins shows no section and is never asked for one", async () => {
+test("a FIN Bot that doesn't list sign-ins shows no section and is never asked for one", async () => {
   serving([HUBSPOT], { offered: false });
   const view = open();
   await view.findByText("Computer");

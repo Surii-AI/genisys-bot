@@ -37,7 +37,7 @@ describe("which app is asking", () => {
     ]);
   });
 
-  test("anything that is not an OpenBot app with a release number is not read", () => {
+  test("anything that is not an FIN Bot app with a release number is not read", () => {
     expect(parseClientHeader(null)).toEqual([]);
     expect(parseClientHeader("")).toEqual([]);
     expect(
@@ -131,27 +131,27 @@ describe("what this release publishes", () => {
     expect(said({}, "")).toBe(version);
   });
 
-  test("no built-in minimum: every OpenBot release is less than 12 months old", () => {
+  test("no built-in minimum: every FIN Bot release is less than 12 months old", () => {
     // A server serves every app released in the last 12 months, so a release may name as a built-in
     // minimum only a release published more than 12 months before it. The first OpenBot release,
     // 0.0.1, is from 2026-08-16. Until one is old enough, only an admin raises a minimum.
     expect(MINIMUM_CLIENTS).toEqual({});
   });
 
-  test("the sentence a refused app reads says to update OpenBot", () => {
+  test("the sentence a refused app reads says to update FIN Bot", () => {
     for (const kind of CLIENT_KINDS) {
       const detail = clientUpdateDetail(kind, "1.2.0");
-      expect(detail).toContain("Update OpenBot");
+      expect(detail).toContain("Update FIN Bot");
       expect(detail).not.toMatch(/reload|refresh|—/i);
     }
     expect(clientUpdateDetail("desktop", "v1.2.0")).toBe(
-      "This OpenBot needs OpenBot Desktop 1.2.0 or later. Update OpenBot, then try again.",
+      "This FIN Bot needs FIN Bot Desktop 1.2.0 or later. Update FIN Bot, then try again.",
     );
   });
 
   test("a minimum raised for a security problem says so, for every app", () => {
     expect(SECURITY_UPDATE_SENTENCE).toBe(
-      "This version of OpenBot has a security problem. Update to keep using it.",
+      "This version of FIN Bot has a security problem. Update to keep using it.",
     );
     for (const kind of CLIENT_KINDS) {
       expect(clientUpdateDetail(kind, "1.2.0", true)).toBe(

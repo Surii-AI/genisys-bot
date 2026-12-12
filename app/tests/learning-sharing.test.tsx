@@ -182,7 +182,7 @@ test("three choices, each with one plain line saying who sees what", async () =>
     ),
   ).toBeTruthy();
   // An organization is the boundary: nothing here may read as every Bot on the whole install.
-  expect(view.queryByText(/on OpenBot/)).toBeNull();
+  expect(view.queryByText(/on FIN Bot/)).toBeNull();
 });
 
 test("shared skills reach the Bots of this organization, and Your skills says so", async () => {
@@ -196,7 +196,7 @@ test("shared skills reach the Bots of this organization, and Your skills says so
     const view = draw();
     await view.findByText("Your skills");
     expect(view.getByText(said[mode])).toBeTruthy();
-    expect(view.queryByText(/on OpenBot/)).toBeNull();
+    expect(view.queryByText(/on FIN Bot/)).toBeNull();
     cleanup();
   }
 });

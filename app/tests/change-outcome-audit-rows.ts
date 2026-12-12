@@ -37,7 +37,7 @@ export const OUTCOME_ROWS = [
   }),
   row("unknown-reset", 58, "computer.reset", {
     outcome: "unknown",
-    error: "OpenBot started this change and could not record how it ended.",
+    error: "FIN Bot started this change and could not record how it ended.",
   }),
   row("stopped", 57, "computer.stopped", {
     reason: "the computer was stopped",

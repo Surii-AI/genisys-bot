@@ -69,7 +69,7 @@ test("a page that does not handle it is loaded at the notice's page instead", ()
   window.location.assign = originalAssign;
 });
 
-test("only a page of this OpenBot is opened, never another site", async () => {
+test("only a page of this FIN Bot is opened, never another site", async () => {
   function Page() {
     useDesktopOpenRequests();
     return null;

@@ -142,8 +142,8 @@ function automaticMessage(
   )
     return own === null
       ? organization
-        ? `Bots in ${organization} learn into its "${automatic.containerId}" container, which OpenBot assigned automatically. You can change it here.`
-        : `OpenBot assigned this project's "${automatic.containerId}" container automatically. You can change it here.`
+        ? `Bots in ${organization} learn into its "${automatic.containerId}" container, which FIN Bot assigned automatically. You can change it here.`
+        : `FIN Bot assigned this project's "${automatic.containerId}" container automatically. You can change it here.`
       : `${organization ? `Bots in ${organization}` : "Bots"} learn into this organization's default container. You can change it here.`;
   if (automatic.state === "absent")
     return own === null
@@ -156,7 +156,7 @@ function automaticMessage(
   if (automatic.state === "learning_off")
     return "Learning is switched off in the backend. Nothing is collected until it's turned on there.";
   if (automatic.state === "unavailable")
-    return "Couldn't reach the backend to find this project's Learning container. OpenBot will try again.";
+    return "Couldn't reach the backend to find this project's Learning container. FIN Bot will try again.";
   return undefined;
 }
 
@@ -435,13 +435,13 @@ export function LearningPage() {
   return (
     <PageShell
       title="Automatic learning"
-      description="Learn from finished conversations, review the skills OpenBot proposes, and give published skills to Bots."
+      description="Learn from finished conversations, review the skills FIN Bot proposes, and give published skills to Bots."
     >
       <PageSection
         title="Participation"
         description={
           own === null && organization === undefined
-            ? "Container changes apply to new conversations. Existing ones keep their first container. Containers must already exist in the same project. Until you save here, OpenBot uses that project's openbot container."
+            ? "Container changes apply to new conversations. Existing ones keep their first container. Containers must already exist in the same project. Until you save here, FIN Bot uses that project's openbot container."
             : own === null
               ? `Container changes apply to new conversations. Existing ones keep their first container. Containers must already exist in ${organization}'s project. Until you save here, Bots in ${organization} learn into its openbot container.`
               : "Container changes apply to new conversations. Existing ones keep their first container. Until you choose another, Bots learn into this organization's default container."
@@ -572,7 +572,7 @@ export function LearningPage() {
       </PageSection>
       <PageSection
         title="Review and publish"
-        description="OpenBot studies finished conversations and proposes skills. Review and publish them below. Bots only use published skills."
+        description="FIN Bot studies finished conversations and proposes skills. Review and publish them below. Bots only use published skills."
       >
         <div className="mt-4 grid gap-4">
           <label className="grid gap-2 text-sm" htmlFor={`${formId}-shown`}>
@@ -723,7 +723,7 @@ export function LearningPage() {
             Refresh status
           </Button>
           <p className="text-muted-foreground text-sm">
-            OpenBot keeps project credentials on the server. Turning Learning
+            FIN Bot keeps project credentials on the server. Turning Learning
             off here keeps settings and conversation assignments. Schedules stay
             in the backend.
           </p>
@@ -796,12 +796,12 @@ function ProposedSkills({ agentId }: { agentId?: string }) {
         </p>
       ) : !containerId ? (
         <PageEmpty icon={IconSparkles} title="No container">
-          Choose a container under Participation to see the skills OpenBot
+          Choose a container under Participation to see the skills FIN Bot
           proposes for it.
         </PageEmpty>
       ) : proposals.data.proposals.length === 0 ? (
         <PageEmpty icon={IconSparkles} title="No proposed skills yet">
-          OpenBot proposes skills once it has learned from finished
+          FIN Bot proposes skills once it has learned from finished
           conversations. Learn now starts it.
         </PageEmpty>
       ) : (
@@ -1046,7 +1046,7 @@ function PublishedSkills({ agentId }: { agentId?: string }) {
 function LearningPageInEveryEdition() {
   return (
     <TeamPage
-      description="Learn from finished conversations, review the skills OpenBot proposes, and give published skills to Bots."
+      description="Learn from finished conversations, review the skills FIN Bot proposes, and give published skills to Bots."
       more={<YourOwnLearning />}
       title="Automatic learning"
     >

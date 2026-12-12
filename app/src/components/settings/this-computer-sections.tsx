@@ -76,7 +76,7 @@ export function ThisComputerSections() {
   if (!data)
     return (
       <p className="text-destructive text-sm" role="alert">
-        Couldn't read what OpenBot runs on this computer. Try again in a moment.
+        Couldn't read what FIN Bot runs on this computer. Try again in a moment.
       </p>
     );
   const isMeasured = measured.data !== undefined;
@@ -132,7 +132,7 @@ function OpenBotSection({
                             : "Couldn't measure memory use.",
                       // Restart is the desktop app's supervisor bringing its own processes back.
                       status.openbotRunning && !status.openbotHeld
-                        ? "Started before OpenBot Desktop last opened. Stop it, then start it again to restart."
+                        ? "Started before FIN Bot Desktop last opened. Stop it, then start it again to restart."
                         : null,
                     ]
                       .filter(Boolean)
@@ -185,8 +185,8 @@ function IntelligenceSection({
   const memory = totalMemory(status.intelligenceContainers);
   return (
     <PageSection
-      description="These keep your Bots' conversations and skills. OpenBot needs them while it runs."
-      title="OpenBot's services"
+      description="These keep your Bots' conversations and skills. FIN Bot needs them while it runs."
+      title="FIN Bot's services"
     >
       <PageRows>
         <Item size="sm">
@@ -284,10 +284,10 @@ function MachineSection({
         <Item size="sm">
           <ItemContent>
             {/* Docker or Podman, said as setup says it. Which one is in Copy diagnostics. */}
-            <ItemTitle>Software OpenBot runs on</ItemTitle>
+            <ItemTitle>Software FIN Bot runs on</ItemTitle>
             {!status.engine && (
               <ItemDescription className="line-clamp-none">
-                OpenBot needs this to run. If you use Docker Desktop, open it
+                FIN Bot needs this to run. If you use Docker Desktop, open it
                 and wait for it to start.
               </ItemDescription>
             )}
@@ -469,9 +469,9 @@ function checked(
     case "available":
       return updateOffered(found.version, ready ?? found.ready);
     case "upToDate":
-      return `OpenBot ${found.current} is up to date.`;
+      return `FIN Bot ${found.current} is up to date.`;
     case "installing":
-      return `OpenBot is downloading ${found.version} and restarts when it's done.`;
+      return `FIN Bot is downloading ${found.version} and restarts when it's done.`;
     case "notOffered":
       return DOESNT_UPDATE_ITSELF;
   }

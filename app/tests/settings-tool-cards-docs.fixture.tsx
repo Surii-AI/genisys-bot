@@ -103,13 +103,13 @@ export const CALLS: {
   {
     part: "docs-refused",
     tool: "search_openbot_docs",
-    args: { question: "how do I run OpenBot myself" },
-    result: "Refused. OpenBot settings can only be used from a Bot's run.",
+    args: { question: "how do I run FIN Bot myself" },
+    result: "Refused. FIN Bot settings can only be used from a Bot's run.",
   },
   {
     part: "docs-failed",
     tool: "search_openbot_docs",
-    args: { question: "how do I run OpenBot myself" },
+    args: { question: "how do I run FIN Bot myself" },
     result: "The vendor reported an error: something broke",
   },
   { part: "guide-done", tool: "how_do_i", result: guide },

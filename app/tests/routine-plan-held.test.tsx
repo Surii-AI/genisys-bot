@@ -26,7 +26,7 @@ import {
  * is a refusal: nothing was saved, so the form stays open to press Create again, instead of being
  * locked as though the routine may have been saved.
  */
-const MOVING = "OpenBot is moving this organization. Try again in a moment.";
+const MOVING = "FIN Bot is moving this organization. Try again in a moment.";
 const NEW = conversationPath("c9");
 const realFetch = globalThis.fetch;
 

@@ -107,7 +107,7 @@ test("a part carried under another part's hash is used as sent, and never kept",
   expect(filled.keep).toHaveLength(2);
 });
 
-test("an OpenBot from before this refuses a run in the by-reference form, so it never runs without its parts", async () => {
+test("a FIN Bot from before this refuses a run in the by-reference form, so it never runs without its parts", async () => {
   const sent = await byReference(whole.body, () => true);
   // AG-UI's own schema, which the runtime parses every run with: context must be a list.
   expect(() =>

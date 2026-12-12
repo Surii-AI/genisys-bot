@@ -43,7 +43,7 @@ const bot: AgentProfile = {
   pinned: false,
   mine: true,
   name: "Terra Bot",
-  roleDescription: "Answers on OpenBot's model.",
+  roleDescription: "Answers on FIN Bot's model.",
   systemOwned: false,
   title: "Analyst",
   visibility: "public",

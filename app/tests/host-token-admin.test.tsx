@@ -154,7 +154,7 @@ beforeEach(() => {
         // …and hostToken beside a key is refused, as the server words it.
         if (hostToken && hasCredential)
           return refusal(
-            `${id} holds a token of its own, so it can't also be reached as the person through the app OpenBot is part of. Remove it, which retires its token, and add it again with hostToken.`,
+            `${id} holds a token of its own, so it can't also be reached as the person through the app FIN Bot is part of. Remove it, which retires its token, and add it again with hostToken.`,
           );
         const app: TodayServer = {
           ...(standing ?? wiki),
@@ -434,7 +434,7 @@ describe("Add custom MCP: a server reached as the person asking", () => {
   test.each([
     ["Linear", "mcp-linear", "a catalogue entry's key"],
     ["GitHub", "mcp-github", "a screen of Connections"],
-    ["Memory", "mcp-memory", "OpenBot's memory tools"],
+    ["Memory", "mcp-memory", "FIN Bot's memory tools"],
     ["Composio Tools", "mcp-composio-tools", "the prefix of a connected app"],
   ])("%s is added as %s, not at %s", async (title, id) => {
     const { view, user } = drawAddServer(true);

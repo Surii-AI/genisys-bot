@@ -180,7 +180,7 @@ function Verdict({ result }: { result: WhatIfCardResult }) {
     return (
       <p className="text-sm text-warning" data-what-if-unclear>
         {result.unclear ??
-          "OpenBot couldn't tell which action this is. Name the Bot, how it was started and what it would do."}
+          "FIN Bot couldn't tell which action this is. Name the Bot, how it was started and what it would do."}
       </p>
     );
   const outcome = result.outcome ? OUTCOMES[result.outcome] : null;
@@ -212,7 +212,7 @@ function Verdict({ result }: { result: WhatIfCardResult }) {
       {result.action ? <ActionChips action={result.action} /> : null}
       {result.layers.length > 0 ? (
         <section data-section="What happens">
-          <CardLabel>Each control, in the order OpenBot checks them</CardLabel>
+          <CardLabel>Each control, in the order FIN Bot checks them</CardLabel>
           <CardRows>
             {result.layers.map((layer, index) => (
               <Fragment key={layer.id}>

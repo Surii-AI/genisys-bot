@@ -107,7 +107,7 @@ test("Activity draws each refusal as blocked, by which limit, naming the Bot tha
     {
       what: "Start a new computer",
       bot: "Notes",
-      decision: ["Blocked", "OpenBot is at its limit of 8 computers."],
+      decision: ["Blocked", "FIN Bot is at its limit of 8 computers."],
     },
   ]);
   expect(view.container.textContent).not.toContain("A Bot no longer here");

@@ -209,7 +209,7 @@ describe("an answer with no picture to draw", () => {
       { ...made, image: { ...made.image, attachmentId: "" } },
     ],
     [
-      "a picture from anywhere but OpenBot's store",
+      "a picture from anywhere but FIN Bot's store",
       {
         ...made,
         image: { ...made.image, url: "https://example.com/logo.png" },

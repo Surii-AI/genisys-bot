@@ -100,10 +100,10 @@ export function diagnostics(
           )
           .join(", ");
   return [
-    `OpenBot Desktop ${status.version} (${status.build})`,
+    `FIN Bot Desktop ${status.version} (${status.build})`,
     `Installed in ${status.root}${status.appPort ? `, app on port ${status.appPort}` : ""}`,
     `Container engine: ${status.engine ?? "not answering"}`,
-    `OpenBot: ${status.updating ? "updating" : status.openbotRunning ? "running" : "stopped"}`,
+    `FIN Bot: ${status.updating ? "updating" : status.openbotRunning ? "running" : "stopped"}`,
     `  processes: ${parts(status.processes)}`,
     `  containers: ${parts(status.containers)}`,
     status.intelligenceStack
@@ -116,7 +116,7 @@ export function diagnostics(
 }
 
 /** What OpenBot runs on, Docker or Podman, in the words setup uses for it. */
-const ENGINE = "Software OpenBot runs on";
+const ENGINE = "Software FIN Bot runs on";
 
 type Busy =
   | "openbot-start"
@@ -130,12 +130,12 @@ type Busy =
  * The local Intelligence is "OpenBot's services" on this window, as on the Shutting down screen
  * ("Stopping OpenBot's services"). Its parts say what they do (`partNames.ts`).
  */
-const SERVICES = "OpenBot's services";
+const SERVICES = "FIN Bot's services";
 
 const BUSY_SAID: Record<Busy, string> = {
-  "openbot-start": "Starting OpenBot…",
-  "openbot-restart": "Restarting OpenBot…",
-  "openbot-stop": "Stopping OpenBot…",
+  "openbot-start": "Starting FIN Bot…",
+  "openbot-restart": "Restarting FIN Bot…",
+  "openbot-stop": "Stopping FIN Bot…",
   "intelligence-restart": `Restarting ${SERVICES}…`,
   "intelligence-stop": `Stopping ${SERVICES}…`,
   "intelligence-start": `Starting ${SERVICES}…`,
@@ -204,7 +204,7 @@ export function StatusWindow({
       }
       return found;
     } catch {
-      setSaid("OpenBot could not read its status. Try Refresh.");
+      setSaid("FIN Bot could not read its status. Try Refresh.");
       return null;
     }
   }, [awaiting]);
@@ -356,12 +356,12 @@ export function StatusWindow({
       <div className="sheet status-sheet">
         <h1>Status</h1>
         <p className="lede">
-          See what OpenBot is running on this computer and how much memory it
+          See what FIN Bot is running on this computer and how much memory it
           uses.
         </p>
 
         {!status ? (
-          <StatusLine>Reading OpenBot's status…</StatusLine>
+          <StatusLine>Reading FIN Bot's status…</StatusLine>
         ) : (
           <>
             <section className="status-part" aria-label="App">
@@ -394,7 +394,7 @@ export function StatusWindow({
                   said Stopped and offered Start. */}
               {updating && (
                 <p className="footnote">
-                  OpenBot is updating and opens by itself when it's done.
+                  FIN Bot is updating and opens by itself when it's done.
                 </p>
               )}
               {/* Stopped, Start is the main window's own Start OpenBot, run there: the services
@@ -532,7 +532,7 @@ export function StatusWindow({
                 ) : (
                   status.openbotRunning && (
                     <p className="footnote">
-                      OpenBot needs these services while it runs. Stopping them
+                      FIN Bot needs these services while it runs. Stopping them
                       frees memory until you start them again here.
                     </p>
                   )
@@ -550,7 +550,7 @@ export function StatusWindow({
               </div>
               {!status.engine && (
                 <p className="footnote">
-                  OpenBot needs this to run. If you use Docker Desktop, open it
+                  FIN Bot needs this to run. If you use Docker Desktop, open it
                   and wait for it to start.
                 </p>
               )}

@@ -210,7 +210,7 @@ test("each Bot a move listed that is still without its key is named", async () =
   ).toEqual(["Research", "Old Helper"]);
 });
 
-test("an OpenBot nobody moved to shows nothing, and isn't asked about moves", async () => {
+test("a FIN Bot nobody moved to shows nothing, and isn't asked about moves", async () => {
   hosted = false;
   bots = [bot("research", "Research", false)];
   const view = draw();

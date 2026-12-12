@@ -475,7 +475,7 @@ function StatusCard({
           <SettingsRow
             label={
               output.instructions.isDefault
-                ? "OpenBot's default"
+                ? "FIN Bot's default"
                 : `Your version ${output.instructions.version}`
             }
             stacked
@@ -627,7 +627,7 @@ function InstructionsCard({
           <h3 className="flex items-center gap-2 font-medium text-muted-foreground text-xs">
             Version {now.version}
             <Badge variant="success">
-              {now.isDefault ? "OpenBot's default" : "Current"}
+              {now.isDefault ? "FIN Bot's default" : "Current"}
             </Badge>
           </h3>
           <div

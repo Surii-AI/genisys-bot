@@ -68,7 +68,7 @@ const MEMBERS_PATH = "/api/v2/organizations/default/members";
 const GENERAL_ASSISTANT: AgentProfile = {
   id: "agent_7c1e4a52-general",
   name: "General Assistant",
-  title: "Powered by OpenBot",
+  title: "Powered by FIN Bot",
   roleDescription: "Helps with anything.",
   avatarSeed: "general-assistant",
   visibility: "public",
@@ -240,31 +240,31 @@ const shown = () => document.body.textContent ?? "";
 
 // The Bots list.
 
-test("Cloud, alone: the General Assistant is included with OpenBot, not shared with you", async () => {
+test("Cloud, alone: the General Assistant is included with FIN Bot, not shared with you", async () => {
   serving(CLOUD_ALONE, [GENERAL_ASSISTANT]);
   const view = draw(() => <BotRoster />);
   await view.findByText("General Assistant");
-  expect(headings(view)).toEqual(["Included with OpenBot"]);
+  expect(headings(view)).toEqual(["Included with FIN Bot"]);
   expect(shown()).not.toMatch(/shared with you/i);
 });
 
-test("a team: a teammate's Bot is shared with you, and the General Assistant is included with OpenBot", async () => {
+test("a team: a teammate's Bot is shared with you, and the General Assistant is included with FIN Bot", async () => {
   serving(TEAM, [GENERAL_ASSISTANT, TEAMMATES]);
   const view = draw(() => <BotRoster />);
   await view.findByText("Expense Review");
-  expect(headings(view)).toEqual(["Shared with you", "Included with OpenBot"]);
+  expect(headings(view)).toEqual(["Shared with you", "Included with FIN Bot"]);
 });
 
-test("personal: the assistant is included with OpenBot, as before", async () => {
+test("personal: the assistant is included with FIN Bot, as before", async () => {
   serving(PERSONAL, [{ ...GENERAL_ASSISTANT, systemOwned: true }]);
   const view = draw(() => <BotRoster />);
   await view.findByText("General Assistant");
-  expect(headings(view)).toEqual(["Included with OpenBot"]);
+  expect(headings(view)).toEqual(["Included with FIN Bot"]);
 });
 
 // A starter Bot's Sharing page. The personal edition has none.
 
-test("Cloud, alone: a public Bot says only you can use it, never 'not published' or 'everyone on OpenBot'", async () => {
+test("Cloud, alone: a public Bot says only you can use it, never 'not published' or 'everyone on FIN Bot'", async () => {
   serving(CLOUD_ALONE, [GENERAL_ASSISTANT]);
   const view = draw(() => <SharingSections agent={GENERAL_ASSISTANT} />);
   expect(await view.findByText("Only you can use it")).toBeTruthy();
@@ -273,7 +273,7 @@ test("Cloud, alone: a public Bot says only you can use it, never 'not published'
       "It's public, and you're the only member of Sam's organization.",
     ),
   ).toBeTruthy();
-  expect(shown()).not.toMatch(/on OpenBot/);
+  expect(shown()).not.toMatch(/on FIN Bot/);
   expect(shown()).not.toMatch(/not published/i);
 });
 
@@ -282,13 +282,13 @@ test("a team: a public Bot says everyone in the organization, by name, can use i
   const view = draw(() => <SharingSections agent={GENERAL_ASSISTANT} />);
   expect(await view.findByText("Everyone in Acme can use it")).toBeTruthy();
   expect(view.getByText("It's public.")).toBeTruthy();
-  expect(shown()).not.toMatch(/on OpenBot/);
+  expect(shown()).not.toMatch(/on FIN Bot/);
   expect(shown()).not.toMatch(/not published/i);
 });
 
 // The starter Bot's Setup: who can see it, and its Isolated row.
 
-test("Cloud, alone: Setup says only you for now, and why a Bot has no computer of its own, with OpenBot for Business", async () => {
+test("Cloud, alone: Setup says only you for now, and why a Bot has no computer of its own, with FIN Bot for Business", async () => {
   serving(CLOUD_ALONE, [GENERAL_ASSISTANT]);
   const view = draw(() => <SetupSections agent={GENERAL_ASSISTANT} />);
   expect(
@@ -298,44 +298,44 @@ test("Cloud, alone: Setup says only you for now, and why a Bot has no computer o
   ).toBeTruthy();
   expect(
     view.getByText(
-      "OpenBot Cloud gives each person one computer, not one per Bot.",
+      "FIN Bot Cloud gives each person one computer, not one per Bot.",
     ),
   ).toBeTruthy();
   expect(
     view.getByRole("button", {
-      name: "Give each Bot its own computer with OpenBot for Business.",
+      name: "Give each Bot its own computer with FIN Bot for Business.",
     }),
   ).toBeTruthy();
-  expect(shown()).not.toMatch(/This OpenBot can't give a Bot/);
-  expect(shown()).not.toMatch(/on OpenBot can/);
+  expect(shown()).not.toMatch(/This FIN Bot can't give a Bot/);
+  expect(shown()).not.toMatch(/on FIN Bot can/);
 });
 
-test("a team on an OpenBot it runs itself: Setup keeps today's Isolated wording, with no link", async () => {
+test("a team on a FIN Bot it runs itself: Setup keeps today's Isolated wording, with no link", async () => {
   serving(TEAM, [GENERAL_ASSISTANT]);
   const view = draw(() => <SetupSections agent={GENERAL_ASSISTANT} />);
   expect(
     await view.findByText("Everyone in Acme can find and use it."),
   ).toBeTruthy();
   expect(
-    view.getByText("This OpenBot can't give a Bot a computer of its own."),
+    view.getByText("This FIN Bot can't give a Bot a computer of its own."),
   ).toBeTruthy();
   expect(
-    view.queryByRole("button", { name: /OpenBot for Business/ }),
+    view.queryByRole("button", { name: /FIN Bot for Business/ }),
   ).toBeNull();
-  expect(shown()).not.toMatch(/OpenBot Cloud/);
+  expect(shown()).not.toMatch(/FIN Bot Cloud/);
 });
 
-test("personal: Setup has no Visibility or Isolated row, only the OpenBot for Business link", async () => {
+test("personal: Setup has no Visibility or Isolated row, only the FIN Bot for Business link", async () => {
   serving(PERSONAL, [{ ...GENERAL_ASSISTANT, systemOwned: true }]);
   const view = draw(() => (
     <SetupSections agent={{ ...GENERAL_ASSISTANT, systemOwned: true }} />
   ));
   expect(
     await view.findByRole("button", {
-      name: "Give each Bot its own computer with OpenBot for Business.",
+      name: "Give each Bot its own computer with FIN Bot for Business.",
     }),
   ).toBeTruthy();
   expect(view.queryByText("Isolated")).toBeNull();
   expect(view.queryByText("Visibility")).toBeNull();
-  expect(shown()).not.toMatch(/OpenBot Cloud/);
+  expect(shown()).not.toMatch(/FIN Bot Cloud/);
 });

@@ -393,7 +393,7 @@ describe.skipIf(!asked)("Staying signed in through a bad network", () => {
         async (page, openbot) => {
           await line(page).waitFor();
           await expectSettled(() => line(page).textContent()).toBe(
-            `You're offline, or ${new URL(openbot.origin).host} isn't answering. OpenBot will reconnect by itself.`,
+            `You're offline, or ${new URL(openbot.origin).host} isn't answering. FIN Bot will reconnect by itself.`,
           );
           await neverSignedOut(page, 1500);
           await shoot(page, `stay-signed-in-load-unreachable-${engine}`);
@@ -420,7 +420,7 @@ describe.skipIf(!asked)("Staying signed in through a bad network", () => {
         await page.evaluate(() => window.dispatchEvent(new Event("focus")));
         await line(page).waitFor();
         await expectSettled(() => line(page).textContent()).toBe(
-          "You're offline. OpenBot will reconnect by itself.",
+          "You're offline. FIN Bot will reconnect by itself.",
         );
         await neverSignedOut(page, 1500);
         // What was on screen stays.
@@ -434,7 +434,7 @@ describe.skipIf(!asked)("Staying signed in through a bad network", () => {
       });
     }, 60_000);
 
-    test(`a captive portal's page in place of OpenBot is never a sign-out, in ${engine}`, async () => {
+    test(`a captive portal's page in place of FIN Bot is never a sign-out, in ${engine}`, async () => {
       await withBrowser(
         engine,
         async (page) => {
@@ -507,7 +507,7 @@ describe.skipIf(!asked)("Staying signed in through a bad network", () => {
       );
     }, 60_000);
 
-    test(`OpenBot's own 401 still goes to the sign-in screen, in ${engine}`, async () => {
+    test(`FIN Bot's own 401 still goes to the sign-in screen, in ${engine}`, async () => {
       await withBrowser(
         engine,
         async (page) => {

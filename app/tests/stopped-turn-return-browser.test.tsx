@@ -560,7 +560,7 @@ describe.skipIf(!asked)("a turn that ended in an error", () => {
 
             // The person goes to start another conversation while the Bot works.
             await go(page, "/channel/new");
-            await page.getByText("Somewhere else in OpenBot").waitFor();
+            await page.getByText("Somewhere else in FIN Bot").waitFor();
             await sleep(4_500);
 
             // And comes back once the run has failed: the long thread replays slowly.
@@ -647,7 +647,7 @@ describe.skipIf(!asked)("a turn that ended in an error", () => {
         await send(page, ASKED);
         await page.getByText(PROMISE).first().waitFor({ timeout: 15_000 });
         await go(page, "/channel/new");
-        await page.getByText("Somewhere else in OpenBot").waitFor();
+        await page.getByText("Somewhere else in FIN Bot").waitFor();
         await sleep(4_500);
         scene.replayAfterMs = 2_500;
         await go(page, HERE);

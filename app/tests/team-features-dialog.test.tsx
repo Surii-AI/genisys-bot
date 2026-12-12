@@ -62,20 +62,20 @@ describe("the team features dialog", () => {
     expect(view.queryByRole("dialog")).toBeNull();
     act(() => openTeamFeatures("account_menu"));
     const dialog = await view.findByRole("dialog", {
-      name: "OpenBot for Business",
+      name: "FIN Bot for Business",
     });
     const items = [...dialog.querySelectorAll("li")].map(
       (item) => item.textContent,
     );
     // Every OpenBot carries the trademark sign, after OpenBot.
     expect(items[0]).toBe(
-      "Deploy in your own VPC on AWS, Azure or GCP, on-prem, or on OpenBot™ Cloud",
+      "Deploy in your own VPC on AWS, Azure or GCP, on-prem, or on FIN Bot™ Cloud",
     );
     expect(
       document.getElementById(dialog.getAttribute("aria-labelledby") ?? "")
         ?.textContent,
-    ).toBe("OpenBot™ for Business");
-    expect(dialog.textContent).not.toMatch(/OpenBot(?!™)/);
+    ).toBe("FIN Bot™ for Business");
+    expect(dialog.textContent).not.toMatch(/FIN Bot(?!™)/);
     // Nothing between the name and the list: no big line it could hide behind.
     expect(dialog.getAttribute("aria-describedby")).toBeNull();
     for (const feature of TEAM_FEATURES) {
@@ -97,7 +97,7 @@ describe("the team features dialog", () => {
     const view = render(<TeamFeaturesDialog />);
     act(() => openTeamFeatures("account_menu"));
     const dialog = await view.findByRole("dialog", {
-      name: "OpenBot for Business",
+      name: "FIN Bot for Business",
     });
     const frame = calendarFrame(dialog);
     if (!frame) throw new Error("no booking calendar");
@@ -133,7 +133,7 @@ describe("the team features dialog", () => {
       [
         "For your whole organization",
         [
-          "Deploy in your own VPC on AWS, Azure or GCP, on-prem, or on OpenBot Cloud",
+          "Deploy in your own VPC on AWS, Azure or GCP, on-prem, or on FIN Bot Cloud",
           "Sign-in with Google, Microsoft or custom SSO",
           "People, roles and admins",
           "Bots shared with your whole organization",
@@ -197,7 +197,7 @@ describe("the team features dialog", () => {
       const view = render(<TeamFeaturesDialog />);
       act(() => openTeamFeatures("account_menu"));
       const dialog = await view.findByRole("dialog", {
-        name: "OpenBot for Business",
+        name: "FIN Bot for Business",
       });
       const frame = calendarFrame(dialog);
       const watching = observers.find((entry) => entry.target === frame);
@@ -227,7 +227,7 @@ describe("the team features dialog", () => {
     const view = render(<TeamFeaturesDialog />);
     act(() => openTeamFeatures("account_menu"));
     const dialog = await view.findByRole("dialog");
-    const title = view.getByRole("heading", { name: "OpenBot for Business" });
+    const title = view.getByRole("heading", { name: "FIN Bot for Business" });
     // Base UI moves focus on the next frame; wait for it to land somewhere inside the dialog.
     await waitFor(() =>
       expect(dialog.contains(document.activeElement)).toBe(true),
@@ -244,18 +244,18 @@ describe("the team features dialog", () => {
    * its icon (not the full list, so the column stays calm), the guide to set it up yourself, and
    * the same calendar, tagged with the screen, offered for a demo or an onboarding session.
    */
-  test("opened as Self-hosted OpenBot, says where it runs, links the guide to set it up, and keeps the calendar", async () => {
+  test("opened as Self-hosted FIN Bot, says where it runs, links the guide to set it up, and keeps the calendar", async () => {
     const view = render(<TeamFeaturesDialog />);
     act(() => openTeamFeatures("sign_in", "self-hosted"));
     const dialog = await view.findByRole("dialog", {
-      name: "Self-hosted OpenBot",
+      name: "Self-hosted FIN Bot",
     });
     // Its name, with the sign after OpenBot; and OpenBot Cloud, the other choice, is not in it.
     expect(
       document.getElementById(dialog.getAttribute("aria-labelledby") ?? "")
         ?.textContent,
-    ).toBe("Self-hosted OpenBot™");
-    expect(dialog.textContent).not.toMatch(/OpenBot™? Cloud/);
+    ).toBe("Self-hosted FIN Bot™");
+    expect(dialog.textContent).not.toMatch(/FIN Bot™? Cloud/);
     const line = document.getElementById(
       dialog.getAttribute("aria-describedby") ?? "",
     );
@@ -292,22 +292,22 @@ describe("the team features dialog", () => {
   });
 
   // Closed and opened again from any other entry, it is OpenBot for Business again.
-  test("opened again from another entry after Self-hosted OpenBot, it is OpenBot for Business", async () => {
+  test("opened again from another entry after Self-hosted FIN Bot, it is FIN Bot for Business", async () => {
     const view = render(<TeamFeaturesDialog />);
     act(() => openTeamFeatures("sign_in", "self-hosted"));
     await view.findByRole("dialog", {
-      name: "Self-hosted OpenBot",
+      name: "Self-hosted FIN Bot",
     });
     fireEvent.click(view.getByRole("button", { name: "Close" }));
     await waitFor(() => expect(view.queryByRole("dialog")).toBeNull());
     act(() => openTeamFeatures("account_menu"));
     const dialog = await view.findByRole("dialog", {
-      name: "OpenBot for Business",
+      name: "FIN Bot for Business",
     });
     expect(view.queryAllByRole("link")).toEqual([]);
     expect(view.getByRole("heading", { name: "Book a demo" })).toBeTruthy();
     expect(dialog.querySelector("li")?.textContent).toBe(
-      "Deploy in your own VPC on AWS, Azure or GCP, on-prem, or on OpenBot™ Cloud",
+      "Deploy in your own VPC on AWS, Azure or GCP, on-prem, or on FIN Bot™ Cloud",
     );
   });
 });
@@ -317,12 +317,12 @@ describe("the team features dialog", () => {
  * now carries the entry that opened the dialog as `utm_content`, which Calendly keeps on the
  * booking, beside the source and medium it already had.
  */
-describe("where OpenBot for Business was opened from", () => {
+describe("where FIN Bot for Business was opened from", () => {
   async function tagFrom(place: AppBusinessPlace) {
     const view = render(<TeamFeaturesDialog />);
     act(() => openTeamFeatures(place));
     const dialog = await view.findByRole("dialog", {
-      name: "OpenBot for Business",
+      name: "FIN Bot for Business",
     });
     const src = new URL(calendarFrame(dialog)?.getAttribute("src") ?? "");
     return { view, src };
@@ -351,7 +351,7 @@ describe("where OpenBot for Business was opened from", () => {
     const view = render(<TeamFeaturesDialog />);
     act(() => openTeamFeatures("home"));
     const first = await view.findByRole("dialog", {
-      name: "OpenBot for Business",
+      name: "FIN Bot for Business",
     });
     expect(
       new URL(calendarFrame(first)?.getAttribute("src") ?? "").searchParams.get(
@@ -361,7 +361,7 @@ describe("where OpenBot for Business was opened from", () => {
     fireEvent.click(view.getByRole("button", { name: "Close" }));
     act(() => openTeamFeatures("admin"));
     const again = await view.findByRole("dialog", {
-      name: "OpenBot for Business",
+      name: "FIN Bot for Business",
     });
     await waitFor(() =>
       expect(
@@ -376,7 +376,7 @@ describe("where OpenBot for Business was opened from", () => {
     const item = navigationFor("user", "personal").find(
       (entry) => entry.kind === "dialog",
     );
-    if (!item) throw new Error("no OpenBot for Business entry");
+    if (!item) throw new Error("no FIN Bot for Business entry");
     const view = render(
       <>
         <NavigationTarget item={item}>{item.label}</NavigationTarget>
@@ -385,7 +385,7 @@ describe("where OpenBot for Business was opened from", () => {
     );
     fireEvent.click(view.getByRole("button", { name: item.label }));
     const dialog = await view.findByRole("dialog", {
-      name: "OpenBot for Business",
+      name: "FIN Bot for Business",
     });
     expect(
       new URL(

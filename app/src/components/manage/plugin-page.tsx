@@ -394,7 +394,7 @@ export function PluginPage({
   // Whether this person may add apps, for the offer of an app's key version below.
   const role = useQuery(currentUserQueryOptions()).data?.role;
   // Whose vault a secret saved here goes into: each organization has its own.
-  const vaultOwner = personal ? "OpenBot" : "this organization";
+  const vaultOwner = personal ? "FIN Bot" : "this organization";
   // Routines is on for every Bot in every edition and has no off switch. See personal-defaults.ts.
   const alwaysOn = key === ALWAYS_ON_APP;
   const queryClient = useQueryClient();
@@ -1260,8 +1260,8 @@ export function PluginPage({
             /* The personal edition has one person, so each sentence speaks to them and names nobody else. */
             auth === "user-oauth"
               ? personal
-                ? `Connect your ${vendorNameOf(title)} account through OpenBot. OpenBot registers an OAuth client, and your Bots see only what you can see.`
-                : `This vendor answers as whoever is asking. ${paths.hosted ? "OpenBot" : "The deployment"} registers an OAuth client, and each person connects their own account. A Bot only sees what that person can see.`
+                ? `Connect your ${vendorNameOf(title)} account through FIN Bot. FIN Bot registers an OAuth client, and your Bots see only what you can see.`
+                : `This vendor answers as whoever is asking. ${paths.hosted ? "FIN Bot" : "The deployment"} registers an OAuth client, and each person connects their own account. A Bot only sees what that person can see.`
               : auth === "builtin"
                 ? `Built into ${paths.deploymentName}. There is no vendor to reach and no credential to keep. ${personal ? "A call runs as you." : "A call runs as whoever asked."}`
                 : auth === "brokered"
@@ -1270,12 +1270,12 @@ export function PluginPage({
                   : auth === "person-entra"
                     ? "This server answers as whoever is asking. Each call carries a token Microsoft Entra issues for that person, so a Bot only sees what they can see."
                     : auth === "person-host"
-                      ? "This server answers as whoever is asking. Each call carries that person's token from the app OpenBot is part of. A Bot only sees what they can see."
+                      ? "This server answers as whoever is asking. Each call carries that person's token from the app FIN Bot is part of. A Bot only sees what they can see."
                       : openByUrl
                         ? `${title} answers without an account, so ${personal ? "your Bots use" : "Bots use"} it as it is. Add a key only if ${title} gives you one.`
                         : personal
-                          ? `What OpenBot sends to ${title}. Your Bots all use it.`
-                          : "What OpenBot sends to the vendor. One credential for everybody in this organization."
+                          ? `What FIN Bot sends to ${title}. Your Bots all use it.`
+                          : "What FIN Bot sends to the vendor. One credential for everybody in this organization."
           }
           title="Connection"
         >
@@ -1390,7 +1390,7 @@ export function PluginPage({
                 <ItemContent>
                   <ItemTitle>How this is reached</ItemTitle>
                   <ItemDescription>
-                    As the person asking, through the app OpenBot is part of.
+                    As the person asking, through the app FIN Bot is part of.
                     There is no token to paste.
                   </ItemDescription>
                   <code className="mt-1 block break-all font-mono text-muted-foreground text-xs">
@@ -1445,7 +1445,7 @@ export function PluginPage({
                 <ItemContent>
                   <ItemTitle>Reach as the person asking</ItemTitle>
                   <ItemDescription>
-                    Use a token the app OpenBot is part of issues for each
+                    Use a token the app FIN Bot is part of issues for each
                     person, instead of one for everybody.
                   </ItemDescription>
                 </ItemContent>
@@ -1794,7 +1794,7 @@ export function PluginPage({
             <div className="mt-3 p-3">
               {server?.dynamicClient ? (
                 <p className="text-muted-foreground text-sm">
-                  {personal || paths.hosted ? "OpenBot" : "The deployment"}{" "}
+                  {personal || paths.hosted ? "FIN Bot" : "The deployment"}{" "}
                   registers its redirect URI itself. There is nothing to add at
                   the vendor.
                 </p>
@@ -1802,14 +1802,14 @@ export function PluginPage({
                 <p className="text-muted-foreground text-sm">
                   Add this to the client's authorised redirect URIs at the
                   vendor, exactly as written. One wrong character fails there,
-                  with an error that doesn't mention OpenBot.
+                  with an error that doesn't mention FIN Bot.
                 </p>
               )}
               {!setup.data?.redirectUri ? (
                 <p className="mt-3 text-destructive text-sm" role="alert">
                   {/* A hosted OpenBot's address is OpenBot by CopilotKit's to set, not its admin's. */}
                   {paths.hosted
-                    ? "OpenBot has no public address right now, so nobody can finish connecting. Try again later."
+                    ? "FIN Bot has no public address right now, so nobody can finish connecting. Try again later."
                     : `${atStart(paths.deploymentName)} has no public URL, so ${personal ? "you can't" : "nobody can"} finish connecting. Set OPENBOT_PUBLIC_URL.`}
                 </p>
               ) : server?.dynamicClient ? null : (

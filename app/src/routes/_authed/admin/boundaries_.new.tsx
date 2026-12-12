@@ -339,7 +339,7 @@ function NewRulePage() {
                 <Field>
                   <FieldLabel htmlFor="rule-expression">Rule</FieldLabel>
                   <FieldDescription>
-                    Written in Cedar. OpenBot checks the rule before it's added,
+                    Written in Cedar. FIN Bot checks the rule before it's added,
                     so a typo can't stop every action.
                   </FieldDescription>
                   <Textarea
@@ -419,7 +419,7 @@ function RuleReference() {
         ))}
       </dl>
       <p className="mt-3 text-muted-foreground">
-        OpenBot compares text in lower case, so write the words in a rule in
+        FIN Bot compares text in lower case, so write the words in a rule in
         lower case. <code className="font-mono text-xs">like</code> matches part
         of a value, with <code className="font-mono text-xs">*</code> for
         anything:{" "}

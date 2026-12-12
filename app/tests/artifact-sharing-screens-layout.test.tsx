@@ -279,7 +279,7 @@ class World {
           type: "https://open.bot/errors/management-unavailable",
           title: "Managed updates aren't available here.",
           status: 404,
-          detail: "Managed updates aren't available for this OpenBot.",
+          detail: "Managed updates aren't available for this FIN Bot.",
           code: "MANAGEMENT_UNAVAILABLE",
           category: "not_found",
           retryable: false,
@@ -690,7 +690,7 @@ describe.skipIf(!asked)("artifact sharing screens", () => {
           }
         }, 60_000);
 
-        test(`OpenBot Desktop's Share dialog offers nothing that reaches outside, and says why, in ${tag}`, async () => {
+        test(`FIN Bot Desktop's Share dialog offers nothing that reaches outside, and says why, in ${tag}`, async () => {
           const world = new World(true);
           const page = await open(
             world,
@@ -704,7 +704,7 @@ describe.skipIf(!asked)("artifact sharing screens", () => {
             const why = page.locator("[data-slot=share-no-public-address]");
             await why.waitFor();
             await expectSettled(() => why.textContent()).toBe(
-              "This OpenBot runs only on your computer, so nobody else can open its links. To share with anyone, use OpenBot Cloud.",
+              "This FIN Bot runs only on your computer, so nobody else can open its links. To share with anyone, use FIN Bot Cloud.",
             );
             // No invitations by email: neither the section nor its box.
             await expectSettled(() =>

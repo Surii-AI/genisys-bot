@@ -25,7 +25,7 @@ setDefaultTimeout(15_000);
 function wrong(name: string): string | null {
   if (/composio|arcade/i.test(name)) return "names the broker";
   if (/^[a-z0-9]+([-_][a-z0-9]+)+$/i.test(name)) return "is a raw key";
-  if (/\bOpenbot\b|\bopenbot\b/.test(name)) return "spells OpenBot wrong";
+  if (/\bOpenbot\b|\bopenbot\b/.test(name)) return "spells FIN Bot wrong";
   for (const [bad, good] of [
     ["Github", "GitHub"],
     ["Hubspot", "HubSpot"],
@@ -42,14 +42,14 @@ function wrong(name: string): string | null {
 const CASES: { key: string; title?: string; name: string }[] = [
   // The two rows the end-to-end test found.
   { key: "composio-gmail", name: "Gmail" },
-  { key: "openbot-settings", name: "OpenBot settings" },
+  { key: "openbot-settings", name: "FIN Bot settings" },
   // The same Gmail by its stored title, and by a title that carried the broker.
   { key: "composio-gmail", title: "Gmail", name: "Gmail" },
   { key: "composio-gmail", title: "Composio Gmail", name: "Gmail" },
   {
     key: "openbot-settings",
-    title: "OpenBot settings",
-    name: "OpenBot settings",
+    title: "FIN Bot settings",
+    name: "FIN Bot settings",
   },
   { key: "routines", name: "Routines" },
   // Brokered apps whose slug is not their brand.
@@ -71,9 +71,9 @@ const CASES: { key: string; title?: string; name: string }[] = [
   { key: "google-drive", title: "Google Drive", name: "Google Drive" },
   { key: "notion", title: "Notion", name: "Notion" },
   // A name stored where a key was expected (an older activity row): kept, never re-cased.
-  { key: "OpenBot settings", name: "OpenBot settings" },
+  { key: "FIN Bot settings", name: "FIN Bot settings" },
   { key: "Gmail", name: "Gmail" },
-  { key: "OpenBot", name: "OpenBot" },
+  { key: "FIN Bot", name: "FIN Bot" },
   { key: "Google Calendar", name: "Google Calendar" },
 ];
 
@@ -102,7 +102,7 @@ test("a name a person, an admin or an MCP server gave is shown exactly as given"
   );
 });
 
-test("a vendor's own slug is spelled as its maker spells it; an OpenBot catalogue key by its title", () => {
+test("a vendor's own slug is spelled as its maker spells it; an FIN Bot catalogue key by its title", () => {
   expect([
     vendorName("slack"),
     vendorName("linear"),
@@ -172,10 +172,10 @@ test("the shared readers name apps by the same rule: tool lines, approvals, and 
   ];
   expect(said).toEqual([
     "Gmail",
-    "OpenBot settings",
+    "FIN Bot settings",
     "HubSpot",
     "Gmail",
-    "OpenBot settings",
+    "FIN Bot settings",
     "acme crm",
     "Gmail",
   ]);

@@ -4,4 +4,4 @@ tenant:
   # What this package was called up to v0.3.1. A personal edition set up then keeps its Bots,
   # conversations and deployment name. See `formerTenantIds` in the server.
   former_ids: [personal]
-  product_name: OpenBot
+  product_name: FIN Bot

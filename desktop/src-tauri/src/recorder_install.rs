@@ -229,7 +229,7 @@ pub fn host_manifest(path_to_exe: &Path) -> Value {
 pub fn host_manifest_with(path_to_exe: &Path, store: &StoreIds) -> Value {
     json!({
         "name": host_name(),
-        "description": "OpenBot Desktop: lets the Recorder find this computer's OpenBot",
+        "description": "FIN Bot Desktop: lets the Recorder find this computer's FIN Bot",
         "path": path_to_exe.to_string_lossy(),
         "type": "stdio",
         "allowed_origins": allowed_origins_with(store),
@@ -283,7 +283,7 @@ pub fn data_directory(os: Os, browser: Browser, dirs: UserDirs) -> PathBuf {
 pub fn host_manifest_location(os: Os, browser: Browser, dirs: UserDirs) -> PathBuf {
     match os {
         Os::Windows => windows_local_app_data(dirs)
-            .join("OpenBot")
+            .join("FIN Bot")
             .join("recorder")
             .join(manifest_file_name()),
         Os::Mac | Os::Linux => data_directory(os, browser, dirs)
@@ -395,7 +395,7 @@ fn stable_host_path_with(
                 Ok(appimage.to_path_buf())
             } else if exe.starts_with("/tmp/.mount_") {
                 Err(Problem::plain(
-                    "Run OpenBot Desktop from its AppImage file to let the Recorder find it.",
+                    "Run FIN Bot Desktop from its AppImage file to let the Recorder find it.",
                 ))
             } else {
                 Ok(current_exe.to_path_buf())
@@ -411,7 +411,7 @@ fn stable_host_path_with(
             .and_then(|(on, from)| untranslocated(current_exe, &on, &from))
             .filter(|original| !original.starts_with("/Volumes"))
             .ok_or_else(|| {
-                Problem::plain("Move OpenBot Desktop to Applications to let the Recorder find it.")
+                Problem::plain("Move FIN Bot Desktop to Applications to let the Recorder find it.")
             }),
         Os::Mac | Os::Windows => Ok(current_exe.to_path_buf()),
     }
@@ -429,7 +429,7 @@ fn write_manifest(
     }
     writer.write_file(path, &contents).map_err(|error| {
         Problem::with(
-            "OpenBot Desktop could not set up the Recorder.",
+            "FIN Bot Desktop could not set up the Recorder.",
             format!("{}: {error}", path.display()),
         )
     })
@@ -450,7 +450,7 @@ pub fn install(
             for argv in registry_commands(browser, &manifest) {
                 writer.run(&argv).map_err(|error| {
                     Problem::with(
-                        "OpenBot Desktop could not set up the Recorder.",
+                        "FIN Bot Desktop could not set up the Recorder.",
                         format!("{}: {error}", argv.join(" ")),
                     )
                 })?;
@@ -535,11 +535,11 @@ mod tests {
             Os::Mac => home
                 .join("Library")
                 .join("Application Support")
-                .join("OpenBot"),
+                .join("FIN Bot"),
             Os::Windows => var("LOCALAPPDATA")
                 .map(PathBuf::from)
                 .unwrap_or_else(|| home.join("AppData").join("Local"))
-                .join("OpenBot"),
+                .join("FIN Bot"),
             Os::Linux => var("XDG_DATA_HOME")
                 .map(PathBuf::from)
                 .filter(|path| path.to_string_lossy().starts_with('/'))
@@ -626,7 +626,7 @@ mod tests {
             manifest,
             serde_json::json!({
                 "name": "ai.copilotkit.openbot.recorder",
-                "description": "OpenBot Desktop: lets the Recorder find this computer's OpenBot",
+                "description": "FIN Bot Desktop: lets the Recorder find this computer's FIN Bot",
                 "path": "/Applications/OpenBot.app/Contents/MacOS/openbot",
                 "type": "stdio",
                 "allowed_origins": shared_origins(),
@@ -754,7 +754,7 @@ mod tests {
         expect(Os::Linux, Browser::Edge, plain, &linux("microsoft-edge"));
         expect(Os::Linux, Browser::Chromium, plain, &linux("chromium"));
         let windows = PathBuf::from("/c/Local")
-            .join("OpenBot")
+            .join("FIN Bot")
             .join("recorder")
             .join(file);
         let with_local = UserDirs {
@@ -864,7 +864,7 @@ mod tests {
             home()
                 .join("AppData")
                 .join("Local")
-                .join("OpenBot")
+                .join("FIN Bot")
                 .join("recorder")
                 .join("ai.copilotkit.openbot.recorder.json")
         );
@@ -990,7 +990,7 @@ mod tests {
         );
         assert_eq!(
             got.unwrap_err().said,
-            "Move OpenBot Desktop to Applications to let the Recorder find it."
+            "Move FIN Bot Desktop to Applications to let the Recorder find it."
         );
     }
 
@@ -1031,7 +1031,7 @@ mod tests {
             stable_host_path_with(Os::Mac, &exe, None, mounted("/Volumes/OpenBot/OpenBot.app"))
                 .unwrap_err()
                 .said,
-            "Move OpenBot Desktop to Applications to let the Recorder find it."
+            "Move FIN Bot Desktop to Applications to let the Recorder find it."
         );
         // A mount that is not this app's, or none at all, is never guessed through.
         for unrelated in [
@@ -1151,7 +1151,7 @@ mod tests {
         let exe = Path::new("C:\\Program Files\\OpenBot\\openbot-desktop.exe");
         let written = install(exe, dirs, Os::Windows, &mut writer).unwrap();
         let manifest = local
-            .join("OpenBot")
+            .join("FIN Bot")
             .join("recorder")
             .join("ai.copilotkit.openbot.recorder.json");
         assert_eq!(written, vec![manifest.clone()]);
@@ -1307,7 +1307,7 @@ mod tests {
         let base = std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
             .join("target")
             .join(format!("hook-test-{system}-{}", std::process::id()))
-            .join("O'Brien [OpenBot]");
+            .join("O'Brien [FIN Bot]");
         let runtime = base.join("cli-bundle").join("runtime");
         std::fs::create_dir_all(&runtime).unwrap();
         let source = base.join("waiter.rs");

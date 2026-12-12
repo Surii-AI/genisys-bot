@@ -2,14 +2,14 @@ import { IconCloudOff } from "@/components/icons";
 import { useConnectionLost } from "@/lib/desktop/connection-lost";
 
 /** What the line says while the browser says it is offline. */
-export const OFFLINE_SAID = "You're offline. OpenBot will reconnect by itself.";
+export const OFFLINE_SAID = "You're offline. FIN Bot will reconnect by itself.";
 
 /**
  * What the line says while OpenBot at `host` doesn't answer: the network may be gone, or OpenBot
  * may be down, and from here the two look the same. OpenBot Desktop's launch screen says the same.
  */
 export function unreachableSaid(host: string): string {
-  return `You're offline, or ${host} isn't answering. OpenBot will reconnect by itself.`;
+  return `You're offline, or ${host} isn't answering. FIN Bot will reconnect by itself.`;
 }
 
 /**

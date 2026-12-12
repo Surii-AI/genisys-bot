@@ -49,7 +49,7 @@ test("a rule named by the sentence it was written from says it once", () => {
   ).toBe("Never open Facebook's main site.");
 });
 
-test("a rule nobody described is named by the first sentence of OpenBot's reading, the rest under it", () => {
+test("a rule nobody described is named by the first sentence of FIN Bot's reading, the rest under it", () => {
   expect(
     ruleLabel(
       rule({

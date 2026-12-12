@@ -148,7 +148,7 @@ function draw(markdown: string, at: string) {
   );
 }
 
-test("the vendored opener script is the one OpenBot Desktop pins", () => {
+test("the vendored opener script is the one FIN Bot Desktop pins", () => {
   const lock = readFileSync(
     join(import.meta.dir, "../../desktop/src-tauri/Cargo.lock"),
     "utf8",
@@ -193,7 +193,7 @@ test("an artifact's link is read as that artifact, and nothing else is", () => {
     expect(artifactOfLink(other, places)).toBeNull();
 });
 
-test("in OpenBot Desktop, a Bot's link to its artifact opens it beside the conversation, not in the browser", async () => {
+test("in FIN Bot Desktop, a Bot's link to its artifact opens it beside the conversation, not in the browser", async () => {
   const view = draw(
     `I've updated the [triage proposal](${ARTIFACTS}/${HEIDIS_ARTIFACT}).`,
     "/channel/c-1",

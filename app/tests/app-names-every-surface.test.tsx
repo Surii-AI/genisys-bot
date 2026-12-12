@@ -116,7 +116,7 @@ function app(key: string, displayName: string): AppAccess {
 const NAMED = [
   app("acme-crm", "Acme CRM"),
   app("composio-gmail", "Gmail"),
-  app("openbot-settings", "OpenBot settings"),
+  app("openbot-settings", "FIN Bot settings"),
 ];
 
 /** Whether the server's read of the Bot's apps answers, or fails and leaves the grants alone. */
@@ -217,7 +217,7 @@ async function draw(node: React.ReactNode) {
 function misnamed(text: string): string[] {
   return [
     /Composio/i.test(text) ? "names the broker" : null,
-    /Openbot|openbot-settings/.test(text) ? "spells OpenBot wrong" : null,
+    /Openbot|openbot-settings/.test(text) ? "spells FIN Bot wrong" : null,
     /composio-|acme-crm|GMAIL_/.test(text) ? "shows a key" : null,
   ].filter((why): why is string => why !== null);
 }
@@ -235,7 +235,7 @@ test("the Proactivity tab names a Bot's apps as its Apps page does", async () =>
   const view = await draw(<ProactivityTab agent={AGENT} />);
   const row = await appsRow(view);
   await waitFor(() =>
-    expect(row.textContent).toContain("Gmail, OpenBot settings, Acme CRM"),
+    expect(row.textContent).toContain("Gmail, FIN Bot settings, Acme CRM"),
   );
   expect(misnamed(row.textContent ?? "")).toEqual([]);
 });
@@ -246,6 +246,6 @@ test("with the apps read unanswered, the tab still never names the broker or sho
   const view = await draw(<ProactivityTab agent={AGENT} />);
   const row = await appsRow(view);
   await waitFor(() => expect(row.textContent).toContain("Gmail"));
-  expect(row.textContent).toContain("OpenBot settings");
+  expect(row.textContent).toContain("FIN Bot settings");
   expect(misnamed(row.textContent ?? "")).toEqual([]);
 });

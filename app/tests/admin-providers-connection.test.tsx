@@ -700,7 +700,7 @@ describe.concurrent.skipIf(!asked)(
     for (const engine of engines)
       for (const theme of THEMES)
         for (const window of [WIDE, PHONE])
-          test(`on OpenBot Cloud it names the organization's AI and the admin's own apart, in ${engine}, ${theme}, ${window.width}`, async () => {
+          test(`on FIN Bot Cloud it names the organization's AI and the admin's own apart, in ${engine}, ${theme}, ${window.width}`, async () => {
             const server = new FakeServer();
             const page = await open(
               "/admin/providers",
@@ -749,7 +749,7 @@ describe.concurrent.skipIf(!asked)(
     for (const engine of engines)
       for (const theme of THEMES)
         for (const window of [WIDE, PHONE])
-          test(`on OpenBot Cloud with no organization AI it says each person's own AI lists their models, in ${engine}, ${theme}, ${window.width}`, async () => {
+          test(`on FIN Bot Cloud with no organization AI it says each person's own AI lists their models, in ${engine}, ${theme}, ${window.width}`, async () => {
             const server = new FakeServer();
             server.withoutOrganizationAi();
             const page = await open(
@@ -1073,7 +1073,7 @@ describe.concurrent.skipIf(!asked)(
                   if (state === "fixed") {
                     // Set where OpenBot runs: a row that states it, nothing to press.
                     await provider
-                      .getByText(/Set by whoever runs OpenBot\./)
+                      .getByText(/Set by whoever runs FIN Bot\./)
                       .waitFor();
                     await expectSettled(() =>
                       provider.getByRole("button").count(),
@@ -1395,7 +1395,7 @@ describe.concurrent.skipIf(!asked)(
           }, 60_000);
 
     for (const engine of engines)
-      test(`inside OpenBot Desktop the chooser keeps Desktop's own plan sign-ins, in ${engine}`, async () => {
+      test(`inside FIN Bot Desktop the chooser keeps Desktop's own plan sign-ins, in ${engine}`, async () => {
         const server = new FakeServer();
         server.personal = ownChatGptPlan();
         const page = await open(

@@ -229,7 +229,7 @@ async function fakeFetch(input: RequestInfo | URL, init?: RequestInit) {
         return new NativeResponse(
           JSON.stringify({
             type: "https://open.bot/errors/ai-connection-refused",
-            title: "OpenBot couldn't use that connection.",
+            title: "FIN Bot couldn't use that connection.",
             status: 422,
             detail: connectRefusal,
             code: "AI_CONNECTION_ENGINE_NOT_READY",
@@ -1040,7 +1040,7 @@ for (const isDefault of [false, true]) {
 const PROVIDER_RETIRED = {
   code: "provider-retired",
   detail:
-    "OpenBot no longer offers this AI provider. Remove it and connect another AI.",
+    "FIN Bot no longer offers this AI provider. Remove it and connect another AI.",
 };
 
 /** A connection saved for a provider this app doesn't know, as the server lists it once retired. */
@@ -1168,7 +1168,7 @@ test("a stopped key leads with Replace key, a page that opens its provider's key
   expect(view.getByLabelText(/API key/)).toBeDefined();
 });
 
-test("on OpenBot Cloud the organization's several connections are for whoever has none of their own", async () => {
+test("on FIN Bot Cloud the organization's several connections are for whoever has none of their own", async () => {
   personal = PERSONAL;
   orgList = [entry("anthropic", { isDefault: true }), entry("openai")];
   const { view } = renderAt("/settings/providers");
@@ -1238,7 +1238,7 @@ test("removing a person's last own connection where the organization has an AI s
   ).toBeDefined();
 });
 
-test("disconnecting the organization's last connection on OpenBot Cloud says Bots work only for people with their own", async () => {
+test("disconnecting the organization's last connection on FIN Bot Cloud says Bots work only for people with their own", async () => {
   personal = PERSONAL;
   orgList = [entry("anthropic", { isDefault: true })];
   const { view } = renderAt("/settings/providers/anthropic");

@@ -39,7 +39,7 @@ export const TOO_MANY_REQUESTS = 429;
  * What a person reads for a 429 that came without a sentence of its own (a proxy's). The server's own
  * sentence is said when it sent one.
  */
-export const BUSY = "OpenBot is busy right now. Try again in a moment.";
+export const BUSY = "FIN Bot is busy right now. Try again in a moment.";
 
 /** How long a 429 that didn't say (`Retry-After`) is waited out before asking again. */
 const BUSY_WAIT_MS = 5_000;

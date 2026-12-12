@@ -454,7 +454,7 @@ function NewConversation({ composition }: { composition: string }) {
                 selected.length
                   ? "Add another Bot for a group…"
                   : fallback
-                    ? "OpenBot picks the right Bot, or choose one…"
+                    ? "FIN Bot picks the right Bot, or choose one…"
                     : "Choose a Bot…"
               }
             />

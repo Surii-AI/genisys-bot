@@ -101,9 +101,9 @@ export function RuleReading({
           : null
       }
       explanation={written.explanation}
-      failed="Doesn't compile, so OpenBot won't save it."
+      failed="Doesn't compile, so FIN Bot won't save it."
       heading="What this rule does"
-      passed="Compiles. OpenBot can check it on every action."
+      passed="Compiles. FIN Bot can check it on every action."
       warning={written.warning}
     />
   );

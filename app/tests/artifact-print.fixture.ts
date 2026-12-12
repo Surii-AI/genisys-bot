@@ -133,7 +133,7 @@ export const DECK: SlidesContent = {
         },
         {
           type: "text",
-          text: "Their operations team now runs 40 workflows a day through OpenBot, up from 3 in the pilot.",
+          text: "Their operations team now runs 40 workflows a day through FIN Bot, up from 3 in the pilot.",
         },
         {
           type: "bullets",

@@ -38,7 +38,7 @@ export const Route = createFileRoute("/_authed/admin/boundaries")({
 });
 
 const DESCRIPTION =
-  "Define actions that Bots must never take. OpenBot checks these rules before a Bot acts on its computer or in a connected app.";
+  "Define actions that Bots must never take. FIN Bot checks these rules before a Bot acts on its computer or in a connected app.";
 
 /** Under the list when some rules still use the old rule language: how many, and what to do. */
 function rewriteSaid(count: number): string {

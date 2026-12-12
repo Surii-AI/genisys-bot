@@ -539,7 +539,7 @@ function Page() {
   const pathname = useRouterState({
     select: (state) => state.location.pathname,
   });
-  return <p data-testid="page">OpenBot page {pathname}</p>;
+  return <p data-testid="page">FIN Bot page {pathname}</p>;
 }
 
 function renderAt(path: string) {
@@ -621,7 +621,7 @@ async function openMenu() {
 }
 
 describe("OpenFuse is a registered skin with its own frame", () => {
-  test("the registry hands OpenBot the frame and the three skin screens", () => {
+  test("the registry hands FIN Bot the frame and the three skin screens", () => {
     expect(SKINS.openfuse.Frame).toBe(OpenFuseFrame);
     // Apps is OpenBot's own Connections page, so the skin adds three screens, not four.
     expect(Object.keys(SKINS.openfuse.screens ?? {}).sort()).toEqual([
@@ -633,7 +633,7 @@ describe("OpenFuse is a registered skin with its own frame", () => {
 });
 
 describe("the frame", () => {
-  test("centres OpenBot's default Bot, with what it is waiting on", async () => {
+  test("centres FIN Bot's default Bot, with what it is waiting on", async () => {
     serve();
     renderAt("/connections");
     const centre = await page().findByRole("button", {
@@ -653,7 +653,7 @@ describe("the frame", () => {
    * The bell counted the approval inbox its own way, so a task that couldn't finish was in
    * OpenBot's Bots badge and not on the bell. It shows OpenBot's count.
    */
-  test("the bell says the same number as OpenBot's Bots badge, tasks included", async () => {
+  test("the bell says the same number as FIN Bot's Bots badge, tasks included", async () => {
     serve({
       attention: [
         attentionOf(fuse.id, fuse.name, {
@@ -722,11 +722,11 @@ describe("the frame", () => {
       ),
     );
     expect(page().getByTestId("page").textContent).toBe(
-      "OpenBot page /channel/c-scout",
+      "FIN Bot page /channel/c-scout",
     );
   });
 
-  test("the five tabs lead to OpenBot's chat and the skin's own screens", async () => {
+  test("the five tabs lead to FIN Bot's chat and the skin's own screens", async () => {
     serve();
     renderAt("/s/goals");
     const nav = await page().findByRole("navigation", { name: PRODUCT });
@@ -935,7 +935,7 @@ describe("the frame wears the deployment's brand, not the skin's name", () => {
     },
   );
 
-  test("the centre Bot is drawn with its own OpenBot avatar", async () => {
+  test("the centre Bot is drawn with its own FIN Bot avatar", async () => {
     serve();
     renderAt("/connections");
     const centre = await page().findByRole("button", { name: /Switch Bot$/ });
@@ -962,7 +962,7 @@ describe("the frame wears the deployment's brand, not the skin's name", () => {
   });
 });
 
-describe("every OpenBot surface stays reachable", () => {
+describe("every FIN Bot surface stays reachable", () => {
   // A row's name is its title and then its one line of detail, so each is matched from its start.
   const surfaces: [RegExp, string][] = [
     [/^Main chat/, "/channel/c-fuse"],
@@ -1001,7 +1001,7 @@ describe("every OpenBot surface stays reachable", () => {
   });
 
   test.each(["admin", "user"] as const)(
-    "the menu draws OpenBot's whole navigation list for a %s",
+    "the menu draws FIN Bot's whole navigation list for a %s",
     async (role) => {
       serve({ role });
       renderAt("/s/goals");
@@ -1067,7 +1067,7 @@ describe("every OpenBot surface stays reachable", () => {
   });
 });
 
-describe("each tab is OpenBot's own sections for the centre Bot", () => {
+describe("each tab is FIN Bot's own sections for the centre Bot", () => {
   test("Activity shows what the Bot waits on you for, and its work", async () => {
     serve();
     renderAt("/s/activity");
@@ -1088,7 +1088,7 @@ describe("each tab is OpenBot's own sections for the centre Bot", () => {
     );
   });
 
-  test("Ideas shows only the centre Bot's suggestions and starts one through OpenBot", async () => {
+  test("Ideas shows only the centre Bot's suggestions and starts one through FIN Bot", async () => {
     const calls = serve();
     renderAt("/s/ideas");
     expect(
@@ -1117,7 +1117,7 @@ describe("each tab is OpenBot's own sections for the centre Bot", () => {
     expect(page().queryByText("Watch the competition")).toBeNull();
   });
 
-  test("a routine is paused from Routines through OpenBot's own switch", async () => {
+  test("a routine is paused from Routines through FIN Bot's own switch", async () => {
     const calls = serve();
     renderAt("/s/goals");
     // The switch is on the routine's page, opened from its row.
@@ -1140,7 +1140,7 @@ describe("each tab is OpenBot's own sections for the centre Bot", () => {
     );
   });
 
-  test("the bell lists what is waiting and decides through OpenBot's approvals", async () => {
+  test("the bell lists what is waiting and decides through FIN Bot's approvals", async () => {
     const calls = serve();
     renderAt("/s/goals");
     fireEvent.click(
@@ -1164,7 +1164,7 @@ describe("each tab is OpenBot's own sections for the centre Bot", () => {
 });
 
 describe("the rules the frame runs on", () => {
-  test("the centre follows the conversation, then the choice, then OpenBot's default", () => {
+  test("the centre follows the conversation, then the choice, then FIN Bot's default", () => {
     const agents = [scout, fuse];
     expect(centreBot(agents, null, undefined)?.id).toBe(fuse.id);
     expect(centreBot(agents, scout.id, undefined)?.id).toBe(scout.id);

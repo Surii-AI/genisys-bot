@@ -52,7 +52,7 @@ const SCENES: ReelScene[] = [
     id: "teams",
     caption: "Built for teams. With full governance, admin and audit.",
     label:
-      "Four teams around one OpenBot, with policies, an audit trail and access",
+      "Four teams around one FIN Bot, with policies, an audit trail and access",
     from: 6,
   },
   { ...DEPLOY, from: 12.75 },

@@ -416,7 +416,7 @@ test("a server with no way to start a computer leaves the screen as it was: off,
 
 test("a computer the organization has no room for says why it stays off, calmly, instead of that it starts when the Bot uses it", async () => {
   const atLimit =
-    "This organization already has 1 computer, the most OpenBot allows it. Ask an admin to make room.";
+    "This organization already has 1 computer, the most FIN Bot allows it. Ask an admin to make room.";
   let asked = 0;
   globalThis.fetch = (async (input, init) => {
     const path = String(input);
@@ -488,7 +488,7 @@ test("beside a conversation, a computer at the limit shows the whole sentence an
   // The end-to-end run: "General Assistant has control · Take control" sat over the blocked state, cutting its
   // sentence and covering the admin's Open Computers, which could not be clicked.
   const atLimit =
-    "This organization already has 1 computer, the most OpenBot allows it. Ask an admin to make room.";
+    "This organization already has 1 computer, the most FIN Bot allows it. Ask an admin to make room.";
   globalThis.fetch = (async (input, init) => {
     const path = String(input);
     if (path.endsWith("/wake") && init?.method === "POST") {

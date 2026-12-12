@@ -56,13 +56,13 @@ test("on the first section nothing is done yet", () => {
  * "Set up OpenBot" heads the window only on the first screen, which has no heading of its own.
  * A step with its own heading says it as a line, so each screen has one h1.
  */
-test("the sidebar says Set up OpenBot as the heading on the first screen only", () => {
-  const first = render(<SetupRail heading label="Where OpenBot runs" />);
+test("the sidebar says Set up FIN Bot as the heading on the first screen only", () => {
+  const first = render(<SetupRail heading label="Where FIN Bot runs" />);
   const aside = first.getByRole("complementary", {
-    name: "Where OpenBot runs",
+    name: "Where FIN Bot runs",
   });
   expect(
-    within(aside).getByRole("heading", { level: 1, name: "Set up OpenBot" }),
+    within(aside).getByRole("heading", { level: 1, name: "Set up FIN Bot" }),
   ).toBeTruthy();
   cleanup();
 
@@ -74,21 +74,21 @@ test("the sidebar says Set up OpenBot as the heading on the first screen only", 
   const rail = step.getByRole("complementary", { name: "Setup" });
   expect(within(rail).queryByRole("heading")).toBeNull();
   expect(rail.querySelector("p.rail-title")?.textContent).toBe(
-    "Set up OpenBot",
+    "Set up FIN Bot",
   );
   // Its rows follow the name and the line: the sections down the side.
   expect(within(rail).getByRole("list", { name: "Setup" })).toBeTruthy();
 });
 
-test("the sidebar leads with OpenBot's name, by CopilotKit only where asked", () => {
+test("the sidebar leads with FIN Bot's name, by CopilotKit only where asked", () => {
   const plain = render(<SetupRail />);
   expect(plain.container.querySelector(".lockup")?.textContent).toBe(
-    "OpenBot™",
+    "FIN Bot™",
   );
   cleanup();
   const account = render(<SetupRail byCopilotKit />);
   expect(account.container.querySelector(".lockup")?.textContent).toBe(
-    "OpenBot™by CopilotKit",
+    "FIN Bot™by CopilotKit",
   );
 });
 
@@ -106,13 +106,13 @@ test("the sidebar's foot holds what runs behind the step, and is absent with not
   cleanup();
 
   const withFoot = render(
-    <SetupRail foot={<p>Installing OpenBot in the background.</p>}>
+    <SetupRail foot={<p>Installing FIN Bot in the background.</p>}>
       <Sections at="Account" />
     </SetupRail>,
   );
   const rail = withFoot.getByRole("complementary", { name: "Setup" });
   const foot = rail.querySelector(".rail-foot");
-  expect(foot?.textContent).toBe("Installing OpenBot in the background.");
+  expect(foot?.textContent).toBe("Installing FIN Bot in the background.");
   // Last in the sidebar, under the sections.
   expect(rail.lastElementChild).toBe(foot);
 });
@@ -152,6 +152,6 @@ test("the orb's stylesheet goes to the head once, not into the lockup's text", (
   expect(sheets).toHaveLength(1);
   expect(container.querySelector("style")).toBeNull();
   expect(container.querySelectorAll(".lockup")[1]?.textContent).toBe(
-    "OpenBot™by CopilotKit",
+    "FIN Bot™by CopilotKit",
   );
 });

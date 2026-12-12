@@ -447,7 +447,7 @@ function openAt(url: string) {
   ).happyDOM.setURL(url);
 }
 
-test("in OpenBot Desktop connected to OpenBot Cloud, Copy link copies the link on my.open.bot, not on this computer", async () => {
+test("in FIN Bot Desktop connected to FIN Bot Cloud, Copy link copies the link on my.open.bot, not on this computer", async () => {
   // Desktop serves its window from this computer and relays to the OpenBot it is connected to.
   openAt("http://127.0.0.1:62378/bots/expenses");
   installDesktopShell({
@@ -640,7 +640,7 @@ test("a public Bot that is not published says everyone in the organization can u
   ).toBeTruthy();
   expect(view.getByText("Choose who to publish it to")).toBeTruthy();
   expect(document.body.textContent).not.toMatch(/Only the people and teams/);
-  expect(document.body.textContent).not.toMatch(/on OpenBot/);
+  expect(document.body.textContent).not.toMatch(/on FIN Bot/);
   expect(document.body.textContent).not.toMatch(/Not published/);
   expect(view.queryByText(/Only you can use it/)).toBeNull();
 });

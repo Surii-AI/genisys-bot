@@ -122,7 +122,7 @@ test("where no Bot can have a computer of its own, the row says so and the switc
       isolated.hasAttribute("data-disabled"),
   ).toBe(true);
   expect(view.container.textContent).toContain(
-    "This OpenBot can't give a Bot a computer of its own.",
+    "This FIN Bot can't give a Bot a computer of its own.",
   );
   // Every other switch is the admin's as before.
   const browser = view.getByRole("switch", { name: "Cloud browser" });
@@ -139,6 +139,6 @@ test("where it can, the row is the admin's switch as before", async () => {
     "People may give a Bot a computer of its own instead of sharing theirs.",
   );
   expect(view.container.textContent).not.toContain(
-    "This OpenBot can't give a Bot a computer of its own.",
+    "This FIN Bot can't give a Bot a computer of its own.",
   );
 });

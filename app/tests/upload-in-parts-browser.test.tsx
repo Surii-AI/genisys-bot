@@ -422,7 +422,7 @@ async function answer(request: Request, path: string): Promise<Response> {
             type: "about:blank",
             title: "Unavailable.",
             status: 503,
-            detail: "OpenBot is busy.",
+            detail: "FIN Bot is busy.",
           },
           {
             status: 503,
@@ -875,7 +875,7 @@ describe.skipIf(!asked)("a large file attaches over a slow connection", () => {
      * page had read the deployment answer, went in one request for good, and every try of it was
      * cut off. How a file goes is decided when it is sent, from the deployment answer itself.
      */
-    test(`a file picked before the page has read how OpenBot takes files still goes in parts, in ${engine}`, async () => {
+    test(`a file picked before the page has read how FIN Bot takes files still goes in parts, in ${engine}`, async () => {
       server = freshServer(true);
       let answerDeployment = () => {};
       server.holdDeployment = new Promise<void>((resolve) => {
@@ -1036,7 +1036,7 @@ describe.skipIf(!asked)("a large file attaches over a slow connection", () => {
       }
     }, 60_000);
 
-    test("an OpenBot that doesn't offer parts gets every file in one request, in chromium", async () => {
+    test("a FIN Bot that doesn't offer parts gets every file in one request, in chromium", async () => {
       server = freshServer(false);
       const page = await open("chromium");
       try {

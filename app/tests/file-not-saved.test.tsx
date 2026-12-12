@@ -61,13 +61,13 @@ test("a save the run ended under, closed by the runtime, is read as not done", (
       status: "error",
       reason: "missing_terminal_event",
       message:
-        "The Bot stopped part way because OpenBot restarted. Ask the Bot to carry on.",
+        "The Bot stopped part way because FIN Bot restarted. Ask the Bot to carry on.",
     }),
   );
   expect(cut?.ok).toBe(false);
   expect(cut?.refused).toBeUndefined();
   expect(cut?.reason).toBe(
-    "The Bot stopped part way because OpenBot restarted. Ask the Bot to carry on.",
+    "The Bot stopped part way because FIN Bot restarted. Ask the Bot to carry on.",
   );
   const stopped = readOutcome(
     JSON.stringify({

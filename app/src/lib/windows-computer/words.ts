@@ -19,7 +19,7 @@ export function windowsMachineSaid(machine: WindowsComputerMachine): string {
       return "Creating. This takes a few minutes.";
     case "ready":
       return error
-        ? `Ready. ${error} OpenBot tries to put it to sleep again when it's next idle.`
+        ? `Ready. ${error} FIN Bot tries to put it to sleep again when it's next idle.`
         : "Ready";
     case "sleeping":
       return error

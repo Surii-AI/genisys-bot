@@ -467,7 +467,7 @@ test("what would happen reads as the screen does: the outcome, the action, each 
   cleanup();
   const unclear = await drawCall(call("call-what-if-unclear"));
   await unclear.findByText(
-    "OpenBot couldn't tell which Bot or action you mean. Name the Bot, how it's started and what it would do.",
+    "FIN Bot couldn't tell which Bot or action you mean. Name the Bot, how it's started and what it would do.",
   );
   expect(unclear.container.querySelector("[data-layer]")).toBeNull();
 });

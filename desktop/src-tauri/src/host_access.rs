@@ -2711,7 +2711,7 @@ fn engine_failure_message(raw: &str, config: &HostAccessConfig) -> String {
     }
     if lower.contains("sandbox image is unavailable") || lower.contains("no such image") {
         return "Nothing ran: the local sandbox's software is missing from this computer. \
-                Restarting OpenBot downloads it again; ask the person to restart OpenBot, then try \
+                Restarting FIN Bot downloads it again; ask the person to restart FIN Bot, then try \
                 again."
             .into();
     }
@@ -2725,7 +2725,7 @@ fn engine_failure_message(raw: &str, config: &HostAccessConfig) -> String {
     {
         return format!(
             "Nothing ran: {engine}, which runs the local sandbox, is not answering. Ask the \
-             person to restart OpenBot, then try again."
+             person to restart FIN Bot, then try again."
         );
     }
     if lower.contains("mounts denied") || lower.contains("is not shared from the host") {
@@ -2753,7 +2753,7 @@ fn engine_failure_message(raw: &str, config: &HostAccessConfig) -> String {
         );
     }
     "Nothing ran: the local sandbox could not start the command, and trying again will not help. \
-     Tell the person the reason is in OpenBot's log (Settings, This computer, Open log folder)."
+     Tell the person the reason is in FIN Bot's log (Settings, This computer, Open log folder)."
         .into()
 }
 
@@ -3506,7 +3506,7 @@ mod tests {
                 return Ok(());
             }
             Err(HostAccessError::Denied(
-                "Declined in OpenBot Desktop.".into(),
+                "Declined in FIN Bot Desktop.".into(),
             ))
         }
 
@@ -3622,7 +3622,7 @@ mod tests {
         assert_eq!(approval.asked.load(Ordering::SeqCst), 2);
         assert_eq!(
             public_error_message(&next, &inner.config),
-            "Declined in OpenBot Desktop."
+            "Declined in FIN Bot Desktop."
         );
         assert!(!inner.state.lock().unwrap().grants["grant"].revoked);
     }
@@ -3766,7 +3766,7 @@ mod tests {
         );
         assert_eq!(
             posted("op-next").unwrap()["error"],
-            "Declined in OpenBot Desktop."
+            "Declined in FIN Bot Desktop."
         );
         assert_eq!(posted("op-gone").unwrap()["ok"], false);
         // A worker frees its Bot just after posting its result.
@@ -3791,7 +3791,7 @@ mod tests {
         fn confirm_write(&self, _: &WritePrompt) -> HostAccessResult<()> {
             self.asked_to_change.fetch_add(1, Ordering::SeqCst);
             Err(HostAccessError::Denied(
-                "Declined in OpenBot Desktop.".into(),
+                "Declined in FIN Bot Desktop.".into(),
             ))
         }
 
@@ -3802,7 +3802,7 @@ mod tests {
             );
             self.asked_to_change.fetch_add(1, Ordering::SeqCst);
             Err(HostAccessError::Denied(
-                "Declined in OpenBot Desktop.".into(),
+                "Declined in FIN Bot Desktop.".into(),
             ))
         }
     }
@@ -3905,7 +3905,7 @@ mod tests {
             let refused = inner.handle_operation(&change(id, kind)).map(|_| ());
             assert_eq!(
                 public_error_message(&refused.unwrap_err(), &inner.config),
-                "Declined in OpenBot Desktop."
+                "Declined in FIN Bot Desktop."
             );
         }
         assert_eq!(approval.asked_to_change.load(Ordering::SeqCst), 2);
@@ -4046,7 +4046,7 @@ mod tests {
         fn confirm_command(&self, _: &CommandPrompt) -> HostAccessResult<()> {
             *self.asked_at.lock().unwrap() = Some(Instant::now());
             Err(HostAccessError::Denied(
-                "Declined in OpenBot Desktop.".into(),
+                "Declined in FIN Bot Desktop.".into(),
             ))
         }
     }
@@ -4071,7 +4071,7 @@ mod tests {
             .unwrap_err();
         assert_eq!(
             public_error_message(&refused, &inner.config),
-            "Declined in OpenBot Desktop."
+            "Declined in FIN Bot Desktop."
         );
         let told = server.seen.lock().unwrap().clone();
         assert_eq!(told.len(), 1, "{told:?}");
@@ -5328,7 +5328,7 @@ mod live {
             sandbox.run("true"),
             Err(
                 "Nothing ran: the local sandbox's software is missing from this computer. \
-                 Restarting OpenBot downloads it again; ask the person to restart OpenBot, then \
+                 Restarting FIN Bot downloads it again; ask the person to restart FIN Bot, then \
                  try again."
                     .into()
             )

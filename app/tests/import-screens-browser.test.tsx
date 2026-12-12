@@ -1235,7 +1235,7 @@ describe.concurrent.skipIf(!asked)("importing a ChatGPT export", () => {
         await page.getByRole("link", { name: "Import" }).first().click();
         await heading(page, "Import");
         // The switch is drawn by its classes alone: unstyled, it has no size to press.
-        await page.getByText("OpenBot reminds you every 30 days").waitFor();
+        await page.getByText("FIN Bot reminds you every 30 days").waitFor();
         await style(page);
         const reminderSwitch = page.getByRole("switch", {
           name: "Remind me to import again",
@@ -1253,7 +1253,7 @@ describe.concurrent.skipIf(!asked)("importing a ChatGPT export", () => {
             checked: false,
           })
           .waitFor();
-        await page.getByText("OpenBot doesn't remind you.").waitFor();
+        await page.getByText("FIN Bot doesn't remind you.").waitFor();
         expect(server.reminderChanges).toEqual([{ enabled: false }]);
         await page.goto(`${ORIGIN}/`);
         await page.locator("[data-slot=imported-from]").first().waitFor();
@@ -1415,7 +1415,7 @@ describe.concurrent.skipIf(!asked)("importing a ChatGPT export", () => {
    * OpenBot Desktop kept Claude Code in step, and when.
    */
   for (const engine of engines)
-    test(`a sync from OpenBot Desktop says Desktop kept the tool in step, not a file the person added, in ${engine}`, async () => {
+    test(`a sync from FIN Bot Desktop says Desktop kept the tool in step, not a file the person added, in ${engine}`, async () => {
       const server = new FakeServer();
       server.imports = [desktopSync()];
       const page = await open(
@@ -1427,7 +1427,7 @@ describe.concurrent.skipIf(!asked)("importing a ChatGPT export", () => {
         await heading(page, "From Claude Code");
         await page
           .getByText(
-            /^OpenBot Desktop kept Claude Code in step on Dec\s8 at \d{1,2}:\d{2}\s?[AP]M\.$/,
+            /^FIN Bot Desktop kept Claude Code in step on Dec\s8 at \d{1,2}:\d{2}\s?[AP]M\.$/,
           )
           .waitFor();
         const html = await page.content();
@@ -1468,7 +1468,7 @@ describe.concurrent.skipIf(!asked)("importing a ChatGPT export", () => {
       );
       try {
         await heading(page, "From Claude Code");
-        await page.getByText("OpenBot Desktop kept Claude Code").waitFor();
+        await page.getByText("FIN Bot Desktop kept Claude Code").waitFor();
         await expectSettled(() => page.getByText(SECRETS_KEPT).count()).toBe(0);
         await expectSettled(() =>
           page.locator("[data-note-code=secret-dropped]").count(),
@@ -1525,7 +1525,7 @@ describe.concurrent.skipIf(!asked)("importing a ChatGPT export", () => {
               id: "aim_0000000000000002",
               status: "failed",
               error:
-                "OpenBot couldn't read part of this file. Try again to carry on from there.",
+                "FIN Bot couldn't read part of this file. Try again to carry on from there.",
               createdAt: "2026-11-30T10:00:00.000Z",
             },
             {

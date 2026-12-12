@@ -114,5 +114,5 @@ export function movedElsewhere(
 export function movedElsewhereSaid(moved: MovedElsewhere): string {
   return moved.sourceName
     ? `Your Bots from ${moved.sourceName} are in ${moved.organizationName}.`
-    : `The Bots you moved to OpenBot Cloud are in ${moved.organizationName}.`;
+    : `The Bots you moved to FIN Bot Cloud are in ${moved.organizationName}.`;
 }

@@ -241,7 +241,7 @@ test("a Bot whose skills run past the first page is read on from its own list, f
   });
 });
 
-test("an OpenBot from before readBotGrants is asked the old way, each Bot's own list, and the menu is the same", async () => {
+test("a FIN Bot from before readBotGrants is asked the old way, each Bot's own list, and the menu is the same", async () => {
   const asked = serveGrants(100, true);
   const { view } = renderHomeMenu();
 

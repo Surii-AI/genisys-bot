@@ -137,7 +137,7 @@ function permissionFor(call: string): string {
   return `${core.includes(plugin) ? `core:${plugin}` : plugin}:allow-${command.replaceAll("_", "-")}`;
 }
 
-describe("the app's page asking OpenBot Desktop", () => {
+describe("the app's page asking FIN Bot Desktop", () => {
   const calls = appCalls();
 
   test("finds the page's calls, the way the app makes them", () => {

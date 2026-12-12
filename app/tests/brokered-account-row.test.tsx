@@ -1002,7 +1002,7 @@ test("a key app's dialog explains the key and links to the provider's page for i
 
   const guide = await view.findByTestId("key-guide");
   expect(guide.textContent).toContain(
-    "OpenBot connects to Gmail with a key from your Gmail account, not a sign-in.",
+    "FIN Bot connects to Gmail with a key from your Gmail account, not a sign-in.",
   );
   expect(guide.textContent).toContain("Connect server");
   const link = view.getByRole("link", { name: /Get a key from Gmail/ });
@@ -1026,12 +1026,12 @@ test("a key app's dialog explains the key and links to the provider's page for i
 const FIREFLIES_KEY: BrokerField = {
   name: "generic_api_key",
   label: "API key",
-  help: "Your Fireflies API key — a secret token that lets OpenBot access your meetings and transcripts. Find it at app.fireflies.ai → Integrations → Fireflies API.",
+  help: "Your Fireflies API key — a secret token that lets FIN Bot access your meetings and transcripts. Find it at app.fireflies.ai → Integrations → Fireflies API.",
   required: true,
   secret: true,
 };
 
-test("a key app's dialog says OpenBot connects it with a key, not that the app has no sign-in", async () => {
+test("a key app's dialog says FIN Bot connects it with a key, not that the app has no sign-in", async () => {
   installDeployment({
     authScheme: "API_KEY",
     composioConfigured: true,
@@ -1046,7 +1046,7 @@ test("a key app's dialog says OpenBot connects it with a key, not that the app h
 
   const guide = await view.findByTestId("key-guide");
   expect(guide.textContent).toContain(
-    "OpenBot connects to Fireflies with a key from your Fireflies account, not a sign-in.",
+    "FIN Bot connects to Fireflies with a key from your Fireflies account, not a sign-in.",
   );
   expect(guide.textContent).not.toMatch(/doesn't offer a sign-in/);
   // And the box is still Fireflies' own, so the connect itself is unchanged.
@@ -1235,7 +1235,7 @@ test("a consent app's Connect leaves for the vendor's own page", async () => {
   }
 });
 
-test("in OpenBot Desktop, the page asks again once the window is back in front", async () => {
+test("in FIN Bot Desktop, the page asks again once the window is back in front", async () => {
   /*
    * The window sends the sign-in to the person's browser and this page stays where it is, so it
    * never arrives here again to confirm on load. The browser hands the person back to the window

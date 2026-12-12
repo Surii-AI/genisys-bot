@@ -104,7 +104,7 @@ test("each part shows its state and memory, and the backend its CLI readiness", 
   const view = render(<StatusWindow readEveryMs={60_000} />);
   const bots = await view.findByRole("region", { name: "App" });
   expect(bots.textContent).toContain("Running · 400 MB");
-  const intelligence = view.getByRole("region", { name: "OpenBot's services" });
+  const intelligence = view.getByRole("region", { name: "FIN Bot's services" });
   await waitFor(() =>
     expect(intelligence.textContent).toContain("Ready · 2.4 GB"),
   );
@@ -121,11 +121,11 @@ test("each part shows its state and memory, and the backend its CLI readiness", 
   ).toMatchObject({ action: "status", stack: "local-abc" });
 });
 
-test("Restart OpenBot restarts its processes; Stop Intelligence stops only the stack", async () => {
+test("Restart FIN Bot restarts its processes; Stop Intelligence stops only the stack", async () => {
   invokeHandler = answers();
   const view = render(<StatusWindow readEveryMs={60_000} />);
   const intelligence = await view.findByRole("region", {
-    name: "OpenBot's services",
+    name: "FIN Bot's services",
   });
   await userEvent.click(
     within(intelligence).getByRole("button", { name: "Stop" }),
@@ -159,7 +159,7 @@ const stopped = {
  * which brings the services up and then OpenBot. Not the services row's Start, which starts only
  * the services and leaves the app stopped.
  */
-test("after Stop, the App row offers Start, and Start starts OpenBot as the main window does", async () => {
+test("after Stop, the App row offers Start, and Start starts FIN Bot as the main window does", async () => {
   invokeHandler = answers({ desktop_status: stopped });
   const view = render(<StatusWindow readEveryMs={60_000} />);
   const app = await view.findByRole("region", { name: "App" });
@@ -191,13 +191,13 @@ test("after Stop, the App row offers Start, and Start starts OpenBot as the main
 test("a Start the main window could not be asked for says so", async () => {
   invokeHandler = async (command) => {
     if (command === "start_openbot_from_status")
-      throw "the OpenBot window is not there";
+      throw "the FIN Bot window is not there";
     return answers({ desktop_status: stopped })(command);
   };
   const view = render(<StatusWindow readEveryMs={60_000} />);
   const app = await view.findByRole("region", { name: "App" });
   await userEvent.click(within(app).getByRole("button", { name: "Start" }));
-  await view.findByText("Starting OpenBot did not finish. Try again.");
+  await view.findByText("Starting FIN Bot did not finish. Try again.");
 });
 
 /** What `local status` answers, at a readiness. */
@@ -228,7 +228,7 @@ test("once a start finishes elsewhere, the services row follows without Refresh"
   };
   const view = render(<StatusWindow readEveryMs={20} />);
   const services = await view.findByRole("region", {
-    name: "OpenBot's services",
+    name: "FIN Bot's services",
   });
   await waitFor(() => expect(services.textContent).toContain("Stopped"));
   // The main window's Start brings everything up. This window's own reading sees the parts.
@@ -242,12 +242,12 @@ test("once a start finishes elsewhere, the services row follows without Refresh"
   await act(async () => said("status:refresh"));
   await waitFor(() =>
     expect(
-      view.getByRole("region", { name: "OpenBot's services" }).textContent,
+      view.getByRole("region", { name: "FIN Bot's services" }).textContent,
     ).toContain("Ready · 2.4 GB"),
   );
   expect(
     within(
-      view.getByRole("region", { name: "OpenBot's services" }),
+      view.getByRole("region", { name: "FIN Bot's services" }),
     ).queryByRole("button", { name: "Start" }),
   ).toBeNull();
 });
@@ -363,17 +363,17 @@ test("a page the webview says is hidden reads nothing, and one read when it show
  * and so did the services row. An update stops OpenBot and starts it again by itself, as the main
  * window's Updating OpenBot says. The App row says Updating, and neither row has Start.
  */
-test("while OpenBot updates, the App row says so and nothing offers Start", async () => {
+test("while FIN Bot updates, the App row says so and nothing offers Start", async () => {
   invokeHandler = answers({ desktop_status: { ...stopped, updating: true } });
   const view = render(<StatusWindow readEveryMs={60_000} />);
   const app = await view.findByRole("region", { name: "App" });
   expect(app.querySelector(".status-state")?.textContent).toBe("Updating");
   expect(within(app).queryAllByRole("button")).toEqual([]);
   expect(app.textContent).toContain(
-    "OpenBot is updating and opens by itself when it's done.",
+    "FIN Bot is updating and opens by itself when it's done.",
   );
   // Nor do the services: the update starts what it needs.
-  const services = view.getByRole("region", { name: "OpenBot's services" });
+  const services = view.getByRole("region", { name: "FIN Bot's services" });
   await waitFor(() => expect(services.textContent).toContain("Stopped"));
   expect(
     within(services)
@@ -389,7 +389,7 @@ test("while OpenBot updates, the App row says so and nothing offers Start", asyn
  */
 test("a Restart that needs Start again says so in the window", async () => {
   const said =
-    "OpenBot couldn't restart with your current settings. Choose Stop OpenBot, then Start OpenBot.";
+    "FIN Bot couldn't restart with your current settings. Choose Stop FIN Bot, then Start FIN Bot.";
   invokeHandler = async (command) => {
     if (command === "restart_openbot") throw { said, detail: "no host token" };
     return answers()(command);
@@ -420,11 +420,11 @@ test("below the security floor, nothing is offered to start and the window says 
   });
   const view = render(<StatusWindow readEveryMs={60_000} />);
   const services = await view.findByRole("region", {
-    name: "OpenBot's services",
+    name: "FIN Bot's services",
   });
   await waitFor(() =>
     expect(services.textContent).toContain(
-      "This version of OpenBot has a security problem. Update to keep using it.",
+      "This version of FIN Bot has a security problem. Update to keep using it.",
     ),
   );
   expect(within(services).queryByRole("button", { name: "Start" })).toBeNull();
@@ -503,7 +503,7 @@ test("the back end's stack id goes only to Copy diagnostics", async () => {
     },
   });
   const view = render(<StatusWindow readEveryMs={60_000} />);
-  await view.findByRole("region", { name: "OpenBot's services" });
+  await view.findByRole("region", { name: "FIN Bot's services" });
   expect(view.container.textContent).not.toContain("local-08ff56ec9469e95e");
   await userEvent.click(view.getByRole("button", { name: "Copy diagnostics" }));
   await waitFor(() =>
@@ -513,7 +513,7 @@ test("the back end's stack id goes only to Copy diagnostics", async () => {
 
 test("diagnostics carry versions, places and memory, and nothing secret", () => {
   const text = diagnostics(running, "ready");
-  expect(text).toContain("OpenBot Desktop 0.2.0");
+  expect(text).toContain("FIN Bot Desktop 0.2.0");
   expect(text).toContain(
     "Installed in /Users/someone/OpenBot, app on port 3010",
   );
@@ -618,11 +618,11 @@ test("every label and value on the Status window is in plain words, and the tech
     expect({ state, technical }).toEqual({ state, technical: [] });
     // Each part has its place and says what it is, in the words setup uses.
     expect(
-      view.getByRole("region", { name: "Software OpenBot runs on" })
+      view.getByRole("region", { name: "Software FIN Bot runs on" })
         .textContent,
     ).toContain(state === "running" ? "Running" : "Not running");
     expect(
-      view.queryByRole("region", { name: "OpenBot's services" }),
+      view.queryByRole("region", { name: "FIN Bot's services" }),
     ).not.toBeNull();
     expect(
       view.container.querySelector(".status-details")?.textContent,
@@ -669,7 +669,7 @@ function appRow(view: ReturnType<typeof render>) {
  * under way until it was over. The native side says it is stopping (`stopping`) until it is done,
  * and the row says so the whole time.
  */
-test("Stop says Stopping OpenBot… at once and keeps saying it until the stop is over", async () => {
+test("Stop says Stopping FIN Bot… at once and keeps saying it until the stop is over", async () => {
   let now: Record<string, unknown> = running;
   invokeHandler = async (command, args) => {
     if (command === "desktop_status") return now;
@@ -687,7 +687,7 @@ test("Stop says Stopping OpenBot… at once and keeps saying it until the stop i
   // The window has read the status again since: the stop is still under way.
   await waitFor(() => expect(statusReads().length).toBeGreaterThan(reads));
   await settled();
-  expect(view.getByText("Stopping OpenBot…")).toBeTruthy();
+  expect(view.getByText("Stopping FIN Bot…")).toBeTruthy();
   expect(appRow(view)).toEqual({
     state: "Stopping",
     buttons: [
@@ -699,7 +699,7 @@ test("Stop says Stopping OpenBot… at once and keeps saying it until the stop i
   now = stopped;
   await act(async () => said("status:refresh"));
   await waitFor(() => expect(appRow(view).state).toBe("Stopped"));
-  expect(view.queryByText("Stopping OpenBot…")).toBeNull();
+  expect(view.queryByText("Stopping FIN Bot…")).toBeNull();
   expect(appRow(view).buttons).toEqual([{ name: "Start", disabled: false }]);
 });
 
@@ -708,7 +708,7 @@ test("Stop says Stopping OpenBot… at once and keeps saying it until the stop i
  * row stays Starting, with nothing to press, until the native side says the start is over: running,
  * or, when it didn't start, Stopped with Start again.
  */
-test("Start says Starting OpenBot… until the start is over, whichever way it went", async () => {
+test("Start says Starting FIN Bot… until the start is over, whichever way it went", async () => {
   let now: Record<string, unknown> = stopped;
   invokeHandler = async (command, args) => {
     if (command === "desktop_status") return now;
@@ -722,7 +722,7 @@ test("Start says Starting OpenBot… until the start is over, whichever way it w
   await userEvent.click(within(app).getByRole("button", { name: "Start" }));
   await waitFor(() => expect(statusReads().length).toBeGreaterThan(reads));
   await settled();
-  expect(view.getByText("Starting OpenBot…")).toBeTruthy();
+  expect(view.getByText("Starting FIN Bot…")).toBeTruthy();
   expect(appRow(view)).toEqual({
     state: "Starting",
     buttons: [{ name: "Start", disabled: true }],
@@ -733,14 +733,14 @@ test("Start says Starting OpenBot… until the start is over, whichever way it w
     expect(appRow(view).buttons).toEqual([{ name: "Start", disabled: false }]),
   );
   expect(appRow(view).state).toBe("Stopped");
-  expect(view.queryByText("Starting OpenBot…")).toBeNull();
+  expect(view.queryByText("Starting FIN Bot…")).toBeNull();
   // Pressed again, and this time OpenBot comes up: the row says Running.
   await userEvent.click(within(app).getByRole("button", { name: "Start" }));
   await waitFor(() => expect(appRow(view).state).toBe("Starting"));
   now = running;
   await act(async () => said("status:refresh"));
   await waitFor(() => expect(appRow(view).state).toBe("Running · 400 MB"));
-  expect(view.queryByText("Starting OpenBot…")).toBeNull();
+  expect(view.queryByText("Starting FIN Bot…")).toBeNull();
 });
 
 /** Refresh reads everything, memory and the services' readiness: it says so while it does. */

@@ -1087,7 +1087,7 @@ function KeyGuideNote({
   return (
     <div className="mb-3 flex flex-col gap-1.5 text-sm" data-testid="key-guide">
       <p>
-        OpenBot connects to {vendor} with a key from your {vendor} account, not
+        FIN Bot connects to {vendor} with a key from your {vendor} account, not
         a sign-in.
       </p>
       {guide ? <p className="text-muted-foreground">{guide.steps}</p> : null}

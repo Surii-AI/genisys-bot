@@ -133,7 +133,7 @@ function comeForward(why: string) {
  */
 /** The restart screen's words when setup found that only a Windows restart lets it carry on. */
 const SETUP_NEEDS_RESTART =
-  "Windows needs to restart to finish setting up the software OpenBot runs on. OpenBot opens again after you sign back in.";
+  "Windows needs to restart to finish setting up the software FIN Bot runs on. FIN Bot opens again after you sign back in.";
 
 /** What the window says while Windows's own servicing holds the Windows check. */
 const WINDOWS_BUSY =
@@ -189,7 +189,7 @@ function hostOf(address: string): string {
 
 /** Said while a saved sign-in's OpenBot doesn't answer, and the window opens it again by itself. */
 function reconnectingLine(host: string): string {
-  return `You're offline, or ${host} isn't answering. OpenBot will reconnect by itself.`;
+  return `You're offline, or ${host} isn't answering. FIN Bot will reconnect by itself.`;
 }
 
 type Opening = {
@@ -353,12 +353,12 @@ function Setup() {
   }
   return (
     <SetupPage
-      heading="Getting OpenBot ready"
+      heading="Getting FIN Bot ready"
       className="launch-layout"
       rail={
         <aside className="rail" aria-label="Startup">
           <Lockup />
-          <h1 className="rail-title">Getting OpenBot ready</h1>
+          <h1 className="rail-title">Getting FIN Bot ready</h1>
         </aside>
       }
     >
@@ -376,7 +376,7 @@ function Setup() {
           </div>
         </>
       ) : launch.at === "opening" ? (
-        <StatusLine>Opening OpenBot…</StatusLine>
+        <StatusLine>Opening FIN Bot…</StatusLine>
       ) : (
         <p className="lede" role="status">
           Checking your saved setup…
@@ -969,7 +969,7 @@ function LocalSetup({ address, choose }: { address: string; choose: boolean }) {
         step: "engine",
         ok: true,
         running: true,
-        detail: "Checking the software OpenBot needs.",
+        detail: "Checking the software FIN Bot needs.",
       },
     ]);
     setPreparation({ key: installationKey, status: "preparing" });
@@ -1428,7 +1428,7 @@ function LocalSetup({ address, choose }: { address: string; choose: boolean }) {
         : {
             at: "failed",
             problem: local.problem ?? {
-              said: local.blocked?.said ?? "OpenBot didn't start. Try again.",
+              said: local.blocked?.said ?? "FIN Bot didn't start. Try again.",
             },
           },
     );
@@ -1619,7 +1619,7 @@ function LocalSetup({ address, choose }: { address: string; choose: boolean }) {
   // Nothing else on this screen can be done until the machine allows it, so nothing else is shown.
   if (blockerFailure) {
     return (
-      <SetupPage heading="OpenBot could not check Windows setup">
+      <SetupPage heading="FIN Bot could not check Windows setup">
         <Failure problem={blockerFailure} />
       </SetupPage>
     );
@@ -1639,7 +1639,7 @@ function LocalSetup({ address, choose }: { address: string; choose: boolean }) {
 
   if (checkingResume || checkingWindows) {
     return (
-      <SetupPage heading="Getting OpenBot ready">
+      <SetupPage heading="Getting FIN Bot ready">
         <p className="lede" role="status">
           {windowsBusy
             ? WINDOWS_BUSY
@@ -1706,11 +1706,11 @@ function LocalSetup({ address, choose }: { address: string; choose: boolean }) {
             <h1>
               {installationReady
                 ? "Installation complete"
-                : "Installing OpenBot"}
+                : "Installing FIN Bot"}
             </h1>
             <p className="lede">
               {installationReady
-                ? "OpenBot’s local software is ready. Next, connect your AI."
+                ? "FIN Bot’s local software is ready. Next, connect your AI."
                 : INSTALL_BLURB}
             </p>
           </div>
@@ -1759,7 +1759,7 @@ function LocalSetup({ address, choose }: { address: string; choose: boolean }) {
                   >
                     {preparation?.status === "failed"
                       ? "Retry installation"
-                      : "Install OpenBot"}
+                      : "Install FIN Bot"}
                   </button>
                 )}
               </div>
@@ -1857,7 +1857,7 @@ function LocalSetup({ address, choose }: { address: string; choose: boolean }) {
             returningToInstallation ? undefined : (
               <BehindRow
                 row={behind({
-                  done: "OpenBot starts as soon as you connect your AI.",
+                  done: "FIN Bot starts as soon as you connect your AI.",
                 })}
               />
             )
@@ -1927,7 +1927,7 @@ function LocalSetup({ address, choose }: { address: string; choose: boolean }) {
       label="Update progress"
       steps={[
         {
-          step: "Updating OpenBot",
+          step: "Updating FIN Bot",
           ok: true,
           running: true,
           detail: updating.detail,
@@ -1988,10 +1988,10 @@ function LocalSetup({ address, choose }: { address: string; choose: boolean }) {
      * "OpenBot is stopped", so the window said two things at once.
      */
     const phase = updatingSelf
-      ? "Updating OpenBot"
+      ? "Updating FIN Bot"
       : operating
-        ? "Starting OpenBot"
-        : "OpenBot is stopped";
+        ? "Starting FIN Bot"
+        : "FIN Bot is stopped";
     return (
       <SetupPage
         className={`restart-layout ${operating ? "update-layout" : "returning-layout"}`}
@@ -2000,7 +2000,7 @@ function LocalSetup({ address, choose }: { address: string; choose: boolean }) {
           <TaskRail
             task={phase}
             headed={operating}
-            label={updatingSelf ? "Update progress" : "OpenBot progress"}
+            label={updatingSelf ? "Update progress" : "FIN Bot progress"}
             stagesLabel={updatingSelf ? "Update stages" : "Stages"}
             steps={local.steps.filter((row) => !row.note && !row.pending)}
           />
@@ -2011,7 +2011,7 @@ function LocalSetup({ address, choose }: { address: string; choose: boolean }) {
             : appBehind
               ? forSecurity(displayedFailure) && displayedFailure
                 ? displayedFailure.said
-                : "Update OpenBot"
+                : "Update FIN Bot"
               : roomShort
                 ? ROOM_HEADING
                 : phase
@@ -2023,7 +2023,7 @@ function LocalSetup({ address, choose }: { address: string; choose: boolean }) {
               // part takes. "This usually takes a minute or two" sat over "About 3 minutes left"
               // on Windows G, and the start took four. It says everything runs here, so the wait has a
               // reason, in the setup screens' plain words: never "backend" (`TECHNICAL` in the tests).
-              "Everything OpenBot needs runs on your computer. OpenBot opens by itself when it's ready."
+              "Everything FIN Bot needs runs on your computer. FIN Bot opens by itself when it's ready."
             : roomShort
               ? resourcesShortSaid(roomShort)
               : "Your installation and saved connections are ready to reopen.")
@@ -2128,7 +2128,7 @@ function LocalSetup({ address, choose }: { address: string; choose: boolean }) {
       local.at === "start" &&
       local.stopped &&
       !local.problem &&
-      local.blocked?.said === "OpenBot did not start." &&
+      local.blocked?.said === "FIN Bot did not start." &&
       leftoverVolumes.length === 0
         ? recoveryFailure
         : null;
@@ -2141,14 +2141,14 @@ function LocalSetup({ address, choose }: { address: string; choose: boolean }) {
             <h1>Finishing setup</h1>
             <p className="lede">
               {readyToOpen
-                ? "OpenBot is ready on this computer."
+                ? "FIN Bot is ready on this computer."
                 : leftoverVolumes.length > 0
-                  ? "OpenBot starts once you choose what happens to the data a previous installation left."
+                  ? "FIN Bot starts once you choose what happens to the data a previous installation left."
                   : // Not "setting up" over a failure: it isn't, and the line pushed Retry below
                     // the fold at the window's smallest size.
                     local.stopped && (startFailure ?? local.problem)
-                    ? "OpenBot didn't start. See what to do below."
-                    : "OpenBot is setting up on this computer. This can take a few minutes."}
+                    ? "FIN Bot didn't start. See what to do below."
+                    : "FIN Bot is setting up on this computer. This can take a few minutes."}
             </p>
           </header>
           <div className="setup-body">
@@ -2233,7 +2233,7 @@ function LocalSetup({ address, choose }: { address: string; choose: boolean }) {
                     !readyToOpen || busy || showing || handingOver !== null
                   }
                 >
-                  Open OpenBot
+                  Open FIN Bot
                 </button>
               </div>
             )}
@@ -2259,7 +2259,7 @@ function LocalSetup({ address, choose }: { address: string; choose: boolean }) {
         onClick={showOpenBot}
         disabled={busy || showing}
       >
-        Show OpenBot
+        Show FIN Bot
       </button>
       <button
         type="button"
@@ -2267,7 +2267,7 @@ function LocalSetup({ address, choose }: { address: string; choose: boolean }) {
         onClick={stop}
         disabled={busy || showing}
       >
-        Stop OpenBot
+        Stop FIN Bot
       </button>
     </div>
   );
@@ -2278,13 +2278,13 @@ function LocalSetup({ address, choose }: { address: string; choose: boolean }) {
       rail={
         displayedFailure && steps.length > 0 ? (
           <TaskRail
-            task="Starting OpenBot"
-            label="OpenBot progress"
+            task="Starting FIN Bot"
+            label="FIN Bot progress"
             stagesLabel="Stages"
             steps={steps}
           />
         ) : (
-          <TaskRail label="OpenBot" />
+          <TaskRail label="FIN Bot" />
         )
       }
       footer={statusActions}
@@ -2292,10 +2292,10 @@ function LocalSetup({ address, choose }: { address: string; choose: boolean }) {
         forSecurity(displayedFailure) && displayedFailure
           ? displayedFailure.said
           : appTooOld(displayedFailure)
-            ? "Update OpenBot"
+            ? "Update FIN Bot"
             : displayedFailure
-              ? "OpenBot stopped"
-              : "OpenBot is running"
+              ? "FIN Bot stopped"
+              : "FIN Bot is running"
       }
     >
       {/* The back end runs the release it had: information, said where the lede goes. Nothing
@@ -2307,7 +2307,7 @@ function LocalSetup({ address, choose }: { address: string; choose: boolean }) {
       )}
       {!displayedFailure && !releaseNotice && !backEndNotice && (
         <p className="lede">
-          OpenBot is open in this window. You can also show it or stop it from
+          FIN Bot is open in this window. You can also show it or stop it from
           its icon in {trayPlace()}.
         </p>
       )}
@@ -2331,8 +2331,8 @@ function LocalSetup({ address, choose }: { address: string; choose: boolean }) {
           {displayedFailure && <Failure problem={displayedFailure} />}
         </>
       )}
-      {stopping && <StatusLine>Stopping OpenBot…</StatusLine>}
-      {showing && <StatusLine>Loading OpenBot…</StatusLine>}
+      {stopping && <StatusLine>Stopping FIN Bot…</StatusLine>}
+      {showing && <StatusLine>Loading FIN Bot…</StatusLine>}
 
       {/* Under the buttons, as on the stopped screen. A disclosure draws a rule above itself, and
           first in the card it opened the card on a line with nothing above it. */}
@@ -2391,7 +2391,7 @@ function TaskRail({
           />
         </>
       )}
-      <div className="rail-foot">OpenBot (Self-Contained)</div>
+      <div className="rail-foot">FIN Bot (Self-Contained)</div>
     </aside>
   );
 }

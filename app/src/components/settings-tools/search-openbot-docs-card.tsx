@@ -134,7 +134,7 @@ function PassageText({ text, cut = true }: { text: string; cut?: boolean }) {
 function ReadMore({ href, about }: { href: string; about: string }) {
   return (
     <a
-      aria-label={`Read more about ${about} in OpenBot's docs`}
+      aria-label={`Read more about ${about} in FIN Bot's docs`}
       className="inline-flex items-center gap-0.5 self-start rounded-md font-medium text-primary text-xs underline-offset-2 outline-none hover:underline focus-visible:underline focus-visible:ring-3 focus-visible:ring-ring"
       data-read-more
       href={href}
@@ -193,8 +193,8 @@ export function SearchOpenBotDocsCard({
       <SettingsReadCard
         caption={
           section.parts > 1
-            ? `From OpenBot's docs, part ${section.part} of ${section.parts}.`
-            : "From OpenBot's docs."
+            ? `From FIN Bot's docs, part ${section.part} of ${section.parts}.`
+            : "From FIN Bot's docs."
         }
         icon={IconBook}
         state={state}
@@ -212,16 +212,16 @@ export function SearchOpenBotDocsCard({
     );
   return (
     <SettingsReadCard
-      caption={results.length > 0 ? "From OpenBot's docs." : "Nothing found."}
+      caption={results.length > 0 ? "From FIN Bot's docs." : "Nothing found."}
       icon={IconBook}
       state={state}
-      title={question ?? "OpenBot's docs"}
+      title={question ?? "FIN Bot's docs"}
       wrapTitle
       {...(reason ? { reason } : {})}
     >
       {results.length > 0 ? (
         <ul
-          aria-label="From OpenBot's docs"
+          aria-label="From FIN Bot's docs"
           className="divide-y divide-border overflow-hidden rounded-lg border border-border"
           data-docs
         >
@@ -231,7 +231,7 @@ export function SearchOpenBotDocsCard({
         </ul>
       ) : (
         <p className="text-muted-foreground text-sm" data-no-docs>
-          Nothing in OpenBot's docs matches this.
+          Nothing in FIN Bot's docs matches this.
         </p>
       )}
     </SettingsReadCard>

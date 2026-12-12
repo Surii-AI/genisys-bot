@@ -24,7 +24,7 @@ import { cn } from "@/lib/utils";
  */
 export function useShownVersion(): {
   version: string | null;
-  name: "OpenBot" | "OpenBot Desktop";
+  name: "FIN Bot" | "FIN Bot Desktop";
 } {
   const inDesktop = desktopShell() !== null;
   const { data: user } = useQuery(currentUserQueryOptions());
@@ -32,9 +32,9 @@ export function useShownVersion(): {
   if (inDesktop)
     return {
       version: desktopAppVersion(offer) ?? null,
-      name: "OpenBot Desktop",
+      name: "FIN Bot Desktop",
     };
-  return { version: user?.openbotVersion ?? null, name: "OpenBot" };
+  return { version: user?.openbotVersion ?? null, name: "FIN Bot" };
 }
 
 /**

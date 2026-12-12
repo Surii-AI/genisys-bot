@@ -10,7 +10,7 @@ export const SEE_PRICING = "See pricing";
 
 /** Under the Pricing row in Settings, which opens it. */
 export const PRICING_ROW =
-  "See what OpenBot costs once your free Bot runs are used.";
+  "See what FIN Bot costs once your free Bot runs are used.";
 
 /** "212 of 500 Bot runs used": the person's own count, as the server bills by it. */
 export function runsUsed(used: number, limit: number): string {
@@ -259,7 +259,7 @@ export function employeeStoppedWords(plan: PlanStatus | undefined): {
 } {
   return {
     title: "You've used your free trial",
-    said: `${allUsed(plan)} From now on, OpenBot is ${PRICE}.`,
+    said: `${allUsed(plan)} From now on, FIN Bot is ${PRICE}.`,
     next: COPILOTKIT_EMPLOYEE_LINE,
   };
 }

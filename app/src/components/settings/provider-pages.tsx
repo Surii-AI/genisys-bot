@@ -314,10 +314,10 @@ function ProviderDetails({
       backButton={back}
       description={
         gone
-          ? "OpenBot keeps the key or sign-in and never shows it."
+          ? "FIN Bot keeps the key or sign-in and never shows it."
           : entry.isDefault
-            ? "Bots use it when nobody picked a model. OpenBot keeps the key or sign-in and never shows it."
-            : "Bots use it when someone picks one of its models. OpenBot keeps the key or sign-in and never shows it."
+            ? "Bots use it when nobody picked a model. FIN Bot keeps the key or sign-in and never shows it."
+            : "Bots use it when someone picks one of its models. FIN Bot keeps the key or sign-in and never shows it."
       }
       title={name}
     >
@@ -662,7 +662,7 @@ export function ConnectProviderPage({ scope }: { scope: ConnectionScope }) {
         first
           ? scope === "personal"
             ? "Choose the AI your Bots use when they work for you. It's yours alone."
-            : "Choose the AI your Bots use. OpenBot checks the connection before it saves it."
+            : "Choose the AI your Bots use. FIN Bot checks the connection before it saves it."
           : "Choose another AI your Bots can use. The ones already connected keep working."
       }
       title={title}
@@ -793,8 +793,8 @@ export function ChangeProviderPage({
       backButton={back}
       description={
         changesInPlace
-          ? "OpenBot checks the connection before it switches. Nothing changes if the check fails."
-          : "OpenBot checks the connection before it saves it. Nothing changes if the check fails."
+          ? "FIN Bot checks the connection before it switches. Nothing changes if the check fails."
+          : "FIN Bot checks the connection before it saves it. Nothing changes if the check fails."
       }
       title={title}
     >

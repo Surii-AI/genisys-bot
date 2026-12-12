@@ -99,7 +99,7 @@ function RouteErrorScreen({
     path: window.location.pathname,
     build: thisBuild()?.split("/").pop() ?? null,
     desktop: status.data
-      ? `OpenBot Desktop ${status.data.version} (${status.data.build})`
+      ? `FIN Bot Desktop ${status.data.version} (${status.data.build})`
       : null,
     userAgent: navigator.userAgent,
     at,
@@ -114,8 +114,8 @@ function RouteErrorScreen({
         </h1>
         <p className="mt-3 text-balance text-muted-foreground text-sm">
           {chunk
-            ? "OpenBot couldn't download part of this page. Reload to try again."
-            : "OpenBot ran into a problem showing this page. Reload to try again."}
+            ? "FIN Bot couldn't download part of this page. Reload to try again."
+            : "FIN Bot ran into a problem showing this page. Reload to try again."}
         </p>
         <div className="mt-8 flex w-full flex-wrap gap-2">
           <Button

@@ -229,7 +229,7 @@ fn a_first_sign_in_registers_openbot_and_returns_the_plan_record() {
     let query = query_of(&url);
     assert!(url.starts_with("https://auth.example.test/api/accounts/authorize?"));
     assert_eq!(query["client_id"], "dynamic_agent_client");
-    assert_eq!(query["agent_name_hint"], "OpenBot");
+    assert_eq!(query["agent_name_hint"], "FIN Bot");
     assert!(query["ext_agent_host_id"].starts_with("urn:uuid:"));
     assert_eq!(query["response_type"], "code");
     assert_eq!(

@@ -63,7 +63,7 @@ afterAll(async () => {
   await GlobalRegistrator.unregister();
 });
 
-test("OpenBot's services say what they keep without mentioning memory", async () => {
+test("FIN Bot's services say what they keep without mentioning memory", async () => {
   const Page: ComponentType = ThisComputerSections;
   const view = render(
     <QueryClientProvider client={queryClient}>
@@ -71,12 +71,12 @@ test("OpenBot's services say what they keep without mentioning memory", async ()
     </QueryClientProvider>,
   );
   const heading = await view.findByRole("heading", {
-    name: "OpenBot's services",
+    name: "FIN Bot's services",
   });
   const section = heading.closest("section") as HTMLElement;
   expect(
     within(section).getByText(
-      "These keep your Bots' conversations and skills. OpenBot needs them while it runs.",
+      "These keep your Bots' conversations and skills. FIN Bot needs them while it runs.",
     ),
   ).toBeTruthy();
   expect(

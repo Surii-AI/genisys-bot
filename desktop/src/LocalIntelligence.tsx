@@ -84,10 +84,10 @@ const POLL_DELAYS: number[] = [2_000, 4_000, 8_000, ...Array(12).fill(15_000)];
 
 /** While a status call has run out of time and the wait asks again. */
 export const BACKEND_SLOW_SAID =
-  "OpenBot's services are slow to answer. OpenBot keeps checking.";
+  "FIN Bot's services are slow to answer. FIN Bot keeps checking.";
 /** When no status call answered before the wait's checks ran out. */
 export const BACKEND_SILENT_SAID =
-  "OpenBot's services didn't answer in time. Retry to check again.";
+  "FIN Bot's services didn't answer in time. Retry to check again.";
 
 /** How often a running setup or update asks how far its download has got. */
 const DOWNLOAD_EVERY_MS = 1_000;
@@ -99,7 +99,7 @@ const DOWNLOAD_EVERY_MS = 1_000;
 export const ROOM_EVERY_MS = 10_000;
 
 const unreadable: Problem = {
-  said: "OpenBot got an answer it couldn't read. Retry. If it happens again, copy the logs below.",
+  said: "FIN Bot got an answer it couldn't read. Retry. If it happens again, copy the logs below.",
 };
 
 type Phase = "setup" | "connect" | "wait" | "start";
@@ -109,11 +109,11 @@ type Phase = "setup" | "connect" | "wait" | "start";
  * says what OpenBot is doing for them, and the running one how far along it is ("Step 3 of 4").
  */
 const PHASES: [Phase, string][] = [
-  ["setup", "Setting up OpenBot"],
-  ["connect", "Connecting OpenBot"],
-  ["wait", "Getting OpenBot ready"],
+  ["setup", "Setting up FIN Bot"],
+  ["connect", "Connecting FIN Bot"],
+  ["wait", "Getting FIN Bot ready"],
   // Not "Starting OpenBot": that is the screen's own heading.
-  ["start", "Opening OpenBot"],
+  ["start", "Opening FIN Bot"],
 ];
 
 /**
@@ -124,8 +124,8 @@ export function firstRunRows(sequence: LocalSequence): LocalSequence {
   return {
     ...sequence,
     steps: sequence.steps.map((row) =>
-      row.step === "Opening OpenBot"
-        ? { ...row, step: "Starting OpenBot" }
+      row.step === "Opening FIN Bot"
+        ? { ...row, step: "Starting FIN Bot" }
         : row,
     ),
   };
@@ -144,7 +144,7 @@ function said(intelligence: LocalReport | LocalFailure): string {
 function connectionSaid(answered: LocalConnection): string {
   // A conflict has no reason of its own, so it is said in this window's words.
   if (answered.conflicted) {
-    return "Settings OpenBot saved were changed since, so it didn't connect. Retry, or repair the installation.";
+    return "Settings FIN Bot saved were changed since, so it didn't connect. Retry, or repair the installation.";
   }
   return said({
     outcome: answered.outcome,
@@ -284,18 +284,18 @@ const idle: State = {
  * by the part, as the Status window and Quit name it: OpenBot's own update has a row of its own, and
  * on Windows K the two read as one, "Updating OpenBot · Failed" over a Start still updating OpenBot.
  */
-const UPDATING = "Updating OpenBot's services";
+const UPDATING = "Updating FIN Bot's services";
 
 /**
  * The back end's row while it updates. How long it takes and what it is doing now are the
  * journey's (`StartJourney`): the row says only what this part is, and that nothing is lost.
  */
 export const UPDATING_SAID =
-  "Updating OpenBot. Your Bots and data stay as they are.";
+  "Updating FIN Bot. Your Bots and data stay as they are.";
 
 /** The start's row while Start updates OpenBot itself (`upgrade::now_said`). */
 export const RELEASE_SAID =
-  "Updating OpenBot. Your Bots, sign-ins and data stay as they are.";
+  "Updating FIN Bot. Your Bots, sign-ins and data stay as they are.";
 
 /**
  * An update that failed, and where it stopped once the CLI's record says (`failedStep`), in plain
@@ -316,15 +316,15 @@ function updateFailedSaid(step: string | null, runsWhatItHad = true): string {
     ? ` The update stopped while ${updateStepSaid(step)}.`
     : "";
   if (!runsWhatItHad)
-    return `OpenBot's services couldn't finish updating.${where} Your data is kept. Retry to try the update again.`;
+    return `FIN Bot's services couldn't finish updating.${where} Your data is kept. Retry to try the update again.`;
   return step
-    ? `OpenBot's services couldn't finish updating, so they run the version they had.${where} Your data is kept, and OpenBot tries again the next time it starts.`
-    : "OpenBot's services couldn't update, so they run the version they had. Your data is kept, and OpenBot tries again the next time it starts.";
+    ? `FIN Bot's services couldn't finish updating, so they run the version they had.${where} Your data is kept, and FIN Bot tries again the next time it starts.`
+    : "FIN Bot's services couldn't update, so they run the version they had. Your data is kept, and FIN Bot tries again the next time it starts.";
 }
 
 /** An update of the back end that stopped downloading: they run the version they had. */
 const UPDATE_STALLED_SAID =
-  "The update of OpenBot's services stopped downloading, so they run the version they had. OpenBot picks up the download the next time it starts.";
+  "The update of FIN Bot's services stopped downloading, so they run the version they had. FIN Bot picks up the download the next time it starts.";
 
 /**
  * An update that failed after it began updating the data (`UpdateState`), said in place of "so they
@@ -337,9 +337,9 @@ const UPDATE_STALLED_SAID =
  */
 const UPDATE_PAST_DATA_SAID: Partial<Record<UpdateState, string>> = {
   migrated:
-    "The update of OpenBot's services didn't finish starting. Your data is kept, and OpenBot finishes the update the next time it starts.",
+    "The update of FIN Bot's services didn't finish starting. Your data is kept, and FIN Bot finishes the update the next time it starts.",
   migrating:
-    "The update of OpenBot's services stopped while updating your data. Your data is kept, and OpenBot picks up the update the next time it starts.",
+    "The update of FIN Bot's services stopped while updating your data. Your data is kept, and FIN Bot picks up the update the next time it starts.",
 };
 
 /** The note on the update's row: nothing was updated, or the update began and did not finish. */
@@ -710,7 +710,7 @@ export function useLocalSequence({
             if (!current() || !found?.failedJob) return;
             // The Job's name is in the log (`watch_jobs`).
             update({
-              detail: `${updating} Part of the update didn't work, so it will stop. OpenBot waits up to 10 minutes for it first. Your data is kept.`,
+              detail: `${updating} Part of the update didn't work, so it will stop. FIN Bot waits up to 10 minutes for it first. Your data is kept.`,
             });
           },
           () => {},
@@ -933,7 +933,7 @@ export function useLocalSequence({
       if (comingUp && tries >= pollDelays.length) return stuck(found);
       if (tries >= pollDelays.length) {
         const timedOut =
-          "OpenBot didn't get ready in time. Retry to check again.";
+          "FIN Bot didn't get ready in time. Retry to check again.";
         // The log says how long it waited and what the back end last said (`back_end_wait_ended`).
         backEndWaitEnded(timedOut);
         update({ blocked: { said: timedOut, reason: null } });
@@ -1089,7 +1089,7 @@ export function useLocalSequence({
         if (!target) return run("wait");
         const outcome = await latest.current.onStart(target);
         if (outcome === "failed") {
-          return stop({ said: "OpenBot did not start." });
+          return stop({ said: "FIN Bot did not start." });
         }
         go.current = false;
         // Waiting on something else, which gives the go-ahead again when it is done.
@@ -1352,7 +1352,7 @@ export function LocalIntelligence({
 
   return (
     <section
-      aria-label="OpenBot on this computer"
+      aria-label="FIN Bot on this computer"
       className={
         presentation === "rail" && journeying ? "update-progress" : undefined
       }
@@ -1374,9 +1374,9 @@ export function LocalIntelligence({
             presentation !== "rail"
               ? undefined
               : releaseDue || releasing
-                ? "OpenBot opens by itself when it's ready."
+                ? "FIN Bot opens by itself when it's ready."
                 : // A start, with the Starting screen's words: the wait has a reason, said plainly.
-                  "Everything OpenBot needs runs on your computer. OpenBot opens by itself when it's ready."
+                  "Everything FIN Bot needs runs on your computer. FIN Bot opens by itself when it's ready."
           }
         />
       )}
@@ -1441,7 +1441,7 @@ export function LocalIntelligence({
             <p className="cannot-cancel">
               {releasing || releaseDue
                 ? "You can't cancel this last step. Stopping it partway could leave the update half done."
-                : "You can't cancel this last step. Stopping it partway could leave OpenBot half started."}
+                : "You can't cancel this last step. Stopping it partway could leave FIN Bot half started."}
             </p>
           )}
           {/* A Podman machine too small has its Retry in its card (`PodmanTooSmall`). */}
@@ -1456,7 +1456,7 @@ export function LocalIntelligence({
             )}
           {offerStart && !running && at === null && (
             <button type="button" onClick={sequence.start}>
-              Start OpenBot
+              Start FIN Bot
             </button>
           )}
         </div>
@@ -1502,11 +1502,11 @@ export function LocalStatus({
     if (!download || !sequence.running || !sequence.download) return null;
     return (
       <SetupProgress
-        label="OpenBot download"
+        label="FIN Bot download"
         showElapsed={false}
         steps={[
           {
-            step: "Downloading the rest of OpenBot",
+            step: "Downloading the rest of FIN Bot",
             ok: true,
             running: true,
             // The row says the time left from the download's own speed.
@@ -1526,13 +1526,13 @@ export function LocalStatus({
     <section
       className={`local-alert${needs ? " needs" : ""}`}
       role="alert"
-      aria-label={openBot ? "OpenBot" : "Setup"}
+      aria-label={openBot ? "FIN Bot" : "Setup"}
     >
       <h2>
         {needs
           ? "Setup needs you"
           : openBot
-            ? "OpenBot did not start"
+            ? "FIN Bot did not start"
             : "Setup stopped"}
       </h2>
       {needs ? (
@@ -1541,7 +1541,7 @@ export function LocalStatus({
         <>
           <p>
             {openBot
-              ? "Everything else is ready. Retry starts OpenBot again."
+              ? "Everything else is ready. Retry starts FIN Bot again."
               : plan && tooSmall
                 ? podmanTooSmallSaid(tooSmall, plan)
                 : (sequence.blocked?.said ?? sequence.problem?.said)}
@@ -1701,17 +1701,17 @@ function SignInToCopilotKit({ onSignedIn }: { onSignedIn: () => void }) {
   return (
     <div className="local-needs">
       <Lockup byCopilotKit size={22} />
-      <p>Sign in to finish setting up OpenBot.</p>
+      <p>Sign in to finish setting up FIN Bot.</p>
       {waiting ? (
         <CopilotKitSignInWait
           attempt={waiting}
-          waiting="Finish signing in to OpenBot in your browser…"
+          waiting="Finish signing in to FIN Bot in your browser…"
           onCancel={cancel}
         />
       ) : (
         <div className="row">
           <button type="button" onClick={signIn}>
-            Sign in to OpenBot
+            Sign in to FIN Bot
           </button>
         </div>
       )}
@@ -1764,8 +1764,8 @@ function AcceptTerms({
     return (
       <div className="local-needs">
         <p className="footnote">
-          OpenBot couldn't record your acceptance. If a coding agent or a script
-          opened OpenBot, quit it, open it yourself, and accept again.
+          FIN Bot couldn't record your acceptance. If a coding agent or a script
+          opened FIN Bot, quit it, open it yourself, and accept again.
         </p>
         <div className="row">
           <button type="button" onClick={onRetry}>
@@ -1778,7 +1778,7 @@ function AcceptTerms({
     <div className="local-needs">
       {/* The organization and the agreement's version are the log's, as on the Account step. */}
       <p>
-        To run OpenBot on this computer, accept the OpenBot by CopilotKit
+        To run FIN Bot on this computer, accept the FIN Bot by CopilotKit
         license agreement.
       </p>
       <p className="footnote">

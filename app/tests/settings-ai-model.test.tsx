@@ -134,7 +134,7 @@ test("Change asks the desktop app to change the AI connection", async () => {
   expect(
     (
       within(dialog).getByRole("button", {
-        name: "Stopping OpenBot…",
+        name: "Stopping FIN Bot…",
       }) as HTMLButtonElement
     ).disabled,
   ).toBe(true);

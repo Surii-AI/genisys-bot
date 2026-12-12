@@ -302,7 +302,7 @@ function DeleteRow({
       ? "Only you and your Bots lose it."
       : audience === "public"
         ? `${everyoneLabel(organizationName)} loses it, with every Bot's access to its tools.`
-        : "It's taken out of OpenBot, with every Bot's access to its tools.";
+        : "It's taken out of FIN Bot, with every Bot's access to its tools.";
   return (
     <Item data-testid="added-server-delete" size="sm">
       <ItemContent>
@@ -341,7 +341,7 @@ function DeleteRow({
                 ? "It's just yours, so only you and your Bots lose it."
                 : audience === "public"
                   ? `It's taken from ${everyone}, with every Bot's access to its tools.`
-                  : "It's taken out of OpenBot, with every Bot's access to its tools."}{" "}
+                  : "It's taken out of FIN Bot, with every Bot's access to its tools."}{" "}
               To use it again, add it again with Add custom MCP.
             </DialogDescription>
           </DialogHeader>

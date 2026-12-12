@@ -88,7 +88,7 @@ test("desktopAvailable is true only for available: true", async () => {
 const ENTRY =
   "http://127.0.0.1:7478/api/install/enter?code=one-use-code&to=%2Fsettings%2Fbrowsers";
 
-test("the Recorder asks OpenBot Desktop for the entry address of the path it opens", async () => {
+test("the Recorder asks FIN Bot Desktop for the entry address of the path it opens", async () => {
   fake.native.reply = () => ({ ok: true, url: ENTRY });
   expect(await desktopEntry("/settings/browsers")).toBe(ENTRY);
   expect(fake.native.sent).toEqual([

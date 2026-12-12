@@ -151,7 +151,7 @@ beforeAll(async () => {
     fetch: (request) =>
       new URL(request.url).pathname === VERIFIER
         ? verifier(request)
-        : new Response("<!doctype html><title>OpenBot</title>", {
+        : new Response("<!doctype html><title>FIN Bot</title>", {
             headers: { "content-type": "text/html" },
           }),
   });
@@ -425,7 +425,7 @@ async function connectedAndCarriedOn(
 
 describe.skipIf(!asked)("Coming back from connecting an app", () => {
   for (const engine of engines) {
-    test(`in OpenBot Desktop, a look at the window mid-sign-in doesn't lose the connection: back from the browser, the card is connected and the Bot carries on, in ${engine}`, async () => {
+    test(`in FIN Bot Desktop, a look at the window mid-sign-in doesn't lose the connection: back from the browser, the card is connected and the Bot carries on, in ${engine}`, async () => {
       const opened = await openContext(engine, true);
       const { context, page, server, handed, page$ } = opened;
       try {
@@ -478,7 +478,7 @@ describe.skipIf(!asked)("Coming back from connecting an app", () => {
      * asked once, on the first return: a look at the window mid-sign-in found nothing held, and the
      * real return later was never finished. The same early return as Jerel's, on the other path.
      */
-    test(`in OpenBot Desktop, where each action is authorized on its own, a look at the window mid-sign-in doesn't lose it: back from the browser, the verifier finishes it and the Bot carries on, in ${engine}`, async () => {
+    test(`in FIN Bot Desktop, where each action is authorized on its own, a look at the window mid-sign-in doesn't lose it: back from the browser, the verifier finishes it and the Bot carries on, in ${engine}`, async () => {
       const opened = await openContext(engine, true, true);
       const { context, page, server, handed, page$ } = opened;
       try {
@@ -530,7 +530,7 @@ describe.skipIf(!asked)("Coming back from connecting an app", () => {
      * Connections with "That link doesn't say which authorization it finishes", and the real return
      * was never finished.
      */
-    test(`in OpenBot Desktop, Authorize on one action: a look at the window mid-sign-in doesn't lose it, and back from the browser the action is authorized, in ${engine}`, async () => {
+    test(`in FIN Bot Desktop, Authorize on one action: a look at the window mid-sign-in doesn't lose it, and back from the browser the action is authorized, in ${engine}`, async () => {
       const opened = await openContext(engine, true, true, true);
       const { context, page, server, handed, page$ } = opened;
       /*

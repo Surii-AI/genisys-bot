@@ -1163,15 +1163,15 @@ export function ChooseConnection({
         description={
           provider
             ? adding
-              ? "OpenBot checks the connection before it saves it. Nothing changes if the check fails."
-              : "OpenBot checks the connection before it switches. Nothing changes if the check fails."
+              ? "FIN Bot checks the connection before it saves it. Nothing changes if the check fails."
+              : "FIN Bot checks the connection before it switches. Nothing changes if the check fails."
             : adding
               ? "Choose another AI your Bots can use. The ones already connected keep working."
               : personal
                 ? "Choose the AI your Bots use when they work for you. It's yours alone."
                 : organizationWide
                   ? "Choose an AI for everyone in your organization. Bots use it for anyone who hasn't connected their own."
-                  : "Choose the AI your Bots use. OpenBot keeps running while it switches."
+                  : "Choose the AI your Bots use. FIN Bot keeps running while it switches."
         }
         title={
           adding
@@ -1239,7 +1239,7 @@ export function ChooseConnection({
                 }
                 value={login}
               >
-                <TabsList aria-label="How OpenBot signs in" className="w-full">
+                <TabsList aria-label="How FIN Bot signs in" className="w-full">
                   {logins.map((option) => (
                     <TabsTrigger disabled={busy} key={option} value={option}>
                       {loginLabel(option)}
@@ -1536,7 +1536,7 @@ const SIGN_IN_SAYS: Record<string, string> = {
     "Anthropic opens in your browser. Approve the request there, then paste the code it shows you.",
   openai:
     "OpenAI opens in your browser. It finishes on its own once you approve.",
-  xai: "Authorize OpenBot to use models available to your Grok account.",
+  xai: "Authorize FIN Bot to use models available to your Grok account.",
   cloudflare:
     "Choose one Cloudflare account in your browser and approve the request. Model calls go through that account's AI Gateway and are billed to its credits.",
 };
@@ -1560,7 +1560,7 @@ const SIGN_IN_DIDNT_FINISH = "The sign-in didn't finish. Try again.";
 
 /** ChatGPT gave no code for its code sign-in: most often, device code sign-in is off. */
 const CHATGPT_NO_CODE =
-  "ChatGPT didn't give OpenBot a code. Device code sign-in is probably turned off. Turn it on in ChatGPT's security settings, then try again.";
+  "ChatGPT didn't give FIN Bot a code. Device code sign-in is probably turned off. Turn it on in ChatGPT's security settings, then try again.";
 
 function SignInFields({
   busy,

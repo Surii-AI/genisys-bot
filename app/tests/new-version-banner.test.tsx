@@ -42,7 +42,7 @@ type Theme = (typeof THEMES)[number];
 const CHECK_MS = 5 * 60_000;
 
 /** The bar's landmark, by its accessible name. */
-const NEW_VERSION = { name: "New version of OpenBot" } as const;
+const NEW_VERSION = { name: "New version of FIN Bot" } as const;
 
 async function bundle(): Promise<string> {
   const built = await Bun.build({
@@ -255,7 +255,7 @@ async function shoot(page: Page, file: string) {
 
 describe.skipIf(!asked)("the new-version bar", () => {
   for (const engine of engines) {
-    test(`a page on the build the OpenBot serves says nothing, in ${engine}`, async () => {
+    test(`a page on the build the FIN Bot serves says nothing, in ${engine}`, async () => {
       const state: Server = { build: 1, loads: 0 };
       const page = await open(engine, state);
       try {
@@ -351,14 +351,14 @@ describe.skipIf(!asked)("the new-version bar", () => {
       }
     }, 30_000);
 
-    test(`in OpenBot Desktop with an update of its own, only Desktop's bar shows, in ${engine}`, async () => {
+    test(`in FIN Bot Desktop with an update of its own, only Desktop's bar shows, in ${engine}`, async () => {
       const state: Server = { build: 1, loads: 0 };
       const page = await open(engine, state, { desktop: "1.2.18" });
       try {
         state.build = 2;
         await backAfter(page, 61_000);
         await page
-          .getByRole("complementary", { name: "OpenBot update" })
+          .getByRole("complementary", { name: "FIN Bot update" })
           .waitFor();
         await page
           .getByRole("button", { name: "Update and restart" })
@@ -375,7 +375,7 @@ describe.skipIf(!asked)("the new-version bar", () => {
       }
     }, 30_000);
 
-    test(`in OpenBot Desktop with no update of its own, the page's bar shows, in ${engine}`, async () => {
+    test(`in FIN Bot Desktop with no update of its own, the page's bar shows, in ${engine}`, async () => {
       const state: Server = { build: 1, loads: 0 };
       const page = await open(engine, state, { desktop: null });
       try {
@@ -415,7 +415,7 @@ describe.skipIf(!asked)("the new-version bar", () => {
           );
           try {
             await desktop
-              .getByRole("complementary", { name: "OpenBot update" })
+              .getByRole("complementary", { name: "FIN Bot update" })
               .waitFor();
             await shoot(
               desktop,

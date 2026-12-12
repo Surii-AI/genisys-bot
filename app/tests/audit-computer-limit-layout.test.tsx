@@ -225,7 +225,7 @@ describe.skipIf(!asked)("a computer refused at a limit, on Activity", () => {
               "This organization is at its limit of 1 computer.",
               "The computer was for their own browser.",
             ],
-            ["Blocked", "OpenBot is at its limit of 8 computers."],
+            ["Blocked", "FIN Bot is at its limit of 8 computers."],
           ]);
           // Who it was for, by the address the People page shows.
           expect(

@@ -126,7 +126,7 @@ describe("artifacts first", () => {
    * there and told the person to pick it up from a path. Every Bot holds `send_file`, and every Bot
    * that holds it is told to send a file it made with its contents, never to point at a path.
    */
-  test("a Bot with no OpenBot computer is told to send what it made with send_file, never to point at a path", () => {
+  test("a Bot with no FIN Bot computer is told to send what it made with send_file, never to point at a path", () => {
     const said = flat(artifactsGuidance([{ name: "send_file" }]).join(" "));
     expect(said).toStartWith("<artifacts>");
     expect(said).toContain("call send_file with its name and contents");

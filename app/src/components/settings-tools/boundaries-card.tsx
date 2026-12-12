@@ -425,7 +425,7 @@ export function BoundariesCard({
               />
             ) : (
               <p className="text-muted-foreground text-sm">
-                OpenBot couldn't replay recent actions here.
+                FIN Bot couldn't replay recent actions here.
               </p>
             )
           ) : (

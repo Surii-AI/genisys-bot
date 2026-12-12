@@ -66,7 +66,7 @@ export function unavailableWords(reason: string | undefined): string {
     case "secure_desktop":
       return "Windows is asking for permission. Answer it on your Windows computer.";
     case "not_enrolled":
-      return "No Windows computer is connected to OpenBot yet. Connect one on the Windows computer page.";
+      return "No Windows computer is connected to FIN Bot yet. Connect one on the Windows computer page.";
     case "not_connected":
       return "Your Windows computer isn't connected. It connects by itself when it's on and you're signed in to it.";
     case "sleeping":
@@ -122,7 +122,7 @@ export function recordingWords(recording: WindowsComputerRecording): string {
     case "stopped":
       return recording.outcome === "failed"
         ? `“${recording.title ?? "The task"}” was saved as not working.`
-        : `“${recording.title ?? "The task"}” was saved. OpenBot learns from it.`;
+        : `“${recording.title ?? "The task"}” was saved. FIN Bot learns from it.`;
     default:
       return "Show your Bots how you do a task. Press Record, name it, and do it once.";
   }
@@ -592,7 +592,7 @@ function RecordDialog({
                 value={narration}
               />
               <FieldDescription>
-                Say what you do and when to do it this way. OpenBot learns most
+                Say what you do and when to do it this way. FIN Bot learns most
                 from this.
               </FieldDescription>
             </Field>
@@ -643,7 +643,7 @@ function StopDialog({
         <DialogHeader>
           <DialogTitle>Did it work?</DialogTitle>
           <DialogDescription>
-            OpenBot learns from both. Say whether the task worked this time.
+            FIN Bot learns from both. Say whether the task worked this time.
           </DialogDescription>
         </DialogHeader>
         {stop.error ? (

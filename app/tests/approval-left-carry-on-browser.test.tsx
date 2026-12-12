@@ -51,7 +51,7 @@ const BOT_PATH = `${ORGANIZATION}/bots/${BOT_ID}`;
 
 const ASKED = "Send each organizer a DM with their meeting's decisions.";
 const LEFT_DONE =
-  "Done: send direct message on Slack. OpenBot couldn't carry on the conversation after that, so nothing else was done. Send a message to continue.";
+  "Done: send direct message on Slack. FIN Bot couldn't carry on the conversation after that, so nothing else was done. Send a message to continue.";
 const CARRIED_ON = "I sent Ana the decisions, and I'm on to the next meeting.";
 
 const BOT = {

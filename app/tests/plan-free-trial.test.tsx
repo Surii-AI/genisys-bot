@@ -742,7 +742,7 @@ test("a CopilotKit employee past the cap is told once, with thanks and no way to
     "Your free trial was 500 Bot runs, and they're all used.",
   );
   expect(said).toContain(
-    "From now on, OpenBot is $5 a month for each member of this organization.",
+    "From now on, FIN Bot is $5 a month for each member of this organization.",
   );
   expect(said).toContain(EMPLOYEE_LINE);
   expect(said).toContain("Sentry loves you too.");

@@ -107,10 +107,10 @@ function serving(
         agents: [
           {
             id: "bag_openbot",
-            name: "OpenBot",
-            description: "OpenBot's own agent.",
+            name: "FIN Bot",
+            description: "FIN Bot's own agent.",
             kind: "openbot",
-            framework: "OpenBot",
+            framework: "FIN Bot",
             available: true,
           },
         ],
@@ -246,7 +246,7 @@ test("the team edition keeps the order, with Memory, then Sharing and Reaching y
   ]);
 });
 
-test("where OpenBot lists a Bot's sign-ins, a member sees Computer, with how many sites it is signed in to", async () => {
+test("where FIN Bot lists a Bot's sign-ins, a member sees Computer, with how many sites it is signed in to", async () => {
   serving("user");
   const served = global.fetch;
   global.fetch = (async (input: RequestInfo | URL, init?: RequestInit) => {
@@ -364,7 +364,7 @@ function inDesktop(desktop: boolean) {
  * "Folders on this computer, and its browser", and its page had no folders, because only an OpenBot
  * that Desktop runs on the computer can reach it. Connected, the rows are the web's.
  */
-test("in OpenBot Desktop connected to a server, a Bot's page offers no folders on this computer", async () => {
+test("in FIN Bot Desktop connected to a server, a Bot's page offers no folders on this computer", async () => {
   serving("user");
   inDesktop(false);
   try {
@@ -380,7 +380,7 @@ test("in OpenBot Desktop connected to a server, a Bot's page offers no folders o
   }
 });
 
-test("in OpenBot Desktop running OpenBot on this computer, a Bot's page offers its folders", async () => {
+test("in FIN Bot Desktop running FIN Bot on this computer, a Bot's page offers its folders", async () => {
   serving("user");
   inDesktop(true);
   try {

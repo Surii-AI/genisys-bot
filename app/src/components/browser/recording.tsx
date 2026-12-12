@@ -257,7 +257,7 @@ function heldIn(stopped: Stopped): string {
 const NOT_SAVED: Record<NonNullable<Stopped["kept"]>, string> = {
   refused: "It's kept in this browser and sent again later.",
   "signed-out":
-    "It's kept in this browser until you connect it to OpenBot again.",
+    "It's kept in this browser until you connect it to FIN Bot again.",
 };
 
 /** What the page says once Stop ended a recording, naming it. */

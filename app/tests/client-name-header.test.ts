@@ -69,7 +69,7 @@ test(`a request through the client says ${NAMED}`, async () => {
 });
 
 test("a generated operation says it too", async () => {
-  await getDeployment("default", { fallback: "Couldn't load OpenBot." });
+  await getDeployment("default", { fallback: "Couldn't load FIN Bot." });
   expect(headerAt("/api/v2/organizations/default/deployment")).toBe(NAMED);
 });
 

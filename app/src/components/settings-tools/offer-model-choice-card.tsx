@@ -126,7 +126,7 @@ export function OfferModelChoiceCard({
   if (state === "done" && offer?.picksOwnModel)
     return (
       <SettingsReadCard
-        caption="OpenBot doesn't run this Bot, so there's no model to pick here."
+        caption="FIN Bot doesn't run this Bot, so there's no model to pick here."
         icon={IconCpu}
         state="done"
         title={`${offer.bot.name} picks its own model`}

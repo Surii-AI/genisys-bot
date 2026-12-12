@@ -82,7 +82,7 @@ export function RenameConversationDialog({
         <DialogHeader>
           <DialogTitle>Rename conversation</DialogTitle>
           <DialogDescription>
-            Leave it empty to go back to the name OpenBot chose.
+            Leave it empty to go back to the name FIN Bot chose.
           </DialogDescription>
         </DialogHeader>
         <DialogBody className="mt-4">

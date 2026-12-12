@@ -100,7 +100,7 @@ export type TeamFeaturesView = "business" | "self-hosted";
  * The dialog's title as Self-hosted OpenBot: OpenBot run by the company itself, with the trademark
  * sign after OpenBot as the sign-in screen marks it.
  */
-export const SELF_HOSTED_DIALOG_TITLE = "Self-hosted OpenBot";
+export const SELF_HOSTED_DIALOG_TITLE = "Self-hosted FIN Bot";
 
 /** Self-hosted OpenBot's line under its title: where it runs. */
 export const SELF_HOSTED_SUMMARY =
@@ -279,7 +279,7 @@ function WhatItIs() {
       <DialogHeader className="gap-3">
         <DialogTitle className="flex items-center gap-2">
           <OpenBotLogo className="size-6" />
-          <Trademarked>OpenBot for Business</Trademarked>
+          <Trademarked>FIN Bot for Business</Trademarked>
         </DialogTitle>
       </DialogHeader>
       {TEAM_FEATURE_GROUPS.map((group) => (
@@ -437,7 +437,7 @@ export function BusinessComputerLink({ className }: { className?: string }) {
       onClick={() => openTeamFeatures("computer_line")}
       type="button"
     >
-      Give each Bot its own computer with OpenBot for Business.
+      Give each Bot its own computer with FIN Bot for Business.
     </button>
   );
 }

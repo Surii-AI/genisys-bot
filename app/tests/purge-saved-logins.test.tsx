@@ -188,7 +188,7 @@ async function permissions(edition: "team" | "personal" = "team") {
 }
 
 const BUTTON = "Delete saved logins nobody may use";
-const NOT_YET = "This OpenBot can't do this yet. Update it first.";
+const NOT_YET = "This FIN Bot can't do this yet. Update it first.";
 
 test("an admin is asked first with the real counts, then the purge runs and both counts are shown", async () => {
   serve();
@@ -267,7 +267,7 @@ test("with nothing to delete, the dialog says so and offers no delete", async ()
   expect(purges).toHaveLength(0);
 });
 
-test("an OpenBot that doesn't serve the count says so, as no failure, takes the button away and deletes nothing", async () => {
+test("a FIN Bot that doesn't serve the count says so, as no failure, takes the button away and deletes nothing", async () => {
   serve({ read: "notServed", purge: "notServed" });
   const user = userEvent.setup({ document });
   const view = await permissions();
@@ -282,7 +282,7 @@ test("an OpenBot that doesn't serve the count says so, as no failure, takes the 
   expect(purges).toHaveLength(0);
 });
 
-test("an OpenBot that counts but doesn't serve the purge says so too, as no failure", async () => {
+test("a FIN Bot that counts but doesn't serve the purge says so too, as no failure", async () => {
   serve({ purge: "notServed" });
   const user = userEvent.setup({ document });
   const view = await permissions();

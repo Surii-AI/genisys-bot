@@ -754,7 +754,7 @@ export const ORG_CALLS: OrgCall[] = [
   ran({
     id: "call-setup",
     scene: "org-reads",
-    ask: "Is OpenBot set up?",
+    ask: "Is FIN Bot set up?",
     tool: "manage_organization",
     args: { action: "setup_check" },
     output: {
@@ -800,7 +800,7 @@ export const ORG_CALLS: OrgCall[] = [
     change: RENAME,
     output: {
       ...base("organization", "rename"),
-      note: "On OpenBot Cloud the sign-in page keeps showing the old name for now. Everywhere in OpenBot shows the new one.",
+      note: "On FIN Bot Cloud the sign-in page keeps showing the old name for now. Everywhere in FIN Bot shows the new one.",
       screens: [
         { label: "Organization settings", path: "/settings/organization" },
       ],

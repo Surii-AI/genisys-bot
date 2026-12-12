@@ -692,7 +692,7 @@ function OutsidePeople({
       <h3 className="font-medium text-sm">People outside the organization</h3>
       <p className="text-muted-foreground text-sm">
         {unavailable ??
-          "They get an email with a one-time code that lets them view it without an OpenBot account."}
+          "They get an email with a one-time code that lets them view it without a FIN Bot account."}
       </p>
       {unavailable ? null : (
         <form

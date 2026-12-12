@@ -182,7 +182,7 @@ export function FromTemplateBody({
               <IconCpu aria-hidden="true" />
             </ItemMedia>
             <ItemContent className="min-w-0">
-              <ItemTitle>Runs on OpenBot</ItemTitle>
+              <ItemTitle>Runs on FIN Bot</ItemTitle>
             </ItemContent>
           </Item>
         </CardRows>

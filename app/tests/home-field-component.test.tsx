@@ -31,7 +31,7 @@ function Page() {
   );
 }
 
-test("on OpenBot's own look the field is a canvas that screen readers skip", () => {
+test("on FIN Bot's own look the field is a canvas that screen readers skip", () => {
   const view = render(<Page />);
   const canvas = view.container.querySelector("canvas");
   expect(canvas).not.toBeNull();

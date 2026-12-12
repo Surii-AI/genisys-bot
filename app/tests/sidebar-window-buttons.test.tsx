@@ -452,7 +452,7 @@ async function open(
   await page.locator("[data-page]").waitFor();
   if (shown.banners) {
     await page.locator('aside[aria-label="Apps to reconnect"]').waitFor();
-    await page.locator('aside[aria-label="Self-host OpenBot"]').waitFor();
+    await page.locator('aside[aria-label="Self-host FIN Bot"]').waitFor();
   }
   await shown.prepare?.(page);
   // The strip's sections, once the person's menu has loaded (in a narrow window, once the sheet is open).
@@ -941,11 +941,11 @@ describe.skipIf(!asked)("the sidebar and the window's buttons", () => {
         await page.evaluate(overlayScript);
         preferenceSaves.length = 0;
         await page
-          .locator('aside[aria-label="Self-host OpenBot"]')
+          .locator('aside[aria-label="Self-host FIN Bot"]')
           .getByRole("button", { name: "Dismiss" })
           .click();
         await page
-          .locator('aside[aria-label="Self-host OpenBot"]')
+          .locator('aside[aria-label="Self-host FIN Bot"]')
           .waitFor({ state: "detached" });
         expect({ engine, saves: preferenceSaves }).toEqual({
           engine,

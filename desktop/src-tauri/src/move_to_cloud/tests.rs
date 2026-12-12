@@ -926,7 +926,7 @@ impl MacWithSnapshot {
     fn new(shown: (u64, u64)) -> MacWithSnapshot {
         let home = crate::test_support::temp_root("move-mac-snapshot");
         let root = installation(&home);
-        let downloads = home.join("OpenBot/openbot-engine/images");
+        let downloads = home.join("FIN Bot/openbot-engine/images");
         std::fs::create_dir_all(&downloads).unwrap();
         std::fs::write(downloads.join("blob"), vec![5u8; 1_000_000]).unwrap();
         let folder = home.join(".local/share/containers/podman/machine/libkrun");
@@ -1434,16 +1434,16 @@ impl crate::uninstall::Computer for EngineAnswers {
         Ok(None)
     }
     fn stop_machine(&mut self, _: &str) -> Result<(), String> {
-        unreachable!("no machine of OpenBot's here")
+        unreachable!("no machine of FIN Bot's here")
     }
     fn remove_machine(&mut self, _: &str) -> Result<(), String> {
-        unreachable!("no machine of OpenBot's here")
+        unreachable!("no machine of FIN Bot's here")
     }
     fn stop_containers(&mut self, _: &str) -> Result<(), String> {
-        unreachable!("no machine of OpenBot's here")
+        unreachable!("no machine of FIN Bot's here")
     }
     fn clear_port_rules(&mut self, _: &str) -> Result<(), String> {
-        unreachable!("no machine of OpenBot's here")
+        unreachable!("no machine of FIN Bot's here")
     }
     fn remove_installation(&mut self, root: &Path, keep_engine: bool) -> Result<(), String> {
         crate::uninstall::remove_installation(root, Some(&self.home), keep_engine)
@@ -1481,7 +1481,7 @@ impl Here for RealHere {
 /// An OpenBot (Self-Contained) installation in `home`: the files box I found, a database-sized
 /// file, the downloads, and a file of the person's beside it.
 fn installation(home: &Path) -> PathBuf {
-    let root = home.join("OpenBot");
+    let root = home.join("FIN Bot");
     for (entry, bytes) in [
         (".openbot-deployment", 10usize),
         (".openbot-prepared.json", 10),
@@ -1677,9 +1677,9 @@ fn a_real_move_whose_check_doesnt_match_deletes_nothing() {
 
 /// OpenBot Cloud's sentence for a conversation that has new messages here and was carried on there
 /// since an earlier move: it won't overwrite it, so trying again stops the same way.
-const CARRIED_ON: &str = "\"Field Researcher\" has new messages on your computer, and was also carried on in OpenBot Cloud. OpenBot won't overwrite what was said in OpenBot Cloud, so the new messages can't move.";
+const CARRIED_ON: &str = "\"Field Researcher\" has new messages on your computer, and was also carried on in FIN Bot Cloud. FIN Bot won't overwrite what was said in FIN Bot Cloud, so the new messages can't move.";
 /// Its sentence for a conversation a Bot is answering there right now.
-const BEING_ANSWERED: &str = "\"Field Researcher\" is being answered in OpenBot Cloud right now. Start the move again once it's done.";
+const BEING_ANSWERED: &str = "\"Field Researcher\" is being answered in FIN Bot Cloud right now. Start the move again once it's done.";
 
 /// The move over HTTP, where OpenBot Cloud stops the import and says why in its own sentence: the
 /// person reads that sentence, not a line telling them to try again in a moment, which can't get
@@ -1709,7 +1709,7 @@ fn a_move_whose_import_only_stopped_part_way_says_try_again() {
     let failure = outcome.unwrap_err();
     assert_eq!(
         failure.said(),
-        "OpenBot Cloud couldn't add everything to your account. Try again in a moment."
+        "FIN Bot Cloud couldn't add everything to your account. Try again in a moment."
     );
     assert_eq!(failure.kind(), "move-failed");
     assert!(failure.detail().contains(PASSING), "{}", failure.detail());

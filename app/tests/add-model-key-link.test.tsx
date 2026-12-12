@@ -75,7 +75,7 @@ test("a member gets the sentence alone, with nothing to click", async () => {
   expect(view.queryByRole("link")).toBeNull();
 });
 
-test("on OpenBot Cloud anybody, a member too, gets Connect your AI, which opens the step and comes back to the conversation", async () => {
+test("on FIN Bot Cloud anybody, a member too, gets Connect your AI, which opens the step and comes back to the conversation", async () => {
   history.replaceState(null, "", "/channel/c_7Hq2");
   for (const role of ["member", "admin"] as const) {
     signedInAs(role);

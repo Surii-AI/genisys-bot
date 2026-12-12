@@ -677,7 +677,7 @@ export function BrokerDirectory({
         {discover && (
           <p className="mt-4 text-xs text-muted-foreground">
             {personal
-              ? "OpenBot hasn’t reviewed these apps."
+              ? "FIN Bot hasn’t reviewed these apps."
               : "Nobody in your organization has reviewed these apps."}
           </p>
         )}

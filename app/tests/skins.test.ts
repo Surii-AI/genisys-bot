@@ -27,7 +27,7 @@ describe("skin frames", () => {
 });
 
 describe("skin preference", () => {
-  test("a stored skin is used only when OpenBot ships it", () => {
+  test("a stored skin is used only when FIN Bot ships it", () => {
     for (const id of SKIN_IDS) expect(parseStoredSkin(id)).toBe(id);
     expect(parseStoredSkin(null)).toBe(DEFAULT_SKIN);
     expect(parseStoredSkin("")).toBe(DEFAULT_SKIN);

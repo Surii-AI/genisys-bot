@@ -397,7 +397,7 @@ describe.concurrent.skipIf(!asked)("a table of links a Bot writes", () => {
             [
               "| Item | Link |",
               "| --- | --- |",
-              `| Release | [OpenBot release notes](${RELEASE}) |`,
+              `| Release | [FIN Bot release notes](${RELEASE}) |`,
               `| Guide | See [the guide](<${GUIDE}>) first |`,
               `| Plan | [Q3 plan](${PLAN}) |`,
               "| Plain | no link here |",
@@ -408,7 +408,7 @@ describe.concurrent.skipIf(!asked)("a table of links a Bot writes", () => {
           expect(csv.text).toBe(
             [
               "\uFEFFItem,Link",
-              `Release,OpenBot release notes (${RELEASE})`,
+              `Release,FIN Bot release notes (${RELEASE})`,
               `Guide,See the guide (${GUIDE}) first`,
               `Plan,Q3 plan (${PLAN})`,
               "Plain,no link here",
@@ -463,7 +463,7 @@ describe.concurrent.skipIf(!asked)("a table of links a Bot writes", () => {
        * and as Markdown wrote `/routines` as `http://127.0.0.1:62378/routines`, the address Desktop
        * serves its window from, which opens nothing on a colleague's computer.
        */
-      test(`${engine}, ${theme}: in OpenBot Desktop, Download and Copy write the app's links on my.open.bot`, async () => {
+      test(`${engine}, ${theme}: in FIN Bot Desktop, Download and Copy write the app's links on my.open.bot`, async () => {
         const page = await open(engine, theme, "transcript", {
           reply: "app-links",
           desktop: true,

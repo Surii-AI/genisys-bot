@@ -18,9 +18,9 @@ import { ask as askBackground } from "./runtime";
 export const BOT_BROWSER_WORDS = {
   section: "Your Bots in this browser",
   description:
-    "A Bot can open, read and click pages in this browser, where you're signed in. OpenBot asks you before it uses each site.",
+    "A Bot can open, read and click pages in this browser, where you're signed in. FIN Bot asks you before it uses each site.",
   switch: "Let your Bots use this browser",
-  on: "On. A Bot can use this browser after you approve each site in OpenBot.",
+  on: "On. A Bot can use this browser after you approve each site in FIN Bot.",
   off: "Off. A Bot that asks opens a page here where you can allow it.",
   using: (botName: string) => `${botName} is using this browser`,
   tabs: (count: number) =>

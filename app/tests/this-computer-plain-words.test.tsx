@@ -159,9 +159,9 @@ test("every label and value on This computer is in plain words, and the technica
     expect({ state, technical }).toEqual({ state, technical: [] });
     // Each part is named as the setup window and the Status window name it.
     expect(
-      view.getByRole("heading", { name: "OpenBot's services" }),
+      view.getByRole("heading", { name: "FIN Bot's services" }),
     ).toBeTruthy();
-    expect(view.getByText("Software OpenBot runs on")).toBeTruthy();
+    expect(view.getByText("Software FIN Bot runs on")).toBeTruthy();
     expect(view.getByText(`Version ${now.version}`)).toBeTruthy();
     // What support needs is one click away.
     await userEvent.click(

@@ -41,23 +41,23 @@ import { until } from "./support/until";
 
 // The table's sentences, pinned here as the person reads them.
 const BUSY =
-  "OpenBot's backend is busy or unreachable. Retrying; nothing is lost.";
+  "FIN Bot's backend is busy or unreachable. Retrying; nothing is lost.";
 const ENTITLEMENT =
-  "OpenBot's backend could not confirm this organization's licence (entitlement_unavailable). Retrying; nothing is lost.";
+  "FIN Bot's backend could not confirm this organization's licence (entitlement_unavailable). Retrying; nothing is lost.";
 const MARKETPLACE =
-  "OpenBot's backend needs its marketplace licence before it can capture. Retrying; nothing is lost.";
+  "FIN Bot's backend needs its marketplace licence before it can capture. Retrying; nothing is lost.";
 const GATEWAY_OFF =
-  "Learning capture is off: OpenBot's backend has trajectory capture turned off.";
+  "Learning capture is off: FIN Bot's backend has trajectory capture turned off.";
 const PASS_REFUSED =
-  "Learning capture is off: OpenBot's backend refused the capture pass.";
+  "Learning capture is off: FIN Bot's backend refused the capture pass.";
 const NOT_ENABLED =
-  "Learning capture is paused: OpenBot's backend says this organization's licence does not include Product Trajectories, or that its billing is blocked.";
+  "Learning capture is paused: FIN Bot's backend says this organization's licence does not include Product Trajectories, or that its billing is blocked.";
 const MESSAGES_REFUSED =
-  "Learning capture is off: OpenBot's backend refused the recorder's messages.";
+  "Learning capture is off: FIN Bot's backend refused the recorder's messages.";
 const backendRefused = (id: string) =>
-  `Learning capture is paused: OpenBot's backend refused this browser's connection. If the backend only accepts listed origins, an admin must add chrome-extension://${id}.`;
+  `Learning capture is paused: FIN Bot's backend refused this browser's connection. If the backend only accepts listed origins, an admin must add chrome-extension://${id}.`;
 const RELAY_REFUSED =
-  "Learning capture is paused: OpenBot didn't accept this browser's connection for recordings. If it keeps happening, ask an admin to check that OpenBot is up to date.";
+  "Learning capture is paused: FIN Bot didn't accept this browser's connection for recordings. If it keeps happening, ask an admin to check that FIN Bot is up to date.";
 /** An id Edge Add-ons could assign the Recorder: published there, it runs under that one, not the fixed one. */
 const EDGE_ADDONS_ID = "jdnkfgmofbmnjdbcpjgbgmmlhoiopnkp";
 
@@ -839,7 +839,7 @@ describe("streamer", () => {
       }
     });
 
-  test("a socket on OpenBot's own address refused three times says OpenBot refused it, and names no backend setting", async () => {
+  test("a socket on FIN Bot's own address refused three times says FIN Bot refused it, and names no backend setting", async () => {
     // A backend beside OpenBot, reached through OpenBot: the pass names a socket on the address the Recorder connected to.
     const fake = installChromeFake({
       extensionId: RECORDER_EXTENSION_ID,
@@ -984,7 +984,7 @@ describe("streamer", () => {
       await h.start();
       await until(() => h.last().intelligence === "held", "held");
       expect(h.last().reason).toBe(
-        "Learning capture is paused: OpenBot's backend refused to open the capture channel (join crashed).",
+        "Learning capture is paused: FIN Bot's backend refused to open the capture channel (join crashed).",
       );
       expect(h.grants).toHaveLength(2);
     });
@@ -995,7 +995,7 @@ describe("streamer", () => {
       await h.start();
       await until(() => h.last().intelligence === "held", "held");
       expect(h.last().reason).toBe(
-        "Learning capture is paused: OpenBot's backend refused to open the capture channel (something new).",
+        "Learning capture is paused: FIN Bot's backend refused to open the capture channel (something new).",
       );
       expect(h.grants).toHaveLength(1);
     });
@@ -1172,7 +1172,7 @@ describe("streamer", () => {
       s.push(click(1));
       await until(() => h.last().intelligence === "held", "held");
       expect(h.last().reason).toBe(
-        "Learning capture is paused: OpenBot's backend refused the recorder's messages (something_else).",
+        "Learning capture is paused: FIN Bot's backend refused the recorder's messages (something_else).",
       );
       expect(await h.pending(h.trajectoryId)).toBe(1);
     });
@@ -1212,7 +1212,7 @@ describe("streamer", () => {
       expire();
       await until(() => h.last().intelligence === "held", "held");
       expect(h.last().reason).toBe(
-        "Learning capture is paused: OpenBot's backend ended the capture session (session_revoked).",
+        "Learning capture is paused: FIN Bot's backend ended the capture session (session_revoked).",
       );
     });
 
@@ -1236,7 +1236,7 @@ describe("streamer", () => {
       h.gateway.expire(h.trajectoryId, "session_expired");
       await until(() => h.last().intelligence === "held", "held");
       expect(h.last().reason).toBe(
-        "Learning capture is paused: OpenBot's backend ended this person's capture sessions.",
+        "Learning capture is paused: FIN Bot's backend ended this person's capture sessions.",
       );
       expect(h.grants).toHaveLength(3);
     });
@@ -1490,7 +1490,7 @@ describe("streamer", () => {
     expect(h.closed).toEqual([h.trajectoryId, second, third]);
   });
 
-  test("a rollover never pushes a trajectory past Intelligence's cap, and asks OpenBot for nothing but passes", async () => {
+  test("a rollover never pushes a trajectory past Intelligence's cap, and asks FIN Bot for nothing but passes", async () => {
     const h = await setup({ eventCap: 40 });
     const s = await h.start({}, { rolloverAt: 30 });
     for (let i = 0; i < 98; i++) s.push(click(i));
@@ -1542,7 +1542,7 @@ describe("streamer", () => {
     h.passScript = [
       classifyGrantError(503, {
         code: "INTELLIGENCE_RUNTIME_REQUIRED",
-        message: "OpenBot's backend is not configured.",
+        message: "FIN Bot's backend is not configured.",
       }),
     ];
     for (let i = 0; i < 4; i++) s.push(click(i));

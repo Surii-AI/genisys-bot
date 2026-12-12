@@ -111,9 +111,9 @@ describe("an import's own words", () => {
       statusSaid({
         ...WAITING,
         status: "failed",
-        error: "OpenBot can't read this file.",
+        error: "FIN Bot can't read this file.",
       }),
-    ).toBe("OpenBot can't read this file.");
+    ).toBe("FIN Bot can't read this file.");
     expect(statusSaid({ ...WAITING, status: "rechecking" })).toBe("Importing");
   });
 });

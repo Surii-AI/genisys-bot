@@ -25,7 +25,7 @@ export type EmbedRefusal = { code: string; message: string };
 
 const UNAVAILABLE: EmbedRefusal = {
   code: "EMBED_UNAVAILABLE",
-  message: "Couldn't reach OpenBot. Try again in a moment.",
+  message: "Couldn't reach FIN Bot. Try again in a moment.",
 };
 
 /** The refusal's code for a person who signed out here: the page says so and offers nothing to retry. */
@@ -33,7 +33,7 @@ export const EMBED_SIGNED_OUT = "EMBED_SIGNED_OUT";
 
 /** What the page says to a person who signed out here, under the heading "You're signed out". */
 export const EMBED_SIGNED_OUT_MESSAGE =
-  "Open OpenBot again from your app to sign back in.";
+  "Open FIN Bot again from your app to sign back in.";
 
 /** The refusal for a person who signed out here (`markEmbeddedSignedOut`). */
 export const SIGNED_OUT: EmbedRefusal = {
@@ -82,15 +82,15 @@ async function discard(): Promise<boolean> {
 const REFUSAL_SENTENCES: Record<string, string> = {
   [EMBED_SIGNED_OUT]: EMBED_SIGNED_OUT_MESSAGE,
   EMBED_UNAVAILABLE: UNAVAILABLE.message,
-  EMBED_ORIGIN: "This page isn't allowed to sign people in to OpenBot.",
+  EMBED_ORIGIN: "This page isn't allowed to sign people in to FIN Bot.",
   EMBED_REPLAYED: "That sign-in was already used. Try again.",
   EMBED_KEYS_UNAVAILABLE:
     "Couldn't reach the sign-in service. Try again in a moment.",
   EMBED_SESSION_UNAVAILABLE: "Couldn't sign you in. Try again in a moment.",
-  EMBED_REFUSED_DOMAIN: "This email address isn't allowed to use OpenBot.",
-  EMBED_REFUSED_REVOKED: "Your access to OpenBot was removed. Ask an admin.",
+  EMBED_REFUSED_DOMAIN: "This email address isn't allowed to use FIN Bot.",
+  EMBED_REFUSED_REVOKED: "Your access to FIN Bot was removed. Ask an admin.",
   EMBED_NO_ORGANIZATION:
-    "Your organization isn't set up in OpenBot yet. Ask an admin to open OpenBot first.",
+    "Your organization isn't set up in FIN Bot yet. Ask an admin to open FIN Bot first.",
   EMBED_EMAIL_TAKEN: "An account with this email already exists. Ask an admin.",
 };
 

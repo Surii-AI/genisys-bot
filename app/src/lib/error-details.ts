@@ -65,7 +65,7 @@ export function errorDetails(error: unknown, context: ErrorContext): string {
   return [
     errorLine(error),
     `Page: ${context.path}`,
-    `OpenBot: ${version ?? "version not known"}${context.build ? ` (${context.build})` : ""}`,
+    `FIN Bot: ${version ?? "version not known"}${context.build ? ` (${context.build})` : ""}`,
     ...(context.desktop ? [`App: ${context.desktop}`] : []),
     `Browser: ${context.userAgent}`,
     `When: ${context.at.toISOString()}`,

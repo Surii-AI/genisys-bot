@@ -191,7 +191,7 @@ function conversation(botId: string) {
   );
 }
 
-test("OpenBot Desktop behind another app asks who is driving rarely, and at once when it is in front again", async () => {
+test("FIN Bot Desktop behind another app asks who is driving rarely, and at once when it is in front again", async () => {
   jest.useFakeTimers();
   serve();
   installDesktop(true);

@@ -47,7 +47,7 @@ const ceoChange = (visibility: "private" | "public"): Change => ({
       name: "CEO talks",
       instructions: CEO_INSTRUCTIONS,
       visibility,
-      runsOn: "OpenBot",
+      runsOn: "FIN Bot",
     },
   },
   summary:
@@ -66,7 +66,7 @@ const ceoChange = (visibility: "private" | "public"): Change => ({
       before: null,
       after: visibility === "public" ? "Public" : "Private",
     },
-    { label: "Runs on", before: null, after: "OpenBot" },
+    { label: "Runs on", before: null, after: "FIN Bot" },
   ],
   affected:
     visibility === "public"
@@ -81,7 +81,7 @@ const ceoMade = (visibility: "private" | "public", id: string) => ({
   name: "CEO talks",
   instructions: CEO_INSTRUCTIONS,
   visibility,
-  runsOn: "OpenBot",
+  runsOn: "FIN Bot",
   screen: { label: "CEO talks", path: `/bots/${id}` },
 });
 

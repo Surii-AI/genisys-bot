@@ -79,7 +79,7 @@ test("without a Bot computer, the intro reel plays two scenes", () => {
   expect(view.queryByText("Scale Your Marketing")).toBeNull();
 });
 
-test("OpenBot for Business's reel plays two scenes, where it runs and the teams it serves", () => {
+test("FIN Bot for Business's reel plays two scenes, where it runs and the teams it serves", () => {
   const view = render(withQueries(<BusinessReel />));
 
   expect(dots(view)).toHaveLength(2);

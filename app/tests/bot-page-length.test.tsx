@@ -89,7 +89,7 @@ test("a goal that runs only when asked is counted as on demand, never as schedul
     ...(routine as ActivityItem),
     id: "responsibility:watch",
     kind: "responsibility",
-    title: "Watch OpenBot releases",
+    title: "Watch FIN Bot releases",
     detail: "Runs when asked",
     status: "active",
   } as ActivityItem;
@@ -115,7 +115,7 @@ test("a goal that runs only when asked is counted as on demand, never as schedul
   const recurring = sections
     .getByRole("heading", { name: "Recurring" })
     .closest("section") as HTMLElement;
-  expect(recurring.textContent).toContain("Watch OpenBot releases");
+  expect(recurring.textContent).toContain("Watch FIN Bot releases");
   expect(recurring.textContent).toContain("Check releases 1");
 });
 
@@ -139,14 +139,14 @@ test("Scheduled keeps the follow-ups and queued runs Routines doesn't list, with
     ...base,
     id: "responsibility-run:7",
     kind: "responsibility",
-    title: "Run of Watch OpenBot releases",
+    title: "Run of Watch FIN Bot releases",
     status: "queued",
   };
   const goal: ActivityItem = {
     ...base,
     id: "responsibility:watch",
     kind: "responsibility",
-    title: "Watch OpenBot releases",
+    title: "Watch FIN Bot releases",
     status: "active",
   };
   const data: BotActivity = {
@@ -183,14 +183,14 @@ test("Scheduled keeps the follow-ups and queued runs Routines doesn't list, with
   const scheduled = view
     .getByRole("heading", { name: "Scheduled" })
     .closest("section") as HTMLElement;
-  expect(scheduled.textContent).toContain("Run of Watch OpenBot releases");
+  expect(scheduled.textContent).toContain("Run of Watch FIN Bot releases");
   // The routine and the goal recur, so they are not under Scheduled.
   expect(scheduled.textContent).not.toContain("Check releases 1");
   const recurring = view
     .getByRole("heading", { name: "Recurring" })
     .closest("section") as HTMLElement;
   expect(recurring.textContent).toContain("Check releases 1");
-  expect(recurring.textContent).toContain("Watch OpenBot releases");
+  expect(recurring.textContent).toContain("Watch FIN Bot releases");
   const routines = view.getByText("Routines").closest("a");
   expect(routines?.textContent).toContain("2 scheduled");
   expect(routines?.textContent).not.toContain("4 scheduled");

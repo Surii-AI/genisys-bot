@@ -902,7 +902,7 @@ async function authorizeSendEmail(view: ReturnType<typeof render>) {
 /** Long enough for anything a focus started to have finished. */
 const settle = () => new Promise((resolve) => setTimeout(resolve, 50));
 
-test("in OpenBot Desktop, an authorized action is finished at the verifier once the window is back in front", async () => {
+test("in FIN Bot Desktop, an authorized action is finished at the verifier once the window is back in front", async () => {
   install({ provider: "arcade", connected: true, grants: GMAIL });
   const leave = inDesktopWindow();
   const watched = watchNavigation();
@@ -927,7 +927,7 @@ test("in OpenBot Desktop, an authorized action is finished at the verifier once 
   }
 });
 
-test("in OpenBot Desktop, a return before the browser has brought anything back stays put, and the next return finishes it", async () => {
+test("in FIN Bot Desktop, a return before the browser has brought anything back stays put, and the next return finishes it", async () => {
   install({ provider: "arcade", connected: true, grants: GMAIL });
   const leave = inDesktopWindow();
   const watched = watchNavigation();
@@ -956,7 +956,7 @@ test("in OpenBot Desktop, a return before the browser has brought anything back 
   }
 });
 
-test("in OpenBot Desktop, connecting an app on Arcade is finished at the verifier the same way", async () => {
+test("in FIN Bot Desktop, connecting an app on Arcade is finished at the verifier the same way", async () => {
   install({ provider: "arcade", connected: false, grants: GMAIL });
   const leave = inDesktopWindow();
   const watched = watchNavigation();
@@ -990,7 +990,7 @@ test("in a browser the consent comes back to the verifier by itself, so focus op
   }
 });
 
-test("in OpenBot Desktop, a Composio consent is confirmed on return and never opens the verifier", async () => {
+test("in FIN Bot Desktop, a Composio consent is confirmed on return and never opens the verifier", async () => {
   install({ provider: "composio", connected: false });
   const leave = inDesktopWindow();
   const watched = watchNavigation();

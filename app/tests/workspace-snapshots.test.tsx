@@ -307,7 +307,7 @@ describe("a Bot's saved copies", () => {
       ),
     ).toBeTruthy();
     expect(
-      confirm.getByText(/OpenBot first saves the computer as it is now/),
+      confirm.getByText(/FIN Bot first saves the computer as it is now/),
     ).toBeTruthy();
     fireEvent.click(confirm.getByRole("button", { name: "Restore it" }));
 
@@ -374,7 +374,7 @@ describe("a Bot's saved copies", () => {
     expect(view.queryByRole("button", { name: "Restore" })).toBeNull();
   });
 
-  test("where this OpenBot keeps no copies, or the read is refused, there is no section", async () => {
+  test("where this FIN Bot keeps no copies, or the read is refused, there is no section", async () => {
     for (const setup of [
       { mine: copies("person:ada", { available: false, snapshots: [] }) },
       { read: 403 },
@@ -397,7 +397,7 @@ describe("a Bot's saved copies", () => {
 
     expect(await view.findByText("No saved copies yet")).toBeTruthy();
     expect(
-      view.getByText("OpenBot saves the first one within a day."),
+      view.getByText("FIN Bot saves the first one within a day."),
     ).toBeTruthy();
   });
 });

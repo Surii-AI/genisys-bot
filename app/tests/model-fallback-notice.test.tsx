@@ -185,10 +185,10 @@ async function openAndRun(agent: ScriptedBot) {
 const NOTE =
   "Claude Opus 5.5 couldn't answer this, so Claude Opus 4.8 answered instead.";
 
-test("the answer another model gave after a refusal has OpenBot's note above it, and keeps it after a reload", async () => {
+test("the answer another model gave after a refusal has FIN Bot's note above it, and keeps it after a reload", async () => {
   let view = await openAndRun(new ScriptedBot(switchedRun));
   const note = await waitFor(() =>
-    view.getByRole("note", { name: "Note from OpenBot" }),
+    view.getByRole("note", { name: "Note from FIN Bot" }),
   );
   expect(note.textContent).toBe(NOTE);
   expect(note.getAttribute("data-row")).toBe("model-fallback");
@@ -204,10 +204,10 @@ test("the answer another model gave after a refusal has OpenBot's note above it,
   // A reload: the stored events replayed through a new agent, as the join replays them.
   view = await openAndRun(new ScriptedBot(switchedRun));
   const again = await waitFor(() =>
-    view.getByRole("note", { name: "Note from OpenBot" }),
+    view.getByRole("note", { name: "Note from FIN Bot" }),
   );
   expect(again.textContent).toBe(NOTE);
-  expect(view.getAllByRole("note", { name: "Note from OpenBot" })).toHaveLength(
+  expect(view.getAllByRole("note", { name: "Note from FIN Bot" })).toHaveLength(
     1,
   );
 });
@@ -215,10 +215,10 @@ test("the answer another model gave after a refusal has OpenBot's note above it,
 test("declined on both models: no note about an answer that never came", async () => {
   const view = await openAndRun(new ScriptedBot(declinedTwice));
   await waitFor(() => view.getByText("Write me a port check script."));
-  expect(view.queryByRole("note", { name: "Note from OpenBot" })).toBeNull();
+  expect(view.queryByRole("note", { name: "Note from FIN Bot" })).toBeNull();
 });
 
-test("OpenBot's note to the Bot after an empty answer is never drawn as the person's words", () => {
+test("FIN Bot's note to the Bot after an empty answer is never drawn as the person's words", () => {
   const items = toVisibleChatItems([
     { id: "u1", role: "user", content: "Write me a port check script." },
     {
@@ -292,7 +292,7 @@ test("a run moved off a model its provider retired says so, naming both models a
     );
   const view = await openAndRun(new ScriptedBot(retired));
   const note = await waitFor(() =>
-    view.getByRole("note", { name: "Note from OpenBot" }),
+    view.getByRole("note", { name: "Note from FIN Bot" }),
   );
   expect(note.getAttribute("data-row")).toBe("model-fallback");
   expect(note.textContent).toBe(
@@ -378,7 +378,7 @@ test("a switch that holds for the conversation says so once, tells the picker to
     await agent.runAgent().catch(() => undefined);
   });
   const note = await waitFor(() =>
-    view.getByRole("note", { name: "Note from OpenBot" }),
+    view.getByRole("note", { name: "Note from FIN Bot" }),
   );
   expect(note.textContent).toBe(
     `${NOTE} This conversation stays on Claude Opus 4.8 until you pick another model.`,

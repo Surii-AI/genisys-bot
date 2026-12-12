@@ -14,7 +14,7 @@ import {
  */
 
 describe("which tab a path is", () => {
-  test("every conversation OpenBot draws is Chat", () => {
+  test("every conversation FIN Bot draws is Chat", () => {
     for (const path of [
       "/",
       "/channel/new",
@@ -67,13 +67,13 @@ describe("how wide the column is", () => {
     expect(columnFor("/s/tasks")).toBe("phone");
   });
 
-  test("a conversation with its computer or its Bot's details open has room for OpenBot's pane", () => {
+  test("a conversation with its computer or its Bot's details open has room for FIN Bot's pane", () => {
     expect(columnFor("/channel/c-1", { watch: true })).toBe("pane");
     expect(columnFor("/channel/c-1", { settings: true })).toBe("pane");
     expect(columnFor("/bot", { watch: true })).toBe("pane");
   });
 
-  test("every other page keeps OpenBot's own width", () => {
+  test("every other page keeps FIN Bot's own width", () => {
     for (const path of [
       "/bots",
       "/bots/b-1",

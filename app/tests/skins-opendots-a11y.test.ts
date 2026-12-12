@@ -173,7 +173,7 @@ describe("OpenDots respects reduced motion", () => {
   });
 });
 
-describe("OpenDots reaches OpenBot's pages only through their hooks", () => {
+describe("OpenDots reaches FIN Bot's pages only through their hooks", () => {
   /*
    * A selector that names one of OpenBot's Tailwind classes (`form.rounded-2xl`, `.sticky.top-0`)
    * breaks without a test failing the day that page is restyled. Pages publish `data-slot` hooks

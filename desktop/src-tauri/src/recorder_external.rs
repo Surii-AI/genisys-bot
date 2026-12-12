@@ -124,7 +124,7 @@ pub fn record_location(os: Os, dirs: UserDirs) -> PathBuf {
             .local_app_data
             .map(Path::to_path_buf)
             .unwrap_or_else(|| dirs.home.join("AppData").join("Local"))
-            .join("OpenBot")
+            .join("FIN Bot")
             .join("recorder")
             .join(RECORD_FILE),
         Os::Mac | Os::Linux => {
@@ -182,7 +182,7 @@ fn record_text(pairs: &[(Browser, String)]) -> String {
 
 fn failed(detail: String) -> Problem {
     Problem::with(
-        "OpenBot Desktop could not add the Recorder to your browser.",
+        "FIN Bot Desktop could not add the Recorder to your browser.",
         detail,
     )
 }
@@ -626,7 +626,7 @@ mod tests {
         assert_eq!(
             record_location(Os::Windows, dirs),
             local
-                .join("OpenBot")
+                .join("FIN Bot")
                 .join("recorder")
                 .join("recorder-store-extensions.json")
         );
@@ -740,7 +740,7 @@ mod tests {
         .unwrap_err();
         assert_eq!(
             problem.said,
-            "OpenBot Desktop could not add the Recorder to your browser."
+            "FIN Bot Desktop could not add the Recorder to your browser."
         );
         assert!(problem
             .detail

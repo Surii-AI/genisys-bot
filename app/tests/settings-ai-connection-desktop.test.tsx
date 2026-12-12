@@ -55,7 +55,7 @@ const OPENAI_KEY: AiConnection = {
 
 const ENGINE_NOT_READY = {
   type: "https://open.bot/errors/ai-connection-refused",
-  title: "OpenBot couldn't use that connection.",
+  title: "FIN Bot couldn't use that connection.",
   status: 422,
   detail: "Claude hasn't started yet. Try again in a moment.",
   code: "AI_CONNECTION_ENGINE_NOT_READY",
@@ -240,7 +240,7 @@ async function signInWithClaude(view: ReturnType<typeof renderProviders>) {
   return startClaude(view);
 }
 
-test("a Claude plan: signed in, its engine started alone, the server switched, Desktop settled, and OpenBot never stopped", async () => {
+test("a Claude plan: signed in, its engine started alone, the server switched, Desktop settled, and FIN Bot never stopped", async () => {
   const view = renderProviders();
   const dialog = await signInWithClaude(view);
   await within(dialog).findByText("Connected to Anthropic");
@@ -424,7 +424,7 @@ test("a refused switch says why in one sentence, and Desktop settles back to the
  */
 test("a prepare failure shows Desktop's sentence and its technical details", async () => {
   const refusal = {
-    said: "Something went wrong while setting OpenBot up. The details below are worth sending to whoever set this up.",
+    said: "Something went wrong while setting FIN Bot up. The details below are worth sending to whoever set this up.",
     detail: "compose up: engine refused: port 4202 is already allocated",
   };
   prepareRefusal = refusal;

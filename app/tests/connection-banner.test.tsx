@@ -24,7 +24,7 @@ import { tryClient } from "@/lib/client";
 import { queryClient } from "@/query-client";
 
 const LINE =
-  "You're offline, or openbot.example.com isn't answering. OpenBot will reconnect by itself.";
+  "You're offline, or openbot.example.com isn't answering. FIN Bot will reconnect by itself.";
 
 /** Whether the OpenBot at the typed address answers. */
 let openbot: "answers" | "unreachable";
@@ -34,7 +34,7 @@ const originalFetch = globalThis.fetch;
 
 /** What the relay answers the page when the OpenBot it carries to does not answer. */
 function relayUnreachable(): Response {
-  return new Response("OpenBot could not be reached.", {
+  return new Response("FIN Bot could not be reached.", {
     status: 502,
     headers: {
       "content-type": "text/plain; charset=utf-8",
@@ -104,7 +104,7 @@ function show() {
   );
 }
 
-test("connected, and the OpenBot can't be reached: one line names its address", async () => {
+test("connected, and the FIN Bot can't be reached: one line names its address", async () => {
   inDesktop({ mode: "connected", address: "https://openbot.example.com" });
   const view = show();
   await waitFor(() =>
@@ -118,7 +118,7 @@ test("connected, and the OpenBot can't be reached: one line names its address", 
   expect(line.textContent).toBe(LINE);
 });
 
-test("the line clears on the next request OpenBot answers", async () => {
+test("the line clears on the next request FIN Bot answers", async () => {
   inDesktop({ mode: "connected", address: "https://openbot.example.com" });
   openbot = "unreachable";
   const view = show();
@@ -134,7 +134,7 @@ test("the line clears on the next request OpenBot answers", async () => {
   );
 });
 
-test("while it shows, it asks OpenBot itself, so it clears on a screen with nothing more to ask", async () => {
+test("while it shows, it asks FIN Bot itself, so it clears on a screen with nothing more to ask", async () => {
   inDesktop({ mode: "connected", address: "https://openbot.example.com" });
   openbot = "unreachable";
   const view = show();
@@ -180,7 +180,7 @@ test("a 502 passed on from beyond the relay is the address answering, and clears
   );
 });
 
-test("OpenBot Desktop running OpenBot on this computer draws no line", async () => {
+test("FIN Bot Desktop running FIN Bot on this computer draws no line", async () => {
   inDesktop({ mode: "local", address: null });
   openbot = "unreachable";
   const view = show();
@@ -192,7 +192,7 @@ test("OpenBot Desktop running OpenBot on this computer draws no line", async () 
   expect(view.queryByRole("complementary", { name: "Connection" })).toBeNull();
 });
 
-test("a browser, with no desktop app around the page, names its own OpenBot when a request gets no answer, and asks no shell", async () => {
+test("a browser, with no desktop app around the page, names its own FIN Bot when a request gets no answer, and asks no shell", async () => {
   const view = show();
   globalThis.fetch = Object.assign(
     async () => {
@@ -203,7 +203,7 @@ test("a browser, with no desktop app around the page, names its own OpenBot when
   await aScreenAsks();
   const line = await view.findByRole("complementary", { name: "Connection" });
   expect(line.textContent).toBe(
-    "You're offline, or 127.0.0.1:53111 isn't answering. OpenBot will reconnect by itself.",
+    "You're offline, or 127.0.0.1:53111 isn't answering. FIN Bot will reconnect by itself.",
   );
   expect(shellCalls).toEqual([]);
 });

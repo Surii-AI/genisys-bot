@@ -502,14 +502,14 @@ mod tests {
         let run = Reported {
             kind: "run".into(),
             message: Some(
-                "OpenBot couldn't reach its backend, so your message wasn't sent.".into(),
+                "FIN Bot couldn't reach its backend, so your message wasn't sent.".into(),
             ),
             request_id: Some("req_1".into()),
             ..Default::default()
         };
         assert_eq!(
             accept(&run, AT.into(), None).unwrap().said(),
-            "run failed: OpenBot couldn't reach its backend, so your message wasn't sent. \
+            "run failed: FIN Bot couldn't reach its backend, so your message wasn't sent. \
              (request id req_1)"
         );
     }

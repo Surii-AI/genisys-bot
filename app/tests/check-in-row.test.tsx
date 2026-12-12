@@ -244,9 +244,9 @@ test("a skipped check-in says why on the row and on its page", async () => {
  * in the tone of what needs the person, never as a failure.
  */
 const STOPPED_WHY =
-  "OpenBot stopped this check at the step limit. It looks again at its next check.";
+  "FIN Bot stopped this check at the step limit. It looks again at its next check.";
 
-test("a check OpenBot stopped says it stopped and why on the row and on its page, never as a failure", async () => {
+test("a check FIN Bot stopped says it stopped and why on the row and on its page, never as a failure", async () => {
   settings = [
     setting({
       lastStatus: "stopped",
@@ -405,7 +405,7 @@ test("the check-in's switch and Remove are rows of its actions, not in the heade
 });
 
 const OWN_AGENT =
-  "OpenBot can't stop that agent's own tools from making changes. Anything it raises still needs your approval.";
+  "FIN Bot can't stop that agent's own tools from making changes. Anything it raises still needs your approval.";
 
 test("a connected Bot's check-in says it looks with its own agent, and that what it raises still needs approval", async () => {
   listedBots = [
@@ -424,7 +424,7 @@ test("a connected Bot's check-in says it looks with its own agent, and that what
   ).toBeTruthy();
 });
 
-test("a check-in on OpenBot's own Bot says nothing of another agent, and Run now only reads", async () => {
+test("a check-in on FIN Bot's own Bot says nothing of another agent, and Run now only reads", async () => {
   const view = page();
   // Once the Bot is read, so the page knows where it runs.
   await view.findByRole("heading", {

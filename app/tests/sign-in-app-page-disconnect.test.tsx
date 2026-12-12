@@ -218,7 +218,7 @@ const CASES = [
   ["notion", "Notion", "team", "a catalogue app"],
 ] as const;
 
-describe("Disconnect on the page of an app OpenBot signs you in to", () => {
+describe("Disconnect on the page of an app FIN Bot signs you in to", () => {
   test.each(CASES)(
     "%s (%s) in the %s edition: Disconnect ends the account, and the row goes back to Connect",
     async (key, _title, edition) => {

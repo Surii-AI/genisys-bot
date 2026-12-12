@@ -340,12 +340,12 @@ if (import.meta.main) {
       // A machine with IPv6 switched off has no ::1 to listen on, and 127.0.0.1 is still there.
       if (hostname !== "::1") throw error;
       console.warn(
-        `OpenBot app is not answering on http://[::1]:${PORT}: ${error instanceof Error ? error.message : String(error)}`,
+        `FIN Bot app is not answering on http://[::1]:${PORT}: ${error instanceof Error ? error.message : String(error)}`,
       );
     }
   }
 
   console.log(
-    `OpenBot app on http://127.0.0.1:${PORT} and http://[::1]:${PORT}`,
+    `FIN Bot app on http://127.0.0.1:${PORT} and http://[::1]:${PORT}`,
   );
 }

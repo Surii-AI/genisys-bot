@@ -728,7 +728,7 @@ test("a turn the server carries on in a run of its own is followed here while it
  * answer. The page rejoins and follows it, and says nothing of a failure.
  */
 test("a run whose stream is lost here while it goes on is rejoined and followed to its answer, with no failure said", async () => {
-  const LOST = "The connection to OpenBot was lost.";
+  const LOST = "The connection to FIN Bot was lost.";
   onRun = (input) => {
     const person = input.messages.filter((message) => message.role === "user");
     const whole = wholeTurn(person);

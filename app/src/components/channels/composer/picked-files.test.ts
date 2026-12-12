@@ -370,7 +370,7 @@ describe("screenPickedFiles", () => {
     expect(refused.rejected[0]?.reason).toContain("too large for a text file");
   });
 
-  test("an HTML page OpenBot made is staged as text, beside pictures", () => {
+  test("an HTML page FIN Bot made is staged as text, beside pictures", () => {
     // Found on 1.2.9: five .png and five .html files dragged in together, and every .html refused.
     const page = file("slide_1_map.html", "text/html");
     const picture = file("slide_1_map.png", "image/png");

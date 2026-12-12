@@ -226,7 +226,7 @@ function WhatIfPage() {
   );
   const missing = names
     ? missingFrom(action, names)
-    : "Loading this OpenBot's Bots and apps.";
+    : "Loading this FIN Bot's Bots and apps.";
 
   const check = async () => {
     if (missing || checking) return;
@@ -245,7 +245,7 @@ function WhatIfPage() {
 
   return (
     <PageShell
-      description="Ask what OpenBot would do if a Bot took an action. Every control answers in the order OpenBot checks them, and you see which one decides."
+      description="Ask what FIN Bot would do if a Bot took an action. Every control answers in the order FIN Bot checks them, and you see which one decides."
       title="What would happen"
     >
       <form
@@ -301,7 +301,7 @@ function WhatIfPage() {
       <PageSection
         description={
           asked
-            ? "This is how OpenBot read your question. Change anything it got wrong, then check it."
+            ? "This is how FIN Bot read your question. Change anything it got wrong, then check it."
             : "Ask a question above, or set the action yourself."
         }
         title="The action"
@@ -322,7 +322,7 @@ function WhatIfPage() {
             <p className="text-destructive text-sm" role="alert">
               {loadFailure(
                 vocabulary.error,
-                "Couldn't load this OpenBot's Bots and apps. Try again in a moment.",
+                "Couldn't load this FIN Bot's Bots and apps. Try again in a moment.",
               )}
             </p>
           ) : (
@@ -351,7 +351,7 @@ function WhatIfPage() {
 
       {checked ? (
         <PageSection
-          description="Each control, in the order OpenBot checks them."
+          description="Each control, in the order FIN Bot checks them."
           title="What happens"
         >
           <WhatIfResultView result={checked.result} />

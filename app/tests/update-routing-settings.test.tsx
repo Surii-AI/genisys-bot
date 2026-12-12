@@ -149,15 +149,15 @@ test("only channels that are set up get a switch, and a save keeps the others as
   });
 });
 
-test("with no channel set up, it says updates stay in OpenBot, and whoever can set them up gets the way to", async () => {
+test("with no channel set up, it says updates stay in FIN Bot, and whoever can set them up gets the way to", async () => {
   available = { slack: false, teams: false, sms: false, push: false };
   serving();
   const view = draw(ADMIN);
-  expect(await view.findByText("Updates stay in OpenBot")).toBeTruthy();
+  expect(await view.findByText("Updates stay in FIN Bot")).toBeTruthy();
   expect(view.queryAllByRole("switch")).toHaveLength(0);
   expect(
     view.getByText(
-      "Push, Slack, Microsoft Teams and text messages show up here once they're set up where OpenBot runs.",
+      "Push, Slack, Microsoft Teams and text messages show up here once they're set up where FIN Bot runs.",
     ),
   ).toBeTruthy();
   const how = view.getByRole("link", { name: "How to set them up" });
@@ -166,11 +166,11 @@ test("with no channel set up, it says updates stay in OpenBot, and whoever can s
 });
 
 test("the section asks where updates go only above switches to choose with", async () => {
-  const ASK = /Every update also stays in OpenBot/;
+  const ASK = /Every update also stays in FIN Bot/;
   available = { slack: false, teams: false, sms: false, push: false };
   serving();
   const empty = draw(ADMIN);
-  expect(await empty.findByText("Updates stay in OpenBot")).toBeTruthy();
+  expect(await empty.findByText("Updates stay in FIN Bot")).toBeTruthy();
   expect(empty.queryByText(ASK)).toBeNull();
   cleanup();
   available = everyChannel;
@@ -180,7 +180,7 @@ test("the section asks where updates go only above switches to choose with", asy
   expect(choosing.getByText(ASK)).toBeTruthy();
 });
 
-test("in OpenBot Desktop, where these channels can't reach anyone, it says so and links no setup docs", async () => {
+test("in FIN Bot Desktop, where these channels can't reach anyone, it says so and links no setup docs", async () => {
   // What the Desktop window injects (`desktopShell`): the page is inside OpenBot Desktop.
   const shell = window as { __TAURI_INTERNALS__?: unknown };
   shell.__TAURI_INTERNALS__ = {
@@ -193,7 +193,7 @@ test("in OpenBot Desktop, where these channels can't reach anyone, it says so an
     const view = draw({ role: "member", localEvaluation: true });
     expect(
       await view.findByText(
-        "Push, Slack, Microsoft Teams and text messages need OpenBot running on a server.",
+        "Push, Slack, Microsoft Teams and text messages need FIN Bot running on a server.",
       ),
     ).toBeTruthy();
     expect(view.queryByRole("link", { name: "How to set them up" })).toBeNull();
@@ -202,7 +202,7 @@ test("in OpenBot Desktop, where these channels can't reach anyone, it says so an
   }
 });
 
-test("someone running OpenBot on their own computer gets the way to set channels up too", async () => {
+test("someone running FIN Bot on their own computer gets the way to set channels up too", async () => {
   available = { slack: false, teams: false, sms: false, push: false };
   serving();
   const view = draw({ role: "member", localEvaluation: true });

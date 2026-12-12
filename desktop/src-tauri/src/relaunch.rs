@@ -156,7 +156,7 @@ mod tests {
                 .unwrap();
             let mut helper = open_once_exited(running.id(), &bundle, &args, &opener).unwrap();
             std::thread::sleep(Duration::from_millis(600));
-            assert!(!record.exists(), "nothing opens while the old OpenBot runs");
+            assert!(!record.exists(), "nothing opens while the old FIN Bot runs");
             running.kill().unwrap();
             running.wait().unwrap();
             assert!(helper.wait().unwrap().success());

@@ -166,7 +166,7 @@ async function copy(format: "Markdown" | "CSV") {
   };
 }
 
-describe("OpenBot Desktop connected to OpenBot Cloud", () => {
+describe("FIN Bot Desktop connected to FIN Bot Cloud", () => {
   const cloud = {
     mode: "connected" as const,
     address: CLOUD,
@@ -209,7 +209,7 @@ describe("OpenBot Desktop connected to OpenBot Cloud", () => {
   });
 });
 
-describe("OpenBot Desktop running OpenBot on this computer", () => {
+describe("FIN Bot Desktop running FIN Bot on this computer", () => {
   test("a link to the app stays a path: nobody else can open this computer's address", async () => {
     await drawnInDesktop({
       mode: "local",

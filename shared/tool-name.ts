@@ -391,7 +391,7 @@ function settingsAsk(
     case "manage_bot":
       return manageBotAsk(asked, botNamed(target), templateNamed(target));
     case "report_a_bug":
-      return "send a bug report to OpenBot by CopilotKit";
+      return "send a bug report to FIN Bot by CopilotKit";
     case "share_bot":
       return shareBotAsk(asked, botNamed(target));
     case "update_organization_settings":
@@ -537,7 +537,7 @@ function settingsAsk(
           disconnect_browser: "disconnect a browser from the Recorder",
           revoke_folder: "take a folder back from a Bot",
           stop_folders: "stop every Bot reading your folders",
-          clear_my_browser: "clear your OpenBot browser",
+          clear_my_browser: "clear your FIN Bot browser",
         }[String(asked)] ?? "change what you've connected"
       );
     }

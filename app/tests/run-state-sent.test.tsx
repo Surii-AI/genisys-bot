@@ -89,7 +89,7 @@ function partsNeeded() {
       title: "Send this run with all its parts.",
       status: 409,
       detail:
-        "OpenBot doesn't hold every part this run named. Send it again whole.",
+        "FIN Bot doesn't hold every part this run named. Send it again whole.",
       code: RUN_PARTS_NEEDED,
     }),
     { status: 409, headers: { "content-type": "application/problem+json" } },

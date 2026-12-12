@@ -236,11 +236,11 @@ export function BotRoster() {
         </PageSection>
       ) : null}
       {included.length ? (
-        <PageSection title="Included with OpenBot">
+        <PageSection title="Included with FIN Bot">
           <RosterRows agents={included} byId={byId} />
           <ShowMore
             pages={includedPages}
-            section="Bots included with OpenBot"
+            section="Bots included with FIN Bot"
           />
         </PageSection>
       ) : null}

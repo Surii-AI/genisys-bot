@@ -235,7 +235,7 @@ describe.skipIf(!asked)("bringing memory from another assistant", () => {
       }
     }, 60_000);
 
-  test("in OpenBot Desktop, it says the answer went into standing instructions", async () => {
+  test("in FIN Bot Desktop, it says the answer went into standing instructions", async () => {
     const page = await open(
       "view=import&edition=personal",
       1280,

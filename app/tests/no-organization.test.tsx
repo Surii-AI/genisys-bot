@@ -83,7 +83,7 @@ async function answer(request: Request): Promise<Response> {
     signedIn = false;
     return NativeResponse.json({ success: true });
   }
-  if (!signedIn) return problem(401, "UNAUTHENTICATED", "Sign in to OpenBot.");
+  if (!signedIn) return problem(401, "UNAUTHENTICATED", "Sign in to FIN Bot.");
   if (path === "/api/v2/people/me/organizations")
     return NativeResponse.json(
       ListOrganizationsResponse.parse({
@@ -203,7 +203,7 @@ function openApp(start: string) {
   return { view, router, person: userEvent.setup({ document }) };
 }
 
-const HOSTED = "Continue with OpenBot by CopilotKit";
+const HOSTED = "Continue with FIN Bot by CopilotKit";
 
 test("an app page answers with the page for somebody in no organization: the sentence, the hosted sign-in, Try again and Sign out", async () => {
   const { view } = openApp("/");
@@ -225,7 +225,7 @@ test("an app page answers with the page for somebody in no organization: the sen
 /** OpenBot Cloud's sign-in screen's way in (components/auth/cloud-sign-in.tsx). */
 const CLOUD_SIGN_IN = "Sign in or start a free trial";
 
-test("the sign-in screen shows as for anybody, with OpenBot Cloud's sign-in", async () => {
+test("the sign-in screen shows as for anybody, with FIN Bot Cloud's sign-in", async () => {
   const { view } = openApp("/sign");
   const signIn = await view.findByRole("link", { name: CLOUD_SIGN_IN });
   expect(signIn.getAttribute("href")).toBe(
@@ -238,7 +238,7 @@ test("the sign-in screen shows as for anybody, with OpenBot Cloud's sign-in", as
   expect(requests).toContain("GET /api/v2/organizations/default/deployment");
 });
 
-test("Sign out signs out of OpenBot and OpenBot by CopilotKit, and comes back to the sign-in screen", async () => {
+test("Sign out signs out of FIN Bot and FIN Bot by CopilotKit, and comes back to the sign-in screen", async () => {
   const left: string[] = [];
   const assign = window.location.assign;
   // The browser leaving for another page is where this test stops following it, as the person's browser would.

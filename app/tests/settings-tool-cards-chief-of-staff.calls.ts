@@ -355,7 +355,7 @@ const CHOOSE_BOT_CHANGE: Change = {
   summary:
     "Make Sales your Chief of Staff. Its schedule, Bots, apps and instructions carry over.",
   changes: [
-    { label: "Chief of Staff", before: "OpenBot's own", after: "Sales" },
+    { label: "Chief of Staff", before: "FIN Bot's own", after: "Sales" },
   ],
   affected: "Only you.",
 };
@@ -488,7 +488,7 @@ export const CHIEF_OF_STAFF_CALLS: ChiefOfStaffCall[] = [
     args: { action: "reset_instructions" },
     state: "refused",
     result:
-      "Refused. This changes what your Chief of Staff does on its own each morning, so it only happens when you ask for it in a conversation. Nobody asked for it here, so it wasn't done. Your Bot won't try it another way, through OpenBot's screens or anything else, so ask for it in a conversation.",
+      "Refused. This changes what your Chief of Staff does on its own each morning, so it only happens when you ask for it in a conversation. Nobody asked for it here, so it wasn't done. Your Bot won't try it another way, through FIN Bot's screens or anything else, so ask for it in a conversation.",
   },
   ran({
     id: "call-apps",

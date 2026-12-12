@@ -398,7 +398,7 @@ describe.skipIf(!asked)("the usage card", () => {
               "",
             ]);
             expect(next?.rows.some((row) => row.swatch)).toBe(false);
-            expect(next?.text).toContain("OpenBot");
+            expect(next?.text).toContain("FIN Bot");
 
             expect(cards["usage-empty"]).toMatchObject({
               state: "done",

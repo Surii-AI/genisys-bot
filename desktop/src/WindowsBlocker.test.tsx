@@ -38,7 +38,7 @@ afterEach(() => {
 afterAll(() => GlobalRegistrator.unregister());
 
 const ADMINISTRATOR_INSTRUCTION =
-  "Setting up Windows Subsystem for Linux needs administrator rights. Ask an administrator to open Windows Terminal or PowerShell as an administrator and run `dism.exe /online /enable-feature /featurename:Microsoft-Windows-Subsystem-Linux /all /norestart`, `dism.exe /online /enable-feature /featurename:VirtualMachinePlatform /all /norestart`, and `wsl --install`. Restart Windows, then start OpenBot again in your own account.";
+  "Setting up Windows Subsystem for Linux needs administrator rights. Ask an administrator to open Windows Terminal or PowerShell as an administrator and run `dism.exe /online /enable-feature /featurename:Microsoft-Windows-Subsystem-Linux /all /norestart`, `dism.exe /online /enable-feature /featurename:VirtualMachinePlatform /all /norestart`, and `wsl --install`. Restart Windows, then start FIN Bot again in your own account.";
 
 const noRestart = () => {
   throw new Error("no restart expected");
@@ -73,7 +73,7 @@ test("turning on WSL starts by itself, with no click, and hands over to the rest
   // Said before Windows asks, with no button to press.
   expect(
     view.getByText(
-      "Windows will ask for your permission so OpenBot can turn it on. Then Windows needs one restart.",
+      "Windows will ask for your permission so FIN Bot can turn it on. Then Windows needs one restart.",
     ),
   ).toBeTruthy();
   expect(
@@ -139,7 +139,7 @@ test("a declined prompt is said without an error, and asked again only on Try ag
     expect(asked).toBe(1);
     expect(
       view.getByText(
-        "OpenBot needs Windows' permission to turn on a feature it needs. Choose Try again when you're ready.",
+        "FIN Bot needs Windows' permission to turn on a feature it needs. Choose Try again when you're ready.",
       ),
     ).toBeTruthy();
     // Try again asks once more, at once.
@@ -157,7 +157,7 @@ test("a declined prompt is said without an error, and asked again only on Try ag
 test("a fix that fails says so, with Try again and the commands", async () => {
   answer = async () => {
     throw {
-      said: "OpenBot could not set up Windows Subsystem for Linux. Try again, or run the commands yourself.",
+      said: "FIN Bot could not set up Windows Subsystem for Linux. Try again, or run the commands yourself.",
     };
   };
   const view = render(
@@ -246,7 +246,7 @@ test("a virtual machine without nested virtualization is told what to change on 
 test("Restart now restarts Windows, and a refusal is said with the button back", async () => {
   answer = async () => {
     throw {
-      said: "OpenBot could not restart Windows. Restart it from the Start menu.",
+      said: "FIN Bot could not restart Windows. Restart it from the Start menu.",
     };
   };
   const view = render(<WindowsRestart />);

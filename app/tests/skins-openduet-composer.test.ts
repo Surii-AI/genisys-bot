@@ -14,7 +14,7 @@ setDefaultTimeout(15_000);
 const read = (path: string) =>
   readFileSync(new URL(path, import.meta.url), "utf8");
 
-test("OpenBot marks a conversation's composer column with its hook", () => {
+test("FIN Bot marks a conversation's composer column with its hook", () => {
   // The column is drawn once, for a conversation with one Bot and for a group.
   const columns = read("../src/components/channels/conversation-columns.tsx");
   expect(columns).toMatch(

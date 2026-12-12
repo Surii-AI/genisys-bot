@@ -64,7 +64,7 @@ export function PurgeSavedLogins() {
           <ItemTitle>Saved logins nobody may use</ItemTitle>
           {notServed ? (
             <ItemDescription className="line-clamp-none">
-              This OpenBot can't do this yet. Update it first.
+              This FIN Bot can't do this yet. Update it first.
             </ItemDescription>
           ) : answer?.served ? (
             <ItemDescription className="line-clamp-none" role="status">

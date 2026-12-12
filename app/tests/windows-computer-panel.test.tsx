@@ -161,7 +161,7 @@ test("a sleeping Windows computer shows Wake in place of the screen, and opens n
 
 test("a sleeping Windows computer whose wake failed says why next to Wake", async () => {
   unavailableReason = "sleeping";
-  wakeError = "OpenBot couldn't start your Windows computer. Wake it again.";
+  wakeError = "FIN Bot couldn't start your Windows computer. Wake it again.";
   const view = drawPanel("general-assistant");
   expect(await view.findByRole("button", { name: "Wake it" })).toBeTruthy();
   expect(view.getByRole("alert").textContent).toBe(wakeError);

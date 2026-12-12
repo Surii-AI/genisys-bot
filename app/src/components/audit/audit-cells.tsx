@@ -546,9 +546,9 @@ const NOT_RECORDED = "Not recorded";
 
 /** OpenBot's own apps, by the client id a row records for an app's sign-in. */
 const OPENBOT_APPS: Readonly<Record<string, string>> = {
-  "openbot-cli": "OpenBot CLI",
-  "openbot-desktop-oauth": "OpenBot Desktop",
-  "openbot-mobile": "OpenBot Mobile",
+  "openbot-cli": "FIN Bot CLI",
+  "openbot-desktop-oauth": "FIN Bot Desktop",
+  "openbot-mobile": "FIN Bot Mobile",
 };
 
 /**
@@ -562,7 +562,7 @@ export function credentialText(event: AuditEvent): string {
     const app = event.credentialId
       ? OPENBOT_APPS[event.credentialId]
       : undefined;
-    return app ? `in ${app}` : "in an OpenBot app";
+    return app ? `in ${app}` : "in a FIN Bot app";
   }
   return "";
 }
@@ -759,7 +759,7 @@ export function decisionText(event: AuditEvent, storedNames = true): string {
 
 /** Why an allowed action was not carried out, where the row's outcome alone says it. */
 const NOT_CARRIED_OUT_WORDS: Readonly<Record<string, string>> = {
-  abandoned: "OpenBot couldn't carry it out after trying several times.",
+  abandoned: "FIN Bot couldn't carry it out after trying several times.",
   left: "The conversation couldn't go on, so it wasn't carried out.",
 };
 
@@ -1024,7 +1024,7 @@ export function conversionLines(conversion: PolicyConversion): string[] {
     conversion.converted
       ? `It decided all ${checked} test actions as before.`
       : conversion.cedar === null
-        ? "OpenBot couldn't write a new version, so the old rule still applies."
+        ? "FIN Bot couldn't write a new version, so the old rule still applies."
         : conversion.mismatches > 0
           ? `The new version decided ${conversion.mismatches.toLocaleString()} of ${checked} test actions differently, so the old rule still applies.`
           : "The new version didn't decide every test action as before, so the old rule still applies.",
@@ -1303,8 +1303,8 @@ export function computerLimitLines(payload: Record<string, unknown>): string[] {
           : `This person is at their limit of ${computersCount(cap)} in this organization.`
         : payload.limit === "deployment"
           ? cap === undefined
-            ? "OpenBot is at its limit of computers."
-            : `OpenBot is at its limit of ${computersCount(cap)}.`
+            ? "FIN Bot is at its limit of computers."
+            : `FIN Bot is at its limit of ${computersCount(cap)}.`
           : undefined;
   return [
     ...(limit ? [limit] : []),
@@ -1757,7 +1757,7 @@ const DECISIONS: Record<string, string> = {
   "computer.suspended": "Turned off while idle",
   "computer.resumed": "Started again",
   // Not "Allowed": nobody asked. OpenBot replaced it, and its files and sign-ins are kept.
-  "computer.replaced": "Replaced by OpenBot",
+  "computer.replaced": "Replaced by FIN Bot",
   // Not "Allowed": nobody asked. No Bot had used it for the set number of days, so OpenBot removed
   // its files and sign-ins; the next Bot that needs it starts on a fresh one.
   "computer.removed_unused": "Removed after going unused",

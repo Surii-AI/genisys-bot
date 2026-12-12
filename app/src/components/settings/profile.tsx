@@ -121,7 +121,7 @@ export function NameRow() {
           <DialogHeader>
             <DialogTitle>Your name</DialogTitle>
             <DialogDescription>
-              Choose the name OpenBot shows for you.
+              Choose the name FIN Bot shows for you.
             </DialogDescription>
           </DialogHeader>
           <DialogBody className="mt-4">

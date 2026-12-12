@@ -87,13 +87,13 @@ test("generating a key shows it once, and Done puts it away for good", async () 
  * OpenBot to run, with no key. The panel used to tell one with no key that it "can't use tools",
  * right after it had used four of them.
  */
-test("a Bot with no key is told it can use OpenBot's tools, and what a key is for", () => {
+test("a Bot with no key is told it can use FIN Bot's tools, and what a key is for", () => {
   const view = draw(false);
   const said = view.container.textContent ?? "";
   expect(said).not.toContain("can't use tools");
   expect(
     view.getByText(
-      "This Bot can use OpenBot's tools in its conversations without a key. Generate a key only if your agent calls OpenBot's tools itself.",
+      "This Bot can use FIN Bot's tools in its conversations without a key. Generate a key only if your agent calls FIN Bot's tools itself.",
     ),
   ).toBeTruthy();
 });

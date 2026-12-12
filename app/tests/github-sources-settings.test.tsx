@@ -197,7 +197,7 @@ function openAt(url: string) {
   ).happyDOM.setURL(url);
 }
 
-test("in OpenBot Desktop connected to an OpenBot, a server with no programs' address gives GitHub that OpenBot's own, never this computer's", async () => {
+test("in FIN Bot Desktop connected to a FIN Bot, a server with no programs' address gives GitHub that FIN Bot's own, never this computer's", async () => {
   // Desktop serves its window from this computer and relays to the OpenBot it is connected to.
   openAt("http://127.0.0.1:62378/settings/connected-accounts");
   installDesktopShell({

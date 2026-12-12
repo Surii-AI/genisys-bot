@@ -183,7 +183,7 @@ test("active and hidden Bots both have participation controls", async () => {
 });
 
 // Seen in WebKit: the page's native select and checkbox drew as grey system boxes, unlike every other control.
-test("Automatic learning draws OpenBot's own controls, not the browser's", async () => {
+test("Automatic learning draws FIN Bot's own controls, not the browser's", async () => {
   serve(
     {
       enabled: true,
@@ -246,7 +246,7 @@ test.each([
   [
     { enabled: true, defaultTarget: { containerId: "openbot" } },
     { state: "assigned", containerId: "openbot" },
-    'OpenBot assigned this project\'s "openbot" container automatically',
+    'FIN Bot assigned this project\'s "openbot" container automatically',
   ],
   [
     { enabled: true, defaultTarget: null },
@@ -272,7 +272,7 @@ test("a deployment that chose its own container hears nothing about automatic as
   await waitFor(() =>
     expect(view.queryByText("Loading Learning settings…")).toBeNull(),
   );
-  expect(view.queryByText("OpenBot assigned", { exact: false })).toBeNull();
+  expect(view.queryByText("FIN Bot assigned", { exact: false })).toBeNull();
   expect(
     view.queryByText("Learning container yet", { exact: false }),
   ).toBeNull();
@@ -412,7 +412,7 @@ describe("reviewing proposed skills", () => {
   });
   const noDashboard: LearningOverview = {
     configuration: "configured",
-    container: { id: "openbot", name: "OpenBot" },
+    container: { id: "openbot", name: "FIN Bot" },
     pendingThreadCount: null,
     pendingCandidateCount: 1,
     publishedSkillCount: null,
@@ -1063,7 +1063,7 @@ describe("reviewing proposed skills", () => {
                 triggerSource: "automatic",
                 failureCode: "LEARNING_MODEL_NOT_CONFIGURED",
                 failure:
-                  "Learning has no model to think with. Sign OpenBot in to a model, then choose Learn now.",
+                  "Learning has no model to think with. Sign FIN Bot in to a model, then choose Learn now.",
                 createdAt: "2026-11-04T10:00:00.000Z",
               }),
               runBody({
@@ -1266,7 +1266,7 @@ describe("reviewing proposed skills", () => {
         triggerSource: "automatic",
         failureCode: "LEARNING_MODEL_NOT_CONFIGURED",
         failure:
-          "Learning has no model to think with. Sign OpenBot in to a model, then choose Learn now.",
+          "Learning has no model to think with. Sign FIN Bot in to a model, then choose Learn now.",
         createdAt: "2026-11-04T10:00:00.000Z",
       }),
       // Seen live as "1 proposed, 1 insights".
@@ -1313,7 +1313,7 @@ describe("reviewing proposed skills", () => {
 
   test("a sign-in Learning can't use is said on the page, before anyone presses Learn now", async () => {
     const said =
-      "Learning can't run on the model you signed in with. To use it, sign OpenBot in with an OpenAI or Anthropic API key, or a Claude or ChatGPT plan.";
+      "Learning can't run on the model you signed in with. To use it, sign FIN Bot in with an OpenAI or Anthropic API key, or a Claude or ChatGPT plan.";
     serveLearning({ ...noDashboard, modelProblem: said });
     const view = shared();
     expect((await view.findByText(said)).getAttribute("role")).toBe("alert");
@@ -1321,14 +1321,14 @@ describe("reviewing proposed skills", () => {
     queryClient.clear();
     serveLearning();
     const fine = shared();
-    await fine.findByText("OpenBot (openbot)");
+    await fine.findByText("FIN Bot (openbot)");
     expect(fine.queryByText(said)).toBeNull();
   });
 
   test("with no dashboard there is no link into one, and with one the links stay", async () => {
     serveLearning();
     const without = shared();
-    await without.findByText("OpenBot (openbot)");
+    await without.findByText("FIN Bot (openbot)");
     expect(
       without.queryByText("Manage Learning in the backend dashboard"),
     ).toBeNull();

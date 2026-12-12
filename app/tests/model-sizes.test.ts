@@ -69,7 +69,7 @@ const read = (ladder: SizeLadder | undefined) =>
     (step) => `${step.size}: ${step.model.id} · ${step.effort ?? "-"}`,
   );
 
-describe("the sizes of the providers OpenBot Cloud offers", () => {
+describe("the sizes of the providers FIN Bot Cloud offers", () => {
   test("OpenAI: Luna, Terra, Sol and Astra, the newest of each, Luna thinking harder for Small", () => {
     expect(read(sizeLadder(OPENAI, "gpt-6.1-terra"))).toEqual([
       "xsmall: gpt-6-luna · low",

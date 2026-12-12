@@ -123,14 +123,14 @@ function section(view: ReturnType<typeof render>, name: string) {
   return view.getByRole("heading", { name }).closest("section") as HTMLElement;
 }
 
-test("on a hosted OpenBot, Identity providers names the OpenBot by CopilotKit sign-in and no setting", async () => {
+test("on a hosted FIN Bot, Identity providers names the FIN Bot by CopilotKit sign-in and no setting", async () => {
   const view = identityProviders(true);
   await view.findByText("No identity providers yet");
   await view.findByText("SCIM provisioning");
 
   expect(
     within(section(view, "Registered")).getByText(
-      "Signing in with an OpenBot by CopilotKit account is built in, so it doesn't show here.",
+      "Signing in with a FIN Bot by CopilotKit account is built in, so it doesn't show here.",
     ),
   ).toBeTruthy();
   const signIn = section(view, "Sign-in");
@@ -141,7 +141,7 @@ test("on a hosted OpenBot, Identity providers names the OpenBot by CopilotKit si
   ).toBeTruthy();
   expect(
     within(signIn).getByText(
-      "Members can also sign in with their OpenBot by CopilotKit account.",
+      "Members can also sign in with their FIN Bot by CopilotKit account.",
     ),
   ).toBeTruthy();
   expect(
@@ -154,7 +154,7 @@ test("on a hosted OpenBot, Identity providers names the OpenBot by CopilotKit si
   );
 });
 
-test("on a company's own OpenBot, Identity providers reads as before", async () => {
+test("on a company's own FIN Bot, Identity providers reads as before", async () => {
   const view = identityProviders(false);
   await view.findByText("No identity providers yet");
   await view.findByText("SCIM provisioning");
@@ -186,7 +186,7 @@ test("on a company's own OpenBot, Identity providers reads as before", async () 
  * Found on a hosted OpenBot's end-to-end run: sentences on these screens told an organization admin
  * to ask "whoever runs OpenBot". There that is OpenBot by CopilotKit, whom they have no way to ask.
  */
-test("on a hosted OpenBot, the providers set up for all of OpenBot send nobody to ask whoever runs it", async () => {
+test("on a hosted FIN Bot, the providers set up for all of FIN Bot send nobody to ask whoever runs it", async () => {
   providers = [
     {
       id: "company-entra",
@@ -200,8 +200,8 @@ test("on a hosted OpenBot, the providers set up for all of OpenBot send nobody t
   const hosted = identityProviders(true);
   await hosted.findByText("company-entra");
   expect(
-    within(section(hosted, "For all of OpenBot")).getByText(
-      "Set up for everyone who signs in to OpenBot. They count for this organization too.",
+    within(section(hosted, "For all of FIN Bot")).getByText(
+      "Set up for everyone who signs in to FIN Bot. They count for this organization too.",
     ),
   ).toBeTruthy();
   expect(document.body.textContent).not.toMatch(/whoever runs|Ask them/);
@@ -210,21 +210,21 @@ test("on a hosted OpenBot, the providers set up for all of OpenBot send nobody t
   const own = identityProviders(false);
   await own.findByText("company-entra");
   expect(
-    within(section(own, "For all of OpenBot")).getByText(
-      "Set up for everyone who signs in to OpenBot. They count for this organization too. Ask whoever runs OpenBot to change one.",
+    within(section(own, "For all of FIN Bot")).getByText(
+      "Set up for everyone who signs in to FIN Bot. They count for this organization too. Ask whoever runs FIN Bot to change one.",
     ),
   ).toBeTruthy();
 });
 
-test("on a hosted OpenBot, Apps never tells an organization admin to set a variable", () => {
+test("on a hosted FIN Bot, Apps never tells an organization admin to set a variable", () => {
   expect(moreAppsRow("composio", false, "team", true).description).toBe(
-    "Not set up yet. OpenBot by CopilotKit sets it up.",
+    "Not set up yet. FIN Bot by CopilotKit sets it up.",
   );
   expect(brokeredKeyMissing("composio", "team", "admin", true)).toBe(
-    "Connecting apps isn't set up yet, so this account can't be connected or disconnected here. OpenBot by CopilotKit sets it up. The app stays turned on, and its tool grants still stand.",
+    "Connecting apps isn't set up yet, so this account can't be connected or disconnected here. FIN Bot by CopilotKit sets it up. The app stays turned on, and its tool grants still stand.",
   );
   expect(brokeredReach("composio", undefined, false, true).description).toBe(
-    "OpenBot holds one key for every app like this. Each person connects their own account, and a Bot sees only what that person can see. There is no token to paste.",
+    "FIN Bot holds one key for every app like this. Each person connects their own account, and a Bot sees only what that person can see. There is no token to paste.",
   );
 
   // A company's own OpenBot keeps naming the setting its admin sets.

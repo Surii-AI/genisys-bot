@@ -310,7 +310,7 @@ export function appDirectoryEntries(
                 ? {
                     cannotConnect:
                       app.connection.said ??
-                      `${app.name} can't be connected on this OpenBot yet.`,
+                      `${app.name} can't be connected on this FIN Bot yet.`,
                   }
                 : {}),
               appId:

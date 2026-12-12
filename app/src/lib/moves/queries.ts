@@ -53,7 +53,7 @@ async function everyImportIn(
       const page = await listImports(
         organizationId,
         { limit: 100, ...(cursor ? { cursor } : {}) },
-        { signal, fallback: "Couldn't load your moves to OpenBot Cloud." },
+        { signal, fallback: "Couldn't load your moves to FIN Bot Cloud." },
       );
       return { items: page.items, nextCursor: page.nextCursor };
     });

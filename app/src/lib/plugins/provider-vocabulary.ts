@@ -118,7 +118,7 @@ export function directoryDescriptions(
     case "personal":
       return {
         page: "Connect an app so your Bots can use it.",
-        search: "Search by name. OpenBot hasn't reviewed these apps.",
+        search: "Search by name. FIN Bot hasn't reviewed these apps.",
       };
     case "connect":
       return {
@@ -143,7 +143,7 @@ export function directoryDescriptions(
  * apps under Connections, with the directory as one more tile ({@link moreAppsRow}).
  */
 export function moreAppsSectionDescription(_provider: PluginsProvider): string {
-  return "More apps people can connect through OpenBot. Nobody here has reviewed them.";
+  return "More apps people can connect through FIN Bot. Nobody here has reviewed them.";
 }
 
 /**
@@ -167,7 +167,7 @@ const PERSONAL_SET_UP = "Set it up in Settings under Setup.";
  * Who sets connecting apps up on a hosted OpenBot (`managePaths().hosted`), where an organization
  * admin holds no environment: OpenBot by CopilotKit, which runs it.
  */
-const HOSTED_SET_UP = "OpenBot by CopilotKit sets it up.";
+const HOSTED_SET_UP = "FIN Bot by CopilotKit sets it up.";
 
 export function moreAppsRow(
   provider: PluginsProvider,
@@ -206,10 +206,10 @@ export function brokeredConnectionDescription(
   personal?: BrokeredApp,
 ): string {
   if (!personal)
-    return "Each person connects their own account through OpenBot.";
+    return "Each person connects their own account through FIN Bot.";
   if (personal.kind === "no-auth")
-    return `${capitalised(personal.title)} works through OpenBot without an account.`;
-  return `Connect your ${vendorNameOf(personal.title)} account through OpenBot.`;
+    return `${capitalised(personal.title)} works through FIN Bot without an account.`;
+  return `Connect your ${vendorNameOf(personal.title)} account through FIN Bot.`;
 }
 
 /**
@@ -233,12 +233,12 @@ export function brokeredReach(
   description: string;
   badge: string;
 } {
-  const badge = "Through OpenBot";
+  const badge = "Through FIN Bot";
   if (!personal) {
     return {
       description: takesKey
         ? "Each person connects their own account with a key from the app, and a Bot sees only what that person can see."
-        : `${hosted ? "OpenBot" : "This deployment"} holds one key for every app like this. Each person connects their own account, and a Bot sees only what that person can see. There is no token to paste.`,
+        : `${hosted ? "FIN Bot" : "This deployment"} holds one key for every app like this. Each person connects their own account, and a Bot sees only what that person can see. There is no token to paste.`,
       badge,
     };
   }
@@ -246,7 +246,7 @@ export function brokeredReach(
   return {
     description:
       kind === "consent"
-        ? `You sign in to ${title} in your browser. OpenBot never sees your password.`
+        ? `You sign in to ${title} in your browser. FIN Bot never sees your password.`
         : kind === "fields"
           ? `You connect with a key from your ${vendorNameOf(title)} account. Your Bots use it as you.`
           : "There's nothing to sign in to.",
@@ -256,7 +256,7 @@ export function brokeredReach(
 
 /** What disconnecting a brokered account does, said where the button is. */
 export function brokeredDisconnectNote(_provider: PluginsProvider): string {
-  return "Disconnecting also removes OpenBot's access to your account.";
+  return "Disconnecting also removes FIN Bot's access to your account.";
 }
 
 /**

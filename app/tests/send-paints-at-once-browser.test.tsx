@@ -717,7 +717,7 @@ type Case = {
 };
 
 const CASES: Case[] = [
-  { name: "a new conversation from home, OpenBot picks the Bot", path: "/" },
+  { name: "a new conversation from home, FIN Bot picks the Bot", path: "/" },
   {
     name: "a new conversation with a Bot chosen",
     path: `/channel/new?agent=${BOT.id}`,

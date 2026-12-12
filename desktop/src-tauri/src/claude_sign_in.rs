@@ -122,7 +122,7 @@ impl SignIn {
     /// PKCE, a state, the loopback listener, and both URLs to approve at.
     pub fn start(endpoints: &Endpoints) -> Result<Self, String> {
         let listener = Listener::on_any_port(CALLBACK_PATH).map_err(|error| {
-            format!("OpenBot couldn't start the sign-in on this computer. Try again. ({error})")
+            format!("FIN Bot couldn't start the sign-in on this computer. Try again. ({error})")
         })?;
         let verifier = crate::provider_oauth::random();
         let state = crate::provider_oauth::random();
@@ -230,7 +230,7 @@ impl SignIn {
         let client = reqwest::blocking::Client::builder()
             .timeout(Duration::from_secs(25))
             .redirect(reqwest::redirect::Policy::none())
-            .user_agent("OpenBot/desktop-claude-sign-in")
+            .user_agent("FIN Bot/desktop-claude-sign-in")
             .build()
             .map_err(|_| Failure::Lost)?;
         let response = client
@@ -285,7 +285,7 @@ fn authorize_url(
     state: &str,
 ) -> Result<String, String> {
     let mut url = reqwest::Url::parse(authorize)
-        .map_err(|_| "OpenBot couldn't start the sign-in with Claude.".to_string())?;
+        .map_err(|_| "FIN Bot couldn't start the sign-in with Claude.".to_string())?;
     url.query_pairs_mut().extend_pairs([
         ("code", "true"),
         ("client_id", CLIENT_ID),

@@ -68,7 +68,7 @@ async function answer(request: Request): Promise<Response> {
     // Held like the person's answer, so a visitor's checks are also still running while it is.
     await holdPerson;
     return NativeResponse.json(
-      { status: 401, code: "UNAUTHENTICATED", detail: "Sign in to OpenBot." },
+      { status: 401, code: "UNAUTHENTICATED", detail: "Sign in to FIN Bot." },
       { status: 401, headers: { "content-type": "application/problem+json" } },
     );
   }

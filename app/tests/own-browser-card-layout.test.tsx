@@ -47,7 +47,7 @@ const THREAD = "launch-thread";
 const BOT_PATH = `${ORGANIZATION}/bots/${BOT_ID}`;
 
 const PAGE_URL = "https://admin.bot.copilotkit.ai/organizations?plan=team";
-const PAGE_TITLE = "Organizations · OpenBot admin";
+const PAGE_TITLE = "Organizations · FIN Bot admin";
 /** The page as the server answers the Bot with it (`pageAnswer`), its content marked untrusted. */
 const PAGE_ANSWER = JSON.stringify({
   untrusted:

@@ -280,7 +280,7 @@ pub fn move_into(
 ) -> Result<Moved, String> {
     let bundle = place
         .bundle()
-        .ok_or("OpenBot is already somewhere it can update")?;
+        .ok_or("FIN Bot is already somewhere it can update")?;
     let name = match place {
         Place::Translocated { original, .. } => original.file_name(),
         _ => bundle.file_name(),
@@ -400,15 +400,15 @@ pub const NOT_NOW: &str = "Not now";
 /// Why OpenBot can't update where it is, in a sentence.
 fn where_it_is(place: &Place) -> &'static str {
     match place {
-        Place::Translocated { .. } => "macOS is running OpenBot from a temporary copy",
-        _ => "OpenBot is open from its disk image",
+        Place::Translocated { .. } => "macOS is running FIN Bot from a temporary copy",
+        _ => "FIN Bot is open from its disk image",
     }
 }
 
 /// What OpenBot asks as it opens from a place it can't update in.
 pub fn at_launch(place: &Place) -> Prompt {
     Prompt {
-        title: "Move OpenBot to Applications?".into(),
+        title: "Move FIN Bot to Applications?".into(),
         message: format!(
             "{}, so it can't update itself. Move it to Applications to keep getting updates.",
             where_it_is(place)
@@ -422,8 +422,8 @@ pub fn at_launch(place: &Place) -> Prompt {
 pub fn at_update(place: &Place, version: Option<&str>) -> Prompt {
     Prompt {
         title: match version {
-            Some(version) => format!("OpenBot {version} is available"),
-            None => "Move OpenBot to Applications to update".into(),
+            Some(version) => format!("FIN Bot {version} is available"),
+            None => "Move FIN Bot to Applications to update".into(),
         },
         message: format!(
             "{}, so it can't update itself. Move it to Applications, then update from there.",
@@ -435,13 +435,13 @@ pub fn at_update(place: &Place, version: Option<&str>) -> Prompt {
 
 /// Why the update didn't install when somebody chose Not now, after the banner's "Couldn't install
 /// the update:".
-pub const NOT_MOVED: &str = "OpenBot has to be in Applications to update.";
+pub const NOT_MOVED: &str = "FIN Bot has to be in Applications to update.";
 
 /// A move that failed. The person can still do it by hand.
 pub fn move_failed() -> Prompt {
     Prompt {
-        title: "OpenBot couldn't move to Applications".into(),
-        message: "Quit OpenBot and drag it into your Applications folder. Then open it from there."
+        title: "FIN Bot couldn't move to Applications".into(),
+        message: "Quit FIN Bot and drag it into your Applications folder. Then open it from there."
             .into(),
         buttons: None,
     }
@@ -542,7 +542,7 @@ mod tests {
                 os("-fs"),
                 os("HFS+"),
                 os("-volname"),
-                os("OpenBot"),
+                os("FIN Bot"),
                 os("-srcfolder"),
                 app_folder.as_os_str(),
                 image.as_os_str(),
@@ -792,14 +792,14 @@ mod tests {
             volume: "/Volumes/OpenBot".into(),
         };
         let launch = at_launch(&image);
-        assert_eq!(launch.title, "Move OpenBot to Applications?");
+        assert_eq!(launch.title, "Move FIN Bot to Applications?");
         assert_eq!(
             launch.message,
-            "OpenBot is open from its disk image, so it can't update itself. Move it to Applications to keep getting updates."
+            "FIN Bot is open from its disk image, so it can't update itself. Move it to Applications to keep getting updates."
         );
         assert_eq!(launch.buttons, Some(("Move to Applications", "Not now")));
         let update = at_update(&image, Some("1.2.11"));
-        assert_eq!(update.title, "OpenBot 1.2.11 is available");
+        assert_eq!(update.title, "FIN Bot 1.2.11 is available");
         assert!(update
             .message
             .ends_with("Move it to Applications, then update from there."));
@@ -809,6 +809,6 @@ mod tests {
         };
         assert!(at_launch(&translocated)
             .message
-            .starts_with("macOS is running OpenBot from a temporary copy"));
+            .starts_with("macOS is running FIN Bot from a temporary copy"));
     }
 }

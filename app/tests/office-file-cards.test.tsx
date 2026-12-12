@@ -97,7 +97,7 @@ for (const file of OFFICE) {
   });
 }
 
-test("every kind of file OpenBot takes has a name of its own and an icon of its own", () => {
+test("every kind of file FIN Bot takes has a name of its own and an icon of its own", () => {
   for (const type of ACCEPTED_FILE_TYPES) {
     expect(FILE_TYPE_ICONS[type.mimeType]).toBeDefined();
     if (type.kind === "document")

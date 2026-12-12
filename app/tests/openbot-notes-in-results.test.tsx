@@ -103,7 +103,7 @@ function read(output: unknown, source = "openbot-settings"): string {
  * a card the run's app declared it doesn't draw: a Bot asked in Slack, and the conversation opened here.
  */
 const UNSEEN_CARD =
-  "No card is shown to the person for this. Where it says a card offers a step or a button, don't point the person to a card or a button: tell them the step in words, with this link to where they take it in OpenBot: https://openbot.example.com/connections/workos.";
+  "No card is shown to the person for this. Where it says a card offers a step or a button, don't point the person to a card or a button: tell them the step in words, with this link to where they take it in FIN Bot: https://openbot.example.com/connections/workos.";
 
 type Notes = "fetched" | "steer" | "card" | "both";
 
@@ -594,7 +594,7 @@ const READERS: {
       typeof value === "string" &&
       value.startsWith("```json") &&
       !value.includes("Already fetched") &&
-      !value.includes("[OpenBot"),
+      !value.includes("[FIN Bot"),
   },
   {
     name: "a step line's outcome",
@@ -662,7 +662,7 @@ const READERS: {
   },
 ];
 
-test("every card and step reads a call with OpenBot's notes on it as it reads the call without them", () => {
+test("every card and step reads a call with FIN Bot's notes on it as it reads the call without them", () => {
   for (const reader of READERS)
     for (const encoding of ENCODINGS) {
       if (reader.object && encoding.name.startsWith("JSON-encoded")) continue;
@@ -735,7 +735,7 @@ async function drawnCard(name: string, result: string | undefined) {
   return drawn;
 }
 
-test("every registered card draws the same with OpenBot's notes on its result as without", async () => {
+test("every registered card draws the same with FIN Bot's notes on its result as without", async () => {
   const names = new Set(cardedToolNames());
   const firsts = new Map<string, string>();
   for (const { name, result } of CARD_ANSWERS)
@@ -851,6 +851,6 @@ test("a repeated how_do_i call draws its card done, with its steps, live and aft
     expect(card.querySelector('[role="alert"]')).toBeNull();
     expect(card.querySelectorAll("[data-step]").length).toBe(2);
     expect(card.textContent).not.toContain("Already fetched");
-    expect(card.textContent).not.toContain("[OpenBot");
+    expect(card.textContent).not.toContain("[FIN Bot");
   }
 });

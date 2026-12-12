@@ -67,7 +67,7 @@ impl Blocker {
                 "Virtual Machine Platform is switched off. Open Windows Terminal or PowerShell \
                  as an administrator, run `dism.exe /online /enable-feature \
                  /featurename:VirtualMachinePlatform /all /norestart`, restart Windows, and \
-                 start OpenBot again."
+                 start FIN Bot again."
             }
             // Says what to run, because OpenBot does not do it. The screen used to say "OpenBot
             // can install it", and nothing in this application installs anything: there is no
@@ -75,7 +75,7 @@ impl Blocker {
             // had been told to wait for something that was never going to happen.
             Blocker::WslAbsent => {
                 "Windows Subsystem for Linux is not installed. Open Windows Terminal or PowerShell \
-                 as an administrator, run `wsl --install`, restart Windows, and start OpenBot \
+                 as an administrator, run `wsl --install`, restart Windows, and start FIN Bot \
                  again."
             }
             // Measured on Windows Server 2022. `wsl --install` enabled both features and stopped
@@ -85,18 +85,18 @@ impl Blocker {
             // a sentence anybody can act on.
             Blocker::WslNoKernel => {
                 "Windows Subsystem for Linux is switched on but its WSL 2 Linux kernel is missing, \
-                 so OpenBot cannot run yet. Open Windows Terminal or PowerShell as an \
-                 administrator, run `wsl --update`, restart Windows, and start OpenBot again."
+                 so FIN Bot cannot run yet. Open Windows Terminal or PowerShell as an \
+                 administrator, run `wsl --update`, restart Windows, and start FIN Bot again."
             }
             Blocker::VirtualizationDisabled => {
                 "Virtualization is switched off in this machine's firmware. It has to be turned on \
-                 there, which OpenBot cannot do: restart, open the firmware settings, and enable \
+                 there, which FIN Bot cannot do: restart, open the firmware settings, and enable \
                  Intel VT-x or AMD-V."
             }
             Blocker::NestedVirtualizationUnavailable => {
                 "This Windows runs in a virtual machine whose host does not pass virtualization \
                  through to it, so Windows Subsystem for Linux cannot start. Turn on nested \
-                 virtualization for this virtual machine in its host, then start it and OpenBot \
+                 virtualization for this virtual machine in its host, then start it and FIN Bot \
                  again."
             }
             Blocker::NotAdministrator => {
@@ -105,7 +105,7 @@ impl Blocker {
                  `dism.exe /online /enable-feature \
                  /featurename:Microsoft-Windows-Subsystem-Linux /all /norestart`, \
                  `dism.exe /online /enable-feature /featurename:VirtualMachinePlatform /all /norestart`, \
-                 and `wsl --install`. Restart Windows, then start OpenBot again in your own account."
+                 and `wsl --install`. Restart Windows, then start FIN Bot again in your own account."
             }
         }
     }
@@ -426,7 +426,7 @@ pub fn blocker(tell: &dyn Fn(Heard)) -> Result<Option<Blocker>, Problem> {
 #[cfg_attr(not(target_os = "windows"), allow(dead_code))]
 fn detection_failed(operation: &str, detail: impl Into<String>) -> Problem {
     Problem::with(
-        format!("OpenBot could not check {operation}. Close and reopen OpenBot to try again."),
+        format!("FIN Bot could not check {operation}. Close and reopen FIN Bot to try again."),
         detail,
     )
 }
@@ -1097,7 +1097,7 @@ fn fixed(
         // A decision, not a failure: the window says OpenBot needs it, and asks again.
         Some(DECLINED) => Ok(Fixed::Declined),
         status => Err(Problem::with(
-            "OpenBot could not set up Windows Subsystem for Linux. Try again, or run the commands \
+            "FIN Bot could not set up Windows Subsystem for Linux. Try again, or run the commands \
              yourself.",
             log.filter(|log| !log.trim().is_empty())
                 .unwrap_or_else(|| format!("exit {status:?}: {}", stderr.trim())),
@@ -1110,7 +1110,7 @@ fn fixed(
 pub fn run_fix(fix: Fix, scratch: &Path) -> Result<Fixed, Problem> {
     std::fs::create_dir_all(scratch).map_err(|error| {
         Problem::with(
-            "OpenBot could not set up Windows Subsystem for Linux.",
+            "FIN Bot could not set up Windows Subsystem for Linux.",
             error.to_string(),
         )
     })?;
@@ -1133,7 +1133,7 @@ pub fn run_fix(fix: Fix, scratch: &Path) -> Result<Fixed, Problem> {
         .output()
         .map_err(|error| {
             Problem::with(
-                "OpenBot could not set up Windows Subsystem for Linux.",
+                "FIN Bot could not set up Windows Subsystem for Linux.",
                 error.to_string(),
             )
         })?;
@@ -1224,7 +1224,7 @@ pub fn boot() -> Result<String, Problem> {
 pub fn restart() -> Result<(), Problem> {
     let failed = |detail: String| {
         Problem::with(
-            "OpenBot could not restart Windows. Restart it from the Start menu.",
+            "FIN Bot could not restart Windows. Restart it from the Start menu.",
             detail,
         )
     };
@@ -1235,7 +1235,7 @@ pub fn restart() -> Result<(), Problem> {
             "add",
             r"HKCU\Software\Microsoft\Windows\CurrentVersion\RunOnce",
             "/v",
-            "OpenBot",
+            "FIN Bot",
             "/t",
             "REG_SZ",
             "/d",
@@ -2284,7 +2284,7 @@ mod tests {
         assert_eq!(blocker.instruction(), "Virtual Machine Platform is switched off. \
             Open Windows Terminal or PowerShell as an administrator, run \
             `dism.exe /online /enable-feature /featurename:VirtualMachinePlatform /all /norestart`, \
-            restart Windows, and start OpenBot again.");
+            restart Windows, and start FIN Bot again.");
         assert!(blocker.ours_to_fix());
     }
 
@@ -3138,7 +3138,7 @@ mod tests {
             let said = blocker.instruction();
             // "OpenBot cannot" is the honest half of this and must survive the check.
             assert!(
-                !said.contains("OpenBot can install") && !said.contains("OpenBot can convert"),
+                !said.contains("FIN Bot can install") && !said.contains("FIN Bot can convert"),
                 "promises what nothing does: {said}"
             );
         }
@@ -3177,7 +3177,7 @@ mod tests {
         assert!(instruction.contains("Windows Terminal or PowerShell as an administrator and run"));
         assert!(instruction.to_ascii_lowercase().contains("restart"));
         assert!(instruction.contains("your own account"));
-        assert!(!instruction.contains("run OpenBot once"));
+        assert!(!instruction.contains("run FIN Bot once"));
         assert!(!instruction.contains("account does not have"));
     }
 
@@ -3225,7 +3225,7 @@ mod tests {
         assert_eq!(
             machine_name(0x014C),
             None,
-            "32-bit x86 is not a machine OpenBot runs on"
+            "32-bit x86 is not a machine FIN Bot runs on"
         );
         if !cfg!(target_os = "windows") {
             assert_eq!(machine_arch(), std::env::consts::ARCH);
