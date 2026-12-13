@@ -130,6 +130,35 @@ describe("geminiSplitMixedToolSteps", () => {
     }
   });
 
+  it("inserts an empty user turn after a split call that has no result", () => {
+    // The provider call's result never arrived (no inline tool-result and
+    // nothing in the following tool message); the client call's did. The rule
+    // must not leave two consecutive assistant turns for Gemini.
+    const output = process(
+      [
+        { role: "assistant" as const, content: [providerCall, clientCall] },
+        { role: "tool" as const, content: [clientResult] },
+      ] as Prompt,
+      googleModel,
+      "google",
+    );
+
+    expect(output?.prompt).toEqual([
+      {
+        role: "assistant",
+        content: [
+          expect.objectContaining({ toolCallId: "server:GOOGLE_SEARCH_WEB-1" }),
+        ],
+      },
+      { role: "user", content: [] },
+      {
+        role: "assistant",
+        content: [expect.objectContaining({ toolCallId: "call-showBarChart-1" })],
+      },
+      { role: "tool", content: [clientResult] },
+    ]);
+  });
+
   it("returns undefined for pure client or pure provider steps", () => {
     const processor = new ProviderHistoryCompat({
       additionalRules: [geminiSplitMixedToolSteps],
