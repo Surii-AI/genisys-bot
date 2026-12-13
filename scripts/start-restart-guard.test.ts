@@ -55,6 +55,8 @@ type Run = {
   composeFile?: string;
   /** A sentence an earlier start's server left in `.openbot/refusal`. */
   staleRefusal?: string;
+  /** The stopped server container's Docker network was removed by an earlier `compose down`. */
+  staleServerNetwork?: boolean;
   /** What the fake app's page answers as its title, instead of the pre-rename OpenBot. */
   appTitle?: string;
 };
@@ -71,6 +73,7 @@ async function runStart({
   pinnedTag = "sha-pinned-for-the-test",
   composeFile,
   staleRefusal,
+  staleServerNetwork = false,
   appTitle,
 }: Run = {}) {
   const root =
@@ -249,7 +252,13 @@ if [[ "$args" == *"compose pull"* ]] && [ -n "\${TEST_PULL_FAILS:-}" ]; then ech
 # The server's container refused: for any reason, every time; or the way Docker Desktop refuses a
 # strict bind of a folder whose view is stale, until a plain -v bind of that folder resolves it.
 if [[ "$args" == run*" -v $PWD/.openbot:"* ]]; then touch "$DOCKER_LOG.seen"; fi
+# An earlier compose down removed the networks the stopped server container still points at.
+if [[ "$args" == *"compose rm"*server* ]]; then touch "$DOCKER_LOG.stale-removed"; fi
 if [[ "$args" == *"up -d --no-deps"*"server"* ]]; then
+  if [ -n "\${TEST_STALE_SERVER_NETWORK:-}" ] && [ ! -f "$DOCKER_LOG.stale-removed" ]; then
+    echo "Error response from daemon: failed to set up container networking: network deadbeefdeadbeef not found" >&2
+    exit 1
+  fi
   if [ -n "\${TEST_SERVER_FAILS:-}" ]; then echo "Error response from daemon: no space left on device" >&2; exit 1; fi
   if [ -n "\${TEST_MOUNT_NOT_SEEN:-}" ] && [ ! -f "$DOCKER_LOG.seen" ]; then
     echo "Error response from daemon: invalid mount config for type bind: bind source path does not exist: /host_mnt$PWD/.openbot" >&2
@@ -321,6 +330,7 @@ exit 0
         CURL_LOG: curlLogPath,
         TEST_COMPOSIO_SETUP: composioSetup ?? "preserved",
         SERVER_ENVIRONMENT: serverEnvironmentPath,
+        ...(staleServerNetwork ? { TEST_STALE_SERVER_NETWORK: "1" } : {}),
         ...processEnvironment,
       },
       stdout: "pipe",
@@ -1462,6 +1472,20 @@ describe("start.sh and the OpenBot images", () => {
     expect(result.dockerLog).toMatch(
       /run --rm -v \S+\/\.openbot:\/openbot --entrypoint true ghcr\.io\/copilotkit\/openbot:sha-pinned-for-the-test /,
     );
+    expect(result.dockerLog.match(/compose up -d --no-deps/g)).toHaveLength(2);
+  });
+
+  /**
+   * A stopped server container an earlier `compose down` left behind still points at the networks
+   * that down removed. `up` reuses it when its config is unchanged, and Docker refuses to start it
+   * against the deleted network. Removing the stale container lets `up` make a fresh one.
+   */
+  test("removes the server container when its network is gone, then starts the server", async () => {
+    const result = await runStart({ staleServerNetwork: true });
+
+    expect(result.exitCode).toBe(0);
+    expect(result.stdout).toContain("server ready");
+    expect(result.dockerLog).toMatch(/compose rm .*server/);
     expect(result.dockerLog.match(/compose up -d --no-deps/g)).toHaveLength(2);
   });
 
