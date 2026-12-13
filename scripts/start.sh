@@ -719,8 +719,9 @@ rm -f "$REFUSAL_FILE"
 # `.openbot`, a folder that is there. Compose mounts it strictly (create_host_path: false, see
 # docker-compose.yml), and Docker Desktop's view of a folder in a checkout made where another was
 # deleted can be stale until something resolves it; waiting does not put it right. A plain `-v`
-# bind of the folder does, so on that refusal this makes one and starts the server again. Any other
-# failure stops the start at once, as before.
+# bind of the folder does, so on that refusal this makes one and starts the server again. A
+# container an earlier `compose down` left pointing at removed networks is made again too. Any
+# other failure stops the start at once, as before.
 start_server() {
   COMPOSE_PROGRESS=quiet docker compose up -d --no-deps ${RECREATE[@]+"${RECREATE[@]}"} server \
     >/dev/null 2>"$LOGS/server-start.log"
@@ -732,13 +733,21 @@ server_did_not_start() {
   exit 1
 }
 if ! start_server; then
-  if ! grep -q 'bind source path does not exist' "$LOGS/server-start.log"; then
+  if grep -q 'failed to set up container networking: network .* not found' "$LOGS/server-start.log"; then
+    # A stopped container an earlier `compose down` left behind still points at the networks that
+    # down removed; `up` reuses it (its config is unchanged) and the engine cannot start it.
+    # Removing just this service's container is enough: `up` makes a fresh one on fresh networks.
+    info "  the server's container points at a network an earlier stop removed; making it again"
+    docker compose rm -sf server >/dev/null 2>&1 || true
+    start_server || server_did_not_start
+  elif ! grep -q 'bind source path does not exist' "$LOGS/server-start.log"; then
     server_did_not_start
+  else
+    info "  Docker did not see $ROOT/.openbot; showing it the folder and starting the server again"
+    docker run --rm -v "$ROOT/.openbot:/openbot" --entrypoint true \
+      "$(setting SERVER_IMAGE "ghcr.io/copilotkit/openbot:$OPENBOT_BACKEND_TAG")" >/dev/null 2>&1 || true
+    start_server || server_did_not_start
   fi
-  info "  Docker did not see $ROOT/.openbot; showing it the folder and starting the server again"
-  docker run --rm -v "$ROOT/.openbot:/openbot" --entrypoint true \
-    "$(setting SERVER_IMAGE "ghcr.io/copilotkit/openbot:$OPENBOT_BACKEND_TAG")" >/dev/null 2>&1 || true
-  start_server || server_did_not_start
 fi
 rm -f "$SERVER_ENV"
 unset OPENBOT_SERVER_ENV_FILE
