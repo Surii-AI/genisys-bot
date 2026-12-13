@@ -1,6 +1,7 @@
 import { pathToFileURL } from "node:url";
 import { mastraRunGuidanceProcessor } from "@ag-ui/mastra/run-guidance";
 import { Agent } from "@mastra/core/agent";
+import { ProviderHistoryCompat } from "@mastra/core/processors";
 import { TaskSignalProvider } from "@mastra/core/signals";
 import { askUserTool, webFetchTool, webSearchTool } from "@mastra/core/tools";
 import {
@@ -11,6 +12,7 @@ import {
 } from "@mastra/core/workspace";
 import { Memory } from "@mastra/memory";
 import { startScheduleTool, stopScheduleTool } from "../tools/schedule-tools";
+import { geminiSplitMixedToolSteps } from "./gemini-tool-history";
 
 const workspacePath = "workspace";
 
@@ -40,6 +42,11 @@ export const agent = new Agent({
   id: "agent",
   name: "Agent",
   inputProcessors: [mastraRunGuidanceProcessor],
+  errorProcessors: [
+    new ProviderHistoryCompat({
+      additionalRules: [geminiSplitMixedToolSteps],
+    }),
+  ],
   description:
     "A general-purpose assistant that can research, manage tasks, work with local files, run approved commands, and create recurring schedules.",
   metadata: {
